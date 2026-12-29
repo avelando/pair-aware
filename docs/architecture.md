@@ -23,3 +23,18 @@ Package root: `src/pair_aware/`. `schema.py` and `paths.py` are shared and chang
 - `metrics.json` holds the metrics at threshold 0; results with a validation-fitted threshold are under `fitted`, with the `threshold` used.
 - Code is in English and contains no comments or docstrings. Third-party licence notices are kept.
 - Everything runs in the project container: `podman compose run --rm cpu <command>`; only training jobs use `gpu`.
+
+## Running campaigns
+
+A campaign is one YAML file in `configs/`. All commands take `--config FILE`.
+
+| Command | Purpose |
+|---|---|
+| `python -m pair_aware.experiments.plan` | List the planned runs |
+| `python -m pair_aware.experiments.prepare_similarity` | Compute the similarity matrices; required before any `similarity` run |
+| `python -m pair_aware.experiments.run --mode exploratory\|official` | Run sequentially; completed runs with the same fingerprint are skipped |
+| `python -m pair_aware.experiments.freeze` | Write the lock file required by official mode |
+
+Settings are layered: `defaults`, corpus, objective, override. Exploratory mode discards test rows while reading and writes to `artifacts/exploratory/<name>/`. Official mode needs a committed lock whose hashes match the configuration, corpora, sources, `uv.lock` and library versions, and a clean Git tree.
+
+A similarity matrix is computed once and never overwritten, so all runs share it. Its hash and the hash of the pair table are stored in each run's `config.json`.

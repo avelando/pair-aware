@@ -9,10 +9,10 @@ States: `pending`, `in progress`, `in review`, `done`, `blocked`. At most three 
 | STEP-003 | Corpus acquisition, standardization, splits and audit | 001, 002 | Claude Sonnet 5.6 (medium) | done |
 | STEP-004 | Pairing, objectives, models and training loop | 001, 002 | Claude Sonnet 5.6 (medium) | done |
 | STEP-005 | Metrics, traditional baselines and result aggregation | 001, 002 | Claude Sonnet 5.6 (medium) | done |
-| STEP-006 | Experiment matrix, runner, isolation and resume | 003, 004, 005 | Claude Sonnet 5.6 (medium) | in progress |
-| STEP-007 | Integration tests and lead review of the pipeline | 006 | Lead | pending |
+| STEP-006 | Experiment matrix, runner, isolation and resume | 003, 004, 005 | Claude Sonnet 5.6 (medium) | done |
+| STEP-007 | Integration tests and lead review of the pipeline | 006 | Lead | in progress |
 | STEP-008 | Resource benchmark | 007 | Lead | in progress |
-| STEP-009 | Portuguese pilot: baselines and one Transformer | 008 | Lead | pending |
+| STEP-009 | Portuguese pilot: baselines and one Transformer | 008 | Lead | in progress |
 | STEP-010 | Limited tuning on train and validation | 009 | Lead | pending |
 | STEP-011 | Size the official matrix and report limits to the user | 010 | Lead | pending |
 | STEP-012 | Freeze configuration and record the commit | 011 | Lead | pending |
