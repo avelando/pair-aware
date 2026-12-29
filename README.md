@@ -27,4 +27,14 @@ podman compose run --rm gpu python -m pair_aware.experiments.prepare_similarity 
 podman compose run --rm gpu python -m pair_aware.experiments.run --config configs/pilot.yaml --mode exploratory
 ```
 
+## Following progress
+
+```bash
+tools/progress.sh
+```
+
+Shows completed and pending runs, remaining time and expected end for every campaign, exploratory and official. It only reads files, refreshes every 10 seconds and can be closed with Ctrl+C without affecting the experiments. Use `--once` to print a single snapshot. Estimates come from the measured time of finished runs with the same corpus and model.
+
+## Modes
+
 Exploratory mode uses training and validation data only and writes to `artifacts/`, which is not versioned. Official mode requires a frozen, committed configuration and a clean Git tree.
