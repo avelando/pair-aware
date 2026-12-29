@@ -1,0 +1,10 @@
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_NO_CACHE=1
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+WORKDIR /build
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --group dev
+ENV PATH=/opt/venv/bin:$PATH NLTK_DATA=/opt/nltk_data PYTHONPATH=/workspace/src PYTHONUNBUFFERED=1
+RUN python -m nltk.downloader -d /opt/nltk_data stopwords
+RUN git config --system --add safe.directory /workspace
+WORKDIR /workspace

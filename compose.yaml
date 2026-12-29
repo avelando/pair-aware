@@ -1,0 +1,24 @@
+x-base: &base
+  image: localhost/pair-aware:1.0.0
+  build:
+    context: .
+    dockerfile: containers/Containerfile
+  working_dir: /workspace
+  volumes:
+    - .:/workspace
+  shm_size: 4gb
+  mem_limit: 24g
+  environment:
+    HF_HOME: /workspace/.cache/huggingface
+    TOKENIZERS_PARALLELISM: "false"
+    CUBLAS_WORKSPACE_CONFIG: ":4096:8"
+
+services:
+  cpu:
+    <<: *base
+    container_name: pair_aware_cpu
+  gpu:
+    <<: *base
+    container_name: pair_aware_gpu
+    devices:
+      - nvidia.com/gpu=0

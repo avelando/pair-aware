@@ -1,13 +1,31 @@
 .venv/
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.ruff_cache/
 .ipynb_checkpoints/
 .vscode/
+.idea/
 .DS_Store
 
+/data/
+/artifacts/
+/.cache/
+/context/
 
 *.pt
 *.pth
+*.bin
+*.safetensors
+*.ckpt
 *.log
-/results_precision/
 *.patch
+*.zip
+*.pdf
+
+.env
+.env.*
+*.pem
+*.key
+.claude/
+.codex/
