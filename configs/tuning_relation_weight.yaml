@@ -1,0 +1,57 @@
+name: tuning_relation_weight
+seeds: [7, 11]
+corpora:
+  puntuguese:
+    max_length: 128
+    learning_rate: 3e-5
+  imdb_cad:
+    max_length: 512
+    learning_rate: 3e-5
+  paradetox:
+    max_length: 128
+    lowercase_input: true
+    learning_rate: 2e-5
+models:
+  bertimbau-base:
+    name: neuralmind/bert-base-portuguese-cased
+    revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+    corpora: [puntuguese]
+  bert-base:
+    name: google-bert/bert-base-uncased
+    revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+    corpora: [imdb_cad, paradetox]
+defaults:
+  epochs: 5
+objectives:
+  margin:
+    objective: margin
+    margin: 1.0
+  logistic:
+    objective: logistic
+  contrastive:
+    objective: contrastive
+    temperature: 0.3
+grids:
+  - corpora: [puntuguese, imdb_cad, paradetox]
+    models: [bertimbau-base, bert-base]
+    conditions:
+      - {strategy: random, loss: margin}
+      - {strategy: similarity, loss: margin}
+      - {strategy: real, loss: margin}
+      - {strategy: random, loss: logistic}
+      - {strategy: similarity, loss: logistic}
+      - {strategy: real, loss: logistic}
+    overrides:
+      w0p5: {relation_weight: 0.5}
+      w1p0: {relation_weight: 1.0}
+      w2p0: {relation_weight: 2.0}
+  - corpora: [puntuguese, imdb_cad, paradetox]
+    models: [bertimbau-base, bert-base]
+    conditions:
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+    overrides:
+      w0p43: {relation_weight: 0.43}
+      w1p0: {relation_weight: 1.0}
+      w2p33: {relation_weight: 2.33}
