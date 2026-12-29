@@ -21,6 +21,7 @@ States: `pending`, `in progress`, `in review`, `done`, `blocked`. At most three 
 | STEP-015 | Official reduced-data runs | 014 | Lead | pending |
 | STEP-016 | Aggregation, tables and validation of official results | 013, 014, 015 | To assign | pending |
 | STEP-017 | Reproduction guide, cleanup, container shutdown, merge to `main` | 016 | Lead | pending |
+| STEP-018 | Independent audit of the committed code | 003, 004, 005 | Codex GPT-6.2-Sol (medium) | in progress |
 
 ## Details
 
@@ -98,3 +99,8 @@ States: `pending`, `in progress`, `in review`, `done`, `blocked`. At most three 
 - **Description:** final documentation, removal of dispensable artifacts, merge.
 - **Deliverables:** `README.md`, stable `main`.
 - **Acceptance:** documented commands reproduce a run; no idle containers or CUDA processes.
+
+### STEP-018
+- **Description:** read-only audit by a model other than the ones that wrote and reviewed the code; covers leakage, fairness across strategies, losses, metrics, reproducibility and test quality.
+- **Deliverables:** report to the lead; confirmed defects fixed before the pilot.
+- **Acceptance:** every confirmed defect is fixed or its rejection is justified.
