@@ -221,3 +221,10 @@ def test_frozen_plan_is_estimated_from_measured_runs(tmp_path):
     (tmp_path / "configs").mkdir()
     (tmp_path / "configs/official.manifest.json").write_text(json.dumps({"fits": fits}))
     assert "Official frozen plan 4 runs  estimate 0:04:10" in image(tmp_path)
+
+
+def test_estimates_of_a_campaign_ignore_the_times_of_others(tmp_path):
+    state(tmp_path, "pilot-gpu", done=4, status="finished", finished_utc=stamp(NOW), run_seconds={"a/m/full": [1]})
+    state(tmp_path, done=0, run_seconds={}, current=None)
+    line = next(line for line in image(tmp_path).splitlines() if line.startswith("demo-gpu"))
+    assert "left unknown" in line

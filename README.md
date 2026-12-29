@@ -38,7 +38,7 @@ python3 tools/campaign.py start --config configs/pilot.yaml --mode exploratory -
 tools/watch.sh
 ```
 
-Shows every GPU and CPU campaign at the same time, updated each second, with the current run, the remaining time and the expected end. It only reads files and can be closed with Ctrl+C without affecting the experiments. Use `--once` for a single snapshot and `--details` to expand finished campaigns. Estimates come from measured runs with the same corpus and model.
+Shows every GPU and CPU campaign at the same time, updated each second, with the current run, the remaining time and the expected end. It only reads files and can be closed with Ctrl+C without affecting the experiments. Use `--once` for a single snapshot and `--details` to expand finished campaigns. Estimates come from finished runs of the same campaign with the same corpus and model.
 
 ## Modes
 

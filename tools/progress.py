@@ -93,6 +93,10 @@ class Entry:
     plan: list[Run]
 
 
+def campaign_of(entry: Entry) -> str:
+    return entry.key.rsplit("-", 1)[0]
+
+
 class Estimator:
     def __init__(self) -> None:
         self.exact: dict[tuple[str, str, float], list[float]] = defaultdict(list)
@@ -290,16 +294,18 @@ def snapshot(root: Path, inventory: Path | None, now: float, details: bool) -> l
     gpu_label = "idle" if gpu is None else f"{gpu.key} {gpu.status}"
     gpu_age = "unknown" if gpu is None or gpu.age is None else f"{gpu.age:.0f}s"
     header = Row(f"{datetime.fromtimestamp(now):%H:%M:%S}  GPU {gpu_label}  heartbeat {gpu_age}")
-    estimator = Estimator()
+    everything = Estimator()
+    own: dict[str, Estimator] = defaultdict(Estimator)
     for entry in entries:
-        estimator.read(entry)
+        everything.read(entry)
+        own[campaign_of(entry)].read(entry)
     active: list[Row] = []
     current: list[Row] = []
     blocks: list[Row] = []
     past: list[Row] = []
     past_blocks: list[Row] = []
     for entry in entries:
-        total, run, block_rows = entry_rows(entry, now, estimator, details)
+        total, run, block_rows = entry_rows(entry, now, own[campaign_of(entry)], details)
         if entry.status in COLLAPSED:
             past.append(total)
             past_blocks.extend(block_rows)
@@ -308,7 +314,7 @@ def snapshot(root: Path, inventory: Path | None, now: float, details: bool) -> l
             blocks.extend(block_rows)
         if run:
             current.append(run)
-    frozen = frozen_plan(root, entries, estimator)
+    frozen = frozen_plan(root, entries, everything)
     plan_rows = [frozen] if frozen else []
     if not entries and not plan_rows:
         plan_rows.append(Row("No campaigns"))
