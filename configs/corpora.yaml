@@ -1,0 +1,93 @@
+corpora:
+  puntuguese:
+    source: https://huggingface.co/datasets/Superar/Puntuguese
+    revision: 8166390b6d86535ad2d6fbe6f0fd59e9ebc82d14
+    licence: CC-BY-SA-4.0
+    language: pt
+    pair_type: counterfactual
+    label_names: [pun, non_pun]
+    author_splits: true
+    pt_pt_sources: ['4']
+    files:
+      - name: train.jsonl
+        url: https://huggingface.co/datasets/Superar/Puntuguese/resolve/8166390b6d86535ad2d6fbe6f0fd59e9ebc82d14/pair_controlled/train.jsonl
+        sha256: e19fb6c8fc3d6183af61e87315623d17f73d88da47eca352668a6a9fac190a83
+      - name: validation.jsonl
+        url: https://huggingface.co/datasets/Superar/Puntuguese/resolve/8166390b6d86535ad2d6fbe6f0fd59e9ebc82d14/pair_controlled/validation.jsonl
+        sha256: b2cc8c5668bcbb4b822954a34a5e7c39f438e8d0645cd13ace37c0e717c83240
+      - name: test.jsonl
+        url: https://huggingface.co/datasets/Superar/Puntuguese/resolve/8166390b6d86535ad2d6fbe6f0fd59e9ebc82d14/pair_controlled/test.jsonl
+        sha256: b4753323eee0c5c8e617618d6a7619d541ecd6d831b4680c543e901637c072ab
+  fakebr:
+    source: https://github.com/roneysco/Fake.br-Corpus
+    revision: 780f5516c4ae070761632d98ac3368f3ded09d35
+    licence: none stated
+    language: pt
+    variety: pt-BR
+    pair_type: topic
+    label_names: [fake, 'true']
+    author_splits: false
+    files:
+      - name: size_normalized_texts
+        url: https://codeload.github.com/roneysco/Fake.br-Corpus/tar.gz/780f5516c4ae070761632d98ac3368f3ded09d35
+        members: 'size_normalized_texts/(fake|true)/[0-9]+\.txt'
+        sha256: 890f7a2513947655268ba65700add37ccb919cdfd8e5330091f7a2f2bd28c38f
+  faketruebr:
+    source: https://github.com/jpchav98/FakeTrue.Br
+    revision: 37cdd5f2ac697a7cd3d678373f29a9d731a13e02
+    licence: none stated
+    language: pt
+    pair_type: topic
+    label_names: [fake, 'true']
+    author_splits: false
+    variety: pt-BR
+    files:
+      - name: FakeTrueBr_corpus.csv
+        url: https://raw.githubusercontent.com/jpchav98/FakeTrue.Br/37cdd5f2ac697a7cd3d678373f29a9d731a13e02/FakeTrueBr_corpus.csv
+        sha256: ead09c28f3a17dd9951a83174b3db02ac419f1267df2a27255789d2bc4b62480
+  imdb_cad:
+    source: https://github.com/acmi-lab/counterfactually-augmented-data
+    revision: 6f232a1d2a11462a30ce08fb4825b734ab30828e
+    licence: Apache-2.0
+    language: en
+    pair_type: counterfactual
+    label_names: [positive, negative]
+    author_splits: true
+    files:
+      - name: train_paired.tsv
+        url: https://raw.githubusercontent.com/acmi-lab/counterfactually-augmented-data/6f232a1d2a11462a30ce08fb4825b734ab30828e/sentiment/combined/paired/train_paired.tsv
+        sha256: 7ac50ca3d70890f80e11ee59955cdbfc43f26b5078d0603717817ab224d2af18
+      - name: dev_paired.tsv
+        url: https://raw.githubusercontent.com/acmi-lab/counterfactually-augmented-data/6f232a1d2a11462a30ce08fb4825b734ab30828e/sentiment/combined/paired/dev_paired.tsv
+        sha256: 4c2d8a70cbce23eba27fb1f0bb5043cf044811912435cf8d10c3ea6fc7a51363
+      - name: test_paired.tsv
+        url: https://raw.githubusercontent.com/acmi-lab/counterfactually-augmented-data/6f232a1d2a11462a30ce08fb4825b734ab30828e/sentiment/combined/paired/test_paired.tsv
+        sha256: 9534b20850205c59015b313983cae7afb31c54c04ffcbd19cea7f1bce5011275
+  imdb_contrast:
+    source: https://github.com/allenai/contrast-sets
+    revision: e2b87316ba7b30093bc9ffbc340e6550cab79f67
+    licence: none stated
+    language: en
+    pair_type: counterfactual
+    label_names: [positive, negative]
+    author_splits: true
+    evaluation_for: imdb_cad
+    files:
+      - name: test_original.tsv
+        url: https://raw.githubusercontent.com/allenai/contrast-sets/e2b87316ba7b30093bc9ffbc340e6550cab79f67/IMDb/data/test_original.tsv
+        sha256: 9dc78ddeb5cb6ff6060d24df33a83b6d29f9828994f4b1a5e0086f7e774713bd
+      - name: test_contrast.tsv
+        url: https://raw.githubusercontent.com/allenai/contrast-sets/e2b87316ba7b30093bc9ffbc340e6550cab79f67/IMDb/data/test_contrast.tsv
+        sha256: 3bcb3bd41218b6a5d7bef7fe020a243919f3df0f12f55291b25ef8bbdbe04173
+  paradetox:
+    source: https://huggingface.co/datasets/s-nlp/paradetox
+    revision: 958b799a4c3a7c16463632465aaaa8ad083235a8
+    licence: openrail++ (Hugging Face card); CC0-1.0 (GitHub s-nlp/paradetox)
+    language: en
+    pair_type: parallel
+    label_names: [toxic, neutral]
+    author_splits: false
+    files:
+      - name: train.tsv
+        url: https://huggingface.co/datasets/s-nlp/paradetox/resolve/958b799a4c3a7c16463632465aaaa8ad083235a8/train.tsv
+        sha256: 6c305890c135b52b55ccf0587f69724ab118e27886ffcbfce468f6fe89c72ebc

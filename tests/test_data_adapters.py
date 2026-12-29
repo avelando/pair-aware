@@ -1,0 +1,116 @@
+import io
+import json
+import tarfile
+
+import pytest
+
+from pair_aware.data.config import load_config, selected_corpora
+from pair_aware.data.download import ensure_file, extract_members, tree_sha256
+from pair_aware.data.readers import READERS
+from pair_aware.data.text import clean_text, text_key
+from pair_aware.schema import NEGATIVE, POSITIVE
+
+
+def write(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+
+
+def test_clean_text_applies_only_the_recorded_normalization():
+    assert clean_text("Cafe\u0301<br /><BR>  now\r\n\tthen ") == "Café now then"
+    assert clean_text("A <b>tag</b> stays") == "A <b>tag</b> stays"
+
+
+def test_text_key_ignores_case_space_and_punctuation():
+    assert text_key("Hello,   World!") == text_key("hello world")
+    assert text_key(":)") == ":)"
+
+
+def test_puntuguese_pairs_and_varieties(tmp_path):
+    rows = [
+        {"id": "4.1.H", "text": "a", "label": 1},
+        {"id": "5.2.N", "text": "c", "label": 0},
+        {"id": "4.1.N", "text": "b", "label": 0},
+        {"id": "5.2.H", "text": "d", "label": 1},
+    ]
+    content = "".join(json.dumps(row) + "\n" for row in rows)
+    for split in ("train", "validation", "test"):
+        write(tmp_path / f"{split}.jsonl", content)
+    pairs = READERS["puntuguese"](tmp_path, {"pt_pt_sources": ["4"]})
+    assert len(pairs) == 6
+    assert [pair.positive.variety for pair in pairs[:2]] == ["pt-PT", "pt-BR"]
+    assert pairs[0].positive.text == "a" and pairs[0].negative.text == "b"
+
+
+def test_fakebr_aligns_files_by_number(tmp_path):
+    for number in (2, 10):
+        for side in ("fake", "true"):
+            write(tmp_path / f"size_normalized_texts/{side}/{number}.txt", f"{side}{number}")
+    pairs = READERS["fakebr"](tmp_path, {"variety": "pt-BR"})
+    assert [pair.key for pair in pairs] == ["2", "10"]
+    assert pairs[1].positive.text == "fake10"
+    assert pairs[1].negative.text == "true10"
+
+
+def test_faketruebr_reads_quoted_newlines(tmp_path):
+    write(
+        tmp_path / "FakeTrueBr_corpus.csv",
+        'title_fake,fake,link_f,true,link_t\nt,"one\ntwo, ""three""",u,four,v\n',
+    )
+    [pair] = READERS["faketruebr"](tmp_path, {"variety": "pt-BR"})
+    assert pair.positive.text == 'one\ntwo, "three"'
+    assert pair.source_label == NEGATIVE
+
+
+def test_table_with_wrong_field_count_is_rejected(tmp_path):
+    write(tmp_path / "train.tsv", "en_toxic_comment\ten_neutral_comment\nonly\n")
+    with pytest.raises(ValueError):
+        READERS["paradetox"](tmp_path, {})
+
+
+def test_cad_pairs_follow_batch_identifiers(tmp_path):
+    content = "Sentiment\tText\tbatch_id\nNegative\tbad\t7\nPositive\t\"a \"\"good\"\"\"\t7\n"
+    for name in ("train", "dev", "test"):
+        write(tmp_path / f"{name}_paired.tsv", content)
+    pairs = READERS["imdb_cad"](tmp_path, {})
+    assert [pair.split for pair in pairs] == ["train", "validation", "test"]
+    assert pairs[0].positive.text == 'a "good"'
+    assert pairs[0].source_label == NEGATIVE
+
+
+def test_contrast_rows_are_aligned_and_must_flip(tmp_path):
+    write(tmp_path / "test_original.tsv", "Sentiment\tText\nPositive\tgood\n")
+    write(tmp_path / "test_contrast.tsv", "Sentiment\tText\nNegative\tbad\n")
+    [pair] = READERS["imdb_contrast"](tmp_path, {})
+    assert (pair.positive.text, pair.negative.text, pair.split) == ("good", "bad", "test")
+    assert pair.source_label == POSITIVE
+    write(tmp_path / "test_contrast.tsv", "Sentiment\tText\nPositive\tbad\n")
+    with pytest.raises(ValueError):
+        READERS["imdb_contrast"](tmp_path, {})
+
+
+def test_modified_raw_file_is_rejected(tmp_path):
+    write(tmp_path / "raw.txt", "changed")
+    with pytest.raises(ValueError, match="Checksum mismatch"):
+        ensure_file({"name": "raw.txt", "sha256": "0" * 64}, tmp_path)
+
+
+def test_archive_extraction_keeps_only_matching_members(tmp_path):
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w:gz") as tar:
+        for name in ("root/keep/1.txt", "root/../escape.txt", "root/other.py"):
+            member = tarfile.TarInfo(name)
+            member.size = 1
+            tar.addfile(member, io.BytesIO(b"x"))
+    extract_members(buffer.getvalue(), r"keep/[0-9]+\.txt", tmp_path / "out")
+    files = [p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*") if p.is_file()]
+    assert files == ["out/keep/1.txt"]
+    assert len(tree_sha256(tmp_path / "out")) == 64
+
+
+def test_configuration_lists_every_reader():
+    config = load_config()
+    assert selected_corpora(config, "all") == list(config["corpora"])
+    assert set(config["corpora"]) == set(READERS)
+    with pytest.raises(ValueError):
+        selected_corpora(config, "unknown")
