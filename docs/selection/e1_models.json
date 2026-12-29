@@ -1,0 +1,110 @@
+{
+  "models": {
+    "fakebr": "bertimbau-base",
+    "imdb_cad": "bert-base",
+    "paradetox": "bert-base",
+    "puntuguese": "bertimbau-large"
+  },
+  "settings": [
+    {
+      "corpus": "fakebr",
+      "edge": [],
+      "family": "ce",
+      "mean": 0.9957982451494448,
+      "model": "bertimbau-base",
+      "values": {
+        "learning_rate": 5e-05
+      }
+    },
+    {
+      "corpus": "fakebr",
+      "edge": [],
+      "family": "ce",
+      "mean": 0.9962651232835702,
+      "model": "bertimbau-large",
+      "values": {
+        "learning_rate": 3e-05
+      }
+    },
+    {
+      "corpus": "fakebr",
+      "edge": [],
+      "family": "ce",
+      "mean": 0.9934639771937008,
+      "model": "mbert",
+      "values": {
+        "learning_rate": 5e-05
+      }
+    },
+    {
+      "corpus": "imdb_cad",
+      "edge": [],
+      "family": "ce",
+      "mean": 0.9442141390912419,
+      "model": "bert-base",
+      "values": {
+        "learning_rate": 5e-05
+      }
+    },
+    {
+      "corpus": "imdb_cad",
+      "edge": [],
+      "family": "ce",
+      "mean": 0.9183590952374642,
+      "model": "mbert",
+      "values": {
+        "learning_rate": 2e-05
+      }
+    },
+    {
+      "corpus": "paradetox",
+      "edge": [],
+      "family": "ce",
+      "mean": 0.9820162333898642,
+      "model": "bert-base",
+      "values": {
+        "learning_rate": 3e-05
+      }
+    },
+    {
+      "corpus": "paradetox",
+      "edge": [],
+      "family": "ce",
+      "mean": 0.9798923744530846,
+      "model": "mbert",
+      "values": {
+        "learning_rate": 3e-05
+      }
+    },
+    {
+      "corpus": "puntuguese",
+      "edge": [],
+      "family": "ce",
+      "mean": 0.7537047022114747,
+      "model": "bertimbau-base",
+      "values": {
+        "learning_rate": 3e-05
+      }
+    },
+    {
+      "corpus": "puntuguese",
+      "edge": [],
+      "family": "ce",
+      "mean": 0.776436643807438,
+      "model": "bertimbau-large",
+      "values": {
+        "learning_rate": 3e-05
+      }
+    },
+    {
+      "corpus": "puntuguese",
+      "edge": [],
+      "family": "ce",
+      "mean": 0.7046417037184396,
+      "model": "mbert",
+      "values": {
+        "learning_rate": 3e-05
+      }
+    }
+  ]
+}

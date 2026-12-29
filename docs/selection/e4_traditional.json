@@ -1,0 +1,329 @@
+{
+  "models": {},
+  "settings": [
+    {
+      "corpus": "fakebr",
+      "edge": [
+        "svm_C=10.0"
+      ],
+      "family": "ensemble",
+      "mean": 0.9276372940899652,
+      "model": "ensemble",
+      "values": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "rf_max_depth": 15,
+        "stop_words": "none",
+        "svm_C": 10.0
+      }
+    },
+    {
+      "corpus": "fakebr",
+      "edge": [],
+      "family": "linear_svm",
+      "mean": 0.9238232189851808,
+      "model": "linear_svm",
+      "values": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "stop_words": "none",
+        "svm_C": 1.0
+      }
+    },
+    {
+      "corpus": "fakebr",
+      "edge": [
+        "lr_C=10.0"
+      ],
+      "family": "logreg",
+      "mean": 0.9167435826799031,
+      "model": "logreg",
+      "values": {
+        "lr_C": 10.0,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "stop_words": "none"
+      }
+    },
+    {
+      "corpus": "fakebr",
+      "edge": [],
+      "family": "random_forest",
+      "mean": 0.8982046209672409,
+      "model": "random_forest",
+      "values": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "rf_max_depth": 50,
+        "stop_words": "none"
+      }
+    },
+    {
+      "corpus": "fakebr",
+      "edge": [],
+      "family": "rbf_svm",
+      "mean": 0.9285712884590864,
+      "model": "rbf_svm",
+      "values": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "stop_words": "none",
+        "svm_C": 1.0
+      }
+    },
+    {
+      "corpus": "imdb_cad",
+      "edge": [
+        "svm_C=10.0"
+      ],
+      "family": "ensemble",
+      "mean": 0.8809508991208993,
+      "model": "ensemble",
+      "values": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "rf_max_depth": 50,
+        "stop_words": "corpus",
+        "svm_C": 10.0
+      }
+    },
+    {
+      "corpus": "imdb_cad",
+      "edge": [],
+      "family": "linear_svm",
+      "mean": 0.874138958952415,
+      "model": "linear_svm",
+      "values": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "stop_words": "none",
+        "svm_C": 1.0
+      }
+    },
+    {
+      "corpus": "imdb_cad",
+      "edge": [
+        "lr_C=10.0"
+      ],
+      "family": "logreg",
+      "mean": 0.8723192980773278,
+      "model": "logreg",
+      "values": {
+        "lr_C": 10.0,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "stop_words": "corpus"
+      }
+    },
+    {
+      "corpus": "imdb_cad",
+      "edge": [],
+      "family": "random_forest",
+      "mean": 0.8700051838504353,
+      "model": "random_forest",
+      "values": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "rf_max_depth": 50,
+        "stop_words": "corpus"
+      }
+    },
+    {
+      "corpus": "imdb_cad",
+      "edge": [
+        "svm_C=10.0"
+      ],
+      "family": "rbf_svm",
+      "mean": 0.8653038784486206,
+      "model": "rbf_svm",
+      "values": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "stop_words": "corpus",
+        "svm_C": 10.0
+      }
+    },
+    {
+      "corpus": "paradetox",
+      "edge": [
+        "svm_C=10.0"
+      ],
+      "family": "ensemble",
+      "mean": 0.9626008359444982,
+      "model": "ensemble",
+      "values": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "rf_max_depth": 15,
+        "stop_words": "corpus",
+        "svm_C": 10.0
+      }
+    },
+    {
+      "corpus": "paradetox",
+      "edge": [],
+      "family": "linear_svm",
+      "mean": 0.953205167013064,
+      "model": "linear_svm",
+      "values": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "stop_words": "corpus",
+        "svm_C": 1.0
+      }
+    },
+    {
+      "corpus": "paradetox",
+      "edge": [
+        "lr_C=10.0"
+      ],
+      "family": "logreg",
+      "mean": 0.9526251426962227,
+      "model": "logreg",
+      "values": {
+        "lr_C": 10.0,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "stop_words": "corpus"
+      }
+    },
+    {
+      "corpus": "paradetox",
+      "edge": [],
+      "family": "random_forest",
+      "mean": 0.9350980166592078,
+      "model": "random_forest",
+      "values": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "rf_max_depth": 50,
+        "stop_words": "corpus"
+      }
+    },
+    {
+      "corpus": "paradetox",
+      "edge": [
+        "svm_C=10.0"
+      ],
+      "family": "rbf_svm",
+      "mean": 0.9587494063197388,
+      "model": "rbf_svm",
+      "values": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "stop_words": "none",
+        "svm_C": 10.0
+      }
+    },
+    {
+      "corpus": "puntuguese",
+      "edge": [],
+      "family": "ensemble",
+      "mean": 0.5505135244728511,
+      "model": "ensemble",
+      "values": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "rf_max_depth": 15,
+        "stop_words": "none",
+        "svm_C": 1.0
+      }
+    },
+    {
+      "corpus": "puntuguese",
+      "edge": [
+        "svm_C=0.1"
+      ],
+      "family": "linear_svm",
+      "mean": 0.5365593869569334,
+      "model": "linear_svm",
+      "values": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "stop_words": "corpus",
+        "svm_C": 0.1
+      }
+    },
+    {
+      "corpus": "puntuguese",
+      "edge": [
+        "lr_C=0.1"
+      ],
+      "family": "logreg",
+      "mean": 0.5457006541382325,
+      "model": "logreg",
+      "values": {
+        "lr_C": 0.1,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "stop_words": "corpus"
+      }
+    },
+    {
+      "corpus": "puntuguese",
+      "edge": [],
+      "family": "random_forest",
+      "mean": 0.5204888519430199,
+      "model": "random_forest",
+      "values": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "rf_max_depth": 50,
+        "stop_words": "corpus"
+      }
+    },
+    {
+      "corpus": "puntuguese",
+      "edge": [],
+      "family": "rbf_svm",
+      "mean": 0.5450921959396535,
+      "model": "rbf_svm",
+      "values": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "stop_words": "corpus",
+        "svm_C": 1.0
+      }
+    }
+  ]
+}

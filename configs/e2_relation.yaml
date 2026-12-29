@@ -1,0 +1,175 @@
+name: e2_relation
+seeds: [7, 11]
+corpora:
+  puntuguese: {max_length: 128, learning_rate: 3.0e-5}
+  imdb_cad: {max_length: 512, learning_rate: 5.0e-5}
+  paradetox: {max_length: 128, learning_rate: 3.0e-5}
+  fakebr: {max_length: 512, learning_rate: 5.0e-5}
+models:
+  bertimbau-large:
+    name: neuralmind/bert-large-portuguese-cased
+    revision: aa302f6ea73b759f7df9cad58bd272127b67ec28
+    corpora: [puntuguese]
+  bert-base:
+    name: google-bert/bert-base-uncased
+    revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+    corpora: [imdb_cad, paradetox]
+  bertimbau-base:
+    name: neuralmind/bert-base-portuguese-cased
+    revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+    corpora: [fakebr]
+defaults:
+  epochs: 5
+objectives:
+  margin: {objective: margin}
+  logistic: {objective: logistic}
+  contrastive: {objective: contrastive}
+grids:
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    conditions:
+      - {strategy: random, loss: margin}
+      - {strategy: similarity, loss: margin}
+      - {strategy: real, loss: margin}
+    overrides:
+      w0.5-m1.0: {relation_weight: 0.5, margin: 1.0}
+      w0.5-m2.0: {relation_weight: 0.5, margin: 2.0}
+      w1.0-m1.0: {relation_weight: 1.0, margin: 1.0}
+      w1.0-m2.0: {relation_weight: 1.0, margin: 2.0}
+      w2.0-m1.0: {relation_weight: 2.0, margin: 1.0}
+      w2.0-m2.0: {relation_weight: 2.0, margin: 2.0}
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    conditions:
+      - {strategy: random, loss: logistic}
+      - {strategy: similarity, loss: logistic}
+      - {strategy: real, loss: logistic}
+    overrides:
+      w0.5: {relation_weight: 0.5}
+      w1.0: {relation_weight: 1.0}
+      w2.0: {relation_weight: 2.0}
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    conditions:
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+      - {strategy: individual, loss: contrastive}
+    overrides:
+      w0.43-t0.1: {relation_weight: 0.43, temperature: 0.1}
+      w0.43-t0.3: {relation_weight: 0.43, temperature: 0.3}
+      w1.0-t0.1: {relation_weight: 1.0, temperature: 0.1}
+      w1.0-t0.3: {relation_weight: 1.0, temperature: 0.3}
+      w2.33-t0.1: {relation_weight: 2.33, temperature: 0.1}
+      w2.33-t0.3: {relation_weight: 2.33, temperature: 0.3}
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    conditions:
+      - {strategy: random, loss: margin}
+      - {strategy: similarity, loss: margin}
+      - {strategy: real, loss: margin}
+    overrides:
+      w0.5-m1.0: {relation_weight: 0.5, margin: 1.0}
+      w0.5-m2.0: {relation_weight: 0.5, margin: 2.0}
+      w1.0-m1.0: {relation_weight: 1.0, margin: 1.0}
+      w1.0-m2.0: {relation_weight: 1.0, margin: 2.0}
+      w2.0-m1.0: {relation_weight: 2.0, margin: 1.0}
+      w2.0-m2.0: {relation_weight: 2.0, margin: 2.0}
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    conditions:
+      - {strategy: random, loss: logistic}
+      - {strategy: similarity, loss: logistic}
+      - {strategy: real, loss: logistic}
+    overrides:
+      w0.5: {relation_weight: 0.5}
+      w1.0: {relation_weight: 1.0}
+      w2.0: {relation_weight: 2.0}
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    conditions:
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+      - {strategy: individual, loss: contrastive}
+    overrides:
+      w0.43-t0.1: {relation_weight: 0.43, temperature: 0.1}
+      w0.43-t0.3: {relation_weight: 0.43, temperature: 0.3}
+      w1.0-t0.1: {relation_weight: 1.0, temperature: 0.1}
+      w1.0-t0.3: {relation_weight: 1.0, temperature: 0.3}
+      w2.33-t0.1: {relation_weight: 2.33, temperature: 0.1}
+      w2.33-t0.3: {relation_weight: 2.33, temperature: 0.3}
+  - corpora: [paradetox]
+    models: [bert-base]
+    conditions:
+      - {strategy: random, loss: margin}
+      - {strategy: similarity, loss: margin}
+      - {strategy: real, loss: margin}
+    overrides:
+      w0.5-m1.0: {relation_weight: 0.5, margin: 1.0}
+      w0.5-m2.0: {relation_weight: 0.5, margin: 2.0}
+      w1.0-m1.0: {relation_weight: 1.0, margin: 1.0}
+      w1.0-m2.0: {relation_weight: 1.0, margin: 2.0}
+      w2.0-m1.0: {relation_weight: 2.0, margin: 1.0}
+      w2.0-m2.0: {relation_weight: 2.0, margin: 2.0}
+  - corpora: [paradetox]
+    models: [bert-base]
+    conditions:
+      - {strategy: random, loss: logistic}
+      - {strategy: similarity, loss: logistic}
+      - {strategy: real, loss: logistic}
+    overrides:
+      w0.5: {relation_weight: 0.5}
+      w1.0: {relation_weight: 1.0}
+      w2.0: {relation_weight: 2.0}
+  - corpora: [paradetox]
+    models: [bert-base]
+    conditions:
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+      - {strategy: individual, loss: contrastive}
+    overrides:
+      w0.43-t0.1: {relation_weight: 0.43, temperature: 0.1}
+      w0.43-t0.3: {relation_weight: 0.43, temperature: 0.3}
+      w1.0-t0.1: {relation_weight: 1.0, temperature: 0.1}
+      w1.0-t0.3: {relation_weight: 1.0, temperature: 0.3}
+      w2.33-t0.1: {relation_weight: 2.33, temperature: 0.1}
+      w2.33-t0.3: {relation_weight: 2.33, temperature: 0.3}
+  - corpora: [fakebr]
+    models: [bertimbau-base]
+    conditions:
+      - {strategy: random, loss: margin}
+      - {strategy: similarity, loss: margin}
+      - {strategy: real, loss: margin}
+    overrides:
+      w0.5-m1.0: {relation_weight: 0.5, margin: 1.0}
+      w0.5-m2.0: {relation_weight: 0.5, margin: 2.0}
+      w1.0-m1.0: {relation_weight: 1.0, margin: 1.0}
+      w1.0-m2.0: {relation_weight: 1.0, margin: 2.0}
+      w2.0-m1.0: {relation_weight: 2.0, margin: 1.0}
+      w2.0-m2.0: {relation_weight: 2.0, margin: 2.0}
+  - corpora: [fakebr]
+    models: [bertimbau-base]
+    conditions:
+      - {strategy: random, loss: logistic}
+      - {strategy: similarity, loss: logistic}
+      - {strategy: real, loss: logistic}
+    overrides:
+      w0.5: {relation_weight: 0.5}
+      w1.0: {relation_weight: 1.0}
+      w2.0: {relation_weight: 2.0}
+  - corpora: [fakebr]
+    models: [bertimbau-base]
+    conditions:
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+      - {strategy: individual, loss: contrastive}
+    overrides:
+      w0.43-t0.1: {relation_weight: 0.43, temperature: 0.1}
+      w0.43-t0.3: {relation_weight: 0.43, temperature: 0.3}
+      w1.0-t0.1: {relation_weight: 1.0, temperature: 0.1}
+      w1.0-t0.3: {relation_weight: 1.0, temperature: 0.3}
+      w2.33-t0.1: {relation_weight: 2.33, temperature: 0.1}
+      w2.33-t0.3: {relation_weight: 2.33, temperature: 0.3}
