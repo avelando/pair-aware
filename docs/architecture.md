@@ -73,15 +73,22 @@ A running campaign keeps `artifacts/campaigns/<campaign>-<device>/`:
 | File | Content |
 |---|---|
 | `state.json` | `campaign_id, campaign, device, mode, config, commit, container, status, started_utc, updated_utc, finished_utc, total, done, skipped, failed, current, run_seconds, message` |
-| `events.jsonl` | One line per state change and finished run, with `time_utc`, `event`, `identity`, `seconds` |
+| `plan.json` | `campaign_id` and `runs`: every fit planned for this device, in execution order, including those already complete. Written before the first `state.json` of a launch |
+| `events.jsonl` | One line per state change and per run, with `time_utc`, `event`, `identity`, `seconds`, `message` |
+| `launch.json` | Written by `tools/campaign.py`: configuration, mode and device, used by `resume` |
 | `control` | Written by the user tools; `drain` means stop after the current run |
 
 - `status`: `running`, `drained`, `interrupted`, `finished`, `failed`.
 - `updated_utc` is a heartbeat written at least every 5 seconds by a separate thread, also when no metric changes. A campaign is considered lost only when its container is gone, or when the heartbeat is older than 60 seconds.
 - `current`: `identity`, `started_utc`, `phase`, `epoch`, `epochs`, `step`, `steps`, or `null`.
+- An identity is an object with `corpus`, `model`, `strategy`, `loss`, `configuration`, `seed`, `fraction`, in `plan.json`, in `current` and in events.
+- Run events are `run_finished`, `run_skipped` (complete before this launch) and `run_failed`. `total` is the number of planned runs; `done`, `skipped` and `failed` refer to the current launch.
 - `run_seconds`: mapping `corpus/model/configuration` to the durations of finished runs.
 - Files are replaced atomically.
 
 ## `tools/` (STEP-025)
 
 Host scripts that only start and stop containers of this project and read the files above. They import nothing that is part of the source hash.
+
+- `campaign.py`: `start`, `status`, `pause`, `resume`, `stop`, `logs`, `failures`, `pending`.
+- `watch.sh`: live interface over all campaigns, in a read-only container. It reads the plan and never expands a configuration itself.

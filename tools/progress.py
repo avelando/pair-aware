@@ -1,255 +1,414 @@
 import argparse
-import json
+import math
+import re
 import shutil
 import sys
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
+from contextlib import suppress
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from io import StringIO
 from pathlib import Path
+from statistics import fmean
+from typing import Any, TextIO
 
+from campaign import ROOT, campaign_dirs, lifecycle, number, read_events, read_json, state_for, timestamp
 from tqdm import tqdm
 
-from pair_aware.experiments.config import load_campaign
-from pair_aware.experiments.errors import CampaignError
-from pair_aware.experiments.matrix import RunSpec, expand
-from pair_aware.experiments.preflight import lock_path
-from pair_aware.experiments.project import Project, default_project
-from pair_aware.results import run_directory
+IDENTITY = ("corpus", "model", "strategy", "loss", "configuration", "seed")
+FINISHED_EVENTS = {"finished", "complete", "completed", "done", "success", "succeeded"}
+SKIPPED_EVENTS = {"skip", "skipped", "reused"}
+COLLAPSED = {"finished", "drained", "interrupted", "failed", "lost"}
+CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
+Block = tuple[str, str, str]
 
-OFFICIAL = "official"
-ACTIVE_FACTOR = 3
-ACTIVE_MINIMUM_SECONDS = 600
+
+def fraction_for(configuration: str) -> float:
+    match = re.match(r"fraction_(\d{3})(?:-|$)", configuration)
+    return int(match[1]) / 100 if match else 1.0
 
 
 @dataclass(frozen=True)
-class Finished:
-    seconds: float
+class Run:
+    corpus: str
+    model: str
+    strategy: str
+    loss: str
+    configuration: str
+    seed: int | str
     fraction: float
-    timestamp: float
+
+    @property
+    def block(self) -> Block:
+        return self.corpus, self.model, "full" if self.fraction == 1 else "reduced"
+
+    @property
+    def measurement(self) -> tuple[str, str, float]:
+        return self.corpus, self.model, self.fraction
+
+
+def run_from(value: Any) -> Run | None:
+    if not isinstance(value, dict) or not all(key in value for key in IDENTITY):
+        return None
+    corpus, model, strategy, loss, configuration = (str(value[key]) for key in IDENTITY[:-1])
+    seed = value["seed"]
+    if type(seed) is not int and not isinstance(seed, str):
+        return None
+    fraction = value.get("fraction")
+    if not isinstance(fraction, (float, int)) or not 0 < fraction <= 1:
+        fraction = fraction_for(configuration)
+    if not 0 < fraction <= 1:
+        return None
+    return Run(corpus, model, strategy, loss, configuration, seed, float(fraction))
+
+
+def load_plan(path: Path) -> list[Run]:
+    runs = read_json(path).get("runs")
+    plan = [run_from(item) for item in runs] if isinstance(runs, list) else []
+    return [run for run in plan if run]
+
+
+def manifest_plan(path: Path) -> list[Run]:
+    fits = read_json(path).get("fits")
+    if not isinstance(fits, list):
+        return []
+    plan = []
+    for fit in fits:
+        evaluations = fit.get("evaluations") if isinstance(fit, dict) else None
+        if isinstance(evaluations, list) and evaluations and isinstance(evaluations[0], dict):
+            identity = evaluations[0].get("identity")
+            if isinstance(identity, dict):
+                plan.append(run_from({**identity, "fraction": fit.get("nominal_fraction")}))
+    return [run for run in plan if run]
 
 
 @dataclass(frozen=True)
-class Campaign:
-    name: str
-    root: Path
-    specs: list[RunSpec]
-    frozen: bool
-
-
-@dataclass(frozen=True)
-class Status:
-    label: str
-    done: int
-    total: int
-    elapsed: float
-    remaining: float
-    unknown: int
-    active: bool
-
-
-def load_campaigns(project: Project) -> list[Campaign]:
-    campaigns = []
-    for path in sorted((project.root / "configs").glob("*.yaml")):
-        if path.name == project.corpora_config.name:
-            continue
-        campaign = load_campaign(path, project.corpora_config)
-        official = path.stem == OFFICIAL
-        root = project.official_dir / "runs" if official else project.artifacts_dir / "exploratory" / campaign.name
-        campaigns.append(Campaign(campaign.name, root, expand(campaign), not official or lock_path(path).is_file()))
-    return sorted(campaigns, key=lambda item: item.name == OFFICIAL)
-
-
-class RunCache:
-    def __init__(self) -> None:
-        self.known: dict[Path, Finished] = {}
-
-    def get(self, root: Path, spec: RunSpec) -> Finished | None:
-        targets = [(spec.corpus, spec.language)]
-        if root.name == "runs":
-            targets += list(spec.external)
-        paths = [run_directory(root, spec.identity(*target)) for target in targets]
-        if not all((path / "completed").is_file() for path in paths):
-            return None
-        marker = (paths[0] / "completed").stat().st_mtime
-        cached = self.known.get(paths[0])
-        if cached is None or cached.timestamp != marker:
-            seconds = json.loads((paths[0] / "runtime.json").read_text(encoding="utf-8"))["total_seconds"]
-            cached = Finished(seconds, spec.fraction, marker)
-            self.known[paths[0]] = cached
-        return cached
-
-
-def mean(values: list[float]) -> float | None:
-    return sum(values) / len(values) if values else None
+class Entry:
+    key: str
+    state: dict[str, Any]
+    status: str
+    age: float | None
+    events: list[dict[str, Any]]
+    plan: list[Run]
 
 
 class Estimator:
     def __init__(self) -> None:
-        self.exact = defaultdict(list)
-        self.shared = defaultdict(list)
+        self.exact: dict[tuple[str, str, float], list[float]] = defaultdict(list)
+        self.scaled: dict[tuple[str, str], list[float]] = defaultdict(list)
 
-    def add(self, campaign: str, spec: RunSpec, run: Finished) -> None:
-        self.exact[campaign, spec.corpus, spec.model, spec.fraction].append(run.seconds)
-        self.shared[spec.corpus, spec.model].append(run.seconds / run.fraction)
+    def add(self, corpus: str, model: str, fraction: float, seconds: Any) -> None:
+        if type(seconds) not in (float, int) or not math.isfinite(seconds) or seconds < 0 or not 0 < fraction <= 1:
+            return
+        self.exact[corpus, model, fraction].append(seconds)
+        self.scaled[corpus, model].append(seconds / fraction)
 
-    def seconds(self, campaign: str, spec: RunSpec) -> float | None:
-        own = mean(self.exact.get((campaign, spec.corpus, spec.model, spec.fraction), []))
-        if own is not None:
-            return own
-        scaled = mean(self.shared.get((spec.corpus, spec.model), []))
-        return None if scaled is None else scaled * spec.fraction
+    def seconds(self, run: Run) -> float | None:
+        exact = self.exact.get(run.measurement)
+        if exact:
+            return fmean(exact)
+        scaled = self.scaled.get((run.corpus, run.model))
+        return fmean(scaled) * run.fraction if scaled else None
 
-
-def is_active(latest: float, expected: float | None, now: float) -> bool:
-    return now - latest < max(ACTIVE_MINIMUM_SECONDS, ACTIVE_FACTOR * (expected or 0))
-
-
-def build_status(
-    label: str, campaign: str, specs: list[RunSpec], runs: list[Finished | None], estimator: Estimator, now: float
-) -> Status:
-    finished = [run for run in runs if run is not None]
-    pending = [spec for spec, run in zip(specs, runs) if run is None]
-    estimates = [estimator.seconds(campaign, spec) for spec in pending]
-    known = [value for value in estimates if value is not None]
-    latest = max((run.timestamp for run in finished), default=0.0)
-    active = bool(pending) and bool(finished) and is_active(latest, estimates[0], now)
-    current = min(now - latest, estimates[0] or 0.0) if active else 0.0
-    return Status(
-        label=label,
-        done=len(finished),
-        total=len(specs),
-        elapsed=sum(run.seconds for run in finished),
-        remaining=max(0.0, sum(known) - current),
-        unknown=len(estimates) - len(known),
-        active=active,
-    )
+    def read(self, entry: Entry) -> None:
+        recorded = set()
+        for event in entry.events:
+            run = run_from(event.get("identity"))
+            if run and event_name(event) in FINISHED_EVENTS:
+                self.add(*run.measurement, event.get("seconds"))
+                if event.get("seconds") is not None:
+                    recorded.add((run.corpus, run.model, run.configuration))
+        values = entry.state.get("run_seconds")
+        if not isinstance(values, dict):
+            return
+        for key, seconds in values.items():
+            parts = key.split("/")
+            if len(parts) != 3 or tuple(parts) in recorded:
+                continue
+            corpus, model, configuration = parts
+            for value in seconds if isinstance(seconds, list) else [seconds]:
+                self.add(corpus, model, fraction_for(configuration), value)
 
 
-def duration(seconds: float) -> str:
-    minutes = round(seconds / 60)
-    hours, minutes = divmod(minutes, 60)
-    return f"{hours}h{minutes:02d}m" if hours else f"{minutes}m"
+def event_name(event: dict[str, Any]) -> str:
+    name = str(event.get("event", "")).lower().replace("-", "_").removeprefix("run_")
+    status = str(event.get("status", "")).lower()
+    if status in FINISHED_EVENTS | SKIPPED_EVENTS | {"failed", "interrupted"}:
+        return status
+    return name
 
 
-def finish_time(seconds: float, now: float) -> str:
-    return (datetime.fromtimestamp(now) + timedelta(seconds=seconds)).strftime("%d/%m %H:%M")
-
-
-def describe(status: Status, now: float) -> str:
-    if status.done == status.total:
-        return f"done, {duration(status.elapsed)} of compute"
-    left = f"{status.total - status.done} left, ~{duration(status.remaining)}"
-    if status.unknown:
-        left += f" + {status.unknown} without estimate"
-    if status.active:
-        return f"{left}, ends ~{finish_time(status.remaining, now)}"
-    return f"{left}, {'paused' if status.done else 'not started'}"
-
-
-def meter(status: Status, width: int, indent: int = 0) -> str:
-    label = f"{' ' * indent}{status.label}"
-    return tqdm.format_meter(
-        status.done,
-        status.total,
-        0,
-        ncols=min(width, 78),
-        bar_format=f"{label:<40}{{percentage:3.0f}}%|{{bar}}| {{n_fmt}}/{{total_fmt}}",
-    )
-
-
-def device(spec: RunSpec) -> str:
-    return "GPU" if spec.is_transformer else "CPU"
-
-
-def grouped(campaign: Campaign, runs: list[Finished | None], key) -> dict[str, tuple[list, list]]:
-    groups: dict[str, tuple[list, list]] = {}
-    for spec, run in zip(campaign.specs, runs):
-        members = groups.setdefault(key(spec), ([], []))
-        members[0].append(spec)
-        members[1].append(run)
-    return groups
-
-
-def block_name(spec: RunSpec) -> str:
-    scope = "" if spec.fraction == 1 else " (reduced)"
-    return f"{spec.corpus} {spec.model}{scope}"
-
-
-def campaign_lines(
-    campaign: Campaign, runs: list, estimator: Estimator, now: float, width: int, details: bool
-) -> list[str]:
-    lines = []
-    for name, (specs, results) in grouped(campaign, runs, device).items():
-        status = build_status(f"{campaign.name} ({name})", campaign.name, specs, results, estimator, now)
-        lines.append(f"{meter(status, width)}  {describe(status, now)}")
-        if status.done == status.total and not details:
+def completed(entry: Entry) -> set[Run]:
+    started = timestamp(entry.state.get("started_utc"))
+    result = set()
+    for event in entry.events:
+        if event_name(event) not in FINISHED_EVENTS | SKIPPED_EVENTS:
             continue
-        part = Campaign(campaign.name, campaign.root, specs, campaign.frozen)
-        for block, (members, partial) in grouped(part, results, block_name).items():
-            detail = build_status(block, campaign.name, members, partial, estimator, now)
-            left = f"~{duration(detail.remaining)}" if detail.total > detail.done else "done"
-            lines.append(f"{meter(detail, width, indent=2)}  {left}")
-    return lines
+        observed = timestamp(event.get("time_utc"))
+        run = run_from(event.get("identity"))
+        if run and (started is None or observed is None or observed >= started):
+            result.add(run)
+    return result
 
 
-def gpu_total(campaigns: list[Campaign], results: dict, estimator: Estimator, now: float) -> str:
-    statuses = []
-    for campaign in campaigns:
-        for name, (specs, runs) in grouped(campaign, results[campaign.name], device).items():
-            if name == "GPU":
-                statuses.append(build_status("", campaign.name, specs, runs, estimator, now))
-    left = sum(status.total - status.done for status in statuses)
-    remaining = sum(status.remaining for status in statuses)
-    return f"ALL GPU WORK: {left} runs left, ~{duration(remaining)}; without pauses it ends ~{finish_time(remaining, now)}"
+def duration(seconds: float | None) -> str:
+    if seconds is None:
+        return "unknown"
+    hours, remainder = divmod(round(seconds), 3600)
+    minutes, seconds = divmod(remainder, 60)
+    return f"{hours:d}:{minutes:02d}:{seconds:02d}"
 
 
-def render(campaigns: list[Campaign], cache: RunCache, now: float, width: int, details: bool = False) -> str:
+def estimate(
+    runs: list[Run],
+    count: int,
+    estimator: Estimator,
+    current: Run | None = None,
+    elapsed: float = 0,
+) -> float | None:
+    if len(runs) != count:
+        return None
+    result = 0.0
+    for run in runs:
+        seconds = estimator.seconds(run)
+        if seconds is None:
+            return None
+        result += max(0.0, seconds - elapsed) if run == current else seconds
+    return result
+
+
+def elapsed_since(value: Any, now: float) -> float | None:
+    started = timestamp(value)
+    return None if started is None else max(0.0, now - started)
+
+
+@dataclass(frozen=True)
+class Row:
+    title: str
+    current: int = 0
+    total: int = 0
+    tail: str = ""
+    failed: bool = False
+
+    @property
+    def has_bar(self) -> bool:
+        return self.total > 0
+
+
+def current_row(entry: Entry, current: dict[str, Any], run: Run | None) -> Row:
+    context = f"{current.get('phase', '?')} epoch {current.get('epoch', '?')}/{current.get('epochs', '?')}"
+    if run:
+        context += f" {run.corpus} {run.model} {run.strategy} {run.loss} {run.fraction:g} seed={run.seed}"
+    return Row(
+        f"  {entry.key} run",
+        number(current.get("step")),
+        number(current.get("steps")),
+        context,
+    )
+
+
+def entry_rows(entry: Entry, now: float, estimator: Estimator, details: bool) -> tuple[Row, Row | None, list[Row]]:
+    state = entry.state
+    raw_current = state.get("current")
+    current = raw_current if isinstance(raw_current, dict) else {}
+    identity = current.get("identity")
+    if isinstance(identity, dict) and "fraction" in current:
+        identity = {**identity, "fraction": current["fraction"]}
+    run = run_from(identity)
+    counted = number(state.get("done")) + number(state.get("skipped"))
+    total = number(state.get("total"))
+    failure_count = number(state.get("failed"))
+    failed = bool(failure_count or entry.status == "failed")
+    summary = f"{entry.key} {entry.status}"
+    if failed:
+        summary += f" FAILED={failure_count}"
+    ended = timestamp(state.get("finished_utc"))
+    elapsed = elapsed_since(state.get("started_utc"), ended if ended is not None else now)
+    done = completed(entry)
+    pending = [item for item in entry.plan if item not in done]
+    run_elapsed = elapsed_since(current.get("started_utc"), now) or 0.0
+    left = estimate(pending, max(0, total - counted), estimator, run, run_elapsed) if total else None
+    if total and counted >= total:
+        left = 0.0
+    tail = f"elapsed {duration(elapsed)} left {duration(left)}"
+    end = "unknown"
+    if entry.status == "finished" and ended is not None:
+        end = f"{datetime.fromtimestamp(ended):%d %b %H:%M}"
+    elif left is not None and entry.status in {"running", "silent"}:
+        with suppress(OverflowError):
+            end = f"{datetime.fromtimestamp(now) + timedelta(seconds=left):%d %b %H:%M}"
+    tail += f" end {end}"
+    collapsed = entry.status in COLLAPSED and not details
+    if collapsed:
+        return Row(f"{summary} {counted}/{total}", tail=tail, failed=failed), None, []
+    blocks = Counter(item.block for item in entry.plan)
+    block_done = Counter(item.block for item in done if item in entry.plan)
+    if total and counted >= total:
+        block_done = blocks
+    blocks_pending: dict[Block, list[Run]] = defaultdict(list)
+    for item in pending:
+        blocks_pending[item.block].append(item)
+    ordered = sorted(blocks, key=lambda block: (block != (run.block if run else None), -block_done[block], block))
+    rows = []
+    for block in ordered:
+        remaining = blocks[block] - block_done[block]
+        block_left = estimate(blocks_pending[block], remaining, estimator, run, run_elapsed) if remaining else 0.0
+        label = f"  {entry.key} {' '.join(block)}"
+        rows.append(Row(label, block_done[block], blocks[block], f"left {duration(block_left)}"))
+    run_row = current_row(entry, current, run) if current else None
+    return Row(summary, counted, total, tail, failed), run_row, rows
+
+
+def frozen_plan(root: Path, entries: list[Entry], estimator: Estimator) -> Row | None:
+    plan = manifest_plan(root / "configs/official.manifest.json")
+    if not plan or any(entry.state.get("mode") == "official" for entry in entries):
+        return None
+    remaining = estimate(plan, len(plan), estimator)
+    return Row(f"Official frozen plan {len(plan)} runs", tail=f"estimate {duration(remaining)}")
+
+
+def snapshot(root: Path, inventory: Path | None, now: float, details: bool) -> list[Row]:
+    available = read_json(inventory) if inventory else {}
+    container_states = available.get("containers")
+    if not isinstance(container_states, dict):
+        container_states = None
+    paths = campaign_dirs(root)
+    found = set(container_states or {})
+    entries = []
+    for key in sorted(set(paths) | found):
+        path = paths.get(key, root / "artifacts/campaigns" / key)
+        state = state_for(path)
+        container = container_states.get(key, "gone") if container_states is not None else None
+        status, age = lifecycle(state, container, now)
+        plan = load_plan(path / "plan.json")
+        events = list(read_events(path / "events.jsonl"))
+        entries.append(Entry(key, state, status, age, events, plan))
+    entries.sort(key=lambda entry: (entry.status in COLLAPSED, not entry.key.endswith("-gpu"), entry.key))
+    all_gpu = [entry for entry in entries if entry.key.endswith("-gpu")]
+    gpu = next((entry for entry in all_gpu if entry.status not in COLLAPSED), all_gpu[0] if all_gpu else None)
+    gpu_label = "idle" if gpu is None else f"{gpu.key} {gpu.status}"
+    gpu_age = "unknown" if gpu is None or gpu.age is None else f"{gpu.age:.0f}s"
+    header = Row(f"{datetime.fromtimestamp(now):%H:%M:%S}  GPU {gpu_label}  heartbeat {gpu_age}")
     estimator = Estimator()
-    results = {}
-    for campaign in campaigns:
-        results[campaign.name] = [cache.get(campaign.root, spec) for spec in campaign.specs]
-        for spec, run in zip(campaign.specs, results[campaign.name]):
-            if run is not None:
-                estimator.add(campaign.name, spec, run)
-    lines = [f"Pair-Aware Learning  {datetime.fromtimestamp(now):%d/%m/%Y %H:%M:%S}", "", "EXPLORATORY"]
-    for campaign in campaigns:
-        if campaign.name == OFFICIAL:
-            lines += ["", "OFFICIAL" if campaign.frozen else "OFFICIAL (draft plan, not frozen)"]
-        lines += campaign_lines(campaign, results[campaign.name], estimator, now, width, details)
-    if all(campaign.name != OFFICIAL for campaign in campaigns):
-        lines += ["", "OFFICIAL", "configs/official.yaml does not exist yet"]
-    lines += ["", gpu_total(campaigns, results, estimator, now)]
-    return "\n".join(lines)
+    for entry in entries:
+        estimator.read(entry)
+    active: list[Row] = []
+    current: list[Row] = []
+    blocks: list[Row] = []
+    past: list[Row] = []
+    past_blocks: list[Row] = []
+    for entry in entries:
+        total, run, block_rows = entry_rows(entry, now, estimator, details)
+        if entry.status in COLLAPSED:
+            past.append(total)
+            past_blocks.extend(block_rows)
+        else:
+            active.append(total)
+            blocks.extend(block_rows)
+        if run:
+            current.append(run)
+    frozen = frozen_plan(root, entries, estimator)
+    plan_rows = [frozen] if frozen else []
+    if not entries and not plan_rows:
+        plan_rows.append(Row("No campaigns"))
+    return [header, *active, *current, *plan_rows, *blocks, *past, *past_blocks]
 
 
-def parse(arguments: list[str] | None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(prog="tools/progress.py")
+def clean(value: str) -> str:
+    return CONTROL.sub(" ", value)
+
+
+def compact(value: str, limit: int) -> str:
+    return value if len(value) <= limit else value[: max(0, limit - 1)] + "…"
+
+
+class Display:
+    def __init__(self, output: TextIO) -> None:
+        self.output = output
+        self.bars: dict[int, tqdm] = {}
+        self.sink = StringIO()
+        self.height = 0
+
+    def format(self, position: int, row: Row, width: int) -> str:
+        title, tail = clean(row.title), clean(row.tail)
+        if not row.has_bar:
+            return compact("  ".join(filter(None, (title, tail))), width)
+        if position not in self.bars:
+            self.bars[position] = tqdm(
+                total=row.total,
+                position=position,
+                file=self.sink,
+                leave=False,
+                delay=float("inf"),
+                ascii=False,
+            )
+        bar = self.bars[position]
+        counts = f"{row.current}/{row.total}"
+        room = max(1, width - len(counts) - 8)
+        title = compact(title, min(len(title), max(12, room // 3)) if tail else room)
+        slots = max(0, room - len(title))
+        tail = compact(tail, slots) if tail and slots else ""
+        suffix = f" {tail}" if tail else ""
+        bar.n, bar.total, bar.ncols = row.current, row.total, width - len(suffix)
+        bar.bar_format = "{desc} {n_fmt}/{total_fmt} |{bar}|"
+        bar.desc = title
+        return compact(f"{bar}{suffix}", width)
+
+    def draw(self, rows: list[Row], width: int, height: int) -> None:
+        limit = max(1, height - 1)
+        if len(rows) > limit:
+            visible = max(1, limit - 1)
+            hidden = f"{len(rows) - visible} rows hidden"
+            rows = [*rows[:visible], Row(hidden)] if limit > 1 else [Row(f"{rows[0].title} ({hidden})")]
+        lines = []
+        for position, row in enumerate(rows):
+            line = self.format(position, row, max(1, width - 1))
+            lines.append(f"\x1b[1;31m{line}\x1b[0m" if row.failed else line)
+        for position in set(self.bars) - {i for i, row in enumerate(rows) if row.has_bar}:
+            self.bars.pop(position).close()
+        frame = "\x1b[H" + "\n\r".join(f"{line}\x1b[K" for line in lines)
+        if len(lines) < self.height:
+            frame += "\x1b[J"
+        self.output.write(frame)
+        self.output.flush()
+        self.height = len(lines)
+
+    def close(self) -> None:
+        for bar in self.bars.values():
+            bar.close()
+
+
+def main(arguments: list[str] | None = None, root: Path = ROOT) -> int:
+    parser = argparse.ArgumentParser(description="Watch Pair-Aware campaigns")
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--details", action="store_true")
-    parser.add_argument("--interval", type=float, default=10.0)
-    return parser.parse_args(arguments)
-
-
-def main(arguments: list[str] | None = None, project: Project | None = None) -> int:
-    options = parse(arguments)
-    project = project or default_project()
-    cache = RunCache()
-    while True:
-        try:
-            columns = shutil.get_terminal_size((140, 40)).columns
-            text = render(load_campaigns(project), cache, time.time(), columns, options.details)
-        except CampaignError as error:
-            text = f"error: {error}"
-        if options.once:
-            print(text)
-            return 0
-        sys.stdout.write(f"\033[H\033[2J{text}\n\nRefreshes every {options.interval:g}s. Ctrl+C closes only this view.\n")
-        sys.stdout.flush()
-        try:
-            time.sleep(options.interval)
-        except KeyboardInterrupt:
-            return 0
+    parser.add_argument("--interval", type=float, default=1.0)
+    parser.add_argument("--inventory", type=Path, help=argparse.SUPPRESS)
+    args = parser.parse_args(arguments)
+    if not math.isfinite(args.interval) or args.interval <= 0:
+        parser.error("--interval must be positive and finite")
+    display = Display(sys.stdout)
+    live = sys.stdout.isatty() and not args.once
+    try:
+        if live:
+            sys.stdout.write("\x1b[?1049h\x1b[?25l")
+        while True:
+            rows = snapshot(root, args.inventory, time.time(), args.details)
+            size = shutil.get_terminal_size((140, 40))
+            if not live:
+                width = size.columns if sys.stdout.isatty() else 200
+                print("\n".join(display.format(index, row, width) for index, row in enumerate(rows)))
+                return 0
+            display.draw(rows, size.columns, size.lines)
+            time.sleep(args.interval)
+    except KeyboardInterrupt:
+        return 0
+    finally:
+        display.close()
+        if live:
+            sys.stdout.write("\x1b[?25h\x1b[?1049l")
+            sys.stdout.flush()
 
 
 if __name__ == "__main__":
