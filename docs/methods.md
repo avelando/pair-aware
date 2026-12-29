@@ -4,7 +4,7 @@ How each model is trained, how its scores are obtained and how the metrics are c
 
 ## Input
 
-Every model reads one text at a time, in training and in inference. Pairs only decide which texts share a batch and, for some objectives, which scores are compared. The text is the cleaned text of the corpus, lowercased only for `paradetox`.
+Every model reads one text at a time, in training and in inference. Pairs only decide which texts share a batch and, for some objectives, which scores are compared. The text is the cleaned text of the corpus, lowercased only for `paradetox`. Apart from that, TF-IDF lowercases the words of every corpus, as in the pun detection reference, so traditional models do not see differences of capitalization. In `puntuguese` this hides the few puns marked only by a capital letter.
 
 ## Transformer classifier
 

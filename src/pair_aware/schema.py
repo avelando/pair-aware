@@ -1,3 +1,5 @@
+import hashlib
+import json
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -43,6 +45,14 @@ class Example:
 def require_split(frame: pd.DataFrame, split: str) -> None:
     if "split" in frame.columns and not (frame["split"] == split).all():
         raise ValueError(f"Expected only {split} examples")
+
+
+def rows_signature(frame: pd.DataFrame) -> str:
+    rows = frame.sort_values("example_id")[["example_id", "pair_id", "label"]]
+    content = [
+        [str(example), str(pair), int(label)] for example, pair, label in rows.itertuples(index=False, name=None)
+    ]
+    return hashlib.sha256(json.dumps(content, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 def load_development(corpus: str, root: Path = DEVELOPMENT_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:

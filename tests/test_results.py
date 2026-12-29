@@ -11,12 +11,13 @@ from pair_aware.evaluation import evaluate, fit_threshold
 from pair_aware.experiments.hashing import file_sha256, value_sha256
 from pair_aware.experiments.store import run_state
 from pair_aware.results import load_runs, run_directory, write_run
-from pair_aware.results.integrity import THRESHOLD_PROCEDURE, metrics_for, signature
+from pair_aware.results.integrity import THRESHOLD_PROCEDURE, metrics_for
 from pair_aware.results.layout import COMPLETED_FILE, CONDITION_FIELDS
-from pair_aware.results.registry import register, register_ids
+from pair_aware.results.registry import ids_sha256, register, register_ids
 from pair_aware.results.summarize import comparison_rows, summarize
 from pair_aware.results.verify import verify_runs
 from pair_aware.results.writer import checksums, prediction_bytes
+from pair_aware.schema import rows_signature
 
 
 def identity(seed=13, model="bert", strategy="real", corpus="puns"):
@@ -85,7 +86,15 @@ def official(root, run, *, validation_root=None, frame=None, train_ids=None, art
         "settings_sha256": value_sha256(settings),
         "deterministic": False,
         "pair_artifacts": records,
-        "evaluations": [{"kind": "internal", "identity": run, "fingerprint": fingerprint}],
+        "ids_sha256": {"train": ids_sha256(train), "validation": ids_sha256(validation)},
+        "evaluations": [
+            {
+                "kind": "internal",
+                "identity": run,
+                "fingerprint": fingerprint,
+                "rows_sha256": rows_signature(predictions()),
+            }
+        ],
     }
     directory = write_run(
         root,
@@ -104,7 +113,7 @@ def official(root, run, *, validation_root=None, frame=None, train_ids=None, art
             "train_examples": len(train),
             "validation_ids": register_ids(root, validation),
             "validation_examples": len(validation),
-            "evaluation_ids_sha256": signature(frame),
+            "evaluation_ids_sha256": rows_signature(frame),
             "pair_tables": refs,
             "pair_artifacts": records,
             "pairs_sha256": records[0]["sha256"] if records else None,
@@ -187,8 +196,8 @@ def test_failed_write_leaves_nothing(tmp_path, monkeypatch):
 def test_integrity_classifies_pending_interrupted_corrupted_and_incompatible(tmp_path):
     run = identity()
     assert run_state(tmp_path, run) == "pending"
-    path = save(tmp_path, run, fingerprint="sha", evaluation_ids_sha256=signature(predictions()))
-    assert run_state(tmp_path, run, "sha", signature(predictions())) == "complete"
+    path = save(tmp_path, run, fingerprint="sha", evaluation_ids_sha256=rows_signature(predictions()))
+    assert run_state(tmp_path, run, "sha", rows_signature(predictions())) == "complete"
     assert run_state(tmp_path, run, "sha", "other set") == "corrupted"
     assert run_state(tmp_path, run, "other fingerprint") == "incompatible"
     marker = path / COMPLETED_FILE
@@ -206,7 +215,7 @@ def test_integrity_classifies_pending_interrupted_corrupted_and_incompatible(tmp
 @pytest.mark.parametrize("column,value", [("score", np.inf), ("example_id", "999"), ("label", 0)])
 def test_run_checks_finite_scores_and_identities_even_if_resealed(tmp_path, column, value):
     run = identity()
-    path = save(tmp_path, run, evaluation_ids_sha256=signature(predictions()))
+    path = save(tmp_path, run, evaluation_ids_sha256=rows_signature(predictions()))
     table = predictions()
     table.loc[0, column] = value
     table.to_csv(path / "predictions.csv", index=False)
@@ -288,7 +297,7 @@ def test_verification_detects_different_test_sets_and_training_ids(tmp_path):
     _, fit2 = official(tmp_path, identity(model="wrongtest"), frame=frame)
     _, fit3 = official(tmp_path, identity(model="wrongtrain"), train_ids=["x1", "x2"])
     errors = verify_runs(tmp_path, manifest(fit1, fit2, fit3))["corrupted"]
-    assert any("test ids or labels differ" in problem for problem in errors)
+    assert any("wrongtest" in problem and "expected evaluation set" in problem for problem in errors)
     assert any("training ids differ" in problem for problem in errors)
 
 
@@ -297,6 +306,30 @@ def test_verification_detects_different_artifact_hash_for_shared_pair_key(tmp_pa
     _, fit2 = official(tmp_path, identity(21), artifact_key="shared", train_ids=["n1", "n2"])
     report = verify_runs(tmp_path, manifest(fit1, fit2))
     assert any("pair hash differ" in problem for problem in report["corrupted"])
+
+
+def test_verification_rejects_validation_results_presented_as_test(tmp_path):
+    frame = predictions(0.8).assign(example_id=["v1", "v2", "v3", "v4"])
+    _, fit = official(tmp_path, identity(), frame=frame)
+    assert "expected evaluation set" in verify_runs(tmp_path, manifest(fit))["corrupted"][0]
+    fit["evaluations"][0]["rows_sha256"] = rows_signature(frame)
+    assert "ids overlap" in verify_runs(tmp_path, manifest(fit))["corrupted"][0]
+
+
+@pytest.mark.parametrize("name", ["train", "validation"])
+def test_verification_binds_training_and_validation_ids_to_the_manifest(tmp_path, name):
+    _, fit = official(tmp_path, identity())
+    fit["ids_sha256"][name] = "0" * 64
+    assert f"The {name} ids differ" in verify_runs(tmp_path, manifest(fit))["corrupted"][0]
+
+
+def test_verification_requires_validation_predictions_unless_skipped(tmp_path):
+    root, validation = tmp_path / "runs", tmp_path / "validation"
+    _, fit = official(root, identity(), validation_root=validation)
+    next(validation.glob("*.csv")).unlink()
+    assert "Validation predictions are missing" in verify_runs(root, manifest(fit), validation)["corrupted"][0]
+    report = verify_runs(root, manifest(fit))
+    assert report["ok"] and not report["thresholds_recomputed"]
 
 
 def test_registry_never_overwrites_a_corrupted_reused_file(tmp_path):
@@ -315,7 +348,7 @@ def test_command_line(tmp_path):
     (tmp_path / "manifest.json").write_text(json.dumps(manifest(fit)))
     for arguments in (
         ["pair_aware.results.summarize", "--root", "runs", "--output", "summary"],
-        ["pair_aware.results.verify", "--root", "runs", "--manifest", "manifest.json"],
+        ["pair_aware.results.verify", "--root", "runs", "--manifest", "manifest.json", "--skip-thresholds"],
     ):
         completed = subprocess.run(
             [sys.executable, "-W", "error::RuntimeWarning", "-m", *arguments],

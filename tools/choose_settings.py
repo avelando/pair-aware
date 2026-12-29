@@ -1,13 +1,14 @@
 import argparse
 import json
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from statistics import fmean, stdev
 from typing import Any
 
 from pair_aware.experiments.config import load_campaign
-from pair_aware.experiments.matrix import expand
+from pair_aware.experiments.matrix import RunSpec, expand
 from pair_aware.experiments.project import default_project
 from pair_aware.results.layout import relative_run_path
 from pair_aware.results.loader import Run, load_runs
@@ -46,68 +47,68 @@ class Group:
     family: str
 
 
-def family_of(run: Run) -> str:
-    baseline = run.config["baseline"]
+def family_of(baseline: str | None, settings: dict) -> str:
     if baseline:
         return baseline.removeprefix("tfidf_").removeprefix("pairwise_")
-    return run.config["settings"]["objective"]
+    return settings["objective"]
 
 
-def group_of(run: Run) -> Group:
-    family = family_of(run)
-    model = run.identity["model"] if run.config["baseline"] is None else family
-    return Group(run.identity["corpus"], model, family)
+def cell_of(corpus: str, model: str, baseline: str | None, settings: dict) -> tuple[Group, Values]:
+    family = family_of(baseline, settings)
+    values = (settings[name] for name in PARAMETERS[family])
+    group = Group(corpus, family if baseline else model, family)
+    return group, tuple(tuple(value) if isinstance(value, list) else value for value in values)
 
 
-def values_of(run: Run) -> Values:
-    settings = run.config["settings"]
-    return tuple(
-        tuple(value) if isinstance(value := settings[name], list) else value for name in PARAMETERS[family_of(run)]
-    )
+def planned_cells(specs: list[RunSpec]) -> dict[Group, dict[Values, set[Path]]]:
+    cells: dict[Group, dict[Values, set[Path]]] = defaultdict(lambda: defaultdict(set))
+    for spec in specs:
+        group, values = cell_of(spec.corpus, spec.model, spec.baseline, spec.settings)
+        cells[group][values].add(relative_run_path(spec.identity()))
+    return cells
 
 
 def single_class(run: Run) -> bool:
     return not all(run.metrics[a] + run.metrics[b] for a, b in (("tp", "fp"), ("tn", "fn")))
 
 
-def summarize(runs: list[Run]) -> Setting:
+def summarize(values: Values, runs: list[Run]) -> Setting:
     by_strategy = defaultdict(list)
     for run in runs:
         by_strategy[run.identity["strategy"]].append(run.metrics["f1_macro"])
-    means = {name: fmean(values) for name, values in sorted(by_strategy.items())}
+    means = {name: fmean(scores) for name, scores in sorted(by_strategy.items())}
     relational = [value for name, value in means.items() if name != "individual"]
     if runs[0].config["baseline"] and relational and "individual" in means:
         mean = fmean([means["individual"], fmean(relational)])
     else:
         mean = fmean(means.values())
-    spreads = [stdev(values) for values in by_strategy.values() if len(values) > 1]
+    spreads = [stdev(scores) for scores in by_strategy.values() if len(scores) > 1]
     seconds = fmean(run.runtime["total_seconds"] for run in runs)
-    return Setting(values_of(runs[0]), mean, fmean(spreads) if spreads else 0.0, len(runs), seconds, means)
+    return Setting(values, mean, fmean(spreads) if spreads else 0.0, len(runs), seconds, means)
 
 
 def order_key(value: Any) -> tuple:
     return (value == "none", value) if isinstance(value, str) else (False, value)
 
 
-def grids(settings: list[Setting]) -> list[list]:
-    return [sorted(set(column), key=order_key) for column in zip(*(setting.values for setting in settings))]
+def axes_of(planned: Iterable[Values]) -> list[list]:
+    return [sorted(set(column), key=order_key) for column in zip(*planned)]
 
 
 def distance(setting: Setting, axes: list[list]) -> float:
     return sum(abs(axis.index(value) - (len(axis) - 1) / 2) for value, axis in zip(setting.values, axes))
 
 
-def choose(settings: list[Setting]) -> Setting:
-    axes = grids(settings)
+def choose(settings: list[Setting], axes: list[list]) -> Setting:
     best = max(setting.mean for setting in settings)
     tied = [setting for setting in settings if setting.mean >= best - TIE]
     return min(tied, key=lambda item: (distance(item, axes), [order_key(value) for value in item.values]))
 
 
-def on_edge(setting: Setting, settings: list[Setting], names: Values) -> list[str]:
+def on_edge(setting: Setting, axes: list[list], names: Values) -> list[str]:
     return [
         f"{name}={value}"
-        for name, value, axis in zip(names, setting.values, grids(settings))
+        for name, value, axis in zip(names, setting.values, axes)
         if len(axis) > 2 and value in (axis[0], axis[-1])
     ]
 
@@ -120,32 +121,29 @@ def choose_model(chosen: dict[str, Setting]) -> str:
     return max(larger, key=lambda name: chosen[name].mean) if larger else winner
 
 
-def check_complete(configs: list[Path], runs: list[Run], root: Path, failed: bool) -> None:
-    corpora = default_project().corpora_config
-    planned = {relative_run_path(spec.identity()) for path in configs for spec in expand(load_campaign(path, corpora))}
-    found = {relative_run_path(run.identity) for run in runs}
-    missing = sorted(map(str, planned - found))
-    if missing and not failed:
-        raise SystemExit(f"{len(missing)} planned runs are not complete under {root}: {missing[:5]}")
-
-
-def collect(runs: list[Run]) -> tuple[dict[Group, list[Setting]], list[str]]:
-    members: dict[Group, dict[Values, list[Run]]] = defaultdict(lambda: defaultdict(list))
-    for run in runs:
-        members[group_of(run)][values_of(run)].append(run)
-    settings, discarded = {}, []
-    for group, by_values in sorted(members.items(), key=lambda item: str(item[0])):
-        expected = max(len(items) for items in by_values.values())
+def collect(
+    specs: list[RunSpec], runs: list[Run], failed: bool = False
+) -> tuple[dict[Group, list[Setting]], dict[Group, list[list]], list[str]]:
+    found = {relative_run_path(run.identity): run for run in runs}
+    cells = planned_cells(specs)
+    planned = {path for by_values in cells.values() for paths in by_values.values() for path in paths}
+    if extra := sorted(map(str, found.keys() - planned)):
+        raise SystemExit(f"{len(extra)} runs are not part of the plan: {extra[:5]}")
+    if (missing := sorted(map(str, planned - found.keys()))) and not failed:
+        raise SystemExit(f"{len(missing)} planned runs are not complete: {missing[:5]}")
+    settings, axes, discarded = {}, {}, []
+    for group, by_values in sorted(cells.items(), key=lambda item: str(item[0])):
         kept = []
-        for values, items in by_values.items():
-            if len(items) < expected or any(single_class(run) for run in items):
+        for values, paths in by_values.items():
+            if not paths <= found.keys() or any(single_class(found[path]) for path in paths):
                 discarded.append(f"{group.corpus} {group.model} {group.family} {values}")
             else:
-                kept.append(summarize(items))
+                kept.append(summarize(values, [found[path] for path in sorted(paths)]))
         if not kept:
             raise SystemExit(f"No stable setting for {group}")
+        axes[group] = axes_of(by_values)
         settings[group] = sorted(kept, key=lambda item: [order_key(value) for value in item.values])
-    return settings, discarded
+    return settings, axes, discarded
 
 
 def table(group: Group, settings: list[Setting], chosen: Setting) -> list[str]:
@@ -162,8 +160,10 @@ def table(group: Group, settings: list[Setting], chosen: Setting) -> list[str]:
     return [*lines, ""]
 
 
-def report(settings: dict[Group, list[Setting]], discarded: list[str], title: str) -> tuple[str, dict]:
-    chosen = {group: choose(items) for group, items in settings.items()}
+def report(
+    settings: dict[Group, list[Setting]], axes: dict[Group, list[list]], discarded: list[str], title: str
+) -> tuple[str, dict]:
+    chosen = {group: choose(items, axes[group]) for group, items in settings.items()}
     lines = [
         f"# {title}",
         "",
@@ -172,7 +172,7 @@ def report(settings: dict[Group, list[Setting]], discarded: list[str], title: st
     ]
     selection: dict = {"settings": [], "models": {}}
     for group, items in settings.items():
-        edges = on_edge(chosen[group], items, PARAMETERS[group.family])
+        edges = on_edge(chosen[group], axes[group], PARAMETERS[group.family])
         lines += table(group, items, chosen[group])
         if edges:
             lines += [f"The choice lies on the edge of the grid: {', '.join(edges)}.", ""]
@@ -208,17 +208,18 @@ def main() -> None:
     parser.add_argument("--title", required=True)
     parser.add_argument("--failed", action="store_true", help="Accept missing runs and discard their settings")
     options = parser.parse_args()
-    corpora = default_project().corpora_config
-    runs = []
+    project = default_project()
+    specs, runs = [], []
     for path in options.config:
-        root = default_project().artifacts_dir / "exploratory" / load_campaign(path, corpora).name
+        campaign = load_campaign(path, project.corpora_config)
+        root = project.artifacts_dir / "exploratory" / campaign.name
         found, incomplete = load_runs(root)
         if incomplete:
             raise SystemExit(f"Invalid runs under {root}: {incomplete[:5]}")
-        check_complete([path], found, root, options.failed)
+        specs += expand(campaign)
         runs += found
-    settings, discarded = collect(runs)
-    text, selection = report(settings, discarded, options.title)
+    settings, axes, discarded = collect(specs, runs, options.failed)
+    text, selection = report(settings, axes, discarded, options.title)
     options.output.parent.mkdir(parents=True, exist_ok=True)
     options.output.with_suffix(".md").write_text(text)
     options.output.with_suffix(".json").write_text(json.dumps(selection, indent=2, sort_keys=True) + "\n")

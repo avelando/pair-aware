@@ -23,17 +23,22 @@ A campaign is one YAML file in `configs/`.
 
 ```bash
 podman compose run --rm cpu python -m pair_aware.experiments.plan --config configs/pilot.yaml
-podman compose run --rm gpu python -m pair_aware.experiments.prepare_similarity --config configs/pilot.yaml
-podman compose run --rm gpu python -m pair_aware.experiments.run --config configs/pilot.yaml --mode exploratory
+python3 tools/campaign.py prepare --config configs/pilot.yaml
+python3 tools/campaign.py start --config configs/pilot.yaml --mode exploratory --device gpu
+python3 tools/campaign.py start --config configs/pilot.yaml --mode exploratory --device cpu
 ```
+
+`prepare` encodes the training texts and builds the pair tables. `start` detaches the campaign from the terminal. Its container receives only training and validation data. `podman compose` mounts the whole repository and is meant for data preparation, audits and tests, not for exploratory campaigns.
+
+`tools/campaign.py` also has `status`, `pause` (stops after the current run), `resume`, `stop`, `logs`, `failures` and `pending`. After a reboot, use `resume <campaign>`.
 
 ## Following progress
 
 ```bash
-tools/progress.sh
+tools/watch.sh
 ```
 
-Shows completed and pending runs, remaining time and expected end for every campaign, exploratory and official. It only reads files, refreshes every 10 seconds and can be closed with Ctrl+C without affecting the experiments. Use `--once` to print a single snapshot and `--details` to expand finished campaigns. Estimates come from the measured time of finished runs with the same corpus and model.
+Shows every GPU and CPU campaign at the same time, updated each second, with the current run, the remaining time and the expected end. It only reads files and can be closed with Ctrl+C without affecting the experiments. Use `--once` for a single snapshot and `--details` to expand finished campaigns. Estimates come from measured runs with the same corpus and model.
 
 ## Modes
 

@@ -56,6 +56,15 @@ def registry_ids(root: Path, run: Run, name: str) -> list[str]:
     return ids
 
 
+def verify_ids(run: Run, fit: dict, evaluation: dict, train: list[str], validation: list[str]) -> None:
+    for name, expected in fit["ids_sha256"].items():
+        if run.config[f"{name}_ids"]["sha256"] != expected:
+            raise ValueError(f"The {name} ids differ from the manifest")
+    evaluated = set(run.predictions["example_id"]) if evaluation["kind"] == "internal" else set()
+    if set(train) & set(validation) or evaluated & {*train, *validation}:
+        raise ValueError("Training, validation and test ids overlap")
+
+
 def verify_pairs(root: Path, run: Run, fit: dict, train: list[str]) -> None:
     records = fit["pair_artifacts"]
     references = run.config["pair_tables"]
@@ -87,8 +96,8 @@ def verify_threshold(run: Run, validation_ids: list[str], validation_root: Path 
     if validation_root is None:
         return
     path = validation_root / f"{run.config['fit_id']}.csv"
-    if not path.exists():
-        return
+    if not path.is_file():
+        raise ValueError("Validation predictions are missing, so the fitted threshold cannot be recomputed")
     if file_sha256(path) != run.config["validation_predictions_sha256"]:
         raise ValueError("Validation predictions hash does not match")
     predictions = read_predictions(path)
@@ -153,7 +162,7 @@ def verify_runs(root: Path, manifest: dict, validation_root: Path | None = None)
         if relative not in expected:
             unexpected.append(str(relative))
     for relative, (fit, evaluation) in expected.items():
-        status, reason = inspect_run(root, evaluation["identity"], evaluation["fingerprint"])
+        status, reason = inspect_run(root, evaluation["identity"], evaluation["fingerprint"], evaluation["rows_sha256"])
         if status == PENDING:
             missing.append(str(relative))
         elif status == INTERRUPTED:
@@ -170,6 +179,7 @@ def verify_runs(root: Path, manifest: dict, validation_root: Path | None = None)
                     continue
                 train = registry_ids(root, run, "train")
                 validation = registry_ids(root, run, "validation")
+                verify_ids(run, fit, evaluation, train, validation)
                 verify_pairs(root, run, fit, train)
                 verify_threshold(run, validation, validation_root)
                 check_consistency(run, fit, train, seen)
@@ -179,6 +189,7 @@ def verify_runs(root: Path, manifest: dict, validation_root: Path | None = None)
     unexpected.extend(str(path) for path in sorted(staging - expected.keys()))
     return {
         "n_runs": count,
+        "thresholds_recomputed": validation_root is not None,
         "problems": problems,
         "missing": missing,
         "incomplete": incomplete,
@@ -195,6 +206,7 @@ def main(arguments: list[str] | None = None) -> int:
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--validation-root", type=Path)
+    parser.add_argument("--skip-thresholds", action="store_true", help="Accept absent validation predictions")
     options = parser.parse_args(arguments)
     base = options.manifest.resolve().parent.parent
     root = options.root.resolve()
@@ -202,7 +214,9 @@ def main(arguments: list[str] | None = None) -> int:
         base = root.parents[2]
     validation_root = options.validation_root or base / "artifacts/validation_predictions"
     try:
-        report = verify_runs(options.root, read_json(options.manifest), validation_root)
+        report = verify_runs(
+            options.root, read_json(options.manifest), None if options.skip_thresholds else validation_root
+        )
     except (OSError, ValueError, KeyError, TypeError) as error:
         report = {"ok": False, "problems": [f"Invalid manifest: {error}"]}
     print(json.dumps(report, indent=2))

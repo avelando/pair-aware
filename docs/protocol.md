@@ -78,9 +78,9 @@ SupCon attracts texts of the same class and repels texts of opposite classes in 
 
 ## Seeds and fractions
 
-Exploratory seeds: 7, 11, 19. Official seeds: 13, 21, 42, 73, 101, shared by all conditions. A seed controls head initialization, dropout, batch order, random partners and reduced subsets.
+Exploratory seeds: 7, 11, 19. Official seeds: 13, 21, 42, 73, 101, shared by all conditions. A seed controls head initialization, dropout, batch order, random partners and reduced subsets. Strategies share the initial weights and the initial state of the dropout generator. Batches are padded to their longest text, so their widths, and with them the later dropout masks, differ between strategies. This variation is part of the variation between seeds.
 
-Fractions 10, 25, 50 and 100% of the training groups, nested for a seed. Validation and test never shrink. Nominal and effective percentages are recorded. Hyperparameters are tuned on the full training set and reused for the fractions.
+Fractions of 10, 25, 50 and 100% of the training texts, nested for a seed. Whole groups are added in random order until the target number of texts is reached, so a subset exceeds it by at most one group, or by the few needed to keep pairs across groups possible. Validation and test never shrink. Nominal and effective percentages are recorded. Hyperparameters are tuned on the full training set and reused for the fractions.
 
 ## Decision, ranking and calibration
 
@@ -121,7 +121,7 @@ Search ranges follow the literature: learning rates and `[CLS]` representation f
 
 ## Counting
 
-A **condition** is a combination of corpus, model, strategy, loss and fraction. A **fit** is one training. Deterministic models give the same fit for all seeds at 100% of the data unless pairs are random: it is trained once, its copies are marked as reused, and no standard deviation is reported. Predictions of an `imdb_cad` model on `imdb_contrast` are an additional **evaluation**, not a fit.
+A **condition** is a combination of corpus, model, strategy, loss and fraction. A **fit** is one training. Deterministic models give the same fit for all seeds at 100% of the data unless pairs are random: it is trained once and listed under the first seed with the mark `deterministic`. Its result stands for every seed and no standard deviation is reported. Predictions of an `imdb_cad` model on `imdb_contrast` are an additional **evaluation**, not a fit.
 
 ## Out of scope
 

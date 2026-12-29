@@ -28,6 +28,7 @@ from pair_aware.schema import (
     POSITIVE,
     SPLITS,
     Example,
+    rows_signature,
 )
 
 
@@ -169,10 +170,13 @@ def prepare(corpus: str, specification: dict) -> dict:
     directory = RAW_DIR / corpus
     checksums = ensure_raw(specification, directory)
     examples, report = process(corpus, specification, directory)
-    partition_sha256 = {}
+    partition_sha256, rows_sha256 = {}, {}
+    columns = ["example_id", "pair_id", "label"]
     for split in SPLITS:
         output = partition_path(corpus, split)
-        write_examples([example for example in examples if example.split == split], output)
+        selected = [example for example in examples if example.split == split]
+        write_examples(selected, output)
+        rows_sha256[split] = rows_signature(pd.DataFrame([asdict(example) for example in selected], columns=columns))
         partition_sha256[split] = file_sha256(output)
     authored = specification["author_splits"]
     manifest = {
@@ -190,6 +194,7 @@ def prepare(corpus: str, specification: dict) -> dict:
         "raw_sha256": checksums,
         **report,
         "partition_sha256": partition_sha256,
+        "rows_sha256": rows_sha256,
     }
     write_report(MANIFEST_DIR / f"{corpus}.json", manifest)
     return manifest

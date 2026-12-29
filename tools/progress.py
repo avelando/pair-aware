@@ -115,7 +115,7 @@ class Estimator:
         recorded = set()
         for event in entry.events:
             run = run_from(event.get("identity"))
-            if run and event_name(event) in FINISHED_EVENTS:
+            if run and event_name(event) in FINISHED_EVENTS | SKIPPED_EVENTS:
                 self.add(*run.measurement, event.get("seconds"))
                 if event.get("seconds") is not None:
                     recorded.add((run.corpus, run.model, run.configuration))

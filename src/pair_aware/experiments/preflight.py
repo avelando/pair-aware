@@ -6,7 +6,7 @@ from pair_aware.experiments.errors import PreflightError
 from pair_aware.experiments.gitstate import changed_paths, current_commit, git
 from pair_aware.experiments.hashing import bytes_sha256, file_sha256, library_versions, source_hashes, value_sha256
 from pair_aware.experiments.inputs import check_prepared
-from pair_aware.experiments.manifest import manifest, manifest_path, pairs_by_fit, pairs_from_manifest
+from pair_aware.experiments.manifest import frozen_records, manifest, manifest_path, pairs_by_fit
 from pair_aware.experiments.matrix import RunSpec, used_corpora
 from pair_aware.experiments.project import Project
 from pair_aware.pairing.embeddings import encoder_identity
@@ -62,10 +62,11 @@ def corpus_manifest(project: Project, corpus: str, expected: str | None = None) 
 
 def corpus_snapshot(project: Project, corpus: str, development: bool, official: bool) -> dict:
     document, digest = corpus_manifest(project, corpus)
-    hashes = document.get("partition_sha256")
+    hashes, rows = document.get("partition_sha256") or {}, document.get("rows_sha256") or {}
     splits = (("train", "validation") if development else ()) + (("test",) if official else ())
-    if not isinstance(hashes, dict) or any(not DIGEST.fullmatch(str(hashes.get(split))) for split in splits):
-        raise PreflightError(f"Missing or invalid partition_sha256 in corpus manifest for {corpus}")
+    for name, values in (("partition_sha256", hashes), ("rows_sha256", rows)):
+        if not isinstance(values, dict) or any(not DIGEST.fullmatch(str(values.get(split))) for split in splits):
+            raise PreflightError(f"Missing or invalid {name} in corpus manifest for {corpus}")
     for split in set(splits) - {"test"}:
         actual = required_hash(project.development_dir / corpus / f"{split}.jsonl", f"{corpus}/{split}")
         if actual != hashes[split]:
@@ -73,6 +74,7 @@ def corpus_snapshot(project: Project, corpus: str, development: bool, official: 
     return {
         "manifest_sha256": digest,
         "partition_sha256": {split: hashes[split] for split in splits},
+        "rows_sha256": {split: rows[split] for split in splits},
     }
 
 
@@ -182,10 +184,10 @@ def verify(project: Project, config: Path, specs: list[RunSpec]) -> tuple[str, s
         if locked.get(name) != value:
             raise PreflightError(f"Frozen {name} differs from the current value")
     try:
-        pairs = pairs_from_manifest(document)
-        if value_sha256(document) != value_sha256(manifest(specs, locked, pairs)) or locked.get(
+        records = frozen_records(document)
+        if value_sha256(document) != value_sha256(manifest(specs, locked, records)) or locked.get(
             "pair_artifacts"
-        ) != pairs_by_fit(pairs):
+        ) != pairs_by_fit(records):
             raise PreflightError("Fit manifest does not match the resolved campaign")
         check_prepared(project.pair_store, locked["pair_artifacts"])
     except (KeyError, TypeError) as error:

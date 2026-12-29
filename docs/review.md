@@ -9,7 +9,7 @@ State of a finding: `open`, `fixed` (with the step that fixed it) or `kept` (rev
 | Id | Component | Finding | Correction | Step | State |
 |---|---|---|---|---|---|
 | R-01 | Data | Members were compared by a key that ignores case and punctuation. It removed 2 valid `puntuguese` pairs, one of them a pun marked by capitalization, 1 `imdb_cad` pair and 22 `paradetox` pairs | Labels are contradictory only if the text given to the models is identical. The loose key is kept for grouping and leakage checks | 021 | fixed |
-| R-02 | Data | The three partitions share one file, and exploratory code reads test rows before discarding them | One file per partition; the test file lives in another directory that exploratory containers do not mount | 021, 024 | open |
+| R-02 | Data | The three partitions share one file, and exploratory code reads test rows before discarding them | One file per partition; the test file lives in another directory that exploratory containers do not mount | 021, 024 | fixed |
 | R-03 | Data | Surface-signal analysis was computed on all partitions, including test | Integrity audit on all partitions; descriptive analysis on train and validation only | 021 | fixed |
 | R-04 | Data | Overlap of `imdb_contrast` with `imdb_cad` development data is checked for exact text only; near duplicates are counted but not acted on | Objective exclusion rule for exact, near-duplicate and shared-passage matches; overlap with the internal test is reported, not excluded | 021 | fixed |
 | R-05 | Pairing | The optimal assignment is recomputed by every run and full similarity matrices are stored | Content-addressed pair tables shared by reference; matrices are not stored | 022 | fixed |
@@ -21,14 +21,14 @@ State of a finding: `open`, `fixed` (with the step that fixed it) or `kept` (rev
 | R-11 | Baselines | Calibration differs: grouped cross-validation for the SVM with TF-IDF fitted outside the folds, in-sample scores for pairwise models. The offset of the pairwise models comes from the same in-sample scores, so it also moves their decisions; the earlier audit wrongly stated otherwise | One procedure for all margin classifiers: out-of-fold scores, folds by `group_id`, TF-IDF refitted in each fold, pairs rebuilt inside each fold | 023 | fixed |
 | R-12 | Evaluation | The main Pairwise Accuracy gives half a point to ties | The strict version is the main definition; the other is complementary | 023 | fixed |
 | R-13 | Evaluation | `imdb_contrast` originals repeat `imdb_cad` test texts, and metrics do not separate the new members | Instance metrics on the edited members are reported next to the full set | 023 | fixed |
-| R-14 | Runner | A run counts as finished if a marker file exists | Checksums, configuration, prediction identities and recomputed metrics are checked; states `complete`, `pending`, `interrupted`, `incompatible`, `corrupted` | 024 | open |
-| R-15 | Runner | No manifest of expected conditions; the lock stores only their number | Versioned manifest, required by the verification | 024 | open |
-| R-16 | Runner | Official runs may start from any branch with a clean tree | Preflight requires `main`, equal to the published `origin/main` | 024 | open |
-| R-17 | Runner | Training and validation ids and pair tables are not stored, only the hash of the pairs | Shared registry of id lists and pair tables, referenced by hash | 024 | open |
-| R-18 | Runner | A copy of a deterministic fit counts as a run | Fits, reused fits and external evaluations are counted separately | 024 | open |
-| R-19 | Runner | No heartbeat, campaign identifier or resource checks for RAM and disk | Campaign state file, heartbeat and resource guard | 024, 025 | open |
+| R-14 | Runner | A run counts as finished if a marker file exists | Checksums, configuration, prediction identities and recomputed metrics are checked; states `complete`, `pending`, `interrupted`, `incompatible`, `corrupted` | 024 | fixed |
+| R-15 | Runner | No manifest of expected conditions; the lock stores only their number | Versioned manifest, required by the verification | 024 | fixed |
+| R-16 | Runner | Official runs may start from any branch with a clean tree | Preflight requires `main`, equal to the published `origin/main` | 024 | fixed |
+| R-17 | Runner | Training and validation ids and pair tables are not stored, only the hash of the pairs | Shared registry of id lists and pair tables, referenced by hash | 024 | fixed |
+| R-18 | Runner | A copy of a deterministic fit counts as a run | Fits, reused fits and external evaluations are counted separately | 024 | fixed |
+| R-19 | Runner | No heartbeat, campaign identifier or resource checks for RAM and disk | Campaign state file, heartbeat and resource guard | 024, 025 | fixed |
 | R-20 | Tuning | Relation weights excluded `fakebr` and used BERTimbau base for `puntuguese`, whose official model was the large one | Every official corpus, architecture and loss is tuned in the new exploratory phase | 028 | open |
-| R-21 | Representation | Truncation of pairs and identical representations of opposite classes were never measured | Diagnostics on train and validation, before the freeze | 021, 027 | open |
+| R-21 | Representation | Truncation of pairs and identical representations of opposite classes were never measured | Diagnostics on train and validation, before the freeze | 021, 027 | fixed |
 | R-22 | Data | Several `fakebr` pairs reuse the same article: 50 text pairs crossed our own partitions, with a median of 106 shared word 5-grams, undetected by the near-duplicate rule | Pairs that share a long passage form one group before the split, and the audit fails if one crosses partitions | 021 | fixed |
 
 ## Reviewed and kept

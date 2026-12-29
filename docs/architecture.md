@@ -82,7 +82,7 @@ A running campaign keeps `artifacts/campaigns/<campaign>-<device>/`:
 - `updated_utc` is a heartbeat written at least every 5 seconds by a separate thread, also when no metric changes. A campaign is considered lost only when its container is gone, or when the heartbeat is older than 60 seconds.
 - `current`: `identity`, `started_utc`, `phase`, `epoch`, `epochs`, `step`, `steps`, or `null`.
 - An identity is an object with `corpus`, `model`, `strategy`, `loss`, `configuration`, `seed`, `fraction`, in `plan.json`, in `current` and in events.
-- Run events are `run_finished`, `run_skipped` (complete before this launch) and `run_failed`. `total` is the number of planned runs; `done`, `skipped` and `failed` refer to the current launch.
+- Run events are `run_finished`, `run_skipped` (complete before this launch, with its recorded duration) and `run_failed`. `total` is the number of planned runs; `done`, `skipped` and `failed` refer to the current launch.
 - `run_seconds`: mapping `corpus/model/configuration` to the durations of finished runs.
 - Files are replaced atomically.
 

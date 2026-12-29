@@ -30,11 +30,8 @@ from pair_aware.experiments.store import (
     quarantine,
 )
 from pair_aware.results.atomic import write_atomic
-from pair_aware.results.integrity import signature
-from pair_aware.results.layout import COMPLETED_FILE
 from pair_aware.results.loader import read_run
 from pair_aware.results.writer import run_directory, write_run
-from pair_aware.schema import load_development
 
 
 def parse(arguments: list[str] | None) -> argparse.Namespace:
@@ -80,7 +77,6 @@ class Session:
         self.context = Context(project, self.root, options.device)
         self.locked: dict = {}
         self.fits: dict[str, dict] = {}
-        self.signatures: dict[str, str] = {}
 
     def prepare(self) -> None:
         if self.options.cpu_transformers and torch.cuda.is_available():
@@ -117,22 +113,22 @@ class Session:
             for target in targets
         ]
 
-    def expected_signature(self, corpus: str) -> str:
-        if corpus not in self.signatures:
-            if self.context.authorization is None:
-                _, frame = load_development(corpus, self.project.development_dir)
-            else:
-                frame = access.load_test(self.project, corpus, self.context.authorization)
-            self.signatures[corpus] = signature(frame)
-        return self.signatures[corpus]
+    def stale_pairs(self, directory: Path) -> str:
+        if self.context.authorization is None:
+            try:
+                check_prepared(self.project.pair_store, read_run(self.root, directory).config["pair_artifacts"])
+            except CampaignError as error:
+                return str(error)
+        return ""
 
     def inspect(self, spec: RunSpec) -> tuple[list[dict], list[dict]]:
         pending, complete = [], []
         for target in self.targets(spec):
             identity = target["identity"]
             directory = run_directory(self.root, identity)
-            expected = self.expected_signature(identity["corpus"]) if (directory / COMPLETED_FILE).is_file() else None
-            status, reason = inspect_run(self.root, identity, target["fingerprint"], expected)
+            status, reason = inspect_run(self.root, identity, target["fingerprint"], target["rows_sha256"])
+            if status == COMPLETE and (stale := self.stale_pairs(directory)):
+                status, reason = INCOMPATIBLE, stale
             if status == COMPLETE:
                 complete.append(target)
                 continue
@@ -201,7 +197,8 @@ class Session:
             if pending:
                 queue.append((spec, pending, complete))
             else:
-                state.result(spec, "run_skipped")
+                stored = read_run(self.root, run_directory(self.root, complete[0]["identity"]))
+                state.result(spec, "run_skipped", stored.runtime["total_seconds"])
         failures = consecutive = 0
         for index, (spec, pending, complete) in enumerate(queue):
             if state.drain_requested() or index == self.options.limit:

@@ -1,0 +1,37 @@
+name: e1_models
+seeds: [7, 11, 19]
+corpora:
+  puntuguese: {max_length: 128}
+  fakebr: {max_length: 512}
+  imdb_cad: {max_length: 512}
+  paradetox: {max_length: 128}
+models:
+  bertimbau-base:
+    name: neuralmind/bert-base-portuguese-cased
+    revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+    corpora: [puntuguese, fakebr]
+  bertimbau-large:
+    name: neuralmind/bert-large-portuguese-cased
+    revision: aa302f6ea73b759f7df9cad58bd272127b67ec28
+    corpora: [puntuguese, fakebr]
+  bert-base:
+    name: google-bert/bert-base-uncased
+    revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+    corpora: [imdb_cad, paradetox]
+  mbert:
+    name: google-bert/bert-base-multilingual-cased
+    revision: 3f076fdb1ab68d5b2880cb87a0886f315b8146f8
+    corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+defaults:
+  epochs: 5
+objectives:
+  ce: {objective: ce}
+grids:
+  - corpora: [puntuguese, imdb_cad, paradetox, fakebr]
+    models: [bertimbau-base, bert-base, mbert, bertimbau-large]
+    conditions:
+      - {strategy: individual, loss: ce}
+    overrides:
+      lr2e-5: {learning_rate: 2.0e-5}
+      lr3e-5: {learning_rate: 3.0e-5}
+      lr5e-5: {learning_rate: 5.0e-5}

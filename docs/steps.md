@@ -13,11 +13,11 @@ Lead: Claude Opus 5.6 (high). Subagents: Claude Sonnet 5.6 (medium) or Codex GPT
 | STEP-021 | Corpora: cleaning keys, separate partitions, audit, development analysis | 019 | Codex GPT-6.2-Sol (medium), grouping by the lead | done |
 | STEP-022 | Pairing, objectives and training controls | 019 | Codex GPT-6.2-Sol (medium) | done |
 | STEP-023 | Comparable baselines, calibration and metrics | 019 | Codex GPT-6.2-Sol (medium) | done |
-| STEP-024 | Runner: isolation, preflight, manifest, integrity, resume, registry | 021, 022, 023 | Codex GPT-6.2-Sol (medium) | in progress |
-| STEP-025 | Campaign manager and live progress interface | 024 (state file contract) | Codex GPT-6.2-Sol (medium) | in progress |
-| STEP-026 | Integration tests, persistence test and independent audit | 024, 025 | Lead and subagent | pending |
-| STEP-027 | Development diagnostics, benchmark and pilot | 026 | Lead | pending |
-| STEP-028 | Exploratory campaigns and selection | 027 | Lead | pending |
+| STEP-024 | Runner: isolation, preflight, manifest, integrity, resume, registry | 021, 022, 023 | Codex GPT-6.2-Sol (medium), launcher by the lead | done |
+| STEP-025 | Campaign manager and live progress interface | 024 (state file contract) | Codex GPT-6.2-Sol (medium), launcher by the lead | done |
+| STEP-026 | Integration tests, persistence test and independent audit | 024, 025 | Lead; audit by Codex GPT-6.2-Sol (medium) | done |
+| STEP-027 | Development diagnostics, benchmark and pilot | 026 | Lead | done |
+| STEP-028 | Exploratory campaigns and selection | 027 | Lead | in progress |
 | STEP-029 | Official protocol, matrix, manifest and freeze | 028 | Lead | pending |
 | STEP-030 | Documentation and integration into `main` | 029 | Lead | pending |
 | STEP-031 | Official campaign | 030 | Lead | pending |
@@ -54,18 +54,22 @@ Lead: Claude Opus 5.6 (high). Subagents: Claude Sonnet 5.6 (medium) or Codex GPT
 ### STEP-024 – Runner
 - **Deliverables:** `src/pair_aware/{experiments,results}/`, tests.
 - **Acceptance:** findings R-02 and R-14 to R-19 corrected; official mode refuses each inconsistency listed in the protocol; interrupted, corrupted and incompatible runs are recognised by tests.
+- **Evidence:** 76 tests of the runner and results, including a miniature official campaign with an interruption, resume, verification and summary.
 
 ### STEP-025 – Campaign manager and interface
 - **Deliverables:** `tools/`, tests.
 - **Acceptance:** start, status, pause, resume, stop and logs work on a real campaign; the interface shows GPU and CPU campaigns at the same time with `tqdm` bars that move during a run.
+- **Evidence:** both pilot campaigns were started, stopped, resumed and watched at the same time. The interface was changed to read the plan written by the runner.
 
 ### STEP-026 – Integration and audit
 - **Deliverables:** end-to-end tests, `docs/code-audit.md` update.
 - **Acceptance:** full suite passes in the container; a detached run survives the end of the session that started it; a killed run resumes; audit findings fixed or answered.
+- **Evidence:** 345 tests passed in the container. Both pilot campaigns stopped in 2.5 s during a run, without a partial result or a process on the GPU, and resumed skipping the finished runs. They were then resumed from a separate user session that was killed with SIGKILL, and kept running. The first attempt showed that the container monitor belonged to the terminal of Orca; campaigns now start in their own user scope. A reboot was not tested; `resume` covers it. Audit answers in `docs/code-audit.md`.
 
 ### STEP-027 – Diagnostics, benchmark and pilot
-- **Deliverables:** `docs/representation.md`, benchmark in `docs/environment.md`, pilot configuration.
+- **Deliverables:** representation diagnostics in `docs/corpora.md`, benchmark in `docs/environment.md`, pilot configuration.
 - **Acceptance:** truncation, collisions and pair statistics measured on development data; every strategy and loss completes; costs measured.
+- **Evidence:** the pilot finished 78 of 78 runs without failures, with all strategies, losses and models; times and memory in `docs/environment.md`.
 
 ### STEP-028 – Exploratory campaigns
 - **Deliverables:** configurations in `configs/`, `docs/selection.md`.

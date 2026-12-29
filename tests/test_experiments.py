@@ -31,6 +31,7 @@ from pair_aware.results import load_runs, run_directory
 from pair_aware.results.layout import COMPLETED_FILE
 from pair_aware.results.summarize import summarize
 from pair_aware.results.verify import verify_runs
+from pair_aware.schema import rows_signature
 
 WORDS = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]", "good", "bad", "xx", "yy", "zz", "secret"]
 SPLIT_PAIRS = {"train": 12, "validation": 6, "test": 6}
@@ -90,14 +91,16 @@ def corpus_rows(corpus, splits):
 
 
 def write_corpus(project, corpus, splits):
-    hashes = {}
+    hashes, signatures = {}, {}
     for split, rows in splits.items():
         directory = project.evaluation_dir if split == "test" else project.development_dir
         path = directory / corpus / f"{split}.jsonl"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("".join(json.dumps(row) + "\n" for row in corpus_rows(corpus, {split: rows})))
+        content = corpus_rows(corpus, {split: rows})
+        path.write_text("".join(json.dumps(row) + "\n" for row in content))
+        signatures[split] = rows_signature(pd.DataFrame(content))
         hashes[split] = file_sha256(path)
-    manifest: dict = {"partition_sha256": hashes}
+    manifest: dict = {"partition_sha256": hashes, "rows_sha256": signatures}
     if corpus == "imdb_contrast":
         manifest["edited_example_ids"] = [f"{corpus}:test{pair:02d}{pair % 2}" for pair in range(splits["test"])]
         manifest["reference_test_overlap_example_ids"] = [f"{corpus}:test001", f"{corpus}:test000"]
@@ -545,6 +548,7 @@ def test_miniature_official_campaign_kill_resume_verify_and_summarize(project, m
         "run_finished",
         "finished",
     ]
+    assert next(event for event in events(project) if event["event"] == "run_skipped")["seconds"] > 0
     assert (state(project)["done"], state(project)["skipped"], state(project)["failed"], state(project)["total"]) == (
         3,
         1,
@@ -836,6 +840,19 @@ def test_official_resumes_interrupted_staging_directories(project):
     assert launch(project, "official", "--model", "logreg") == 0
     assert not staging.exists()
     assert len(load_runs(official_root(project))[0]) == 2
+
+
+def test_exploratory_resume_rejects_fits_made_with_other_pairs(project, capsys):
+    prepare(project)
+    assert launch(project, "exploratory", "--allow-visible-evaluation") == 0
+    assert launch(project, "exploratory", "--allow-visible-evaluation") == 0
+    assert state(project)["skipped"] == state(project)["total"]
+    run = next(run for run in load_runs(exploratory_root(project))[0] if run.config["pair_tables"])
+    record = project.pair_store / run.config["pair_artifacts"][0]["key"] / "record.json"
+    record.write_text(record.read_text() + " ")
+    capsys.readouterr()
+    assert launch(project, "exploratory", "--allow-visible-evaluation") != 0
+    assert "Incompatible run" in capsys.readouterr().out
 
 
 def test_missing_cached_table_fails_even_when_embeddings_are_present(project, monkeypatch, capsys):

@@ -5,6 +5,7 @@ from pair_aware.experiments.matrix import RunSpec
 from pair_aware.results.layout import CONDITION_FIELDS
 
 VERSION = 1
+EXPLORATORY: dict = {"pair_artifacts": [], "ids_sha256": None}
 
 
 def manifest_path(config_path: Path) -> Path:
@@ -21,7 +22,7 @@ def fingerprint(entry: dict, corpus: str, inputs: dict) -> str:
     return value_sha256([entry, corpus, hashes, provenance])
 
 
-def fit_entry(spec: RunSpec, pairs: list[dict]) -> dict:
+def fit_entry(spec: RunSpec, record: dict) -> dict:
     return {
         "id": spec.fit_id,
         "corpus": spec.corpus,
@@ -35,15 +36,16 @@ def fit_entry(spec: RunSpec, pairs: list[dict]) -> dict:
         "settings": spec.resolved(),
         "settings_sha256": value_sha256(spec.resolved()),
         "deterministic": not spec.seed_dependent,
-        "pair_artifacts": pairs,
+        **record,
     }
 
 
-def manifest(specs: list[RunSpec], locked: dict, pairs: dict[str, list[dict]], official: bool = True) -> dict:
+def manifest(specs: list[RunSpec], locked: dict, records: dict[str, dict], official: bool = True) -> dict:
     fits = []
     conditions = set()
+    split = "test" if official else "validation"
     for spec in specs:
-        entry = fit_entry(spec, pairs.get(spec.fit_id, []))
+        entry = fit_entry(spec, records[spec.fit_id] if official else EXPLORATORY)
         internal = spec.identity()
         conditions.add(tuple(internal[name] for name in CONDITION_FIELDS))
         external = spec.external if official else ()
@@ -52,6 +54,7 @@ def manifest(specs: list[RunSpec], locked: dict, pairs: dict[str, list[dict]], o
                 "kind": "internal" if corpus == spec.corpus else "external",
                 "identity": spec.identity(corpus, language),
                 "fingerprint": fingerprint(entry, corpus, locked),
+                "rows_sha256": locked["corpora_sha256"][corpus]["rows_sha256"][split],
             }
             for corpus, language in ((spec.corpus, spec.language), *external)
         ]
@@ -67,13 +70,13 @@ def manifest(specs: list[RunSpec], locked: dict, pairs: dict[str, list[dict]], o
     }
 
 
-def pairs_by_fit(records: dict[str, list[dict]]) -> list[dict]:
+def pairs_by_fit(records: dict[str, dict]) -> list[dict]:
     unique: dict[str, dict] = {}
-    for items in records.values():
-        for item in items:
+    for record in records.values():
+        for item in record["pair_artifacts"]:
             unique[item["key"]] = item
     return [unique[key] for key in sorted(unique)]
 
 
-def pairs_from_manifest(document: dict) -> dict[str, list[dict]]:
-    return {fit["id"]: fit["pair_artifacts"] for fit in document["fits"]}
+def frozen_records(document: dict) -> dict[str, dict]:
+    return {fit["id"]: {name: fit[name] for name in EXPLORATORY} for fit in document["fits"]}

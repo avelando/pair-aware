@@ -13,7 +13,7 @@ from pair_aware.data.reference import comparison_report, development_overlap, in
 from pair_aware.data.storage import partition_path, read_examples, write_report
 from pair_aware.data.text import loose_key, model_input
 from pair_aware.paths import AUDIT_DIR, MANIFEST_DIR, RAW_DIR
-from pair_aware.schema import NEGATIVE, PAIR_TYPES, POSITIVE, SPLITS
+from pair_aware.schema import NEGATIVE, PAIR_TYPES, POSITIVE, SPLITS, rows_signature
 
 
 def integrity(frame: pd.DataFrame) -> dict:
@@ -153,6 +153,10 @@ def manifest_checks(
             f"partition_checksum.{split}": file_sha256(partition_path(corpus, split))
             == manifest["partition_sha256"].get(split)
             for split in SPLITS
+        },
+        **{
+            f"rows_signature.{split}": rows_signature(part) == manifest["rows_sha256"].get(split)
+            for split, part in frames.items()
         },
         **{f"partition_membership.{split}": bool((part["split"] == split).all()) for split, part in frames.items()},
         **{

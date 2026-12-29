@@ -17,10 +17,10 @@ from pair_aware.experiments.matrix import RunSpec
 from pair_aware.experiments.preflight import corpus_manifest
 from pair_aware.experiments.project import Project
 from pair_aware.pairing import PAIR_STRATEGIES, PairArtifact
-from pair_aware.results.integrity import THRESHOLD_PROCEDURE, metrics_for, signature
+from pair_aware.results.integrity import THRESHOLD_PROCEDURE, metrics_for
 from pair_aware.results.registry import register, register_ids
 from pair_aware.results.writer import prediction_bytes
-from pair_aware.schema import load_development
+from pair_aware.schema import load_development, rows_signature
 from pair_aware.training import TrainingConfig, train_classifier
 from pair_aware.training.resources import peak_ram_bytes, peak_vram_bytes, reset_peaks
 
@@ -185,6 +185,11 @@ def execute(
     validation = model_frame(validation, spec.lowercase)
     train_ref = register_ids(context.root, train)
     validation_ref = register_ids(context.root, validation)
+    if context.authorization is not None and fit["ids_sha256"] != {
+        "train": train_ref["sha256"],
+        "validation": validation_ref["sha256"],
+    }:
+        raise PreflightError(f"Training or validation ids differ from the frozen plan for fit {spec.fit_id}")
     records: list[dict] = []
     references: list[dict] = []
     store = context.project.pair_store
@@ -249,6 +254,9 @@ def execute(
         if official:
             frame = model_frame(access.load_test(context.project, corpus, context.authorization), spec.lowercase)
             predictions, times[corpus] = timed_prediction(trained.predict, frame)
+        evaluated = rows_signature(predictions)
+        if evaluated != target["rows_sha256"]:
+            raise PreflightError(f"Evaluated rows differ from the planned set for {corpus}")
         subsets = evaluation_subsets(
             context.project, corpus, predictions, target["corpus_sha256"][corpus]["manifest_sha256"]
         )
@@ -259,7 +267,7 @@ def execute(
             "corpus_sha256": target["corpus_sha256"],
             "source_sha256": target["source_sha256"],
             "evaluation_examples": len(predictions),
-            "evaluation_ids_sha256": signature(predictions),
+            "evaluation_ids_sha256": evaluated,
             "evaluation_subsets": subsets,
         }
         if target["kind"] == "external":

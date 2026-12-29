@@ -27,8 +27,16 @@ def register(root: Path, kind: str, content: bytes) -> dict:
     return {"sha256": digest, "path": path.relative_to(root).as_posix()}
 
 
+def ids_content(frame: pd.DataFrame) -> bytes:
+    return encode_json(sorted(frame["example_id"])).encode()
+
+
+def ids_sha256(frame: pd.DataFrame) -> str:
+    return bytes_sha256(ids_content(frame))
+
+
 def register_ids(root: Path, frame: pd.DataFrame) -> dict:
-    return register(root, "ids", encode_json(sorted(frame["example_id"])).encode())
+    return register(root, "ids", ids_content(frame))
 
 
 def verify_reference(root: Path, kind: str, reference: dict) -> Path:

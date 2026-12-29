@@ -4,7 +4,6 @@ from pathlib import Path
 import pandas as pd
 
 from pair_aware.evaluation import evaluate, evaluate_subset
-from pair_aware.experiments.hashing import value_sha256
 from pair_aware.results.layout import (
     COMPLETED_FILE,
     CONFIG_FILE,
@@ -16,6 +15,7 @@ from pair_aware.results.layout import (
 )
 from pair_aware.results.loader import Run, read_json
 from pair_aware.results.writer import check_predictions, checksums
+from pair_aware.schema import rows_signature
 
 SUBSETS = "subsets"
 THRESHOLD_PROCEDURE = "validation_macro_f1_maximum_then_nearest_zero_then_lower"
@@ -32,11 +32,6 @@ def check_marker(path: Path) -> None:
         raise ValueError("Completion marker checksums or sizes differ from run files")
     if not REQUIRED_FILES <= files.keys() <= REQUIRED_FILES | {HISTORY_FILE}:
         raise ValueError("Unexpected or missing run files")
-
-
-def signature(frame: pd.DataFrame) -> str:
-    rows = frame.sort_values("example_id")[["example_id", "pair_id", "label"]]
-    return value_sha256(list(rows.itertuples(index=False, name=None)))
 
 
 def metrics_for(predictions: pd.DataFrame, threshold: float | None, subsets: dict) -> dict:
@@ -75,8 +70,8 @@ def check_semantics(run: Run, expected_signature: str | None = None) -> None:
     if run.predictions[["example_id", "pair_id"]].eq("").any().any():
         raise ValueError("Prediction identifiers must be nonempty")
     recorded = run.config.get("evaluation_ids_sha256")
-    if (recorded is not None and recorded != signature(run.predictions)) or (
-        expected_signature is not None and expected_signature != signature(run.predictions)
+    if (recorded is not None and recorded != rows_signature(run.predictions)) or (
+        expected_signature is not None and expected_signature != rows_signature(run.predictions)
     ):
         raise ValueError("Prediction ids, pairs or labels differ from the expected evaluation set")
     threshold = run.metrics[FITTED]["threshold"] if FITTED in run.metrics else None
