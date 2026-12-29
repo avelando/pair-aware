@@ -1,9 +1,8 @@
+from math import fsum, sqrt
+
 import numpy as np
 from sklearn.metrics import (
-    accuracy_score,
-    balanced_accuracy_score,
     confusion_matrix,
-    matthews_corrcoef,
     precision_recall_fscore_support,
     roc_auc_score,
 )
@@ -14,9 +13,7 @@ CLASSES = [NEGATIVE, POSITIVE]
 
 
 def class_metrics(labels: np.ndarray, decisions: np.ndarray) -> dict:
-    precision, recall, f1, _ = precision_recall_fscore_support(
-        labels, decisions, labels=CLASSES, zero_division=0
-    )
+    precision, recall, f1, _ = precision_recall_fscore_support(labels, decisions, labels=CLASSES, zero_division=0)
     result = {}
     for name, values in (("precision", precision), ("recall", recall), ("f1", f1)):
         result[f"{name}_macro"] = float(values.mean())
@@ -30,13 +27,23 @@ def confusion_counts(labels: np.ndarray, decisions: np.ndarray) -> dict:
     return {"tp": int(tp), "tn": int(tn), "fp": int(fp), "fn": int(fn)}
 
 
-def instance_metrics(labels: np.ndarray, scores: np.ndarray, threshold: float) -> dict:
+def instance_metrics(labels: np.ndarray, scores: np.ndarray, probability: np.ndarray, threshold: float) -> dict:
+    if np.isnan(threshold):
+        raise ValueError("Threshold must not be NaN")
     decisions = (scores > threshold).astype(int)
-    return {
-        "accuracy": float(accuracy_score(labels, decisions)),
+    counts = confusion_counts(labels, decisions)
+    tp, tn, fp, fn = (counts[key] for key in ("tp", "tn", "fp", "fn"))
+    actual = (tn + fp, tp + fn)
+    recalls = [correct / total for correct, total in zip((tn, tp), actual) if total]
+    mcc_denominator = sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
+    result = {
+        "accuracy": (tp + tn) / len(labels),
         **class_metrics(labels, decisions),
-        "balanced_accuracy": float(balanced_accuracy_score(labels, decisions)),
-        "mcc": float(matthews_corrcoef(labels, decisions)),
-        "roc_auc": float(roc_auc_score(labels, scores)),
-        **confusion_counts(labels, decisions),
+        "balanced_accuracy": sum(recalls) / len(recalls),
+        "mcc": (tp * tn - fp * fn) / mcc_denominator if mcc_denominator else 0.0,
+        "brier_score": fsum((probability - labels) ** 2) / len(labels),
+        **counts,
     }
+    if all(actual):
+        result["roc_auc"] = float(roc_auc_score(labels, scores))
+    return result

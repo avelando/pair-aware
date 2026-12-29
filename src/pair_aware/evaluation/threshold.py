@@ -11,7 +11,9 @@ def candidate_thresholds(scores: np.ndarray) -> np.ndarray:
     lower, upper = values[:-1], values[1:]
     midpoints = lower + (upper - lower) / 2
     midpoints = np.where(midpoints < upper, midpoints, lower)
-    return np.concatenate([[values[0] - max(1.0, abs(values[0]) * 1e-9)], midpoints, [values[-1] + max(1.0, abs(values[-1]) * 1e-9)]])
+    return np.concatenate(
+        [[values[0] - max(1.0, abs(values[0]) * 1e-9)], midpoints, [values[-1] + max(1.0, abs(values[-1]) * 1e-9)]]
+    )
 
 
 def ratio(numerator: np.ndarray, denominator: np.ndarray) -> np.ndarray:

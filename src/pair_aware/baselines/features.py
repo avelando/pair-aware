@@ -20,10 +20,10 @@ def stopword_list(choice: str | None, train: pd.DataFrame) -> list[str] | None:
 
 
 def build_vectorizer(train: pd.DataFrame, params: dict) -> TfidfVectorizer:
-    vectorizer = TfidfVectorizer(
+    return TfidfVectorizer(
+        lowercase=params["lowercase"],
         ngram_range=params["ngram_range"],
         stop_words=stopword_list(params["stop_words"], train),
         min_df=params["min_df"],
         sublinear_tf=params["sublinear_tf"],
     )
-    return vectorizer.fit(train["text"])

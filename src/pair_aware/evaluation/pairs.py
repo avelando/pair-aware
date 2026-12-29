@@ -17,8 +17,8 @@ def ranking_metrics(table: pd.DataFrame) -> dict:
     wins = positive > negative
     ties = positive == negative
     return {
-        "pairwise_accuracy": float(np.mean(wins + 0.5 * ties)),
-        "pairwise_accuracy_strict": float(np.mean(wins)),
+        "pairwise_accuracy": float(np.mean(wins)),
+        "pairwise_accuracy_half_ties": float(np.mean(wins + 0.5 * ties)),
         "pair_ties": int(ties.sum()),
     }
 
@@ -36,4 +36,6 @@ def margin_metrics(table: pd.DataFrame) -> dict:
         "score_margin_median": float(margin.median()),
         "score_margin_std": float(margin.std(ddof=1)) if len(margin) > 1 else 0.0,
         "probability_margin_mean": float(probability.mean()),
+        "probability_margin_median": float(probability.median()),
+        "probability_margin_std": float(probability.std(ddof=1)) if len(probability) > 1 else 0.0,
     }
