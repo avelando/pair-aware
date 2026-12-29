@@ -11,6 +11,7 @@ import pandas as pd
 import pytest
 
 from pair_aware.pairing import (
+    PairsNotPreparedError,
     build_epoch_pairs,
     build_pairs,
     describe_pairs,
@@ -369,7 +370,7 @@ def test_prepared_embeddings_cover_all_subsets_without_loading_model(tmp_path, m
     assert ensure_embeddings(texts, tmp_path) == 0
     for fraction, strategy in [(1.0, "random"), (0.75, "similarity"), (0.5, "dissimilarity"), (0.5, "real")]:
         subset = select_fraction(frame, fraction, 11)
-        artifact = resolve_pairs(subset, strategy, 3, 2, tmp_path, allow_encoding=False)
+        artifact = resolve_pairs(subset, strategy, 3, 2, tmp_path)
         assert_one_to_one(subset, artifact.tables[0])
         positives, negatives = split_by_label(subset)
         ordered = positives["text"].tolist() + negatives["text"].tolist()
@@ -377,7 +378,7 @@ def test_prepared_embeddings_cover_all_subsets_without_loading_model(tmp_path, m
     assert len(list(tmp_path.glob("embeddings/*/*.sqlite"))) == 1
 
 
-def test_cache_encodes_only_missing_unique_texts_and_refuses_missing_in_read_only_mode(tmp_path, monkeypatch):
+def test_cache_encodes_only_missing_unique_texts(tmp_path, monkeypatch):
     calls = []
 
     def encode(texts):
@@ -388,12 +389,10 @@ def test_cache_encodes_only_missing_unique_texts_and_refuses_missing_in_read_onl
     frame = make_frame([1, 1])
     texts = frame["text"].tolist()
     assert ensure_embeddings(texts[:2], tmp_path) == 2
-    with pytest.raises(ValueError, match="Missing 2 cached training embeddings.*ensure_embeddings"):
-        resolve_pairs(frame, "random", 0, 1, tmp_path, allow_encoding=False)
-    assert len(calls) == 1
     assert ensure_embeddings(texts[1:] + [texts[-1]], tmp_path) == 2
     assert calls == [sorted(texts[:2], key=_text_sha256), sorted(texts[2:], key=_text_sha256)]
-    resolve_pairs(frame, "random", 0, 1, tmp_path, allow_encoding=False)
+    resolve_pairs(frame, "random", 0, 1, tmp_path)
+    assert len(calls) == 2
     assert len(list(tmp_path.glob("embeddings/*/*.sqlite"))) == 2
 
 
@@ -414,12 +413,31 @@ def test_cache_repairs_only_the_embedding_with_a_bad_checksum(tmp_path, monkeypa
             "UPDATE embeddings SET vector = ? WHERE text_sha256 = ?",
             (np.zeros(8, dtype="<f4").tobytes(), _text_sha256(texts[0])),
         )
-    with pytest.raises(ValueError, match="Missing 1 cached training embeddings"):
-        resolve_pairs(frame, "random", 3, 1, tmp_path, allow_encoding=False)
     artifact = resolve_pairs(frame, "random", 3, 1, tmp_path)
-    verified = resolve_pairs(frame, "real", 3, 1, tmp_path, allow_encoding=False)
+    verified = resolve_pairs(frame, "real", 3, 1, tmp_path)
     assert calls[1:] == [[texts[0]]]
     assert artifact.record["embeddings_sha256"] == verified.record["embeddings_sha256"]
+
+
+def test_required_tables_are_never_built_or_repaired(tmp_path, monkeypatch):
+    monkeypatch.setattr(embeddings, "_encode", _stable_vectors)
+    frame = make_frame([1, 1, 1])
+    ensure_embeddings(frame["text"].tolist(), tmp_path)
+    before = sorted(tmp_path.rglob("*"))
+    with pytest.raises(PairsNotPreparedError):
+        resolve_pairs(frame, "random", 3, 1, tmp_path, require_prepared=True)
+    assert sorted(tmp_path.rglob("*")) == before
+    built = resolve_pairs(frame, "random", 3, 1, tmp_path)
+    loaded = resolve_pairs(frame, "random", 3, 1, tmp_path, require_prepared=True)
+    assert loaded.sha256 == built.sha256 and loaded.record == built.record
+    with pytest.raises(PairsNotPreparedError):
+        resolve_pairs(frame, "random", 4, 1, tmp_path, require_prepared=True)
+    table = tmp_path / built.key / "pairs.csv"
+    table.write_text(table.read_text() + "x,y\n")
+    damaged = table.read_bytes()
+    with pytest.raises(PairsNotPreparedError):
+        resolve_pairs(frame, "random", 3, 1, tmp_path, require_prepared=True)
+    assert table.read_bytes() == damaged
 
 
 def test_embedding_namespace_covers_only_encoder_source_and_identity(tmp_path, monkeypatch):

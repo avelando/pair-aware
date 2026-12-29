@@ -37,28 +37,20 @@ def encoder_identity() -> dict:
 
 
 def ensure_embeddings(texts: list[str], store_dir: Path) -> int:
-    _, encoded = _resolve_embeddings(texts, store_dir, allow_encoding=True)
+    _, encoded = _resolve_embeddings(texts, store_dir)
     return encoded
 
 
-def embed_texts(texts: list[str], store_dir: Path, allow_encoding: bool) -> np.ndarray:
-    vectors, _ = _resolve_embeddings(texts, store_dir, allow_encoding)
+def embed_texts(texts: list[str], store_dir: Path) -> np.ndarray:
+    vectors, _ = _resolve_embeddings(texts, store_dir)
     return np.stack([np.frombuffer(vectors[_text_sha256(text)], dtype=VECTOR_DTYPE) for text in texts])
 
 
-def _resolve_embeddings(texts: list[str], store_dir: Path, allow_encoding: bool) -> tuple[dict[str, bytes], int]:
+def _resolve_embeddings(texts: list[str], store_dir: Path) -> tuple[dict[str, bytes], int]:
     if not texts:
         return {}, 0
     requested = {_text_sha256(text): text for text in texts}
     directory = _cache_directory(store_dir)
-    if not allow_encoding:
-        vectors = _lookup(directory, set(requested))
-        missing = len(requested) - len(vectors)
-        if missing:
-            raise ValueError(
-                f"Missing {missing} cached training embeddings in {directory}. Run ensure_embeddings first"
-            )
-        return vectors, 0
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)

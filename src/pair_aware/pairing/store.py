@@ -25,6 +25,10 @@ SEEDED_STRATEGIES = ("random", "random_dynamic")
 ASSIGNMENT_STRATEGIES = ("similarity", "dissimilarity")
 
 
+class PairsNotPreparedError(LookupError):
+    pass
+
+
 @dataclass(frozen=True)
 class PairArtifact:
     tables: list[pd.DataFrame]
@@ -40,7 +44,8 @@ def resolve_pairs(
     epochs: int,
     store_dir: Path,
     embed: embeddings.Embedder | None = None,
-    allow_encoding: bool = True,
+    *,
+    require_prepared: bool = False,
 ) -> PairArtifact:
     if strategy not in PAIR_STRATEGIES:
         raise ValueError(f"Unknown pairing strategy: {strategy}")
@@ -61,6 +66,11 @@ def resolve_pairs(
         identity["epochs"] = epochs
     key = _sha256(_json_bytes(identity))
     directory = Path(store_dir) / key
+    if require_prepared:
+        artifact = _load(directory, key, identity)
+        if artifact is None:
+            raise PairsNotPreparedError(f"No valid prepared pair table for {strategy} with {len(train)} texts: {key}")
+        return artifact
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -68,10 +78,8 @@ def resolve_pairs(
         if artifact is not None:
             return artifact
         texts = rows["text"].tolist()
-        if embed is not None and not allow_encoding:
-            raise ValueError("A custom embedding function requires encoding on a pair artifact cache miss")
         vectors = np.asarray(
-            embed(texts) if embed is not None else embeddings.embed_texts(texts, store_dir, allow_encoding),
+            embed(texts) if embed is not None else embeddings.embed_texts(texts, store_dir),
             dtype=embeddings.VECTOR_DTYPE,
         )
         normalized = normalize_embeddings(vectors, len(texts))

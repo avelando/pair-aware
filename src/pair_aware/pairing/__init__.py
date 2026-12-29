@@ -1,7 +1,7 @@
 from pair_aware.pairing.diagnostics import describe_pairs
 from pair_aware.pairing.embeddings import DEFAULT_ENCODER, DEFAULT_ENCODER_REVISION, ensure_embeddings
 from pair_aware.pairing.fraction import select_fraction
-from pair_aware.pairing.store import PairArtifact, resolve_pairs
+from pair_aware.pairing.store import PairArtifact, PairsNotPreparedError, resolve_pairs
 from pair_aware.pairing.tables import PAIR_STRATEGIES, build_epoch_pairs, build_pairs, split_by_label
 
 __all__ = [
@@ -9,6 +9,7 @@ __all__ = [
     "DEFAULT_ENCODER_REVISION",
     "PAIR_STRATEGIES",
     "PairArtifact",
+    "PairsNotPreparedError",
     "build_epoch_pairs",
     "build_pairs",
     "describe_pairs",
