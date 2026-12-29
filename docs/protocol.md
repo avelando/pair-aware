@@ -119,6 +119,31 @@ Only train and validation. The selection metric is validation macro-F1 at the na
 
 Search ranges follow the literature: learning rates and `[CLS]` representation from CAD and PairCFR; SupCon weight written as `w = λ / (1 - λ)` for PairCFR's trade-off λ of 0.3, 0.5 and 0.7, with temperature near its value for sentiment, 0.3; `logistic` is the RankNet cost; TF-IDF and forest settings from the pun detection ensemble.
 
+## Official matrix
+
+Fixed on 2026-12-29, during E2 and before any of its results was read. It depends on E2 only through the parameter values and `R`, the loss chosen for reduced data by E5.
+
+Transformers, one architecture per corpus, five seeds:
+
+| Data | Loss | Strategies |
+|---|---|---|
+| 100% | `ce` | `individual`, `balanced`, `random`, `similarity`, `real`, `dissimilarity` |
+| 100% | `margin`, `logistic` | `random`, `similarity`, `real` |
+| 100% | `contrastive` | `individual`, `balanced`, `random`, `similarity`, `real` |
+| 100% | `R` | `dissimilarity` |
+| 100% | `R` if it is a ranking objective, otherwise `margin` | `random_dynamic` |
+| 10, 25, 50% | `ce` | `individual`, `balanced`, `random`, `similarity`, `real` |
+| 10, 25, 50% | `R` | `random`, `similarity`, `real`; also `individual` and `balanced` if `R` is `contrastive` |
+
+Traditional models, at 10, 25, 50 and 100%: the five individual models, and both relational models with `random`, `similarity` and `real`.
+
+Reasons for the candidates, from the pilot statistics on training data:
+
+- `dissimilarity`: the mean partner similarity is below that of `random` by 1.4 to 1.8 standard deviations in the four corpora (limit: 0.5 in three). It adds the lower end of the range of partner similarity. It is restricted to two losses and full data because of its cost.
+- `random_dynamic`: it separates a fixed random partner from a partner that changes in each epoch. One ranking objective is enough for this comparison.
+
+mBERT, and BERTimbau of the size not chosen, stay out: they were candidates for one architecture per corpus, and comparisons between strategies do not need a second one. `faketruebr` is prepared but not used: its true articles are much longer than the fake ones, so length alone separates the classes.
+
 ## Counting
 
 A **condition** is a combination of corpus, model, strategy, loss and fraction. A **fit** is one training. Deterministic models give the same fit for all seeds at 100% of the data unless pairs are random: it is trained once and listed under the first seed with the mark `deterministic`. Its result stands for every seed and no standard deviation is reported. Predictions of an `imdb_cad` model on `imdb_contrast` are an additional **evaluation**, not a fit.

@@ -3,9 +3,7 @@
   "settings": [
     {
       "corpus": "fakebr",
-      "edge": [
-        "svm_C=10.0"
-      ],
+      "edge": [],
       "family": "ensemble",
       "mean": 0.9276372940899652,
       "model": "ensemble",
@@ -36,9 +34,7 @@
     },
     {
       "corpus": "fakebr",
-      "edge": [
-        "lr_C=10.0"
-      ],
+      "edge": [],
       "family": "logreg",
       "mean": 0.9167435826799031,
       "model": "logreg",
@@ -83,9 +79,7 @@
     },
     {
       "corpus": "imdb_cad",
-      "edge": [
-        "svm_C=10.0"
-      ],
+      "edge": [],
       "family": "ensemble",
       "mean": 0.8809508991208993,
       "model": "ensemble",
@@ -116,9 +110,7 @@
     },
     {
       "corpus": "imdb_cad",
-      "edge": [
-        "lr_C=10.0"
-      ],
+      "edge": [],
       "family": "logreg",
       "mean": 0.8723192980773278,
       "model": "logreg",
@@ -148,9 +140,7 @@
     },
     {
       "corpus": "imdb_cad",
-      "edge": [
-        "svm_C=10.0"
-      ],
+      "edge": [],
       "family": "rbf_svm",
       "mean": 0.8653038784486206,
       "model": "rbf_svm",
@@ -165,9 +155,7 @@
     },
     {
       "corpus": "paradetox",
-      "edge": [
-        "svm_C=10.0"
-      ],
+      "edge": [],
       "family": "ensemble",
       "mean": 0.9626008359444982,
       "model": "ensemble",
@@ -198,9 +186,7 @@
     },
     {
       "corpus": "paradetox",
-      "edge": [
-        "lr_C=10.0"
-      ],
+      "edge": [],
       "family": "logreg",
       "mean": 0.9526251426962227,
       "model": "logreg",
@@ -230,9 +216,7 @@
     },
     {
       "corpus": "paradetox",
-      "edge": [
-        "svm_C=10.0"
-      ],
+      "edge": [],
       "family": "rbf_svm",
       "mean": 0.9587494063197388,
       "model": "rbf_svm",
@@ -264,25 +248,23 @@
     {
       "corpus": "puntuguese",
       "edge": [
-        "svm_C=0.1"
+        "svm_C=0.01"
       ],
       "family": "linear_svm",
-      "mean": 0.5365593869569334,
+      "mean": 0.5450872944522291,
       "model": "linear_svm",
       "values": {
         "ngram_range": [
           1,
-          2
+          1
         ],
         "stop_words": "corpus",
-        "svm_C": 0.1
+        "svm_C": 0.01
       }
     },
     {
       "corpus": "puntuguese",
-      "edge": [
-        "lr_C=0.1"
-      ],
+      "edge": [],
       "family": "logreg",
       "mean": 0.5457006541382325,
       "model": "logreg",
