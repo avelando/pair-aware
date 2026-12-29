@@ -9,12 +9,12 @@ Lead: Claude Opus 5.6 (high). Subagents: Claude Sonnet 5.6 (medium) or Codex GPT
 | Step | Objective | Depends on | Responsible | State |
 |---|---|---|---|---|
 | STEP-019 | Review of the existing project, controlled shutdown and cleanup | – | Lead | done |
-| STEP-020 | Environment: diagnosis, dependencies, static analysis, image | 019 | Lead | in progress |
-| STEP-021 | Corpora: cleaning keys, separate partitions, audit, development analysis | 019 | Codex GPT-6.2-Sol (medium) | in progress |
-| STEP-022 | Pairing, objectives and training controls | 019 | Codex GPT-6.2-Sol (medium) | in progress |
-| STEP-023 | Comparable baselines, calibration and metrics | 019 | Codex GPT-6.2-Sol (medium) | in progress |
-| STEP-024 | Runner: isolation, preflight, manifest, integrity, resume, registry | 021, 022, 023 | Subagent | pending |
-| STEP-025 | Campaign manager and live progress interface | 024 (state file contract) | Subagent | pending |
+| STEP-020 | Environment: diagnosis, dependencies, static analysis, image | 019 | Lead | done |
+| STEP-021 | Corpora: cleaning keys, separate partitions, audit, development analysis | 019 | Codex GPT-6.2-Sol (medium), grouping by the lead | done |
+| STEP-022 | Pairing, objectives and training controls | 019 | Codex GPT-6.2-Sol (medium) | done |
+| STEP-023 | Comparable baselines, calibration and metrics | 019 | Codex GPT-6.2-Sol (medium) | done |
+| STEP-024 | Runner: isolation, preflight, manifest, integrity, resume, registry | 021, 022, 023 | Codex GPT-6.2-Sol (medium) | in progress |
+| STEP-025 | Campaign manager and live progress interface | 024 (state file contract) | Codex GPT-6.2-Sol (medium) | in progress |
 | STEP-026 | Integration tests, persistence test and independent audit | 024, 025 | Lead and subagent | pending |
 | STEP-027 | Development diagnostics, benchmark and pilot | 026 | Lead | pending |
 | STEP-028 | Exploratory campaigns and selection | 027 | Lead | pending |
@@ -34,18 +34,22 @@ Lead: Claude Opus 5.6 (high). Subagents: Claude Sonnet 5.6 (medium) or Codex GPT
 ### STEP-020 – Environment
 - **Deliverables:** `docs/environment.md`, `pyproject.toml`, `uv.lock`, `containers/Containerfile`, `compose.yaml`, new image.
 - **Acceptance:** measured hardware, quotas and versions recorded; formatter, linter and type checker run in the image; GPU works in the image; container memory limits add up to less than the account limit.
+- **Evidence:** measurements in `docs/environment.md`; image 1.1.0 ran `ruff`, `mypy` and a finite CUDA matrix product with BF16 support; planned limits of 14, 10 and 1 GiB against 32 GiB. The benchmark belongs to STEP-027.
 
 ### STEP-021 – Corpora
 - **Deliverables:** `src/pair_aware/data/`, `src/pair_aware/schema.py`, `src/pair_aware/paths.py`, `configs/corpora.yaml`, tests, `docs/corpora.md`.
 - **Acceptance:** findings R-01 to R-04 corrected; development code can run with the evaluation directory absent; every audit passes; raw checksums unchanged; counts before and after documented.
+- **Evidence:** all six audits `OK`; the 7,210 raw files keep their SHA-256; analysis and representation ran in containers without `data/raw` and `data/evaluation`; counts in `docs/corpora.md`. The review of the lead added R-22 (shared articles in `fakebr`).
 
 ### STEP-022 – Pairing, objectives and training
 - **Deliverables:** `src/pair_aware/{pairing,losses,models,training}/`, tests.
 - **Acceptance:** findings R-05 to R-09 corrected; equal texts, batches and updates across strategies verified by tests; pair tables reproducible from the seed and invalidated by any change of input.
+- **Evidence:** the data, pairing, baseline, loss and training tests gave 219 passed in the container; `ruff` and `mypy` clean. The first delivery was returned for two defects: embeddings cached per text list and a random stream shared by fractions and dynamic pairs.
 
 ### STEP-023 – Baselines and metrics
 - **Deliverables:** `src/pair_aware/{baselines,evaluation}/`, tests.
 - **Acceptance:** findings R-10 to R-13 corrected; no held-out text reaches the vectorizer or the estimator of its calibration fold; metrics equal hand-computed values.
+- **Evidence:** 58 tests passed in the container; `ruff` and `mypy` clean. The lead restored lowercasing as the TF-IDF default and made it an explicit parameter.
 
 ### STEP-024 – Runner
 - **Deliverables:** `src/pair_aware/{experiments,results}/`, tests.
