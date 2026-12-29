@@ -58,3 +58,18 @@ Exploratory runs load only train and validation and write to `artifacts/explorat
 ## Known prior exposure
 
 The Puntuguese pair-controlled test partition was evaluated by earlier versions of this repository (v1 to v3). Those results are not used for any decision here, but the partition is not strictly unseen by the project.
+
+## Initial hyperparameters
+
+Starting points from the supplied materials, to be adjusted only on train and validation (STEP-010).
+
+| Parameter | Initial value | Source |
+|---|---|---|
+| Learning rate | 2e-5 (candidates 2e-5, 3e-5) | Portuguese pun studies; PairCFR BERT-base |
+| Texts per batch | 16 (8 pairs) | PairCFR BERT-base |
+| Weight decay, warmup ratio, gradient norm | 0.01, 0.1, 1.0 | Pair-controlled Puntuguese study |
+| Contrastive temperature | 0.3 | PairCFR, sentiment |
+| Contrastive relation weight | 2.33 with `ce_weight` 1, equal to a trade-off of 0.7 in PairCFR's convex form | PairCFR, sentiment |
+| Ranking relation weight, margin | 1.0, 1.0 | Earlier version of this repository |
+| TF-IDF | unigrams and bigrams, stopword removal | `liara-ifpi/soltando-puns` (MIT) |
+| Random Forest | 100 trees, entropy, depth 15 | `liara-ifpi/soltando-puns` (MIT) |
