@@ -73,3 +73,18 @@ Starting points from the supplied materials, to be adjusted only on train and va
 | Ranking relation weight, margin | 1.0, 1.0 | Earlier version of this repository |
 | TF-IDF | unigrams and bigrams, stopword removal | `liara-ifpi/soltando-puns` (MIT) |
 | Random Forest | 100 trees, entropy, depth 15 | `liara-ifpi/soltando-puns` (MIT) |
+
+## Corpora in the matrix
+
+Decided on 2026-12-29 from the corpus audit, before any model was trained.
+
+| Corpus | Role | Reason |
+|---|---|---|
+| `puntuguese` | main, Portuguese, counterfactual | |
+| `fakebr` | main, Portuguese, topic pairs | Length-normalized version; the sentence-final punctuation artefact is documented in `docs/corpora.md` |
+| `imdb_cad` | main, English, counterfactual | |
+| `paradetox` | main, English, parallel | Model input is lowercased for every method because capitalization occurs only in the neutral class |
+| `imdb_contrast` | evaluation only, for models trained on `imdb_cad` | Its original members repeat `imdb_cad` test texts; only the edited members are new |
+| `faketruebr` | prepared, outside the main matrix | Word count alone separates the classes (ROC-AUC 0.91 after orienting the score), and many true texts are fact-checks of the paired claim |
+
+Stored texts are never altered; lowercasing is applied when texts are passed to a model.
