@@ -1,12 +1,13 @@
 import random
 from collections import Counter
+from dataclasses import replace
 
 import pandas as pd
 
 from pair_aware.data.audit import analyse, failures
 from pair_aware.data.clean import clean_pairs
 from pair_aware.data.grouping import UnionFind, build_groups, near_duplicates
-from pair_aware.data.prepare import assign_groups, to_examples
+from pair_aware.data.prepare import assign_groups, drop_near_overlap, to_examples
 from pair_aware.data.records import Member, RawPair
 from pair_aware.data.split import split_groups
 from pair_aware.schema import NEGATIVE, POSITIVE
@@ -130,10 +131,25 @@ def test_audit_detects_broken_invariants():
     frame = pd.DataFrame([vars(example) for example in examples])
     assert set(frame["label"]) == {NEGATIVE, POSITIVE}
     report = analyse(frame) | {"processed_checksum_matches_manifest": True}
-    assert failures(report, False) == []
+    assert failures(report) == []
     frame.loc[0, "label"] = NEGATIVE
     frame.loc[2, "split"] = "test" if frame.loc[2, "split"] != "test" else "train"
     report = analyse(frame) | {"processed_checksum_matches_manifest": True}
-    found = failures(report, False)
+    found = failures(report)
     assert "pairs.pairs_without_one_positive_and_one_negative" in found
     assert "pairs.pairs_crossing_splits" in found
+
+
+def test_near_duplicates_are_removed_from_the_development_side():
+    base = "the quick brown fox jumps over the lazy dog near the river bank today"
+    pairs = distinct_pairs(6)
+    authored = [replace(item, split=split) for item, split in zip(pairs, ("train", "validation", "test") * 2)]
+    linked = [
+        pair("train-near", base, "completely unrelated words here", "train"),
+        pair("test-near", f"{base} again", "another separate sentence entirely", "test"),
+    ]
+    excluded = Counter()
+    kept = drop_near_overlap(authored + linked, excluded)
+    assert "train-near" not in {item.key for item in kept}
+    assert "test-near" in {item.key for item in kept}
+    assert excluded["train_near_duplicates_heldout"] >= 1

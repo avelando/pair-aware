@@ -32,6 +32,28 @@ def near_links(pairs: list[RawPair]) -> list[tuple[int, int]]:
     return [(left // 2, right // 2) for left, right in found if left // 2 != right // 2]
 
 
+def crossing_pairs(pairs: list[RawPair]) -> set[int]:
+    priority = {"train": 0, "validation": 1, "test": 2}
+    crossing = [
+        (left, right)
+        for left, right in near_links(pairs)
+        if pairs[left].split != pairs[right].split
+    ]
+    return {min(link, key=lambda index: priority[pairs[index].split]) for link in crossing}
+
+
+def drop_near_overlap(pairs: list[RawPair], excluded: Counter) -> list[RawPair]:
+    if any(pair.split is None for pair in pairs):
+        return pairs
+    removed = crossing_pairs(pairs)
+    while removed:
+        for index in removed:
+            excluded[f"{pairs[index].split}_near_duplicates_heldout"] += 1
+        pairs = [pair for index, pair in enumerate(pairs) if index not in removed]
+        removed = crossing_pairs(pairs)
+    return pairs
+
+
 def assign_groups(pairs: list[RawPair]) -> tuple[list[str], list[str], dict]:
     pair_keys = [keys(pair) for pair in pairs]
     authored = all(pair.split is not None for pair in pairs)
@@ -127,6 +149,7 @@ def process(corpus: str, specification: dict, directory: Path) -> tuple[list, di
         pairs = drop_reference_overlap(
             pairs, development_keys(reference), excluded, reference
         )
+    pairs = drop_near_overlap(pairs, excluded)
     digests, splits, grouping = assign_groups(pairs)
     examples = to_examples(corpus, specification, pairs, digests, splits)
     report = {

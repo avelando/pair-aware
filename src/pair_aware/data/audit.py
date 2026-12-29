@@ -131,7 +131,7 @@ def reference_overlap(frame: pd.DataFrame, reference: pd.DataFrame) -> dict:
     return report
 
 
-def failures(report: dict, author_splits: bool) -> list[str]:
+def failures(report: dict) -> list[str]:
     zero = {
         **{f"integrity.{k}": v for k, v in report["integrity"].items() if k != "rows"},
         **{
@@ -146,9 +146,8 @@ def failures(report: dict, author_splits: bool) -> list[str]:
             "exact_cross_split_texts"
         ],
     }
-    if not author_splits:
-        crossing = report["near_duplicates"]["cross_split_text_pairs"]
-        zero["near_duplicates.cross_split_text_pairs"] = sum(crossing.values())
+    crossing = report["near_duplicates"]["cross_split_text_pairs"]
+    zero["near_duplicates.cross_split_text_pairs"] = sum(crossing.values())
     if "reference_overlap" in report:
         overlap = report["reference_overlap"]["all"]
         for split in ("train", "validation"):
@@ -192,7 +191,7 @@ def audit(corpus: str, specification: dict) -> dict:
     if reference:
         other = read_examples(PROCESSED_DIR / reference / "examples.jsonl")
         report["reference_overlap"] = reference_overlap(frame, other)
-    report["failures"] = failures(report, specification["author_splits"])
+    report["failures"] = failures(report)
     AUDIT_DIR.mkdir(parents=True, exist_ok=True)
     (AUDIT_DIR / f"{corpus}.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"

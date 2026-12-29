@@ -31,11 +31,12 @@ Pair exclusions are applied in this order:
 
 1. `empty_text`.
 2. `identical_members`: both members have the same key.
-3. `contradictory_label`: a member key occurs with both labels anywhere in the corpus.
+3. `contradictory_label`: a member key occurs with both labels anywhere in the corpus. Pairs with identical members count as evidence of a contradiction, although they are themselves excluded by rule 2.
 4. `extra_counterpart_of_source`, `repeated_counterpart_text`: a key is used by one pair only (per author partition when there is one); the first pair in file order is kept. The source side is the toxic text, the true article, the original pun or the original review.
 5. `validation_duplicates_test`, `train_duplicates_heldout`: author partitions only; test is never reduced by this rule.
+6. `validation_near_duplicates_heldout`, `train_near_duplicates_heldout`: author partitions only; the development pair of a near-duplicate link that crosses partitions is removed, test before validation before train.
 
-Split rule: author partitions for `puntuguese`, `imdb_cad` and `imdb_contrast` (all `test`). Otherwise 70/10/20 over groups, seed 42, ordered by a hash of the group texts, so assignment does not depend on row order. A group is a connected set of pairs linked by a shared key or by a near duplicate between members of different pairs (TF-IDF character 4-5-grams, cosine >= 0.9). Near duplicates are only reported for author partitions.
+Split rule: author partitions for `puntuguese`, `imdb_cad` and `imdb_contrast` (all `test`). Otherwise 70/10/20 over groups, seed 42, ordered by a hash of the group texts, so assignment does not depend on row order. A group is a connected set of pairs linked by a shared key or by a near duplicate between members of different pairs (TF-IDF character 4-5-grams, cosine >= 0.9). For author partitions near duplicates do not change the partitions; rule 6 applies.
 
 ## Counts
 
@@ -43,7 +44,7 @@ Counts are pairs; each pair is one positive and one negative example.
 
 | Corpus | Raw | Kept | Train | Validation | Test |
 |---|---|---|---|---|---|
-| `puntuguese` | 2850 | 2838 | 1984 | 285 | 569 |
+| `puntuguese` | 2850 | 2833 | 1980 | 284 | 569 |
 | `fakebr` | 3600 | 3599 | 2521 | 359 | 719 |
 | `faketruebr` | 1791 | 1391 | 971 | 140 | 280 |
 | `imdb_cad` | 2440 | 2434 | 1702 | 245 | 487 |
@@ -52,7 +53,7 @@ Counts are pairs; each pair is one positive and one negative example.
 
 | Corpus | Exclusions (pairs) |
 |---|---|
-| `puntuguese` | identical_members 2, extra_counterpart_of_source 1, repeated_counterpart_text 7, train_duplicates_heldout 2 |
+| `puntuguese` | identical_members 2, extra_counterpart_of_source 1, repeated_counterpart_text 7, train_duplicates_heldout 2, train_near_duplicates_heldout 4, validation_near_duplicates_heldout 1 |
 | `fakebr` | extra_counterpart_of_source 1 |
 | `faketruebr` | extra_counterpart_of_source 387, repeated_counterpart_text 13 |
 | `imdb_cad` | identical_members 5, train_duplicates_heldout 1 |
@@ -70,7 +71,7 @@ Counts are pairs; each pair is one positive and one negative example.
 
 ## Variety
 
-`puntuguese` variety is assigned by source, not annotated per item. The first component of the ID is the source number (`data/README.md`), and the authors' dialect scripts at commit `136fe7b8f22f6de2884317e662d5694191f8e72b` treat source 4 as pt-PT and all others as pt-BR (`experiments/by_dialect/2-split_by_dialect.py`). Kept pairs: 2,088 pt-BR, 750 pt-PT. `fakebr` and `faketruebr` are marked pt-BR; English corpora have no variety.
+`puntuguese` variety is assigned by source, not annotated per item. The first component of the ID is the source number (`data/README.md`), and the authors' dialect scripts at commit `136fe7b8f22f6de2884317e662d5694191f8e72b` treat source 4 as pt-PT and all others as pt-BR (`experiments/by_dialect/2-split_by_dialect.py`). Kept pairs: 2,084 pt-BR, 749 pt-PT. `fakebr` and `faketruebr` are marked pt-BR; English corpora have no variety.
 
 Token-level annotations of `puntuguese` are not exported.
 
@@ -84,7 +85,7 @@ ROC-AUC values use one surface property of the text as the score; 0.5 means no s
 
 | Corpus | Observation |
 |---|---|
-| `puntuguese` | No surface signal (AUC 0.49-0.53). Author partitions keep 5 near-duplicate text pairs across partitions, 3 of them with different labels. |
+| `puntuguese` | No surface signal (AUC 0.49-0.53). The author partitions had 5 near-duplicate text pairs across partitions, 3 of them with different labels; rule 6 removes them. |
 | `fakebr` | Length is balanced (AUC 0.49). Ending with punctuation has AUC 0.80 (66% fake, 6% true), consistent with truncation of the longer member. Quotes (0.67) and exclamation marks (0.63) also differ. One news-site name occurs only in fake texts (3.5%) and a newsletter formula only in true texts (4.5%). |
 | `faketruebr` | Word count has AUC 0.09 (median 105 fake, 374 true). Fake texts contain no uppercase letter; 17% of true texts do. Accented letters appear in 70% of fake and all true texts. A fact-checking site footer occurs in about 13% of fake texts. Many true texts are fact-checking articles about the false claim: the word for "false" occurs in 54% of true and 3% of fake texts, a fact-check section label in 13% of true and no fake texts. |
 | `imdb_cad` | No surface signal (AUC 0.49-0.51). |
