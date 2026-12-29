@@ -1,0 +1,41 @@
+name: e1_extension
+seeds: [7, 11, 19]
+corpora:
+  fakebr: {max_length: 512}
+  imdb_cad: {max_length: 512}
+models:
+  bertimbau-base:
+    name: neuralmind/bert-base-portuguese-cased
+    revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+    corpora: [fakebr]
+  bert-base:
+    name: google-bert/bert-base-uncased
+    revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+    corpora: [imdb_cad]
+  mbert:
+    name: google-bert/bert-base-multilingual-cased
+    revision: 3f076fdb1ab68d5b2880cb87a0886f315b8146f8
+    corpora: [fakebr, imdb_cad]
+defaults:
+  epochs: 5
+objectives:
+  ce: {objective: ce}
+grids:
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    conditions:
+      - {strategy: individual, loss: ce}
+    overrides:
+      lr7e-5: {learning_rate: 7.0e-5}
+  - corpora: [imdb_cad]
+    models: [mbert]
+    conditions:
+      - {strategy: individual, loss: ce}
+    overrides:
+      lr1e-5: {learning_rate: 1.0e-5}
+  - corpora: [fakebr]
+    models: [bertimbau-base, mbert]
+    conditions:
+      - {strategy: individual, loss: ce}
+    overrides:
+      lr7e-5: {learning_rate: 7.0e-5}
