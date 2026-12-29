@@ -322,6 +322,13 @@ def prepare(root: Path, value: str, found: dict[str, Container]) -> None:
     subprocess.run([*args, "--device", "nvidia.com/gpu=0", IMAGE, *module], check=True)
 
 
+def own_scope(key: str) -> list[str]:
+    if not shutil.which("systemd-run"):
+        raise CampaignError("systemd-run is required to detach a campaign from the terminal")
+    unit = f"{container_name(key)}-{os.getpid()}"
+    return ["systemd-run", "--user", "--scope", "--quiet", "--collect", "--slice=app.slice", f"--unit={unit}"]
+
+
 def launch_arguments(root: Path, config: Path, name: str, mode: str, device: str) -> list[str]:
     key = f"{name}-{device}"
     args = [
@@ -397,7 +404,7 @@ def start(
         "started_utc": utc_now(),
         "previous_state": state_token(read_json(path / "state.json")),
     }
-    identity = command(*launch_arguments(root, config, name, mode, device), timeout=120)
+    identity = command(*own_scope(key), *launch_arguments(root, config, name, mode, device), timeout=120)
     atomic_text(path / "launch.json", json.dumps(launch))
     print(f"Started {key} ({identity})")
 

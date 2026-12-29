@@ -54,6 +54,11 @@ def project(tmp_path, monkeypatch):
     podman.write_text(f"#!{sys.executable}\n{FAKE}")
     podman.chmod(0o755)
     for name, script in {
+        "systemd-run": """
+printf '%s\n' "$*" >> "$FAKE_SCOPE_CALLS"
+while [ "$1" != podman ]; do shift; done
+exec "$@"
+""",
         "nvidia-smi": 'printf "%s" "${FAKE_GPU_PIDS-}"',
         "git": """
 printf '%s\n' "$*" >> "$FAKE_GIT_CALLS"
@@ -71,6 +76,7 @@ esac
     monkeypatch.setenv("FAKE_STATE", str(tmp_path / "podman.json"))
     monkeypatch.setenv("FAKE_CALLS", str(tmp_path / "calls.jsonl"))
     monkeypatch.setenv("FAKE_GIT_CALLS", str(tmp_path / "git.txt"))
+    monkeypatch.setenv("FAKE_SCOPE_CALLS", str(tmp_path / "scope.txt"))
     (tmp_path / "podman.json").write_text("[]")
     (tmp_path / "configs").mkdir()
     (tmp_path / "configs/config.yaml").write_text('name: "demo" # a campaign\n')
@@ -124,6 +130,8 @@ def test_exploratory_launch_only_mounts_development_and_detaches(project):
     assert start(project, "gpu") == 0
     args = calls(project, "run")[0]
     assert "-d" in args and "--rm" not in args and "--publish" not in args
+    scope = (project / "scope.txt").read_text()
+    assert scope.startswith("--user --scope ") and "--unit=pair-aware-demo-gpu-" in scope and " podman run -d " in scope
     assert options(args, "--name") == ["pair-aware-demo-gpu"]
     assert options(args, "--label") == ["project=pair-aware", "campaign=demo", "device=gpu", "mode=exploratory"]
     assert options(args, "--memory") == ["14g"]
