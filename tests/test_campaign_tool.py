@@ -23,6 +23,8 @@ elif action == "container":
 elif action == "image":
     sys.exit(0 if os.environ.get("FAKE_IMAGE", "yes") == "yes" else 1)
 elif action == "run":
+    if "--name" not in args:
+        sys.exit(0)
     name = args[args.index("--name") + 1]
     if any(name in item["Names"] for item in items):
         sys.exit(125)
@@ -177,9 +179,18 @@ def test_official_fetch_and_isolation(project, monkeypatch):
     monkeypatch.setenv("FAKE_REMOTE", "abc")
     assert start(project, mode="official") == 0
     mounts = {value.split(":", 1)[1] for value in options(calls(project, "run")[0], "--volume")}
-    assert "/workspace/data/evaluation:ro" in mounts
-    assert "/workspace/results/official:rw" in mounts
-    assert all("data/raw" not in mount for mount in mounts)
+    assert mounts == {"/workspace:ro", "/workspace/artifacts:rw", "/workspace/results/official:rw"}
+    assert options(calls(project, "run")[0], "--tmpfs") == ["/workspace/data/raw:ro,size=1m"]
+
+
+def test_preparation_runs_in_the_foreground_without_test_data(project, monkeypatch):
+    assert manager(project, "prepare", "--config", "configs/config.yaml") == 0
+    args = calls(project, "run")[0]
+    assert "-d" not in args and "--rm" in args
+    assert args[-3:] == ["pair_aware.experiments.prepare_pairs", "--config", "configs/config.yaml"]
+    assert not any("data/evaluation" in value or "data/raw" in value for value in options(args, "--volume"))
+    monkeypatch.setenv("FAKE_GPU_PIDS", "42")
+    assert manager(project, "prepare", "--config", "configs/config.yaml") == 1
 
 
 def test_preflight_rejects_missing_image_gpu_process_memory_and_disk(project, monkeypatch, capsys):

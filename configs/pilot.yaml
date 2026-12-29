@@ -1,73 +1,74 @@
 name: pilot
-seeds: [13, 21]
+seeds: [7]
 corpora:
-  puntuguese:
-    max_length: 128
-    lowercase_input: false
+  puntuguese: {max_length: 128}
+  fakebr: {max_length: 512}
+  imdb_cad: {max_length: 512}
+  paradetox: {max_length: 128}
 models:
-  tfidf_logreg:
-    baseline: tfidf_logreg
-    corpora: [puntuguese]
-  tfidf_svm:
-    baseline: tfidf_svm
-    corpora: [puntuguese]
-  tfidf_random_forest:
-    baseline: tfidf_random_forest
-    corpora: [puntuguese]
-  tfidf_ensemble:
-    baseline: tfidf_ensemble
-    corpora: [puntuguese]
-  pairwise_logreg:
-    baseline: pairwise_logreg
-    corpora: [puntuguese]
-  pairwise_svm:
-    baseline: pairwise_svm
-    corpora: [puntuguese]
+  tfidf_logreg: {baseline: tfidf_logreg, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
+  tfidf_linear_svm: {baseline: tfidf_linear_svm, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
+  tfidf_rbf_svm: {baseline: tfidf_rbf_svm, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
+  tfidf_random_forest: {baseline: tfidf_random_forest, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
+  tfidf_ensemble: {baseline: tfidf_ensemble, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
+  pairwise_logreg: {baseline: pairwise_logreg, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
+  pairwise_linear_svm: {baseline: pairwise_linear_svm, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
   bertimbau-base:
     name: neuralmind/bert-base-portuguese-cased
     revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
-    corpora: [puntuguese]
+    corpora: [puntuguese, fakebr]
+  bertimbau-large:
+    name: neuralmind/bert-large-portuguese-cased
+    revision: aa302f6ea73b759f7df9cad58bd272127b67ec28
+    corpora: [puntuguese, fakebr]
+  bert-base:
+    name: google-bert/bert-base-uncased
+    revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+    corpora: [imdb_cad, paradetox]
+  mbert:
+    name: google-bert/bert-base-multilingual-cased
+    revision: 3f076fdb1ab68d5b2880cb87a0886f315b8146f8
+    corpora: [puntuguese, fakebr, imdb_cad, paradetox]
 defaults:
-  epochs: 5
-  learning_rate: 2e-5
+  epochs: 1
 objectives:
-  ce:
-    objective: ce
-  margin:
-    objective: margin
-    margin: 1.0
-    relation_weight: 1.0
-  logistic:
-    objective: logistic
-    relation_weight: 1.0
-  contrastive:
-    objective: contrastive
-    temperature: 0.3
-    relation_weight: 2.33
+  ce: {objective: ce}
+  margin: {objective: margin}
+  logistic: {objective: logistic}
+  contrastive: {objective: contrastive, temperature: 0.3}
 grids:
-  - corpora: [puntuguese]
-    models: [tfidf_logreg, tfidf_svm, tfidf_random_forest, tfidf_ensemble]
+  - corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+    models: [tfidf_logreg, tfidf_linear_svm, tfidf_rbf_svm, tfidf_random_forest, tfidf_ensemble]
     conditions:
       - {strategy: individual, loss: none}
-  - corpora: [puntuguese]
-    models: [pairwise_logreg, pairwise_svm]
+  - corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+    models: [pairwise_logreg, pairwise_linear_svm]
     conditions:
       - {strategy: random, loss: pairwise}
       - {strategy: similarity, loss: pairwise}
+      - {strategy: dissimilarity, loss: pairwise}
       - {strategy: real, loss: pairwise}
-  - corpora: [puntuguese]
-    models: [bertimbau-base]
+  - corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+    models: [bertimbau-base, bertimbau-large, bert-base, mbert]
     conditions:
       - {strategy: individual, loss: ce}
+  - corpora: [puntuguese]
+    models: [bertimbau-base]
+    fractions: [0.25]
+    conditions:
+      - {strategy: balanced, loss: ce}
       - {strategy: random, loss: ce}
       - {strategy: random, loss: margin}
-      - {strategy: random, loss: logistic}
-      - {strategy: random, loss: contrastive}
-      - {strategy: similarity, loss: ce}
+      - {strategy: random_dynamic, loss: margin}
+      - {strategy: random_dynamic, loss: logistic}
       - {strategy: similarity, loss: margin}
       - {strategy: similarity, loss: logistic}
-      - {strategy: similarity, loss: contrastive}
+      - {strategy: dissimilarity, loss: margin}
       - {strategy: real, loss: ce}
       - {strategy: real, loss: margin}
       - {strategy: real, loss: logistic}
+      - {strategy: individual, loss: contrastive}
+      - {strategy: balanced, loss: contrastive}
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
       - {strategy: real, loss: contrastive}

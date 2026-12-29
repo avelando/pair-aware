@@ -285,6 +285,43 @@ def config_metadata(root: Path, value: str) -> tuple[Path, str]:
     return path.relative_to(root), next(filter(None, names[0]))
 
 
+def mounts(root: Path, mode: str) -> list[str]:
+    writable = ["artifacts"]
+    if mode == "official":
+        writable.append("results/official")
+        args = ["--volume", f"{root}:/workspace:ro", "--tmpfs", "/workspace/data/raw:ro,size=1m"]
+    else:
+        args = [part for path in READONLY for part in ("--volume", f"{root / path}:/workspace/{path}:ro")]
+    for path in writable:
+        args += ["--volume", f"{root / path}:/workspace/{path}:rw"]
+    return args
+
+
+def environment() -> list[str]:
+    values = {
+        "HF_HOME": "/workspace/.cache/huggingface",
+        "HF_HUB_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "GIT_OPTIONAL_LOCKS": "0",
+    }
+    names = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS")
+    values |= dict.fromkeys(names, str(THREADS))
+    return [part for name, value in values.items() for part in ("--env", f"{name}={value}")]
+
+
+def prepare(root: Path, value: str, found: dict[str, Container]) -> None:
+    config, name = config_metadata(root, value)
+    key = f"{name}-gpu"
+    preflight(root, key, "exploratory", "gpu", found)
+    limits = ["--memory", f"{MEMORY['gpu']}g", "--cpus", str(THREADS), "--network", "none", "--workdir", "/workspace"]
+    module = ["python", "-m", "pair_aware.experiments.prepare_pairs", "--config", config.as_posix()]
+    labels = ["--label", PROJECT_LABEL, "--label", "purpose=preparation"]
+    args = ["podman", "run", "--rm", *labels, *limits, *mounts(root, "exploratory"), *environment()]
+    subprocess.run([*args, "--device", "nvidia.com/gpu=0", IMAGE, *module], check=True)
+
+
 def launch_arguments(root: Path, config: Path, name: str, mode: str, device: str) -> list[str]:
     key = f"{name}-{device}"
     args = [
@@ -312,25 +349,8 @@ def launch_arguments(root: Path, config: Path, name: str, mode: str, device: str
         "--workdir",
         "/workspace",
     ]
-    writable: tuple[str, ...] = ("artifacts",)
-    readonly: tuple[str, ...] = READONLY
-    if mode == "official":
-        readonly += ("data/evaluation",)
-        writable += ("results/official",)
-    for paths, access in ((readonly, "ro"), (writable, "rw")):
-        for path in paths:
-            args += ["--volume", f"{root / path}:/workspace/{path}:{access}"]
-    environ = {
-        "HF_HOME": "/workspace/.cache/huggingface",
-        "HF_HUB_OFFLINE": "1",
-        "TOKENIZERS_PARALLELISM": "false",
-        "PYTHONDONTWRITEBYTECODE": "1",
-        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
-    }
-    for var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
-        environ[var] = str(THREADS)
-    for var, value in environ.items():
-        args += ["--env", f"{var}={value}"]
+    args += mounts(root, mode)
+    args += environment()
     if device == "gpu":
         args += ["--device", "nvidia.com/gpu=0"]
     return args + [
@@ -473,6 +493,9 @@ def manage(root: Path, options: argparse.Namespace) -> None:
         if action == "start":
             start(root, options.config, options.mode, options.device, found)
             return
+        if action == "prepare":
+            prepare(root, options.config, found)
+            return
         paths = campaign_dirs(root)
         keys = selected(options.target, set(paths) | set(found), options.device)
         exited = []
@@ -512,6 +535,8 @@ def main(arguments: list[str] | None = None, root: Path = ROOT) -> int:
     launch.add_argument("--config", required=True)
     launch.add_argument("--mode", required=True, choices=("exploratory", "official"))
     launch.add_argument("--device", required=True, choices=MEMORY)
+    preparation = actions.add_parser("prepare", help="Encode training texts and build pair tables")
+    preparation.add_argument("--config", required=True)
     actions.add_parser("inventory", help=argparse.SUPPRESS)
     for action in ("status", "pause", "resume", "stop", "logs", "failures", "pending"):
         target = actions.add_parser(action)
