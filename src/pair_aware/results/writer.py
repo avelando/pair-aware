@@ -2,9 +2,12 @@ import json
 import shutil
 import tempfile
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 
+from pair_aware.experiments.hashing import file_sha256
+from pair_aware.results.atomic import ensure_directory, sync_directory, write_atomic
 from pair_aware.results.layout import (
     COMPLETED_FILE,
     CONFIG_FILE,
@@ -21,7 +24,7 @@ TEXT_KEYS = {"text", "texts"}
 
 
 def run_directory(root: Path, identity: dict) -> Path:
-    return Path(root) / relative_run_path(identity)
+    return root / relative_run_path(identity)
 
 
 def reject_text(value: object) -> None:
@@ -40,7 +43,7 @@ def check_predictions(predictions: pd.DataFrame) -> None:
         raise ValueError(f"Predictions must have exactly the columns {SCORE_COLUMNS}")
 
 
-def to_builtin(value: object) -> object:
+def to_builtin(value: Any) -> object:
     if isinstance(value, Path):
         return str(value)
     if hasattr(value, "item"):
@@ -53,8 +56,13 @@ def encode_json(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False, default=to_builtin) + "\n"
 
 
-def history_frame(history: object) -> pd.DataFrame | None:
-    if history is None or len(history) == 0:
+def prediction_bytes(predictions: pd.DataFrame) -> bytes:
+    check_predictions(predictions)
+    return predictions[list(SCORE_COLUMNS)].to_csv(index=False).encode()
+
+
+def history_frame(history: list[dict] | None) -> pd.DataFrame | None:
+    if not history:
         return None
     frame = pd.DataFrame(history)
     if TEXT_KEYS & {str(column).lower() for column in frame.columns}:
@@ -62,12 +70,14 @@ def history_frame(history: object) -> pd.DataFrame | None:
     return frame
 
 
-def publish(temporary: Path, target: Path, overwrite: bool) -> None:
-    if target.exists():
-        if (target / COMPLETED_FILE).exists() and not overwrite:
-            raise FileExistsError(f"Completed run already exists: {target}")
-        shutil.rmtree(target)
-    temporary.rename(target)
+def checksums(directory: Path) -> dict:
+    files = {}
+    for path in sorted(directory.iterdir()):
+        if path.name != COMPLETED_FILE:
+            if path.is_symlink() or not path.is_file():
+                raise ValueError(f"Invalid run file: {path.name}")
+            files[path.name] = {"sha256": file_sha256(path), "size": path.stat().st_size}
+    return files
 
 
 def write_run(
@@ -76,31 +86,31 @@ def write_run(
     config: dict,
     metrics: dict,
     predictions: pd.DataFrame,
-    history: object,
+    history: list[dict] | None,
     runtime: dict,
-    overwrite: bool = False,
 ) -> Path:
     target = run_directory(root, identity)
-    if (target / COMPLETED_FILE).exists() and not overwrite:
-        raise FileExistsError(f"Completed run already exists: {target}")
-    check_predictions(predictions)
-    documents = {
-        CONFIG_FILE: encode_json({"identity": identity, "config": config}),
-        METRICS_FILE: encode_json(metrics),
-        RUNTIME_FILE: encode_json(runtime),
+    if target.exists() or target.is_symlink():
+        raise FileExistsError(f"Run already exists: {target}")
+    files = {
+        CONFIG_FILE: encode_json({"identity": identity, "config": config}).encode(),
+        METRICS_FILE: encode_json(metrics).encode(),
+        RUNTIME_FILE: encode_json(runtime).encode(),
+        PREDICTIONS_FILE: prediction_bytes(predictions),
     }
     frame = history_frame(history)
-    target.parent.mkdir(parents=True, exist_ok=True)
+    if frame is not None:
+        files[HISTORY_FILE] = frame.to_csv(index=False).encode()
+    ensure_directory(target.parent)
     temporary = Path(tempfile.mkdtemp(prefix=f"{TEMPORARY_PREFIX}{identity['seed']}.", dir=target.parent))
     try:
-        for name, content in documents.items():
-            (temporary / name).write_text(content, encoding="utf-8")
-        predictions[list(SCORE_COLUMNS)].to_csv(temporary / PREDICTIONS_FILE, index=False)
-        if frame is not None:
-            frame.to_csv(temporary / HISTORY_FILE, index=False)
-        (temporary / COMPLETED_FILE).write_text("completed\n", encoding="utf-8")
+        for name, content in files.items():
+            write_atomic(temporary / name, content)
+        marker = {"version": 1, "files": checksums(temporary)}
+        write_atomic(temporary / COMPLETED_FILE, encode_json(marker).encode())
         temporary.chmod(0o755)
-        publish(temporary, target, overwrite)
+        temporary.rename(target)
+        sync_directory(target.parent)
     finally:
         shutil.rmtree(temporary, ignore_errors=True)
     return target

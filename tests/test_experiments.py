@@ -2,9 +2,11 @@ import copy
 import fcntl
 import json
 import os
+import shutil
 import signal
 import subprocess
-from pathlib import Path
+import sys
+import time
 
 import numpy as np
 import pandas as pd
@@ -13,60 +15,53 @@ import torch
 import yaml
 from transformers import BertConfig, BertModel, BertTokenizer
 
-from pair_aware import schema
-from pair_aware.experiments import access, execute, freeze, gpu, inputs, plan, prepare_similarity, run
+from pair_aware.experiments import access, campaign_state, execute, freeze, gpu, plan, prepare_pairs, resources, run
 from pair_aware.experiments.config import load_campaign
-from pair_aware.experiments.errors import ConfigError, GpuError, PreflightError
+from pair_aware.experiments.errors import CampaignError, ConfigError, GpuError, PreflightError
+from pair_aware.experiments.hashing import file_sha256
+from pair_aware.experiments.manifest import manifest_path
 from pair_aware.experiments.matrix import expand
+from pair_aware.experiments.preflight import lock_path
 from pair_aware.experiments.project import Project
 from pair_aware.experiments.signals import Interrupted, SignalGuard
-from pair_aware.models import Classifier
+from pair_aware.experiments.testreport import report_identity
 from pair_aware.pairing import embeddings
 from pair_aware.paths import CONFIG_DIR
-from pair_aware.results import load_runs
+from pair_aware.results import load_runs, run_directory
+from pair_aware.results.layout import COMPLETED_FILE
+from pair_aware.results.summarize import summarize
 from pair_aware.results.verify import verify_runs
-from pair_aware.training import loop
 
 WORDS = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]", "good", "bad", "xx", "yy", "zz", "secret"]
 SPLIT_PAIRS = {"train": 12, "validation": 6, "test": 6}
-CAMPAIGN = {
+
+
+def grid(model, strategy, loss, **extra):
+    condition = {"strategy": strategy, "loss": loss}
+    return {"corpora": ["toy"], "models": [model], "conditions": [condition], **extra}
+
+
+CAMPAIGN: dict = {
     "name": "toy",
     "seeds": [13, 21],
-    "corpora": {"toy": {"max_length": 12, "external": ["toy_contrast"]}},
+    "corpora": {"toy": {"max_length": 12, "external": ["imdb_contrast"]}},
     "models": {
         "logreg": {"baseline": "tfidf_logreg", "corpora": ["toy"]},
         "pairlog": {"baseline": "pairwise_logreg", "corpora": ["toy"]},
-        "tiny": {"name": "tiny", "revision": "main", "corpora": ["toy"]},
+        "tiny": {"name": "tiny", "revision": "a" * 40, "corpora": ["toy"]},
     },
     "defaults": {"epochs": 1, "learning_rate": 1e-2, "precision": "fp32"},
-    "objectives": {"ce": {"objective": "ce"}, "margin": {"objective": "margin"}},
+    "objectives": {
+        "ce": {"objective": "ce"},
+        "margin": {"objective": "margin"},
+        "contrastive": {"objective": "contrastive"},
+    },
     "grids": [
-        {"corpora": ["toy"], "models": ["logreg"], "conditions": [{"strategy": "individual", "loss": "none"}]},
-        {"corpora": ["toy"], "models": ["pairlog"], "conditions": [{"strategy": "real", "loss": "pairwise"}]},
-        {"corpora": ["toy"], "models": ["tiny"], "conditions": [{"strategy": "real", "loss": "margin"}]},
+        grid("logreg", "individual", "none"),
+        grid("pairlog", "real", "pairwise"),
+        grid("tiny", "real", "margin"),
     ],
 }
-
-
-def tiny_classifier(name, revision):
-    config = BertConfig(
-        vocab_size=len(WORDS),
-        hidden_size=16,
-        num_hidden_layers=1,
-        num_attention_heads=2,
-        intermediate_size=32,
-        max_position_embeddings=32,
-        attn_implementation="eager",
-    )
-    return Classifier(BertModel(config, add_pooling_layer=False))
-
-
-@pytest.fixture(autouse=True)
-def tiny_environment(monkeypatch):
-    vocabulary = {word: index for index, word in enumerate(WORDS)}
-    monkeypatch.setattr(loop, "load_classifier", tiny_classifier)
-    monkeypatch.setattr(loop, "load_tokenizer", lambda name, revision: BertTokenizer(vocab=vocabulary))
-    monkeypatch.setattr(gpu.GpuGuard, "check", lambda self: None)
 
 
 def corpus_rows(corpus, splits):
@@ -95,9 +90,19 @@ def corpus_rows(corpus, splits):
 
 
 def write_corpus(project, corpus, splits):
-    path = project.processed_dir / corpus / "examples.jsonl"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("".join(json.dumps(row) + "\n" for row in corpus_rows(corpus, splits)))
+    hashes = {}
+    for split, rows in splits.items():
+        directory = project.evaluation_dir if split == "test" else project.development_dir
+        path = directory / corpus / f"{split}.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("".join(json.dumps(row) + "\n" for row in corpus_rows(corpus, {split: rows})))
+        hashes[split] = file_sha256(path)
+    manifest: dict = {"partition_sha256": hashes}
+    if corpus == "imdb_contrast":
+        manifest["edited_example_ids"] = [f"{corpus}:test{pair:02d}{pair % 2}" for pair in range(splits["test"])]
+        manifest["reference_test_overlap_example_ids"] = [f"{corpus}:test001", f"{corpus}:test000"]
+    project.manifest_dir.mkdir(parents=True, exist_ok=True)
+    (project.manifest_dir / f"{corpus}.json").write_text(json.dumps(manifest))
 
 
 def git(project, *arguments):
@@ -105,54 +110,87 @@ def git(project, *arguments):
     subprocess.run(["git", "-C", str(project.root), *identity, *arguments], check=True, capture_output=True)
 
 
-def commit(project, message="change"):
+def commit(project, message="change", push=True):
     git(project, "add", "-A")
     git(project, "commit", "-m", message)
+    if push:
+        git(project, "push", "-q", "origin", "main")
 
 
 def write_campaign(project, document=CAMPAIGN):
+    document = copy.deepcopy(document)
+    if "tiny" in document["models"]:
+        document["models"]["tiny"]["name"] = str(project.artifacts_dir / "tiny")
     path = project.root / "configs" / "official.yaml"
     path.write_text(yaml.safe_dump(document))
     return path
 
 
 @pytest.fixture
-def project(tmp_path):
+def project(tmp_path, monkeypatch):
     root = tmp_path / "project"
-    project = Project(
-        root,
-        root / "data" / "processed",
-        root / "configs" / "corpora.yaml",
-        root / "artifacts",
-        root / "results" / "official",
-    )
+    project = Project(root)
     project.source_dir.mkdir(parents=True)
     project.corpora_config.parent.mkdir(parents=True)
+    project.containerfile.parent.mkdir()
+    project.containerfile.write_text("FROM scratch\n")
+    (root / "pyproject.toml").write_text("[tool.pytest.ini_options]\n")
     (project.source_dir / "module.py").write_text("VALUE = 1\n")
     project.uv_lock.write_text("lock\n")
     (root / ".gitignore").write_text("/data/\n/artifacts/\n")
-    corpora = {"toy": {"language": "pt"}, "toy_contrast": {"language": "pt", "evaluation_for": "toy"}}
+    corpora = {
+        "toy": {"language": "pt", "lowercase_input": True},
+        "imdb_contrast": {"language": "pt", "evaluation_for": "toy"},
+    }
     project.corpora_config.write_text(yaml.safe_dump({"corpora": corpora}))
     write_corpus(project, "toy", SPLIT_PAIRS)
-    write_corpus(project, "toy_contrast", {"test": 4})
+    write_corpus(project, "imdb_contrast", {"test": 4})
+    model = project.artifacts_dir / "tiny"
+    model.mkdir(parents=True)
+    BertModel(
+        BertConfig(
+            vocab_size=len(WORDS),
+            hidden_size=16,
+            num_hidden_layers=1,
+            num_attention_heads=2,
+            intermediate_size=32,
+            max_position_embeddings=32,
+        ),
+        add_pooling_layer=False,
+    ).save_pretrained(model)
+    BertTokenizer(vocab={word: index for index, word in enumerate(WORDS)}).save_pretrained(model)
+    monkeypatch.setattr(embeddings, "_encode", lambda texts: np.eye(len(texts), dtype=np.float32))
     write_campaign(project)
-    git(project, "init", "-q")
+    git(project, "init", "-q", "-b", "main")
+    origin = tmp_path / "origin.git"
+    git(project, "init", "--bare", "-q", str(origin))
+    git(project, "remote", "add", "origin", str(origin))
     commit(project)
     return project
 
 
 def config_of(project):
-    return str(project.root / "configs" / "official.yaml")
+    return project.root / "configs" / "official.yaml"
 
 
 def launch(project, mode="exploratory", *extra):
-    return run.main(["--config", config_of(project), "--mode", mode, *extra], project)
+    return run.main(["--config", str(config_of(project)), "--mode", mode, *extra], project)
+
+
+def prepare(project):
+    assert prepare_pairs.main(["--config", str(config_of(project))], project) == 0
+
+
+def report(project, **overrides):
+    path = project.artifacts_dir / "test-report.json"
+    path.write_text(json.dumps({**report_identity(project), "exit_code": 0, **overrides}))
 
 
 def frozen(project):
-    assert freeze.main(["--config", config_of(project)], project) == 0
+    prepare(project)
+    assert freeze.main(["--config", str(config_of(project))], project) == 0
     commit(project, "freeze")
-    return project
+    report(project)
 
 
 def exploratory_root(project):
@@ -161,6 +199,18 @@ def exploratory_root(project):
 
 def official_root(project):
     return project.official_dir / "runs"
+
+
+def state_root(project):
+    return project.artifacts_dir / "campaigns" / "toy-cpu"
+
+
+def events(project):
+    return [json.loads(line) for line in (state_root(project) / "events.jsonl").read_text().splitlines()]
+
+
+def state(project):
+    return json.loads((state_root(project) / "state.json").read_text())
 
 
 def specs_for(project, document):
@@ -173,17 +223,18 @@ def changed(**sections):
     return document
 
 
-def grid(model, strategy, loss, **extra):
-    condition = {"strategy": strategy, "loss": loss}
-    return {"corpora": ["toy"], "models": [model], "conditions": [condition], **extra}
-
-
 def test_layering_and_configuration_names(project):
     document = changed(
-        corpora={"toy": {"max_length": 12, "lowercase_input": True, "epochs": 2, "margin": 9.0, "temperature": 0.5}},
+        corpora={"toy": {"max_length": 12, "epochs": 2, "margin": 9.0, "temperature": 0.5}},
         objectives={"margin": {"objective": "margin", "margin": 3.0}},
         grids=[
-            grid("tiny", "real", "margin", fractions=[1.0, 0.25], overrides={"lr3e5": {"learning_rate": 3e-5, "epochs": 4}}),
+            grid(
+                "tiny",
+                "real",
+                "margin",
+                fractions=[1.0, 0.25],
+                overrides={"lr3e5": {"learning_rate": 3e-5, "epochs": 4}},
+            ),
             grid("logreg", "individual", "none", seeds=[42], overrides={"c2": {"C": 2}}),
         ],
     )
@@ -194,6 +245,7 @@ def test_layering_and_configuration_names(project):
     assert (settings["learning_rate"], settings["precision"], settings["max_length"]) == (3e-5, "fp32", 12)
     assert specs[-1].settings["lr_C"] == 2.0 and specs[-1].seed == 42
     assert all(spec.lowercase for spec in specs)
+    assert specs[-1].settings["lowercase"] is True
 
 
 def test_exponent_notation_is_a_float(project):
@@ -234,182 +286,351 @@ def test_repeated_yaml_keys_are_rejected(project):
         load_campaign(path, project.corpora_config)
 
 
-def test_plan_and_pilot_matrix(project, capsys):
-    assert plan.main(["--config", config_of(project)], project) == 0
-    assert capsys.readouterr().out.startswith("6 runs (6 additional")
-    specs = expand(load_campaign(CONFIG_DIR / "pilot.yaml", CONFIG_DIR / "corpora.yaml"))
-    assert len(specs) == 46
-    assert sum(spec.is_transformer for spec in specs) == 26
-    contrastive = next(spec for spec in specs if spec.loss == "contrastive")
-    assert (contrastive.settings["temperature"], contrastive.settings["relation_weight"]) == (0.3, 2.33)
+def test_plan_counts_and_strategies(project, capsys):
+    assert plan.main(["--config", str(config_of(project))], project) == 0
+    assert capsys.readouterr().out.startswith("3 conditions, 4 fits, 8 official evaluations")
+    strategies = ("individual", "balanced", "random", "random_dynamic", "real", "similarity", "dissimilarity")
+    specs = specs_for(project, changed(grids=[grid("tiny", name, "contrastive") for name in strategies]))
+    assert {spec.strategy for spec in specs} == set(strategies)
+    assert len(specs) == 14 and all(spec.seed_dependent for spec in specs)
+    baseline = {
+        "name": "pun-baseline",
+        "seeds": [13, 21],
+        "corpora": {"puntuguese": {"max_length": 12}},
+        "models": {"linear": {"baseline": "tfidf_linear_svm", "corpora": ["puntuguese"]}},
+        "grids": [
+            {
+                "corpora": ["puntuguese"],
+                "models": ["linear"],
+                "conditions": [{"strategy": "individual", "loss": "none"}],
+            }
+        ],
+    }
+    path = write_campaign(project, baseline)
+    (spec,) = expand(load_campaign(path, CONFIG_DIR / "corpora.yaml"))
+    assert not spec.lowercase and spec.settings["lowercase"] is True
+    assert spec.seed == 13 and not spec.seed_dependent
 
 
-def test_exploratory_mode_cannot_obtain_test_rows(project, monkeypatch):
-    original = access._to_frame
+def test_exploratory_mode_refuses_visible_evaluation(project, monkeypatch, capsys):
+    prepare(project)
 
-    def guarded(rows):
-        assert all(row["split"] != "test" for row in rows)
-        return original(rows)
-
-    def forbidden(*arguments):
+    def forbidden(*args, **kwargs):
         raise AssertionError("test loader reached")
 
-    def forbid_whole_file(method):
-        def checked(path, *arguments, **keywords):
-            assert path.name != "examples.jsonl", "corpus read as a whole"
-            return method(path, *arguments, **keywords)
-
-        return checked
-
-    monkeypatch.setattr(access, "_to_frame", guarded)
     monkeypatch.setattr(access, "load_test", forbidden)
-    monkeypatch.setattr(schema, "read_examples", forbidden)
-    for name in ("read_bytes", "read_text"):
-        monkeypatch.setattr(Path, name, forbid_whole_file(getattr(Path, name)))
-    assert launch(project) == 0
+    assert launch(project) == 2
+    assert "data/evaluation to be absent" in capsys.readouterr().out
+    assert launch(project, "exploratory", "--allow-visible-evaluation") == 0
+    shutil.rmtree(project.evaluation_dir)
+    assert launch(project, "exploratory", "--cpu-transformers") == 0
     runs, incomplete = load_runs(exploratory_root(project))
-    assert len(runs) == 6 and not incomplete
+    assert len(runs) == 4 and not incomplete
     for item in runs:
         assert all(":validation" in name for name in item.predictions["example_id"])
         assert "fitted" not in item.metrics
     assert not project.official_dir.exists()
 
 
-def test_development_loader_discards_each_test_line(project, monkeypatch):
-    kept = []
-    original = access._rows
-
-    def spy(lines, splits, digest):
-        rows = original(lines, splits, digest)
-        kept.extend(row["split"] for row in rows)
-        return rows
-
-    monkeypatch.setattr(access, "_rows", spy)
-    train, validation = access.load_development(project, "toy")
-    assert (len(train), len(validation)) == (24, 12)
-    assert set(kept) == {"train", "validation"} and len(kept) == 36
-    assert not any("secret" in text for text in [*train["text"], *validation["text"]])
-
-
-def test_authorization_cannot_be_forged(project):
-    with pytest.raises(PreflightError):
-        access.Authorization("commit", {})
-    with pytest.raises(PreflightError):
+def test_authorization_is_bound_to_the_process_and_metadata(project, monkeypatch):
+    with pytest.raises(PreflightError, match="authorization"):
         access.load_test(project, "toy", None)
+    frozen(project)
+    specs = expand(load_campaign(config_of(project), project.corpora_config))
+    auth, _, _ = access.authorize(project, config_of(project), specs, official_root(project), "cpu", gpu.GpuGuard())
+    assert set(access.load_test(project, "toy", auth)["split"]) == {"test"}
+    with monkeypatch.context() as patch:
+        patch.setattr(access.os, "getpid", lambda: auth.pid + 1)
+        with pytest.raises(PreflightError, match="another process"):
+            access.load_test(project, "toy", auth)
+    manifest_path(config_of(project)).write_text("{}")
+    with pytest.raises(PreflightError, match="changed after preflight"):
+        access.load_test(project, "toy", auth)
 
 
-def edit_config(project):
-    write_campaign(project, changed(seeds=[13, 42]))
+def change_file(project, target):
+    path = project.root / target
+    path.write_text(path.read_text() + "\n")
     commit(project)
+    report(project)
 
 
-def edit_source(project):
-    (project.source_dir / "module.py").write_text("VALUE = 2\n")
-    commit(project)
+@pytest.mark.parametrize(
+    "target, reason",
+    [
+        ("configs/official.yaml", "config_sha256"),
+        ("configs/corpora.yaml", "corpora_config_sha256"),
+        ("src/module.py", "sources_sha256"),
+        ("uv.lock", "uv_lock_sha256"),
+        ("containers/Containerfile", "containerfile_sha256"),
+        ("pyproject.toml", "pyproject_sha256"),
+    ],
+)
+def test_official_refuses_changed_frozen_files(project, target, reason, capsys):
+    frozen(project)
+    change_file(project, target)
+    assert launch(project, "official") == 2
+    assert reason in capsys.readouterr().out
+    assert not official_root(project).exists()
 
 
-def edit_corpus(project):
-    write_corpus(project, "toy_contrast", {"test": 5})
-
-
-def edit_uv_lock(project):
-    project.uv_lock.write_text("other\n")
-    commit(project)
-
-
-def edit_versions(project):
-    path = project.root / "configs" / "official.lock.json"
-    locked = json.loads(path.read_text())
-    locked["versions"]["numpy"] = "0"
-    path.write_text(json.dumps(locked))
-    commit(project)
-
-
-def untracked_file(project):
+def test_official_refuses_wrong_branch_unpublished_head_and_dirty_tree(project, capsys):
+    frozen(project)
+    git(project, "switch", "-c", "other")
+    assert launch(project, "official") == 2
+    assert "branch main" in capsys.readouterr().out
+    git(project, "switch", "main")
+    (project.root / "notes.txt").write_text("unpublished")
+    commit(project, push=False)
+    assert launch(project, "official") == 2
+    assert "origin/main" in capsys.readouterr().out
+    git(project, "push", "origin", "main")
     (project.root / "notes.txt").write_text("dirty")
+    assert launch(project, "official") == 2
+    assert "not clean" in capsys.readouterr().out
+
+
+def test_official_requires_committed_lock_and_matching_manifest(project, capsys):
+    assert launch(project, "official") == 2
+    assert "Frozen lock is missing" in capsys.readouterr().out
+    prepare(project)
+    freeze.freeze(project, config_of(project))
+    assert launch(project, "official") == 2
+    assert "Frozen lock is not committed" in capsys.readouterr().out
+    git(project, "add", str(lock_path(config_of(project))))
+    git(project, "commit", "-m", "lock only")
+    git(project, "push", "origin", "main")
+    assert launch(project, "official") == 2
+    assert "Fit manifest is not committed" in capsys.readouterr().out
+    commit(project)
+    change_file(project, manifest_path(config_of(project)))
+    assert launch(project, "official") == 2
+    assert "fit manifest hash do not match" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize(
     "change, reason",
     [
-        (edit_config, "config_sha256"),
-        (edit_source, "sources_sha256"),
-        (edit_corpus, "corpora_sha256"),
-        (edit_uv_lock, "uv_lock_sha256"),
-        (edit_versions, "versions"),
-        (untracked_file, "not clean"),
+        ({"commit": "other"}, "commit"),
+        ({"source_sha256": "other"}, "source hash"),
+        ({"tests_sha256": "other"}, "suite hash"),
+        ({"exit_code": 1}, "failing suite"),
     ],
 )
-def test_official_refuses_any_mismatch(project, change, reason, capsys):
-    change(frozen(project))
+def test_official_refuses_bad_test_reports(project, change, reason, capsys):
+    frozen(project)
+    report(project, **change)
+    assert launch(project, "official") == 2
+    error = capsys.readouterr().out
+    assert "Test report" in error and reason in error
+
+
+def test_testreport_runs_pytest_and_records_failure(project):
+    tests = project.root / "tests"
+    tests.mkdir()
+    path = tests / "test_example.py"
+    for value, expected in ((1, 0), (2, 1)):
+        path.write_text(f"def test_value():\n    assert {value} == 1\n")
+        completed = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                (
+                    "from pathlib import Path; from pair_aware.experiments.project import Project; "
+                    "from pair_aware.experiments.testreport import main; raise SystemExit(main(Project(Path.cwd())))"
+                ),
+            ],
+            cwd=project.root,
+            capture_output=True,
+            text=True,
+        )
+        assert completed.returncode == expected, completed.stderr
+        document = json.loads((project.artifacts_dir / "test-report.json").read_text())
+        assert document == {**report_identity(project), "exit_code": expected}
+
+
+@pytest.mark.parametrize(
+    "method, reason",
+    [("free_disk", "free disk"), ("available_memory", "container memory")],
+)
+def test_official_refuses_insufficient_resources(project, monkeypatch, method, reason, capsys):
+    frozen(project)
+    monkeypatch.setattr(resources, method, lambda *args: 0)
     assert launch(project, "official") == 2
     assert reason in capsys.readouterr().out
-    assert not project.official_dir.exists()
 
 
-def test_official_requires_a_committed_lock(project, capsys):
-    assert launch(project, "official") == 2
-    assert "not frozen" in capsys.readouterr().out
-    freeze.main(["--config", config_of(project)], project)
-    assert launch(project, "official") == 2
-    assert "not committed" in capsys.readouterr().out
-    assert not project.official_dir.exists()
-
-
-def test_official_run_and_resume_after_result_commits(project):
+def test_official_refuses_busy_gpu_and_gpu_lock(project, monkeypatch, capsys):
     frozen(project)
-    assert launch(project, "official") == 0
-    runs, incomplete = load_runs(official_root(project))
-    assert not incomplete and len(runs) == 12
-    assert verify_runs(official_root(project))["ok"]
-    for item in runs:
-        assert all(":test" in name for name in item.predictions["example_id"])
-        assert "threshold" in item.metrics["fitted"]
-        assert item.config["commit"] and item.runtime["commit"] == item.config["commit"]
-        external = item.identity["corpus"] == "toy_contrast"
-        assert item.config.get("trained_on") == ("toy" if external else None)
-        assert str(project.root) not in json.dumps(item.runtime)
-    (project.root / "README.md").write_text("docs")
+
+    def busy(self):
+        raise GpuError("Other processes use 3.0 GiB of GPU memory")
+
+    monkeypatch.setattr(gpu.GpuGuard, "check", busy)
+    assert launch(project, "official", "--device", "gpu") == 3
+    assert "3.0 GiB" in capsys.readouterr().out
+    with (project.artifacts_dir / "gpu.lock").open("a") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        assert launch(project, "official", "--device", "gpu") == 3
+        assert "gpu.lock" in capsys.readouterr().out
+
+
+def test_official_refuses_versions_partitions_and_pairs(project, capsys):
+    frozen(project)
+    lock = lock_path(config_of(project))
+    original = lock.read_bytes()
+    document = json.loads(original)
+    document["versions"]["numpy"] = "0"
+    lock.write_text(json.dumps(document))
     commit(project)
-    before = {path: path.stat().st_mtime_ns for path in official_root(project).rglob("completed")}
-    assert launch(project, "official") == 0
-    assert before == {path: path.stat().st_mtime_ns for path in official_root(project).rglob("completed")}
+    report(project)
+    assert launch(project, "official") == 2
+    assert "versions" in capsys.readouterr().out
+    lock.write_bytes(original)
+    commit(project)
+    report(project)
+    path = project.evaluation_dir / "imdb_contrast" / "test.jsonl"
+    contents = path.read_bytes()
+    path.write_bytes(contents + b"\n")
+    assert launch(project, "official") == 2
+    assert "Test partition hash mismatch for imdb_contrast" in capsys.readouterr().out
+    path.write_bytes(contents)
+    path = project.development_dir / "toy" / "validation.jsonl"
+    contents = path.read_bytes()
+    path.write_bytes(contents + b"\n")
+    assert launch(project, "official") == 2
+    assert "Partition hash mismatch for toy/validation" in capsys.readouterr().out
+    path.write_bytes(contents)
+    pairfile = next(project.pair_store.glob("*/pairs.csv"))
+    pairfile.unlink()
+    assert launch(project, "official") == 2
+    assert "Frozen pair artifact mismatch" in capsys.readouterr().out
 
 
-def test_official_stops_on_fingerprint_mismatch(project, capsys):
+def test_miniature_official_campaign_kill_resume_verify_and_summarize(project, monkeypatch):
+    frozen(project)
+    path = manifest_path(config_of(project))
+    document = json.loads(path.read_text())
+    assert document["totals"] == {"conditions": 3, "fits": 4, "evaluations": 8}
+    assert [fit["seed"] for fit in document["fits"] if fit["deterministic"]] == [13, 13]
+    expected = [fit["settings"]["identity"]["model"] for fit in document["fits"]]
+    original = execute.train_baseline
+
+    def kill_on_pairwise(name, *args):
+        if name == "pairwise_logreg":
+            os.kill(os.getpid(), signal.SIGTERM)
+        return original(name, *args)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(execute, "train_baseline", kill_on_pairwise)
+        assert launch(project, "official", "--cpu-transformers") == 128 + signal.SIGTERM
+    assert state(project)["status"] == "interrupted"
+    assert state(project)["done"] == 1
+    plan_document = json.loads((state_root(project) / "plan.json").read_text())
+    assert plan_document["campaign_id"] == state(project)["campaign_id"]
+    assert [item["model"] for item in plan_document["runs"]] == expected
+    assert set(plan_document["runs"][0]) == {"corpus", "model", "configuration", "strategy", "loss", "seed", "fraction"}
+    assert [event["event"] for event in events(project)] == ["running", "run_finished", "interrupted"]
+    root = official_root(project)
+    before = {path: path.stat().st_mtime_ns for path in root.rglob(COMPLETED_FILE)}
+    monkeypatch.setattr(embeddings, "_encode", lambda *args: pytest.fail("encoder reached during official run"))
+    assert launch(project, "official", "--cpu-transformers") == 0
+    for marker, mtime in before.items():
+        assert marker.stat().st_mtime_ns == mtime
+    assert [event["event"] for event in events(project)] == [
+        "running",
+        "run_skipped",
+        "run_finished",
+        "run_finished",
+        "run_finished",
+        "finished",
+    ]
+    assert (state(project)["done"], state(project)["skipped"], state(project)["failed"], state(project)["total"]) == (
+        3,
+        1,
+        0,
+        4,
+    )
+    val = project.artifacts_dir / "validation_predictions"
+    acceptance = verify_runs(root, document, val)
+    assert acceptance["ok"], acceptance
+    runs, incomplete = load_runs(root)
+    assert len(runs) == 8 and not incomplete and len(list(val.glob("*.csv"))) == 4
+    assert all(run.config["commit"] == run.runtime["commit"] for run in runs)
+    for item in runs:
+        assert set(item.runtime["inference_seconds"]) == {"validation", "toy", "imdb_contrast"}
+        assert item.config["threshold"]["value"] == item.metrics["fitted"]["threshold"]
+        if item.identity["corpus"] == "imdb_contrast":
+            assert item.config["trained_on"] == "toy"
+            assert {name: metrics["n_examples"] for name, metrics in item.metrics["subsets"].items()} == {
+                "edited": 4,
+                "outside_reference_test_overlap": 6,
+            }
+        if item.identity["model"] == "tiny":
+            assert item.runtime["optimizer_steps"] == item.runtime["optimizer_steps_at_best"] == 2
+            assert item.runtime["examples_processed"] == item.runtime["examples_at_best"] == 24
+            assert item.runtime["tokens_processed"] == item.runtime["tokens_at_best"]
+            assert item.runtime["tokens_processed"] > 24
+            assert (item.path / "history.csv").exists()
+    summary = project.official_dir / "summary"
+    assert summarize(root, summary)["n_runs"] == 8
+    for axis in ("strategy", "loss", "linear", "fraction"):
+        assert (summary / f"comparison_{axis}_toy_pt.md").is_file()
+    assert len(pd.read_csv(summary / "fit_costs.csv")) == 4
+    assert len(pd.read_csv(summary / "inference_costs.csv")) == 12
+    margins = pd.read_csv(summary / "native_score_margins.csv")
+    assert set(margins["model_family"]) == {"logreg", "transformer"}
+
+
+def test_official_stops_on_corruption_unless_quarantining(project, capsys):
     frozen(project)
     assert launch(project, "official", "--model", "logreg") == 0
-    edit_source(project)
+    path = next(official_root(project).rglob("metrics.json"))
+    path.write_text("{}")
+    assert launch(project, "official", "--model", "logreg") == 4
+    assert "Corrupted run" in capsys.readouterr().out
+    assert path.read_text() == "{}"
+    assert launch(project, "official", "--model", "logreg", "--quarantine") == 0
+    assert (project.artifacts_dir / "quarantine").is_dir()
+    assert len(load_runs(official_root(project))[0]) == 2
+
+
+def test_official_stops_if_sources_change_during_a_fit(project, monkeypatch, capsys):
     frozen(project)
-    assert launch(project, "official") == 4
-    assert "another fingerprint" in capsys.readouterr().out
-    assert not (official_root(project) / "toy" / "pt" / "tiny").exists()
+    original = run.execute
+
+    def changed_sources(*args):
+        result = original(*args)
+        (project.source_dir / "module.py").write_text("VALUE = 2\n")
+        return result
+
+    monkeypatch.setattr(run, "execute", changed_sources)
+    assert launch(project, "official") == 2
+    assert "Sources changed after preflight" in capsys.readouterr().out
+    assert not list(official_root(project).rglob(COMPLETED_FILE))
 
 
-def test_exploratory_resume_overwrite_and_leftovers(project, capsys):
-    assert launch(project, "exploratory", "--model", "logreg") == 0
-    parent = exploratory_root(project) / "toy/pt/logreg/individual/none/full"
-    leftover = parent / ".seed_13.crash"
-    other = parent / ".seed_99.crash"
-    leftover.mkdir()
-    other.mkdir()
-    capsys.readouterr()
-    assert launch(project, "exploratory", "--model", "logreg") == 0
-    assert capsys.readouterr().out.count("skipped") == 2
-    edit_source(project)
-    assert launch(project, "exploratory", "--model", "logreg") == 4
-    assert launch(project, "exploratory", "--model", "logreg", "--overwrite") == 0
-    assert not leftover.exists() and other.exists()
+def test_filters_limit_and_drain(project, monkeypatch):
+    prepare(project)
+    original = execute.train_baseline
+
+    def drain(*args):
+        (state_root(project) / "control").write_text("drain\n")
+        return original(*args)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(execute, "train_baseline", drain)
+        assert launch(project, "exploratory", "--allow-visible-evaluation", "--seed", "13") == 0
+    assert state(project)["status"] == "drained"
+    assert (state(project)["done"], state(project)["total"]) == (1, 2)
+    assert launch(project, "exploratory", "--allow-visible-evaluation", "--seed", "13", "--limit", "1") == 0
+    assert state(project)["status"] == "finished"
+    assert (state(project)["done"], state(project)["skipped"]) == (1, 1)
 
 
-def test_filters_and_limit(project):
-    assert launch(project, "exploratory", "--device", "cpu", "--seed", "13", "--limit", "1") == 0
-    assert launch(project, "exploratory", "--device", "cpu", "--seed", "13", "--limit", "1") == 0
-    runs, _ = load_runs(exploratory_root(project))
-    assert sorted((item.identity["model"], item.identity["seed"]) for item in runs) == [("logreg", 13), ("pairlog", 13)]
+def test_cpu_baselines_use_one_fit_per_condition_and_never_touch_cuda(project, monkeypatch):
+    prepare(project)
 
-
-def test_baselines_never_touch_cuda_and_reuse_fits(project, monkeypatch):
     def forbidden(*arguments, **keywords):
         raise AssertionError("CUDA touched")
 
@@ -417,146 +638,130 @@ def test_baselines_never_touch_cuda_and_reuse_fits(project, monkeypatch):
         monkeypatch.setattr(torch.cuda, name, forbidden)
     fits = []
     original = execute.train_baseline
-    monkeypatch.setattr(execute, "train_baseline", lambda *a: fits.append(a[0]) or original(*a))
-    assert launch(project, "exploratory", "--device", "cpu") == 0
+
+    def spy(name, *arguments):
+        fits.append(name)
+        return original(name, *arguments)
+
+    monkeypatch.setattr(execute, "train_baseline", spy)
+    assert launch(project, "exploratory", "--allow-visible-evaluation") == 0
     assert fits == ["tfidf_logreg", "pairwise_logreg"]
     runs, _ = load_runs(exploratory_root(project))
-    assert len(runs) == 4
-    assert all(item.config["seed_dependent"] is False for item in runs)
+    assert len(runs) == 2 and all(item.config["deterministic"] for item in runs)
     assert not (project.artifacts_dir / "gpu.lock").exists()
 
 
-def test_transformer_run_on_cpu(project):
-    assert launch(project, "exploratory", "--device", "gpu") == 0
-    runs, _ = load_runs(exploratory_root(project))
-    assert [item.identity["model"] for item in runs] == ["tiny", "tiny"]
-    item = runs[0]
-    assert item.runtime["optimizer_steps"] == 2 and item.runtime["examples_processed"] == 24
-    assert item.runtime["best_epoch"] == 1 and item.runtime["device"] == "cpu"
-    assert (item.path / "history.csv").exists()
-    assert item.config["pairs_sha256"] and item.config["seed_dependent"]
-
-
-def test_subsets_are_equal_across_strategies(project, monkeypatch):
-    monkeypatch.setattr(embeddings, "_encode", lambda texts, name, revision: np.eye(len(texts), dtype=np.float32))
-    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")
-    document = changed(
-        grids=[
-            {
-                "corpora": ["toy"],
-                "models": ["tiny"],
-                "fractions": [0.5],
-                "conditions": [{"strategy": name, "loss": "ce"} for name in ("individual", "random", "similarity", "real")],
-            }
-        ]
+def test_pair_preparation_is_resumable_uses_full_training_and_prepares_fold_tables(project, monkeypatch):
+    strategies = ("individual", "balanced", "random", "random_dynamic", "similarity", "dissimilarity", "real")
+    write_campaign(
+        project,
+        changed(
+            defaults={**CAMPAIGN["defaults"], "epochs": 2},
+            grids=[grid("tiny", name, "contrastive", fractions=[0.5]) for name in strategies]
+            + [grid("pairlog", "random_dynamic", "pairwise", fractions=[0.5])],
+        ),
     )
-    write_campaign(project, document)
-    subsets = []
-    original = execute.train_transformer_run
-
-    def spy(spec, train, validation, pair_set):
-        subsets.append((spec.seed, tuple(train["example_id"])))
-        return original(spec, train, validation, pair_set)
-
-    monkeypatch.setattr(execute, "train_transformer_run", spy)
-    assert prepare_similarity.main(["--config", config_of(project), "--device", "cpu"], project) == 0
-    assert launch(project) == 0
-    by_seed = {seed: {ids for other, ids in subsets if other == seed} for seed in (13, 21)}
-    assert all(len(found) == 1 for found in by_seed.values())
-    assert by_seed[13] != by_seed[21]
-    runs, _ = load_runs(exploratory_root(project))
-    similarity = [item.config["similarity"] for item in runs if item.identity["strategy"] == "similarity"]
-    assert all("mean_similarity_chosen" in record["diagnostics"] for record in similarity)
-
-
-def test_runs_require_prepared_similarity(project, monkeypatch):
-    def forbidden(*arguments):
-        raise AssertionError("encoder loaded")
-
-    monkeypatch.setattr(embeddings, "_encode", forbidden)
-    write_campaign(project, changed(grids=[grid("pairlog", "similarity", "pairwise")]))
-    assert launch(project) == 1
-    failure = (project.artifacts_dir / "failures" / "toy.jsonl").read_text().splitlines()[0]
-    assert "prepare_similarity" in json.loads(failure)["traceback"]
-
-
-def test_failure_is_recorded_and_next_runs_proceed(project, monkeypatch):
-    def broken(*arguments):
-        raise RuntimeError("boom")
-
-    monkeypatch.setattr(execute, "train_baseline", broken)
-    assert launch(project) == 1
-    entries = (project.artifacts_dir / "failures" / "toy.jsonl").read_text().splitlines()
-    assert len(entries) == 4 and "boom" in json.loads(entries[0])["traceback"]
-    assert len(load_runs(exploratory_root(project))[0]) == 2
-
-
-def test_lowercasing_reaches_every_consumer(project, monkeypatch):
     seen = []
-    baseline, transformer, similarity = execute.train_baseline, execute.train_classifier, inputs.compute_similarity
+    original = prepare_pairs.ensure_embeddings
 
-    def baseline_spy(name, train, validation, *rest):
-        seen.extend([*train["text"], *validation["text"]])
-        return baseline(name, train, validation, *rest)
+    def ensures(texts, store):
+        seen.append(texts)
+        return original(texts, store)
 
-    def transformer_spy(config, train, validation, pairs):
-        seen.extend([*train["text"], *validation["text"]])
-        return transformer(config, train, validation, pairs)
+    monkeypatch.setattr(prepare_pairs, "ensure_embeddings", ensures)
+    prepare(project)
+    assert len(seen) == 1 and len(seen[0]) == 24 and all(text == text.lower() for text in seen[0])
+    prepared = {path: path.stat().st_mtime_ns for path in project.pair_store.glob("*/pairs.csv")}
+    assert len(prepared) > 10
+    monkeypatch.setattr(embeddings, "_encode", lambda *args: pytest.fail("encoder called for prepared texts"))
+    prepare(project)
+    assert prepared == {path: path.stat().st_mtime_ns for path in prepared}
+    assert launch(project, "exploratory", "--allow-visible-evaluation", "--cpu-transformers", "--seed", "13") == 0
+    runs, _ = load_runs(exploratory_root(project))
+    assert len(runs) == 8
+    assert len({item.config["train_ids"]["sha256"] for item in runs}) == 1
+    for item in runs:
+        if item.identity["strategy"] == "random_dynamic":
+            pairs = pd.read_csv(exploratory_root(project) / item.config["pair_tables"][0]["path"])
+            expected_epochs = [1, 2] if item.identity["model"] == "tiny" else [1]
+            assert sorted(pairs["epoch"].unique()) == expected_epochs
+        if item.identity["model"] == "pairlog":
+            assert len(item.config["pair_tables"]) == 6
+            assert item.config["baseline_record"]["calibration"]["folds"] == 5
 
-    def similarity_spy(train, **options):
-        seen.extend(train["text"])
-        return similarity(train, **options)
 
-    monkeypatch.setattr(execute, "train_baseline", baseline_spy)
-    monkeypatch.setattr(execute, "train_classifier", transformer_spy)
-    monkeypatch.setattr(inputs, "compute_similarity", similarity_spy)
-    monkeypatch.setattr(embeddings, "_encode", lambda texts, name, revision: np.eye(len(texts), dtype=np.float32))
-    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")
-    document = changed(
-        corpora={"toy": {"max_length": 12, "lowercase_input": True}},
-        grids=[*CAMPAIGN["grids"], grid("tiny", "similarity", "ce")],
-    )
-    write_campaign(project, document)
-    stored = (project.processed_dir / "toy" / "examples.jsonl").read_text()
-    assert prepare_similarity.main(["--config", config_of(project), "--device", "cpu"], project) == 0
-    assert launch(project) == 0
-    assert seen and all(text == text.lower() for text in seen)
-    assert (project.processed_dir / "toy" / "examples.jsonl").read_text() == stored
+def test_runs_require_prepared_pairs(project, monkeypatch):
+    monkeypatch.setattr(embeddings, "_encode", lambda *args: pytest.fail("encoder reached during run"))
+    assert launch(project, "exploratory", "--allow-visible-evaluation", "--model", "pairlog") == 1
+    assert "prepare_pairs --config FILE" in events(project)[1]["message"]
 
 
 @pytest.mark.parametrize("number", [signal.SIGTERM, signal.SIGINT])
 def test_signal_leaves_no_partial_result(project, monkeypatch, number):
     monkeypatch.setattr(execute, "train_baseline", lambda *a: os.kill(os.getpid(), number))
-    assert launch(project) == 128 + number
+    assert launch(project, "exploratory", "--allow-visible-evaluation", "--model", "logreg") == 128 + number
+    assert state(project)["status"] == "interrupted"
     assert not list(exploratory_root(project).rglob("*seed_*"))
 
 
 def test_signals_are_deferred_while_writing():
     guard = SignalGuard()
     finished = []
-    with guard.installed(), pytest.raises(Interrupted):
-        with guard.deferred():
-            os.kill(os.getpid(), signal.SIGTERM)
-            finished.append(True)
+    with guard.installed(), pytest.raises(Interrupted), guard.deferred():
+        os.kill(os.getpid(), signal.SIGTERM)
+        finished.append(True)
     assert finished
 
 
-def test_busy_gpu_stops_the_campaign(project, monkeypatch, capsys):
-    def busy(self):
-        raise GpuError("Other processes use 3.0 GiB of GPU memory")
+def test_failure_is_recorded_next_runs_proceed_and_three_consecutive_stop(project, monkeypatch):
+    write_campaign(
+        project,
+        changed(
+            seeds=[13, 21, 42, 101],
+            grids=[grid("logreg", "individual", "none"), grid("pairlog", "real", "pairwise", fractions=[0.5])],
+        ),
+    )
+    prepare(project)
+    original = execute.train_baseline
 
-    monkeypatch.setattr(gpu.GpuGuard, "check", busy)
-    assert launch(project) == 3
-    assert "3.0 GiB" in capsys.readouterr().out
-    assert len(load_runs(exploratory_root(project))[0]) == 4
-    assert not (project.artifacts_dir / "failures").exists()
+    def broken(name, *arguments):
+        if name == "pairwise_logreg":
+            raise RuntimeError("boom")
+        return original(name, *arguments)
+
+    monkeypatch.setattr(execute, "train_baseline", broken)
+    assert launch(project, "exploratory", "--allow-visible-evaluation") == 1
+    assert state(project)["status"] == "failed"
+    assert (state(project)["done"], state(project)["failed"], state(project)["total"]) == (1, 3, 5)
+    assert "Three consecutive" in state(project)["message"]
+    assert all(run["message"] == "RuntimeError: boom" for run in events(project) if run["event"] == "run_failed")
+    assert len(load_runs(exploratory_root(project))[0]) == 1
 
 
-def test_held_gpu_lock_stops_the_campaign(project):
-    project.artifacts_dir.mkdir()
-    with (project.artifacts_dir / "gpu.lock").open("a") as handle:
-        fcntl.flock(handle, fcntl.LOCK_EX)
-        assert launch(project, "exploratory", "--device", "gpu") == 3
+def test_heartbeat_progress_and_device_lock(project, monkeypatch):
+    prepare(project)
+    monkeypatch.setattr(campaign_state, "HEARTBEAT_SECONDS", 0.01)
+    original = run.execute
+
+    def slow(context, spec, pending, fit, progress, commit_id):
+        progress({"phase": "validation", "epoch": 1, "epochs": 1, "step": 2, "steps": 2})
+        first = (state_root(project) / "state.json").stat().st_mtime_ns
+        deadline = time.monotonic() + 2
+        while time.monotonic() < deadline and (state_root(project) / "state.json").stat().st_mtime_ns == first:
+            time.sleep(0.01)
+        assert (state_root(project) / "state.json").stat().st_mtime_ns > first
+        assert state(project)["current"]["phase"] == "validation"
+        with (
+            pytest.raises(CampaignError, match="Campaign device is locked"),
+            campaign_state.campaign_lock(state_root(project)),
+        ):
+            pytest.fail("campaign lock acquired twice")
+        with campaign_state.campaign_lock(state_root(project).with_name("toy-gpu")):
+            assert state(project)["current"]["step"] == 2
+        return original(context, spec, pending, fit, progress, commit_id)
+
+    monkeypatch.setattr(run, "execute", slow)
+    assert launch(project, "exploratory", "--allow-visible-evaluation", "--model", "logreg") == 0
 
 
 def test_gpu_guard_limits_foreign_memory(monkeypatch):
@@ -581,3 +786,83 @@ def test_gpu_guard_limits_foreign_memory(monkeypatch):
     monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
     with pytest.raises(GpuError):
         gpu.GpuGuard().check()
+
+
+def test_freeze_is_reproducible_without_opening_evaluation(project, monkeypatch):
+    prepare(project)
+    shutil.rmtree(project.evaluation_dir)
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("test loader reached during freeze")
+
+    monkeypatch.setattr(access, "load_test", forbidden)
+    config = config_of(project)
+    assert freeze.freeze(project, config) == {"conditions": 3, "fits": 4, "evaluations": 8}
+    paths = [lock_path(config), manifest_path(config)]
+    initial = [path.read_bytes() for path in paths]
+    freeze.freeze(project, config)
+    assert [path.read_bytes() for path in paths] == initial
+
+
+def test_official_requires_test_report_and_pinned_model(project, capsys):
+    frozen(project)
+    (project.artifacts_dir / "test-report.json").unlink()
+    assert launch(project, "official") == 2
+    assert "Test report is missing" in capsys.readouterr().out
+    document = copy.deepcopy(CAMPAIGN)
+    document["models"]["tiny"]["revision"] = "main"
+    write_campaign(project, document)
+    assert freeze.main(["--config", str(config_of(project))], project) == 2
+    assert "pinned 40-character revision" in capsys.readouterr().out
+
+
+def test_refrozen_sources_make_official_runs_incompatible(project, capsys):
+    frozen(project)
+    assert launch(project, "official", "--model", "logreg") == 0
+    (project.source_dir / "module.py").write_text("VALUE = 2\n")
+    commit(project)
+    frozen(project)
+    assert launch(project, "official", "--model", "logreg") == 4
+    assert "Incompatible run" in capsys.readouterr().out
+
+
+def test_official_resumes_interrupted_staging_directories(project):
+    frozen(project)
+    spec = expand(load_campaign(config_of(project), project.corpora_config))[0]
+    parent = run_directory(official_root(project), spec.identity()).parent
+    staging = parent / ".seed_13.terminated_during_publication"
+    staging.mkdir(parents=True)
+    (staging / "config.json").write_text("{}")
+    assert launch(project, "official", "--model", "logreg") == 0
+    assert not staging.exists()
+    assert len(load_runs(official_root(project))[0]) == 2
+
+
+def test_missing_cached_table_fails_even_when_embeddings_are_present(project, monkeypatch, capsys):
+    prepare(project)
+    missing = next(project.pair_store.glob("*/pairs.csv"))
+    missing.unlink()
+    monkeypatch.setattr(embeddings, "_encode", lambda *args: pytest.fail("encoder reached outside preparation"))
+    assert launch(project, "exploratory", "--allow-visible-evaluation", "--model", "pairlog") == 1
+    assert "prepare_pairs --config FILE" in events(project)[1]["message"]
+    assert not missing.exists()
+    assert freeze.main(["--config", str(config_of(project))], project) == 2
+    assert "prepare_pairs --config FILE" in capsys.readouterr().out
+    assert not missing.exists()
+    prepare(project)
+    assert missing.is_file()
+
+
+def test_deterministic_condition_is_deduplicated_across_seed_grids(project):
+    specs = specs_for(
+        project,
+        changed(
+            grids=[
+                grid("logreg", "individual", "none", seeds=[21]),
+                grid("logreg", "individual", "none", seeds=[13]),
+                grid("pairlog", "random", "pairwise", seeds=[21]),
+                grid("pairlog", "random", "pairwise", seeds=[13]),
+            ]
+        ),
+    )
+    assert [(spec.model, spec.seed) for spec in specs] == [("logreg", 21), ("pairlog", 21), ("pairlog", 13)]

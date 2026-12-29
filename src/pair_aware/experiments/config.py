@@ -16,7 +16,7 @@ from pair_aware.experiments.fields import (
 from pair_aware.experiments.yamlfile import read_yaml
 
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
-CORPUS_KEYS = ("max_length", "lowercase_input", "external")
+CORPUS_KEYS = ("external",)
 
 
 @dataclass(frozen=True)
@@ -59,12 +59,13 @@ class Campaign:
 
 
 def check_name(value: object, where: str) -> str:
-    if not isinstance(value, str) or not NAME.match(value):
+    if not isinstance(value, str) or not NAME.fullmatch(value):
         raise ConfigError(f"{where} is not a valid name: {value!r}")
     return value
 
 
 def known_language(known: dict, corpus: str) -> str:
+    check_name(corpus, "corpus")
     if corpus not in known:
         raise ConfigError(f"Unknown corpus: {corpus}")
     return known[corpus]["language"]
@@ -87,12 +88,12 @@ def parse_corpus(name: str, entry: object, known: dict) -> Corpus:
     language = known_language(known, name)
     if "evaluation_for" in known[name]:
         raise ConfigError(f"{name} is for evaluation only")
-    check_keys(entry, where, required=("max_length",), optional=(*CORPUS_KEYS, *TRAINING_FIELDS))
+    entry = check_keys(entry, where, required=("max_length",), optional=(*CORPUS_KEYS, *TRAINING_FIELDS))
     settings = {key: value for key, value in entry.items() if key in TRAINING_FIELDS}
     return Corpus(
         name=name,
         language=language,
-        lowercase=convert(entry.get("lowercase_input", False), bool, f"{where}.lowercase_input"),
+        lowercase=convert(known[name].get("lowercase_input", False), bool, f"corpora.yaml:{name}.lowercase_input"),
         external=external_targets(name, entry.get("external", []), known),
         settings=typed(settings, TRAINING_FIELDS, where),
     )
@@ -125,12 +126,14 @@ def parse_model(alias: str, entry: object, corpora: dict) -> Model:
 def parse_objective(name: str, entry: object) -> dict:
     if name in ("none", "pairwise"):
         raise ConfigError(f"{name} is reserved for baselines")
-    check_keys(entry, f"objectives.{check_name(name, 'objective')}", required=("objective",), optional=tuple(OBJECTIVE_FIELDS))
+    check_keys(
+        entry, f"objectives.{check_name(name, 'objective')}", required=("objective",), optional=tuple(OBJECTIVE_FIELDS)
+    )
     return typed(entry, OBJECTIVE_FIELDS, f"objectives.{name}")
 
 
 def parse_condition(entry: object, where: str) -> tuple[str, str]:
-    check_keys(entry, where, required=("strategy", "loss"))
+    entry = check_keys(entry, where, required=("strategy", "loss"))
     return convert(entry["strategy"], str, where), convert(entry["loss"], str, where)
 
 
@@ -154,7 +157,9 @@ def check_members(values: list, known: dict, where: str) -> tuple:
 
 def parse_grid(index: int, entry: object, seeds: tuple, corpora: dict, models: dict) -> Grid:
     where = f"grids[{index}]"
-    check_keys(entry, where, required=("corpora", "models", "conditions"), optional=("fractions", "seeds", "overrides"))
+    entry = check_keys(
+        entry, where, required=("corpora", "models", "conditions"), optional=("fractions", "seeds", "overrides")
+    )
     if not isinstance(entry["conditions"], list) or not entry["conditions"]:
         raise ConfigError(f"{where}.conditions must be a non-empty list")
     return Grid(

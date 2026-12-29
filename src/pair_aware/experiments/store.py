@@ -1,39 +1,71 @@
-import json
 import shutil
+import uuid
 from pathlib import Path
 
-from pair_aware.results.layout import COMPLETED_FILE, CONFIG_FILE, RUNTIME_FILE, TEMPORARY_PREFIX
+from pair_aware.results.atomic import ensure_directory, sync_directory
+from pair_aware.results.integrity import check_marker, check_semantics
+from pair_aware.results.layout import COMPLETED_FILE, TEMPORARY_PREFIX
+from pair_aware.results.loader import read_run
 from pair_aware.results.writer import run_directory
 
-ABSENT = "absent"
-MATCHING = "matching"
-STALE = "stale"
+PENDING = "pending"
+COMPLETE = "complete"
+INTERRUPTED = "interrupted"
+INCOMPATIBLE = "incompatible"
+CORRUPTED = "corrupted"
 
 
-def read_document(path: Path) -> dict | None:
+def leftovers(root: Path, identity: dict) -> list[Path]:
+    return list(run_directory(root, identity).parent.glob(f"{TEMPORARY_PREFIX}{identity['seed']}.*"))
+
+
+def inspect_run(
+    root: Path,
+    identity: dict,
+    fingerprint: str | None = None,
+    expected_signature: str | None = None,
+) -> tuple[str, str]:
+    path = run_directory(root, identity)
+    if path.is_symlink() or (path.exists() and not path.is_dir()):
+        return CORRUPTED, "Invalid run directory"
+    if not path.exists():
+        return (INTERRUPTED, "Unpublished staging directory") if leftovers(root, identity) else (PENDING, "")
+    if not (path / COMPLETED_FILE).exists() and not (path / COMPLETED_FILE).is_symlink():
+        if (path / "completed").exists():
+            return INCOMPATIBLE, "Legacy completion marker"
+        return INTERRUPTED, "Completion marker is missing"
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
+        check_marker(path)
+        run = read_run(root, path)
+        if fingerprint is not None and run.config.get("fingerprint") != fingerprint:
+            return INCOMPATIBLE, "Run fingerprint differs from the expected fingerprint"
+        check_semantics(run, expected_signature)
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        return CORRUPTED, str(error)
+    return COMPLETE, ""
 
 
-def run_state(root: Path, identity: dict, fingerprint: str) -> str:
-    directory = run_directory(root, identity)
-    if not (directory / COMPLETED_FILE).is_file():
-        return ABSENT
-    document = read_document(directory / CONFIG_FILE)
-    if document is None:
-        return STALE
-    return MATCHING if document.get("config", {}).get("fingerprint") == fingerprint else STALE
+def run_state(
+    root: Path,
+    identity: dict,
+    fingerprint: str | None = None,
+    expected_signature: str | None = None,
+) -> str:
+    return inspect_run(root, identity, fingerprint, expected_signature)[0]
 
 
-def stored_seconds(root: Path, identity: dict) -> float | None:
-    document = read_document(run_directory(root, identity) / RUNTIME_FILE)
-    return None if document is None else document.get("total_seconds")
+def quarantine(root: Path, identity: dict, destination: Path) -> None:
+    existing = run_directory(root, identity)
+    target = destination / uuid.uuid4().hex / existing.relative_to(root)
+    ensure_directory(target.parent)
+    shutil.move(existing, target)
+    sync_directory(existing.parent)
+    sync_directory(target.parent)
 
 
-def remove_leftovers(root: Path, identity: dict) -> None:
-    parent = run_directory(root, identity).parent
-    for path in parent.glob(f"{TEMPORARY_PREFIX}{identity['seed']}.*"):
-        if path.is_dir() and not path.is_symlink() and path.resolve().is_relative_to(root.resolve()):
+def clear_interrupted(root: Path, identity: dict) -> None:
+    target = run_directory(root, identity)
+    for path in (target, *leftovers(root, identity)):
+        if path.is_dir() and not path.is_symlink():
             shutil.rmtree(path)
+            sync_directory(path.parent)

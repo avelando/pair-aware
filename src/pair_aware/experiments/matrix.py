@@ -7,7 +7,9 @@ from pair_aware.baselines.train import SEED_DEPENDENT
 from pair_aware.experiments.config import Campaign, Corpus, Grid, Model
 from pair_aware.experiments.errors import ConfigError
 from pair_aware.experiments.fields import BASELINE_FIELDS, TRAINING_FIELDS, typed
+from pair_aware.experiments.hashing import value_sha256
 from pair_aware.pairing import DEFAULT_ENCODER, DEFAULT_ENCODER_REVISION, PAIR_STRATEGIES
+from pair_aware.results.layout import CONDITION_FIELDS
 from pair_aware.training import TrainingConfig
 
 
@@ -34,7 +36,11 @@ class RunSpec:
     def seed_dependent(self) -> bool:
         if self.is_transformer or self.baseline in SEED_DEPENDENT:
             return True
-        return self.strategy == "random" or self.fraction < 1
+        return self.strategy in ("random", "random_dynamic") or self.fraction < 1
+
+    @property
+    def fit_id(self) -> str:
+        return value_sha256(self.identity())
 
     def identity(self, corpus: str | None = None, language: str | None = None) -> dict:
         return {
@@ -55,7 +61,7 @@ class RunSpec:
             "baseline": self.baseline,
             "settings": self.settings,
         }
-        if self.strategy == "similarity":
+        if self.strategy in ("similarity", "dissimilarity"):
             values["encoder"] = {"name": DEFAULT_ENCODER, "revision": DEFAULT_ENCODER_REVISION}
         return values
 
@@ -81,13 +87,15 @@ def baseline_settings(model: Model, strategy: str, loss: str, override: dict) ->
         raise ConfigError(f"{model.alias} only supports strategy individual with loss none, got {strategy}/{loss}")
     if model.baseline in PAIRWISE and (strategy not in PAIR_STRATEGIES or loss != "pairwise"):
         raise ConfigError(f"{model.alias} needs a pair strategy with loss pairwise, got {strategy}/{loss}")
-    params = {**model.params, **typed(override, BASELINE_FIELDS, f"override of {model.alias}")}
+    params = {**(model.params or {}), **typed(override, BASELINE_FIELDS, f"override of {model.alias}")}
     return resolve_parameters(params)
 
 
 def transformer_settings(
     campaign: Campaign, corpus: Corpus, model: Model, strategy: str, loss: str, seed: int, override: dict
 ) -> dict:
+    if model.name is None or model.revision is None:
+        raise ConfigError(f"{model.alias} has no model name or revision")
     if loss not in campaign.objectives:
         raise ConfigError(f"{model.alias} needs a loss defined under objectives, got {loss}")
     values = {
@@ -145,20 +153,15 @@ def expand_grid(campaign: Campaign, grid: Grid) -> list[RunSpec]:
     combinations = product(
         grid.corpora, grid.models, grid.conditions, grid.fractions, grid.overrides.items(), grid.seeds
     )
-    return [
-        build_spec(
-            campaign,
-            campaign.corpora[corpus],
-            campaign.models[alias],
-            condition,
-            fraction,
-            variant,
-            override,
-            seed,
-        )
-        for corpus, alias, condition, fraction, (variant, override), seed in combinations
-        if corpus in campaign.models[alias].corpora
-    ]
+    specs = []
+    for corpus, alias, condition, fraction, (variant, override), seed in combinations:
+        model = campaign.models[alias]
+        if corpus not in model.corpora:
+            continue
+        spec = build_spec(campaign, campaign.corpora[corpus], model, condition, fraction, variant, override, seed)
+        if spec.seed_dependent or seed == grid.seeds[0]:
+            specs.append(spec)
+    return specs
 
 
 def check_unique(specs: list[RunSpec]) -> None:
@@ -172,7 +175,19 @@ def check_unique(specs: list[RunSpec]) -> None:
 
 
 def expand(campaign: Campaign) -> list[RunSpec]:
-    specs = [spec for grid in campaign.grids for spec in expand_grid(campaign, grid)]
+    specs = []
+    deterministic: dict[tuple, dict] = {}
+    for grid in campaign.grids:
+        for spec in expand_grid(campaign, grid):
+            if not spec.seed_dependent:
+                identity = spec.identity()
+                key = tuple(identity[name] for name in CONDITION_FIELDS)
+                if key in deterministic:
+                    if deterministic[key] != spec.settings:
+                        raise ConfigError(f"Conflicting deterministic settings for {'/'.join(key)}; name each variant")
+                    continue
+                deterministic[key] = spec.settings
+            specs.append(spec)
     check_unique(specs)
     return specs
 

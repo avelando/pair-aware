@@ -35,11 +35,16 @@ def run_directories(root: Path) -> list[Path]:
 
 
 def read_json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+    document = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(document, dict):
+        raise ValueError(f"Expected a JSON object in {path}")
+    return document
 
 
 def read_predictions(path: Path) -> pd.DataFrame:
-    return pd.read_csv(path, dtype={"example_id": str, "pair_id": str}, keep_default_na=False, float_precision="round_trip")
+    return pd.read_csv(
+        path, dtype={"example_id": str, "pair_id": str}, keep_default_na=False, float_precision="round_trip"
+    )
 
 
 def read_run(root: Path, path: Path) -> Run:
@@ -57,6 +62,8 @@ def read_run(root: Path, path: Path) -> Run:
 
 
 def load_runs(root: Path) -> tuple[list[Run], list[Path]]:
+    from pair_aware.results.integrity import check_marker, check_semantics
+
     root = Path(root)
     runs, incomplete = [], []
     for path in run_directories(root):
@@ -64,7 +71,10 @@ def load_runs(root: Path) -> tuple[list[Run], list[Path]]:
             incomplete.append(path)
             continue
         try:
-            runs.append(read_run(root, path))
+            check_marker(path)
+            run = read_run(root, path)
+            check_semantics(run)
+            runs.append(run)
         except (OSError, ValueError, KeyError, TypeError):
             incomplete.append(path)
     return runs, incomplete

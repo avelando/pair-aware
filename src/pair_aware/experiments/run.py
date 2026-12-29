@@ -1,24 +1,40 @@
 import argparse
-import json
-import traceback
 from contextlib import nullcontext
 from pathlib import Path
 
-from pair_aware.experiments import access
+import torch
+
+from pair_aware.experiments import access, preflight
+from pair_aware.experiments.campaign_state import CampaignState, campaign_lock
 from pair_aware.experiments.cli import add_filters, base_parser, matches
 from pair_aware.experiments.config import Campaign, load_campaign
-from pair_aware.experiments.errors import EXIT_FAILED, EXIT_SIGNAL, CampaignError, StaleRunError
-from pair_aware.experiments.execute import Context, execute, utc_now
+from pair_aware.experiments.errors import EXIT_FAILED, EXIT_SIGNAL, CampaignError, PreflightError, StaleRunError
+from pair_aware.experiments.execute import Context, execute
 from pair_aware.experiments.gitstate import current_commit
 from pair_aware.experiments.gpu import GpuGuard, gpu_lock
-from pair_aware.experiments.hashing import source_hashes, value_sha256
-from pair_aware.experiments.matrix import RunSpec, expand, used_corpora
-from pair_aware.experiments.progress import Progress
+from pair_aware.experiments.hashing import bytes_sha256, library_versions, source_hashes, value_sha256
+from pair_aware.experiments.inputs import check_prepared
+from pair_aware.experiments.manifest import manifest
+from pair_aware.experiments.matrix import RunSpec, expand
 from pair_aware.experiments.project import Project, default_project
 from pair_aware.experiments.quiet import quiet_libraries
+from pair_aware.experiments.resources import require_resources
 from pair_aware.experiments.signals import Interrupted, SignalGuard
-from pair_aware.experiments.store import MATCHING, STALE, remove_leftovers, run_state, stored_seconds
-from pair_aware.results import write_run
+from pair_aware.experiments.store import (
+    COMPLETE,
+    CORRUPTED,
+    INCOMPATIBLE,
+    INTERRUPTED,
+    clear_interrupted,
+    inspect_run,
+    quarantine,
+)
+from pair_aware.results.atomic import write_atomic
+from pair_aware.results.integrity import signature
+from pair_aware.results.layout import COMPLETED_FILE
+from pair_aware.results.loader import read_run
+from pair_aware.results.writer import run_directory, write_run
+from pair_aware.schema import load_development
 
 
 def parse(arguments: list[str] | None) -> argparse.Namespace:
@@ -26,20 +42,23 @@ def parse(arguments: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--mode", choices=("exploratory", "official"), required=True)
     add_filters(parser)
     parser.add_argument("--limit", type=int)
-    parser.add_argument("--device", choices=("cpu", "gpu"))
-    parser.add_argument("--overwrite", action="store_true")
-    parser.add_argument("--cache-dir", type=Path)
+    parser.add_argument("--device", choices=("cpu", "gpu"), default="cpu")
+    parser.add_argument("--quarantine", action="store_true")
+    parser.add_argument("--allow-visible-evaluation", action="store_true", help="For exploratory development tests")
+    parser.add_argument("--cpu-transformers", action="store_true", help="Include tiny Transformers on a CPU-only host")
     options = parser.parse_args(arguments)
-    if options.overwrite and options.mode == "official":
-        parser.error("--overwrite is not allowed in official mode")
+    if options.cpu_transformers and options.device != "cpu":
+        parser.error("--cpu-transformers requires --device cpu")
     if options.limit is not None and options.limit < 1:
         parser.error("--limit must be positive")
     return options
 
 
 def selected(spec: RunSpec, options: argparse.Namespace) -> bool:
-    wanted = {None: True, "cpu": not spec.is_transformer, "gpu": spec.is_transformer}
-    return wanted[options.device] and matches(spec, options)
+    device_match = (
+        spec.is_transformer if options.device == "gpu" else not spec.is_transformer or options.cpu_transformers
+    )
+    return device_match and matches(spec, options)
 
 
 def output_root(project: Project, campaign: Campaign, mode: str) -> Path:
@@ -49,76 +68,119 @@ def output_root(project: Project, campaign: Campaign, mode: str) -> Path:
 
 
 class Session:
-    def __init__(self, options, project: Project, signals: SignalGuard):
+    def __init__(self, options: argparse.Namespace, project: Project, signals: SignalGuard) -> None:
         self.options = options
         self.project = project
         self.signals = signals
         self.campaign = load_campaign(options.config, project.corpora_config)
         self.specs = expand(self.campaign)
-        authorization = self.authorize() if options.mode == "official" else None
-        self.context = Context(project, options.cache_dir or project.cache_dir, authorization)
-        self.commit = authorization.commit if authorization else current_commit(project.root)
         self.root = output_root(project, self.campaign, options.mode)
-        self.source_sha256 = value_sha256(source_hashes(project.root, project.source_dir))
-        self.corpora_sha256: dict[str, str] = {}
         self.guard = GpuGuard()
-        self.failed = 0
+        self.commit = current_commit(project.root)
+        self.context = Context(project, self.root, options.device)
+        self.locked: dict = {}
+        self.fits: dict[str, dict] = {}
+        self.signatures: dict[str, str] = {}
 
-    def authorize(self) -> access.Authorization:
-        return access.authorize(self.project, self.options.config, len(self.specs), used_corpora(self.specs))
+    def prepare(self) -> None:
+        if self.options.cpu_transformers and torch.cuda.is_available():
+            raise PreflightError("--cpu-transformers requires a CPU-only environment")
+        if self.options.mode == "official":
+            grant, self.locked, document = access.authorize(
+                self.project, self.options.config, self.specs, self.root, self.options.device, self.guard
+            )
+            self.context.authorization = grant
+            self.commit = grant.commit
+        else:
+            sources = source_hashes(self.project.root, self.project.source_dir)
+            self.locked = {
+                "corpora_sha256": {
+                    corpus: preflight.corpus_snapshot(self.project, corpus, True, False)
+                    for corpus in sorted({spec.corpus for spec in self.specs})
+                },
+                "sources_sha256": sources,
+                "versions": library_versions(),
+            }
+            document = manifest(self.specs, self.locked, {}, official=False)
+        self.fits = {fit["id"]: fit for fit in document["fits"]}
 
-    def corpus_hash(self, corpus: str) -> str:
-        if corpus not in self.corpora_sha256:
-            self.corpora_sha256[corpus] = access.corpus_sha256(self.project, corpus)
-        return self.corpora_sha256[corpus]
-
-    def targets(self, spec: RunSpec) -> list[tuple[str, str]]:
-        external = spec.external if self.context.authorization else ()
-        return [(spec.corpus, spec.language), *external]
-
-    def records(self, spec: RunSpec) -> dict[str, dict]:
-        records = {}
-        for corpus, _ in self.targets(spec):
-            hashes = {name: self.corpus_hash(name) for name in sorted({spec.corpus, corpus})}
-            record = {"mode": self.options.mode, "corpus_sha256": hashes, "source_sha256": self.source_sha256}
-            record["fingerprint"] = value_sha256([spec.resolved(), corpus, hashes, self.source_sha256])
-            records[corpus] = record
-        return records
-
-    def states(self, spec: RunSpec) -> list[str]:
-        records = self.records(spec)
+    def targets(self, spec: RunSpec) -> list[dict]:
+        targets = self.fits[spec.fit_id]["evaluations"]
+        all_hashes = self.locked["corpora_sha256"]
+        source = value_sha256(self.locked["sources_sha256"])
         return [
-            run_state(self.root, spec.identity(corpus, language), records[corpus]["fingerprint"])
-            for corpus, language in self.targets(spec)
+            target
+            | {
+                "source_sha256": source,
+                "corpus_sha256": {name: all_hashes[name] for name in {spec.corpus, target["identity"]["corpus"]}},
+            }
+            for target in targets
         ]
 
-    def check_stale(self, specs: list[RunSpec]) -> None:
-        if self.options.overwrite:
-            return
-        stale = [spec for spec in specs if STALE in self.states(spec)]
-        if stale:
-            hint = " Use --overwrite to replace them." if self.options.mode == "exploratory" else ""
-            names = ", ".join("/".join(map(str, spec.identity().values())) for spec in stale[:3])
-            raise StaleRunError(f"{len(stale)} completed runs have another fingerprint, e.g. {names}.{hint}")
+    def expected_signature(self, corpus: str) -> str:
+        if corpus not in self.signatures:
+            if self.context.authorization is None:
+                _, frame = load_development(corpus, self.project.development_dir)
+            else:
+                frame = access.load_test(self.project, corpus, self.context.authorization)
+            self.signatures[corpus] = signature(frame)
+        return self.signatures[corpus]
 
-    def record_failure(self, spec: RunSpec) -> None:
-        path = self.project.artifacts_dir / "failures" / f"{self.campaign.name}.jsonl"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        entry = {
-            "identity": spec.identity(),
-            "mode": self.options.mode,
-            "commit": self.commit,
-            "time_utc": utc_now(),
-            "traceback": traceback.format_exc(),
-        }
-        with path.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(entry) + "\n")
+    def inspect(self, spec: RunSpec) -> tuple[list[dict], list[dict]]:
+        pending, complete = [], []
+        for target in self.targets(spec):
+            identity = target["identity"]
+            directory = run_directory(self.root, identity)
+            expected = self.expected_signature(identity["corpus"]) if (directory / COMPLETED_FILE).is_file() else None
+            status, reason = inspect_run(self.root, identity, target["fingerprint"], expected)
+            if status == COMPLETE:
+                complete.append(target)
+                continue
+            if status in (INCOMPATIBLE, CORRUPTED):
+                if not self.options.quarantine:
+                    raise StaleRunError(
+                        f"{status.capitalize()} run {directory}: {reason}. Use --quarantine to move it."
+                    )
+                quarantine(self.root, identity, self.project.artifacts_dir / "quarantine")
+            pending.append(target | {"interrupted": status == INTERRUPTED})
+        return pending, complete
 
-    def run_one(self, spec: RunSpec) -> float:
-        for corpus, language in self.targets(spec):
-            remove_leftovers(self.root, spec.identity(corpus, language))
-        outcomes = execute(self.context, spec, self.records(spec), self.commit)
+    def check_frozen(self, spec: RunSpec) -> None:
+        if self.context.authorization is not None:
+            access.recheck(self.context.authorization, self.locked)
+            corpora = {spec.corpus, *(name for name, _ in spec.external)}
+            for corpus in corpora:
+                current = preflight.corpus_snapshot(self.project, corpus, corpus == spec.corpus, True)
+                if current != self.locked["corpora_sha256"][corpus]:
+                    raise PreflightError(f"Corpus manifest changed after preflight: {corpus}")
+            check_prepared(self.project.pair_store, self.fits[spec.fit_id]["pair_artifacts"])
+            model = self.locked["models"].get(spec.model)
+            if model and "files_sha256" in model and preflight.model_revisions([spec])[spec.model] != model:
+                raise PreflightError(f"Local model changed after preflight: {spec.model}")
+
+    def execute_fit(
+        self,
+        spec: RunSpec,
+        state: CampaignState,
+        pending: list[dict],
+        complete: list[dict],
+    ) -> float:
+        for target in pending:
+            if target["interrupted"]:
+                clear_interrupted(self.root, target["identity"])
+        fit = self.fits[spec.fit_id]
+        outcomes, held_out = execute(self.context, spec, pending, fit, state.progress, self.commit)
+        self.check_frozen(spec)
         with self.signals.deferred():
+            if held_out is not None:
+                for target in complete:
+                    existing = read_run(self.root, run_directory(self.root, target["identity"]))
+                    if existing.config["validation_predictions_sha256"] != bytes_sha256(held_out):
+                        raise StaleRunError(
+                            f"Validation predictions differ from a completed evaluation of {spec.fit_id}"
+                        )
+                path = self.project.artifacts_dir / "validation_predictions" / f"{spec.fit_id}.csv"
+                write_atomic(path, held_out)
             for outcome in outcomes:
                 write_run(
                     self.root,
@@ -128,45 +190,81 @@ class Session:
                     outcome.predictions,
                     outcome.history,
                     outcome.runtime,
-                    overwrite=True,
                 )
-        return outcomes[-1].runtime["total_seconds"]
+        return float(outcomes[0].runtime["total_seconds"])
 
-    def attempt(self, spec: RunSpec, progress: Progress) -> None:
-        if spec.is_transformer:
-            self.guard.check()
-        try:
-            seconds = self.run_one(spec)
-        except Exception:
-            self.failed += 1
-            self.record_failure(spec)
-            progress.report(spec, "failed")
-            return
-        progress.record(spec, seconds)
-        progress.report(spec, f"completed in {seconds:.1f}s")
+    def attempts(self, specs: list[RunSpec], state: CampaignState) -> tuple[str, str]:
+        self.prepare()
+        queue = []
+        for spec in specs:
+            pending, complete = self.inspect(spec)
+            if pending:
+                queue.append((spec, pending, complete))
+            else:
+                state.result(spec, "run_skipped")
+        failures = consecutive = 0
+        for index, (spec, pending, complete) in enumerate(queue):
+            if state.drain_requested() or index == self.options.limit:
+                return "drained", "Stopped before the next fit"
+            self.check_frozen(spec)
+            require_resources(self.project, self.root, self.options.device, self.guard)
+            state.start(spec)
+            try:
+                seconds = self.execute_fit(spec, state, pending, complete)
+            except (PreflightError, StaleRunError):
+                raise
+            except Exception as error:
+                failures += 1
+                consecutive += 1
+                state.result(spec, "run_failed", message=f"{type(error).__name__}: {error}")
+                if consecutive >= 3:
+                    return "failed", "Three consecutive fits failed"
+            else:
+                consecutive = 0
+                state.result(spec, "run_finished", seconds)
+        return ("failed", f"{failures} fits failed") if failures else ("finished", "")
 
     def run(self) -> int:
+        if (
+            self.options.mode == "exploratory"
+            and (self.project.evaluation_dir.exists() or self.project.evaluation_dir.is_symlink())
+            and not self.options.allow_visible_evaluation
+        ):
+            raise PreflightError("Exploratory mode requires data/evaluation to be absent")
         specs = [spec for spec in self.specs if selected(spec, self.options)]
-        if not specs:
-            print("No runs match the selection")
-            return 0
-        self.check_stale(specs)
-        completed = [spec for spec in specs if all(state == MATCHING for state in self.states(spec))]
-        pending = [spec for spec in specs if spec not in completed][: self.options.limit]
-        progress = Progress(completed + pending)
-        for spec in completed:
-            progress.record(spec, stored_seconds(self.root, spec.identity()))
-        for spec in completed:
-            progress.report(spec, "skipped")
-        needs_gpu = any(spec.is_transformer for spec in pending)
-        if needs_gpu:
-            quiet_libraries()
-        with gpu_lock(self.project.artifacts_dir) if needs_gpu else nullcontext():
-            for spec in pending:
-                self.attempt(spec, progress)
-        if self.failed:
-            print(f"{self.failed} runs failed; see artifacts/failures/{self.campaign.name}.jsonl")
-        return EXIT_FAILED if self.failed else 0
+        directory = self.project.artifacts_dir / "campaigns" / f"{self.campaign.name}-{self.options.device}"
+        exclusive_transformers = (
+            campaign_lock(directory.with_name(f"{self.campaign.name}-gpu"))
+            if self.options.cpu_transformers
+            else nullcontext()
+        )
+        with campaign_lock(directory), exclusive_transformers:
+            state = CampaignState(
+                directory,
+                self.campaign.name,
+                self.options.device,
+                self.options.mode,
+                preflight.relative_to_root(self.project.root, self.options.config),
+                self.commit,
+                specs,
+            )
+            try:
+                gpu = self.options.device == "gpu"
+                if gpu:
+                    quiet_libraries()
+                with gpu_lock(self.project.artifacts_dir) if gpu else nullcontext():
+                    status, message = self.attempts(specs, state)
+            except Interrupted as error:
+                state.close("interrupted", f"Interrupted by signal {error.number}")
+                raise
+            except Exception as error:
+                state.close("failed", str(error))
+                raise
+            else:
+                state.close(status, message)
+                if message:
+                    print(message)
+                return EXIT_FAILED if status == "failed" else 0
 
 
 def main(arguments: list[str] | None = None, project: Project | None = None) -> int:
@@ -177,8 +275,11 @@ def main(arguments: list[str] | None = None, project: Project | None = None) -> 
         except CampaignError as error:
             print(f"error: {error}")
             return error.exit_code
+        except (OSError, ValueError) as error:
+            print(f"error: {error}")
+            return EXIT_FAILED
         except Interrupted as interrupted:
-            print(f"Interrupted by signal {interrupted.number}; the current run was not written")
+            print(f"Interrupted by signal {interrupted.number}")
             return EXIT_SIGNAL + interrupted.number
 
 

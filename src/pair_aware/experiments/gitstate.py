@@ -1,19 +1,20 @@
+import os
 import subprocess
 from pathlib import Path
 
 
-def git(root: Path, *arguments: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "-C", str(root), *arguments], capture_output=True, check=False)
+def git(root: Path, *arguments: str) -> subprocess.CompletedProcess[bytes]:
+    return subprocess.run(
+        ["git", "-C", str(root), *arguments],
+        capture_output=True,
+        check=False,
+        env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"},
+    )
 
 
 def current_commit(root: Path) -> str | None:
     completed = git(root, "rev-parse", "HEAD")
     return completed.stdout.decode().strip() if completed.returncode == 0 else None
-
-
-def is_committed(root: Path, relative: str) -> bool:
-    completed = git(root, "show", f"HEAD:{relative}")
-    return completed.returncode == 0 and completed.stdout == (root / relative).read_bytes()
 
 
 def changed_paths(root: Path) -> list[str] | None:
@@ -26,6 +27,6 @@ def changed_paths(root: Path) -> list[str] | None:
         if not field:
             continue
         paths.append(field[3:])
-        if field[0] in "RC":
+        if any(code in "RC" for code in field[:2]):
             paths.append(next(fields))
     return paths

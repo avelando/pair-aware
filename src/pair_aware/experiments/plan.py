@@ -14,7 +14,8 @@ def main(arguments: list[str] | None = None, project: Project | None = None) -> 
         print(f"error: {error}")
         return error.exit_code
     external = sum(len(spec.external) for spec in specs)
-    print(f"{len(specs)} runs ({external} additional external evaluation results in official mode)")
+    conditions = len({(spec.corpus, spec.model, spec.strategy, spec.loss, spec.configuration) for spec in specs})
+    print(f"{conditions} conditions, {len(specs)} fits, {len(specs) + external} official evaluations")
     for spec in specs:
         print("/".join(str(value) for value in spec.identity().values()))
     return 0

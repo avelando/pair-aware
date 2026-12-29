@@ -1,90 +1,106 @@
 import hashlib
-import json
-from collections.abc import Iterable
+import os
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
+from types import MappingProxyType
 
 import pandas as pd
 
+from pair_aware.data.storage import read_examples
 from pair_aware.experiments import preflight
-from pair_aware.experiments.errors import CampaignError, PreflightError
+from pair_aware.experiments.errors import PreflightError
+from pair_aware.experiments.gitstate import current_commit
+from pair_aware.experiments.gpu import GpuGuard
+from pair_aware.experiments.hashing import file_sha256, source_hashes
+from pair_aware.experiments.manifest import manifest_path
+from pair_aware.experiments.matrix import RunSpec
 from pair_aware.experiments.project import Project
-from pair_aware.schema import EXAMPLE_COLUMNS
-
-DEVELOPMENT_SPLITS = ("train", "validation")
-TEST_SPLITS = ("test",)
+from pair_aware.experiments.resources import require_resources
+from pair_aware.schema import require_split
 
 _GRANT = object()
 
 
 @dataclass(frozen=True)
 class Authorization:
+    project: Project
+    config: Path
     commit: str
-    corpora_sha256: dict[str, str]
-    grant: object = None
+    lock_sha256: str
+    manifest_sha256: str
+    partitions: Mapping[str, str]
+    pid: int
+    grant: object
 
     def __post_init__(self) -> None:
         if self.grant is not _GRANT:
-            raise PreflightError("Authorization can only come from the official preflight")
+            raise PreflightError("Test data requires an authorization from official preflight")
 
 
-def _corpus_path(project: Project, corpus: str) -> Path:
-    path = project.processed_dir / corpus / "examples.jsonl"
-    if not path.is_file():
-        raise CampaignError(f"Processed corpus is missing: {corpus}")
-    return path
+def check_binding(authorization: Authorization) -> None:
+    if authorization.pid != os.getpid() or authorization.grant is not _GRANT:
+        raise PreflightError("Test authorization belongs to another process")
+    project, config = authorization.project, authorization.config
+    if current_commit(project.root) != authorization.commit:
+        raise PreflightError("HEAD changed after preflight")
+    for path, expected in (
+        (preflight.lock_path(config), authorization.lock_sha256),
+        (manifest_path(config), authorization.manifest_sha256),
+    ):
+        if not path.is_file() or file_sha256(path) != expected:
+            raise PreflightError(f"{path.name} changed after preflight")
 
 
-def corpus_sha256(project: Project, corpus: str) -> str:
-    with _corpus_path(project, corpus).open("rb") as handle:
-        return hashlib.file_digest(handle, "sha256").hexdigest()
+def recheck(authorization: Authorization, locked: dict) -> None:
+    check_binding(authorization)
+    project = authorization.project
+    if source_hashes(project.root, project.source_dir) != locked["sources_sha256"]:
+        raise PreflightError("Sources changed after preflight")
 
 
-def authorize(project: Project, config_path: Path, planned: int, corpora: list[str]) -> Authorization:
-    hashes = {corpus: corpus_sha256(project, corpus) for corpus in corpora}
-    commit = preflight.verify(project, config_path, planned, hashes)
-    return Authorization(commit, hashes, _GRANT)
+def load_test(
+    project: Project, corpus: str, authorization: Authorization | None, verify_only: bool = False
+) -> pd.DataFrame:
+    if not isinstance(authorization, Authorization) or authorization.project != project:
+        raise PreflightError("Test data requires an authorization from official preflight")
+    check_binding(authorization)
+    expected = authorization.partitions.get(corpus)
+    if expected is None:
+        raise PreflightError(f"Test partition is not authorized for {corpus}")
+    path = project.evaluation_dir / corpus / "test.jsonl"
+    try:
+        with path.open("rb") as handle:
+            if hashlib.file_digest(handle, "sha256").hexdigest() != expected:
+                raise PreflightError(f"Test partition hash mismatch for {corpus}")
+            if verify_only:
+                return pd.DataFrame()
+            frame = read_examples(Path(f"/proc/self/fd/{handle.fileno()}"))
+            handle.seek(0)
+            if hashlib.file_digest(handle, "sha256").hexdigest() != expected:
+                raise PreflightError(f"Test partition changed while reading {corpus}")
+    except (OSError, ValueError) as error:
+        raise PreflightError(f"Cannot read test partition for {corpus}: {error}") from error
+    require_split(frame, "test")
+    return frame
 
 
-def _to_frame(rows: list[dict]) -> pd.DataFrame:
-    return pd.DataFrame(rows, columns=list(EXAMPLE_COLUMNS))
-
-
-def _rows(lines: Iterable[bytes], splits: tuple[str, ...], digest) -> list[dict]:
-    kept = []
-    for line in lines:
-        digest.update(line)
-        if not line.strip():
-            continue
-        row = json.loads(line)
-        if row["split"] in splits:
-            kept.append(row)
-    return kept
-
-
-def _read(project: Project, corpus: str, splits: tuple[str, ...]) -> tuple[list[dict], str]:
-    digest = hashlib.sha256()
-    with _corpus_path(project, corpus).open("rb") as handle:
-        rows = _rows(handle, splits, digest)
-    return rows, digest.hexdigest()
-
-
-def _split_frame(rows: list[dict], corpus: str, split: str) -> pd.DataFrame:
-    chosen = [row for row in rows if row["split"] == split]
-    if not chosen:
-        raise CampaignError(f"{corpus} has no {split} rows")
-    return _to_frame(chosen)
-
-
-def load_development(project: Project, corpus: str) -> tuple[pd.DataFrame, pd.DataFrame]:
-    rows, _ = _read(project, corpus, DEVELOPMENT_SPLITS)
-    return tuple(_split_frame(rows, corpus, split) for split in DEVELOPMENT_SPLITS)
-
-
-def load_test(project: Project, corpus: str, authorization: Authorization) -> pd.DataFrame:
-    if not isinstance(authorization, Authorization):
-        raise PreflightError("Test data needs an official authorization")
-    rows, digest = _read(project, corpus, TEST_SPLITS)
-    if authorization.corpora_sha256.get(corpus) != digest:
-        raise PreflightError(f"{corpus} is not the authorized corpus file")
-    return _split_frame(rows, corpus, "test")
+def authorize(
+    project: Project, config: Path, specs: list[RunSpec], root: Path, device: str, gpu: GpuGuard
+) -> tuple[Authorization, dict, dict]:
+    commit, lock_sha256, locked, manifest = preflight.verify(project, config, specs)
+    require_resources(project, root, device, gpu)
+    partitions = {corpus: item["partition_sha256"]["test"] for corpus, item in locked["corpora_sha256"].items()}
+    authorization = Authorization(
+        project,
+        config.resolve(),
+        commit,
+        lock_sha256,
+        locked["manifest_sha256"],
+        MappingProxyType(partitions),
+        os.getpid(),
+        _GRANT,
+    )
+    for corpus in partitions:
+        load_test(project, corpus, authorization, verify_only=True)
+    return authorization, locked, manifest

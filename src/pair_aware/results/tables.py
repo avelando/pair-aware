@@ -12,10 +12,9 @@ COMPARED_METRICS = (
     "roc_auc",
     "pairwise_accuracy",
     "pair_exact_match",
-    "score_margin_mean",
     "probability_margin_mean",
 )
-ROW_FIELDS = (*CONDITION_FIELDS[2:], "n", "deterministic")
+ROW_FIELDS = (*CONDITION_FIELDS[2:], "nominal_fraction", "baseline", "n", "deterministic")
 NOT_APPLICABLE = "n/a"
 
 

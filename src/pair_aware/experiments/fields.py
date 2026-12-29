@@ -1,3 +1,5 @@
+from typing import Any
+
 from pair_aware.experiments.errors import ConfigError
 
 TRAINING_FIELDS = {
@@ -29,7 +31,8 @@ BASELINE_FIELDS = {
     "lr_C": float,
     "svm_C": float,
     "lr_max_iter": int,
-    "svm_kernel": str,
+    "lowercase": bool,
+    "rbf_max_iter": int,
     "svm_gamma": (str, float),
     "svm_max_iter": int,
     "rf_n_estimators": int,
@@ -58,7 +61,7 @@ def check_list(value: object, where: str, kind: type) -> list:
     return [convert(item, kind, where) for item in value]
 
 
-def convert(value: object, kind: type | tuple, where: str) -> object:
+def convert(value: object, kind: type | tuple, where: str) -> Any:
     kinds = kind if isinstance(kind, tuple) else (kind,)
     for candidate in kinds:
         if candidate is float and isinstance(value, (int, float)) and not isinstance(value, bool):
@@ -70,5 +73,5 @@ def convert(value: object, kind: type | tuple, where: str) -> object:
 
 
 def typed(values: object, fields: dict, where: str) -> dict:
-    check_keys(values, where, optional=tuple(fields))
+    values = check_keys(values, where, optional=tuple(fields))
     return {name: convert(value, fields[name], f"{where}.{name}") for name, value in values.items()}

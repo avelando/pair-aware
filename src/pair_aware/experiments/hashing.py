@@ -5,17 +5,20 @@ from importlib import metadata
 from pathlib import Path
 
 LIBRARIES = (
+    "huggingface-hub",
     "nltk",
     "numpy",
     "pandas",
     "protobuf",
     "pyyaml",
+    "safetensors",
     "scikit-learn",
     "scipy",
     "sentencepiece",
     "threadpoolctl",
     "tokenizers",
     "torch",
+    "tqdm",
     "transformers",
 )
 
@@ -25,7 +28,8 @@ def bytes_sha256(data: bytes) -> str:
 
 
 def file_sha256(path: Path) -> str:
-    return bytes_sha256(Path(path).read_bytes())
+    with Path(path).open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
 def value_sha256(value: object) -> str:
