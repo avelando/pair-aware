@@ -20,6 +20,10 @@ models:
   tfidf_random_forest:
     baseline: tfidf_random_forest
     corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+  tfidf_ensemble:
+    baseline: tfidf_ensemble
+    corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+    params: {lr_C: 10.0, svm_C: 10.0, rf_max_depth: 50}
   pairwise_logreg:
     baseline: pairwise_logreg
     corpora: [puntuguese, fakebr, imdb_cad, paradetox]
@@ -76,3 +80,12 @@ grids:
       bi_nostop_c0p1: {ngram_range: [1, 2], stop_words: none, C: 0.1}
       bi_nostop_c1p0: {ngram_range: [1, 2], stop_words: none, C: 1.0}
       bi_nostop_c10p0: {ngram_range: [1, 2], stop_words: none, C: 10.0}
+  - corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+    models: [tfidf_ensemble]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      uni_stop: {ngram_range: [1, 1], stop_words: corpus}
+      uni_nostop: {ngram_range: [1, 1], stop_words: none}
+      bi_stop: {ngram_range: [1, 2], stop_words: corpus}
+      bi_nostop: {ngram_range: [1, 2], stop_words: none}

@@ -6,7 +6,7 @@ from transformers import AutoConfig, AutoModel, AutoTokenizer
 
 from pair_aware.models.registry import WITHOUT_SAFETENSORS
 
-ATTENTION_IMPLEMENTATION = "eager"
+ATTENTION_IMPLEMENTATIONS = {"bert": "sdpa"}
 
 
 class ClassifierOutput(NamedTuple):
@@ -52,7 +52,7 @@ def load_classifier(name: str, revision: str | None) -> Classifier:
         name,
         revision=revision,
         dtype=torch.float32,
-        attn_implementation=ATTENTION_IMPLEMENTATION,
+        attn_implementation=ATTENTION_IMPLEMENTATIONS.get(config.model_type, "eager"),
         **options,
     )
     return Classifier(encoder.float())
