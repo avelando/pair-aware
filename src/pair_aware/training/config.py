@@ -1,9 +1,10 @@
 from dataclasses import dataclass
 
 from pair_aware.losses import RelationalObjective
+from pair_aware.losses.objective import RANKING_OBJECTIVES
 from pair_aware.pairing import PAIR_STRATEGIES
 
-STRATEGIES = ("individual", *PAIR_STRATEGIES)
+STRATEGIES = ("individual", "balanced", *PAIR_STRATEGIES)
 PRECISIONS = ("bf16", "fp32")
 
 
@@ -32,8 +33,8 @@ class TrainingConfig:
     def __post_init__(self) -> None:
         if self.strategy not in STRATEGIES:
             raise ValueError(f"Unknown strategy: {self.strategy}")
-        if self.strategy == "individual" and self.objective != "ce":
-            raise ValueError("The individual strategy only supports the ce objective")
+        if self.strategy not in PAIR_STRATEGIES and self.objective in RANKING_OBJECTIVES:
+            raise ValueError(f"The {self.objective} objective requires partners")
         if self.precision not in PRECISIONS:
             raise ValueError(f"Unknown precision: {self.precision}")
         if self.texts_per_batch < 2 or self.texts_per_batch % 2:

@@ -2,7 +2,14 @@ from typing import NamedTuple
 
 import torch
 from torch import nn
-from transformers import AutoConfig, AutoModel, AutoTokenizer
+from transformers import (
+    AutoConfig,
+    AutoModel,
+    AutoTokenizer,
+    PreTrainedConfig,
+    PreTrainedModel,
+    PreTrainedTokenizerBase,
+)
 
 from pair_aware.models.registry import WITHOUT_SAFETENSORS
 
@@ -15,7 +22,7 @@ class ClassifierOutput(NamedTuple):
 
 
 class Classifier(nn.Module):
-    def __init__(self, encoder: nn.Module) -> None:
+    def __init__(self, encoder: PreTrainedModel) -> None:
         super().__init__()
         self.encoder = encoder
         self.dropout = nn.Dropout(_dropout_probability(encoder.config))
@@ -38,7 +45,7 @@ class Classifier(nn.Module):
         return ClassifierOutput(logits, embedding)
 
 
-def _dropout_probability(config) -> float:
+def _dropout_probability(config: PreTrainedConfig) -> float:
     probability = getattr(config, "classifier_dropout", None)
     return config.hidden_dropout_prob if probability is None else probability
 
@@ -58,5 +65,5 @@ def load_classifier(name: str, revision: str | None) -> Classifier:
     return Classifier(encoder.float())
 
 
-def load_tokenizer(name: str, revision: str | None):
+def load_tokenizer(name: str, revision: str | None) -> PreTrainedTokenizerBase:
     return AutoTokenizer.from_pretrained(name, revision=revision)

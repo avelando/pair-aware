@@ -1,3 +1,5 @@
+import random
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -5,13 +7,13 @@ import torch
 from transformers import BertConfig, BertModel, BertTokenizer
 
 from pair_aware.models import Classifier
-from pair_aware.pairing import build_pairs, select_fraction
+from pair_aware.pairing import build_epoch_pairs, build_pairs, select_fraction
 from pair_aware.training import TrainingConfig, loop, train_classifier
-from pair_aware.training.data import epoch_batches, pair_positions
+from pair_aware.training.config import STRATEGIES
+from pair_aware.training.data import balanced_positions, epoch_batches, pair_positions
 
 WORDS = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]", "good", "bad", "x", "y", "z"]
 VOCABULARY = {word: index for index, word in enumerate(WORDS)}
-STRATEGIES = ("individual", "random", "similarity", "real")
 
 
 def tiny_classifier(name, revision):
@@ -30,9 +32,7 @@ def tiny_classifier(name, revision):
 @pytest.fixture(autouse=True)
 def tiny_model(monkeypatch):
     monkeypatch.setattr(loop, "load_classifier", tiny_classifier)
-    monkeypatch.setattr(
-        loop, "load_tokenizer", lambda name, revision: BertTokenizer(vocab=VOCABULARY)
-    )
+    monkeypatch.setattr(loop, "load_tokenizer", lambda name, revision: BertTokenizer(vocab=VOCABULARY))
 
 
 def make_frame(pairs, split="train"):
@@ -58,9 +58,11 @@ TRAIN = make_frame(20)
 VALIDATION = make_frame(6, "validation")
 
 
-def pairs_for(strategy, train=TRAIN, seed=13):
-    if strategy == "individual":
+def pairs_for(strategy, train=TRAIN, seed=13, epochs=2):
+    if strategy in ("individual", "balanced"):
         return None
+    if strategy == "random_dynamic":
+        return build_epoch_pairs(train, seed, epochs)
     size = len(train) // 2
     similarity = np.random.default_rng(1).random((size, size)).astype(np.float32)
     return build_pairs(train, strategy, seed, similarity)
@@ -80,18 +82,28 @@ def make_config(strategy="real", **overrides):
     return TrainingConfig(**(values | overrides))
 
 
-def run(strategy="real", train=TRAIN, **overrides):
+def run(strategy="real", train=TRAIN, on_progress=None, **overrides):
     config = make_config(strategy, **overrides)
-    return train_classifier(config, train, VALIDATION, pairs_for(strategy, train))
+    return train_classifier(
+        config,
+        train,
+        VALIDATION,
+        pairs_for(strategy, train, config.seed, config.epochs),
+        on_progress,
+    )
 
 
 @pytest.mark.parametrize("pairs_count", [20, 8, 9, 3])
 @pytest.mark.parametrize("strategy", STRATEGIES[1:])
 def test_batches_use_every_text_once_with_equal_sizes(pairs_count, strategy):
     train = make_frame(pairs_count)
-    positions = pair_positions(train, pairs_for(strategy, train))
+    tables = pairs_for(strategy, train)
+    if isinstance(tables, list):
+        tables = tables[1]
+    positions = None if tables is None else pair_positions(train, tables)
+    classes = balanced_positions(torch.tensor(train["label"].tolist())) if strategy == "balanced" else None
     generator = torch.Generator().manual_seed(0)
-    paired = epoch_batches(len(train), positions, 16, generator)
+    paired = epoch_batches(len(train), positions, 16, generator, classes)
     single = epoch_batches(len(train), None, 16, generator)
     assert [len(batch) for batch in paired] == [len(batch) for batch in single]
     for batches in (paired, single):
@@ -103,12 +115,20 @@ def test_batches_use_every_text_once_with_equal_sizes(pairs_count, strategy):
 
 
 @pytest.mark.parametrize("fraction, accumulation", [(1.0, 1), (1.0, 2), (0.25, 1)])
-def test_equal_updates_and_exposure_across_strategies(fraction, accumulation):
+def test_equal_updates_and_exposure_across_strategies(fraction, accumulation, monkeypatch):
     train = select_fraction(TRAIN, fraction, 13)
-    results = [
-        run(strategy, train, gradient_accumulation=accumulation)
-        for strategy in STRATEGIES
-    ]
+    results, schedules = [], []
+    step = loop._step
+
+    def track_step(config, model, optimizer, scheduler):
+        schedules[-1].append(optimizer.param_groups[0]["lr"])
+        step(config, model, optimizer, scheduler)
+
+    monkeypatch.setattr(loop, "_step", track_step)
+    for strategy in STRATEGIES:
+        schedules.append([])
+        results.append(run(strategy, train, gradient_accumulation=accumulation, warmup_ratio=0.4))
+    assert all(schedule == schedules[0] for schedule in schedules)
     batches = -(-len(train) // 16)
     expected = 2 * -(-batches // accumulation)
     assert {result.optimizer_steps for result in results} == {expected}
@@ -126,7 +146,7 @@ def test_initial_weights_are_identical_across_strategies():
 
 @pytest.mark.parametrize(
     "strategy, objective",
-    [("individual", "ce"), ("random", "margin"), ("real", "contrastive")],
+    [(strategy, "contrastive") for strategy in STRATEGIES] + [("random", "margin")],
 )
 def test_same_seed_gives_identical_results(strategy, objective):
     first = run(strategy, objective=objective)
@@ -134,14 +154,11 @@ def test_same_seed_gives_identical_results(strategy, objective):
     second = run(strategy, objective=objective)
     timing = ("train_seconds", "validation_seconds")
     strip = [
-        [{k: v for k, v in row.items() if k not in timing} for row in result.history]
-        for result in (first, second)
+        [{k: v for k, v in row.items() if k not in timing} for row in result.history] for result in (first, second)
     ]
     assert strip[0] == strip[1]
     texts = VALIDATION["text"].tolist()
-    np.testing.assert_array_equal(
-        first.predict(texts).scores, second.predict(texts).scores
-    )
+    np.testing.assert_array_equal(first.predict(texts).scores, second.predict(texts).scores)
 
 
 def test_training_learns_and_reports():
@@ -153,9 +170,7 @@ def test_training_learns_and_reports():
     predictions = result.predict(["good x", "bad x"])
     assert predictions.scores.dtype == np.float64
     assert predictions.scores[0] > 0 > predictions.scores[1]
-    np.testing.assert_allclose(
-        predictions.probabilities, 1 / (1 + np.exp(-predictions.scores))
-    )
+    np.testing.assert_allclose(predictions.probabilities, 1 / (1 + np.exp(-predictions.scores)))
 
 
 def test_best_state_is_restored():
@@ -207,9 +222,7 @@ def test_invalid_inputs_are_rejected():
     with pytest.raises(ValueError):
         train_classifier(config, TRAIN, VALIDATION, pairs_for("real").iloc[1:])
     with pytest.raises(ValueError):
-        train_classifier(
-            config, TRAIN, VALIDATION.assign(split="test"), pairs_for("real")
-        )
+        train_classifier(config, TRAIN, VALIDATION.assign(split="test"), pairs_for("real"))
     with pytest.raises(ValueError):
         make_config("individual", objective="margin")
 
@@ -250,3 +263,118 @@ def test_head_is_full_precision_under_autocast():
         output = model(**inputs)
     assert output.logits.dtype == torch.float32
     assert output.embedding.dtype == torch.float32
+
+
+def test_balanced_shuffles_each_class_independently():
+    positives = [0, 2, 4, 6, 8]
+    negatives = [1, 3, 5, 7, 9]
+    generator = torch.Generator().manual_seed(11)
+    reference = torch.Generator().manual_seed(11)
+    for _ in range(2):
+        batches = epoch_batches(10, None, 4, generator, (positives, negatives))
+        assert [len(batch) for batch in batches] == [4, 4, 2]
+        assert [i for batch in batches for i in batch[: len(batch) // 2]] == [
+            positives[i] for i in torch.randperm(5, generator=reference).tolist()
+        ]
+        assert [i for batch in batches for i in batch[len(batch) // 2 :]] == [
+            negatives[i] for i in torch.randperm(5, generator=reference).tolist()
+        ]
+
+
+def test_dynamic_training_uses_epoch_tables_with_the_same_batch_order_as_static(monkeypatch):
+    train = make_frame(9)
+    used = []
+    do_backward = loop._backward
+
+    def track_batch(config, model, data, pad_token_id, batch, weight):
+        used.append(batch)
+        return do_backward(config, model, data, pad_token_id, batch, weight)
+
+    monkeypatch.setattr(loop, "_backward", track_batch)
+    run("random_dynamic", train, texts_per_batch=8)
+    dynamic = used.copy()
+    used.clear()
+    run("random", train, texts_per_batch=8)
+    assert len(dynamic) == len(used) == 6
+    ordered = train.sort_values("example_id").reset_index(drop=True)
+    tables = build_epoch_pairs(train, 13, 2)
+    for index, (left, right) in enumerate(zip(dynamic, used, strict=True)):
+        half = len(left) // 2
+        assert left[:half] == right[:half]
+        lookup = dict(pair_positions(ordered, tables[index // 3]))
+        assert left[half:] == [lookup[position] for position in left[:half]]
+    assert [len(batch) for batch in dynamic] == [8, 8, 2] * 2
+
+
+def test_accounting_counts_real_tokens_and_padding_only_across_training(monkeypatch):
+    train = make_frame(3)
+    monkeypatch.setattr(loop, "is_better", lambda candidate, best: best is None)
+    result = run("real", train, epochs=3, texts_per_batch=4)
+    positions = pair_positions(train.sort_values("example_id").reset_index(drop=True), pairs_for("real", train))
+    generator = torch.Generator().manual_seed(13)
+    lengths = [len(text.split()) + 2 for text in train.sort_values("example_id")["text"]]
+    expected = []
+    for _ in range(3):
+        batches = epoch_batches(len(train), positions, 4, generator)
+        expected.append(sum(max(lengths[i] for i in batch) * len(batch) for batch in batches) - sum(lengths))
+    assert result.best_epoch == 1
+    assert result.examples_at_best == 6
+    assert result.optimizer_steps_at_best == 2
+    assert result.examples_processed == 18
+    assert result.optimizer_steps == 6
+    assert result.tokens_processed == 3 * sum(lengths)
+    assert result.padded_tokens_processed == sum(expected)
+    assert [row["padded_tokens"] for row in result.history] == expected
+
+
+def test_progress_reports_every_update_and_preserves_results():
+    events = []
+
+    def observe(event):
+        events.append(event.copy())
+        event["step"] = -1
+        torch.rand(9)
+        np.random.rand(9)
+        random.random()
+
+    train = make_frame(17)
+    baseline = run("balanced", train, gradient_accumulation=2)
+    observed = run("balanced", train, on_progress=observe, gradient_accumulation=2)
+    assert events == [
+        {"phase": phase, "epoch": epoch, "epochs": 2, "step": step, "steps": 4}
+        for phase, epoch, step in [
+            ("train", 1, 1),
+            ("train", 1, 2),
+            ("validation", 1, 2),
+            ("train", 2, 3),
+            ("train", 2, 4),
+            ("validation", 2, 4),
+        ]
+    ]
+    assert baseline.best_epoch == observed.best_epoch
+    assert all(
+        torch.equal(value, observed.model.state_dict()[key]) for key, value in baseline.model.state_dict().items()
+    )
+
+
+def test_progress_exception_is_propagated():
+    error = RuntimeError("progress callback failed")
+
+    def fail(event):
+        raise error
+
+    with pytest.raises(RuntimeError) as caught:
+        run("balanced", make_frame(3), on_progress=fail)
+    assert caught.value is error
+
+
+@pytest.mark.parametrize("strategy", ["individual", "balanced"])
+@pytest.mark.parametrize("objective", ["margin", "logistic"])
+def test_rankers_require_partners(strategy, objective):
+    with pytest.raises(ValueError, match="requires partners"):
+        make_config(strategy, objective=objective)
+
+
+def test_balanced_rejects_unequal_classes():
+    with pytest.raises(ValueError, match="equal numbers"):
+        run("balanced", TRAIN.iloc[1:])

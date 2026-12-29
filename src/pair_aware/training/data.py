@@ -1,27 +1,24 @@
+import numpy as np
 import pandas as pd
 import torch
+from transformers import PreTrainedTokenizerBase
 
 from pair_aware.schema import NEGATIVE, POSITIVE
 
 Encoding = dict[str, list[int]]
 
 
-def tokenize(tokenizer, texts: list[str], max_length: int) -> list[Encoding]:
+def tokenize(tokenizer: PreTrainedTokenizerBase, texts: list[str], max_length: int) -> list[Encoding]:
     encoded = tokenizer(texts, truncation=True, max_length=max_length)
     keys = list(encoded.keys())
     return [{key: encoded[key][index] for key in keys} for index in range(len(texts))]
 
 
-def collate(
-    encodings: list[Encoding], pad_token_id: int, device: torch.device
-) -> dict[str, torch.Tensor]:
+def collate(encodings: list[Encoding], pad_token_id: int, device: torch.device) -> dict[str, torch.Tensor]:
     width = max(len(encoding["input_ids"]) for encoding in encodings)
     return {
         key: torch.tensor(
-            [
-                _pad(encoding[key], width, pad_token_id if key == "input_ids" else 0)
-                for encoding in encodings
-            ],
+            [_pad(encoding[key], width, pad_token_id if key == "input_ids" else 0) for encoding in encodings],
             dtype=torch.long,
             device=device,
         )
@@ -42,7 +39,7 @@ def pair_positions(train: pd.DataFrame, pairs: pd.DataFrame) -> list[tuple[int, 
     return list(zip(ordered["first"].tolist(), ordered["second"].tolist()))
 
 
-def _validate_coverage(train: pd.DataFrame, positives, negatives) -> None:
+def _validate_coverage(train: pd.DataFrame, positives: np.ndarray, negatives: np.ndarray) -> None:
     used = [*positives.tolist(), *negatives.tolist()]
     if min(used, default=-1) < 0 or sorted(used) != list(range(len(train))):
         raise ValueError("Pairs must use every training text exactly once")
@@ -51,21 +48,37 @@ def _validate_coverage(train: pd.DataFrame, positives, negatives) -> None:
         raise ValueError("Pair columns do not match the labels")
 
 
+def balanced_positions(labels: torch.Tensor) -> tuple[list[int], list[int]]:
+    positives, negatives = (torch.where(labels == label)[0].tolist() for label in (POSITIVE, NEGATIVE))
+    if len(positives) != len(negatives):
+        raise ValueError("Balanced batches require equal numbers of positives and negatives")
+    return positives, negatives
+
+
 def epoch_batches(
     size: int,
     pairs: list[tuple[int, int]] | None,
     texts_per_batch: int,
     generator: torch.Generator,
+    classes: tuple[list[int], list[int]] | None = None,
 ) -> list[list[int]]:
-    if pairs is None:
+    if classes is not None:
+        positives, negatives = (
+            [positions[i] for i in torch.randperm(len(positions), generator=generator).tolist()]
+            for positions in classes
+        )
+    elif pairs is not None:
+        order = torch.randperm(len(pairs), generator=generator).tolist()
+        positives = [pairs[i][0] for i in order]
+        negatives = [pairs[i][1] for i in order]
+    else:
         order = torch.randperm(size, generator=generator).tolist()
         return chunk(order, texts_per_batch)
-    order = torch.randperm(len(pairs), generator=generator).tolist()
+    half = texts_per_batch // 2
     return [
-        [pairs[i][0] for i in selected] + [pairs[i][1] for i in selected]
-        for selected in chunk(order, texts_per_batch // 2)
+        positives[start : start + half] + negatives[start : start + half] for start in range(0, len(positives), half)
     ]
 
 
-def chunk(items: list, size: int) -> list[list]:
+def chunk[T](items: list[T], size: int) -> list[list[T]]:
     return [items[start : start + size] for start in range(0, len(items), size)]

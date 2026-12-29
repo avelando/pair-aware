@@ -1,19 +1,24 @@
 import logging
 import math
+import random
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 
+import numpy as np
 import pandas as pd
 import torch
 import torch.nn.functional as F
 from sklearn.metrics import f1_score
-from transformers import get_linear_schedule_with_warmup
+from transformers import PreTrainedTokenizerBase, get_linear_schedule_with_warmup
 
 from pair_aware.models import Classifier, load_classifier, load_tokenizer
+from pair_aware.pairing import PAIR_STRATEGIES
 from pair_aware.schema import NEGATIVE, POSITIVE, require_split
 from pair_aware.training.config import TrainingConfig
 from pair_aware.training.data import (
     Encoding,
+    balanced_positions,
     chunk,
     collate,
     epoch_batches,
@@ -35,13 +40,44 @@ from pair_aware.training.resources import (
 )
 
 logger = logging.getLogger(__name__)
+PairTables = pd.DataFrame | list[pd.DataFrame] | None
+ProgressCallback = Callable[[dict], None]
+
+
+@dataclass
+class _Progress:
+    callback: ProgressCallback | None
+    epochs: int
+    steps: int
+    device: torch.device
+    step: int = 0
+    epoch: int = 0
+
+    def emit(self, phase: str) -> None:
+        if self.callback is None:
+            return
+        event = {
+            "phase": phase,
+            "epoch": self.epoch,
+            "epochs": self.epochs,
+            "step": self.step,
+            "steps": self.steps,
+        }
+        python_state, numpy_state = random.getstate(), np.random.get_state()
+        devices = [self.device] if self.device.type == "cuda" else []
+        try:
+            with torch.random.fork_rng(devices=devices):
+                self.callback(event)
+        finally:
+            random.setstate(python_state)
+            np.random.set_state(numpy_state)
 
 
 @dataclass
 class TrainingResult:
     config: TrainingConfig
     model: Classifier
-    tokenizer: object
+    tokenizer: PreTrainedTokenizerBase
     history: list[dict]
     best_epoch: int
     total_seconds: float
@@ -49,6 +85,10 @@ class TrainingResult:
     validation_seconds: float
     optimizer_steps: int
     examples_processed: int
+    optimizer_steps_at_best: int
+    examples_at_best: int
+    tokens_processed: int
+    padded_tokens_processed: int
     peak_vram_bytes: int
     peak_ram_bytes: int
 
@@ -72,7 +112,8 @@ class TrainingResult:
 class _Data:
     encodings: list[Encoding]
     labels: torch.Tensor
-    pairs: list[tuple[int, int]] | None
+    pairs: list[list[tuple[int, int]]] | None
+    classes: tuple[list[int], list[int]] | None
     validation_encodings: list[Encoding]
     validation_labels: torch.Tensor
 
@@ -81,7 +122,8 @@ def train_classifier(
     config: TrainingConfig,
     train: pd.DataFrame,
     validation: pd.DataFrame,
-    pairs: pd.DataFrame | None,
+    pairs: PairTables,
+    on_progress: ProgressCallback | None = None,
 ) -> TrainingResult:
     started = time.perf_counter()
     _validate_inputs(config, train, validation, pairs)
@@ -93,7 +135,7 @@ def train_classifier(
     data = _prepare_data(config, tokenizer, train, validation, pairs)
     try:
         model.to(device)
-        history, best_epoch, best_state = _fit(config, model, data, tokenizer.pad_token_id)
+        history, best_epoch, best_state = _fit(config, model, data, tokenizer.pad_token_id, on_progress)
         model.load_state_dict(best_state)
         vram = peak_vram_bytes(device)
     finally:
@@ -111,6 +153,10 @@ def train_classifier(
         validation_seconds=sum(row["validation_seconds"] for row in history),
         optimizer_steps=sum(row["optimizer_steps"] for row in history),
         examples_processed=sum(row["examples"] for row in history),
+        optimizer_steps_at_best=sum(row["optimizer_steps"] for row in history[:best_epoch]),
+        examples_at_best=sum(row["examples"] for row in history[:best_epoch]),
+        tokens_processed=sum(row["tokens"] for row in history),
+        padded_tokens_processed=sum(row["padded_tokens"] for row in history),
         peak_vram_bytes=vram,
         peak_ram_bytes=peak_ram_bytes(),
     )
@@ -145,7 +191,8 @@ def parameter_groups(model: torch.nn.Module, weight_decay: float) -> list[dict]:
         if isinstance(module, torch.nn.LayerNorm)
         for parameter in module.parameters(recurse=False)
     }
-    decayed, plain = [], []
+    decayed: list[torch.nn.Parameter] = []
+    plain: list[torch.nn.Parameter] = []
     for name, parameter in model.named_parameters():
         excluded = name.endswith("bias") or id(parameter) in normalization
         (plain if excluded else decayed).append(parameter)
@@ -163,62 +210,77 @@ def _validate_inputs(
     config: TrainingConfig,
     train: pd.DataFrame,
     validation: pd.DataFrame,
-    pairs: pd.DataFrame | None,
+    pairs: PairTables,
 ) -> None:
     if train.empty or validation.empty:
         raise ValueError("Train and validation must not be empty")
     for frame, split in ((train, "train"), (validation, "validation")):
+        if "split" not in frame.columns:
+            raise ValueError(f"Expected only {split} examples")
         require_split(frame, split)
         if not frame["label"].isin((NEGATIVE, POSITIVE)).all():
             raise ValueError("Labels must be 0 or 1")
     if train["example_id"].duplicated().any():
         raise ValueError("Duplicated example_id in training frame")
-    if (pairs is None) != (config.strategy == "individual"):
-        raise ValueError("Pairs are required by pair strategies and only by them")
+    if config.strategy == "random_dynamic":
+        if (
+            not isinstance(pairs, list)
+            or len(pairs) != config.epochs
+            or any(not isinstance(table, pd.DataFrame) for table in pairs)
+        ):
+            raise ValueError("Random dynamic pairing requires one table per epoch")
+    elif config.strategy in PAIR_STRATEGIES:
+        if not isinstance(pairs, pd.DataFrame):
+            raise ValueError("Static pairing requires one pair table")
+    elif pairs is not None:
+        raise ValueError("This strategy does not use pair tables")
 
 
 def _prepare_data(
     config: TrainingConfig,
-    tokenizer,
+    tokenizer: PreTrainedTokenizerBase,
     train: pd.DataFrame,
     validation: pd.DataFrame,
-    pairs: pd.DataFrame | None,
+    pairs: PairTables,
 ) -> _Data:
     ordered = train.sort_values("example_id", kind="stable").reset_index(drop=True)
+    labels = torch.tensor(ordered["label"].tolist(), dtype=torch.long)
+    tables = [pairs] if isinstance(pairs, pd.DataFrame) else pairs
     return _Data(
         encodings=tokenize(tokenizer, ordered["text"].tolist(), config.max_length),
-        labels=torch.tensor(ordered["label"].tolist(), dtype=torch.long),
-        pairs=None if pairs is None else pair_positions(ordered, pairs),
-        validation_encodings=tokenize(
-            tokenizer, validation["text"].tolist(), config.max_length
-        ),
+        labels=labels,
+        pairs=None if tables is None else [pair_positions(ordered, table) for table in tables],
+        classes=balanced_positions(labels) if config.strategy == "balanced" else None,
+        validation_encodings=tokenize(tokenizer, validation["text"].tolist(), config.max_length),
         validation_labels=torch.tensor(validation["label"].tolist(), dtype=torch.long),
     )
 
 
 def _fit(
-    config: TrainingConfig, model: Classifier, data: _Data, pad_token_id: int
+    config: TrainingConfig,
+    model: Classifier,
+    data: _Data,
+    pad_token_id: int,
+    on_progress: ProgressCallback | None,
 ) -> tuple[list[dict], int, dict]:
-    optimizer = torch.optim.AdamW(
-        parameter_groups(model, config.weight_decay), lr=config.learning_rate
-    )
+    optimizer = torch.optim.AdamW(parameter_groups(model, config.weight_decay), lr=config.learning_rate)
     total_updates = config.epochs * updates_per_epoch(len(data.encodings), config)
-    scheduler = get_linear_schedule_with_warmup(
-        optimizer, int(total_updates * config.warmup_ratio), total_updates
-    )
+    scheduler = get_linear_schedule_with_warmup(optimizer, int(total_updates * config.warmup_ratio), total_updates)
     generator = torch.Generator().manual_seed(config.seed)
+    progress = _Progress(on_progress, config.epochs, total_updates, next(model.parameters()).device)
     history: list[dict] = []
     best_row, best_state = None, None
     for epoch in range(1, config.epochs + 1):
+        progress.epoch = epoch
         row = {"epoch": epoch}
-        row |= _train_epoch(
-            config, model, data, pad_token_id, optimizer, scheduler, generator
-        )
+        row |= _train_epoch(config, model, data, pad_token_id, optimizer, scheduler, generator, progress)
+        progress.emit("validation")
         row |= _validate(config, model, data, pad_token_id)
         history.append(row)
         _log_epoch(config, row)
         if is_better(row, best_row):
             best_row, best_state = row, _cpu_state(model)
+    assert best_row is not None and best_state is not None
     return history, best_row["epoch"], best_state
 
 
@@ -230,26 +292,30 @@ def _train_epoch(
     optimizer: torch.optim.Optimizer,
     scheduler,
     generator: torch.Generator,
+    progress: _Progress,
 ) -> dict:
     started = time.perf_counter()
     model.train()
-    batches = epoch_batches(
-        len(data.encodings), data.pairs, config.texts_per_batch, generator
-    )
+    table_index = progress.epoch - 1 if config.strategy == "random_dynamic" else 0
+    pairs = None if data.pairs is None else data.pairs[table_index]
+    batches = epoch_batches(len(data.encodings), pairs, config.texts_per_batch, generator, data.classes)
     sums = torch.zeros(3, dtype=torch.float64)
     examples = 0
     steps = 0
+    tokens, padded_tokens = 0, 0
     for group in chunk(batches, config.gradient_accumulation):
         group_size = sum(len(batch) for batch in group)
         optimizer.zero_grad(set_to_none=True)
         for batch in group:
-            losses = _backward(
-                config, model, data, pad_token_id, batch, len(batch) / group_size
-            )
+            losses, real, padded = _backward(config, model, data, pad_token_id, batch, len(batch) / group_size)
             sums += losses * len(batch)
             examples += len(batch)
+            tokens += real
+            padded_tokens += padded
         _step(config, model, optimizer, scheduler)
         steps += 1
+        progress.step += 1
+        progress.emit("train")
     total, ce, relation = (sums / examples).tolist()
     return {
         "train_loss": total,
@@ -258,6 +324,8 @@ def _train_epoch(
         "learning_rate": scheduler.get_last_lr()[0],
         "optimizer_steps": steps,
         "examples": examples,
+        "tokens": tokens,
+        "padded_tokens": padded_tokens,
         "train_seconds": time.perf_counter() - started,
     }
 
@@ -269,9 +337,12 @@ def _backward(
     pad_token_id: int,
     batch: list[int],
     weight: float,
-) -> torch.Tensor:
+) -> tuple[torch.Tensor, int, int]:
     device = next(model.parameters()).device
-    inputs = collate([data.encodings[i] for i in batch], pad_token_id, device)
+    encodings = [data.encodings[i] for i in batch]
+    inputs = collate(encodings, pad_token_id, device)
+    tokens = sum(sum(encoding["attention_mask"]) for encoding in encodings)
+    padded_tokens = inputs["input_ids"].numel() - tokens
     labels = data.labels[batch].to(device)
     with autocast_context(device, config.precision):
         output = model(**inputs)
@@ -280,7 +351,7 @@ def _backward(
     if not torch.isfinite(values).all():
         raise FloatingPointError("Non-finite training loss")
     (losses.total * weight).backward()
-    return values
+    return values, tokens, padded_tokens
 
 
 def _step(
@@ -296,9 +367,7 @@ def _step(
     scheduler.step()
 
 
-def _validate(
-    config: TrainingConfig, model: Classifier, data: _Data, pad_token_id: int
-) -> dict:
+def _validate(config: TrainingConfig, model: Classifier, data: _Data, pad_token_id: int) -> dict:
     started = time.perf_counter()
     logits = predict_logits(
         model,
@@ -342,7 +411,4 @@ def _log_epoch(config: TrainingConfig, row: dict) -> None:
 
 
 def _cpu_state(model: torch.nn.Module) -> dict[str, torch.Tensor]:
-    return {
-        key: value.detach().to("cpu", copy=True)
-        for key, value in model.state_dict().items()
-    }
+    return {key: value.detach().to("cpu", copy=True) for key, value in model.state_dict().items()}

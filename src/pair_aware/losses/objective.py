@@ -36,18 +36,15 @@ class RelationalObjective:
         if self.ce_weight == 0 and self.relation_weight == 0:
             raise ValueError("At least one loss weight must be positive")
 
-    def __call__(
-        self, logits: torch.Tensor, labels: torch.Tensor, embeddings: torch.Tensor
-    ) -> ObjectiveOutput:
-        logits = logits.float()
+    def __call__(self, logits: torch.Tensor, labels: torch.Tensor, embeddings: torch.Tensor) -> ObjectiveOutput:
+        if logits.dtype != torch.float64:
+            logits = logits.float()
         ce = F.cross_entropy(logits, labels)
         relation = self._relation(logits, labels, embeddings)
         total = self.ce_weight * ce + self.relation_weight * relation
         return ObjectiveOutput(total, ce, relation)
 
-    def _relation(
-        self, logits: torch.Tensor, labels: torch.Tensor, embeddings: torch.Tensor
-    ) -> torch.Tensor:
+    def _relation(self, logits: torch.Tensor, labels: torch.Tensor, embeddings: torch.Tensor) -> torch.Tensor:
         if self.name == "ce":
             return logits.new_zeros(())
         if self.name == "contrastive":
@@ -77,20 +74,18 @@ def _validate_pair_layout(labels: torch.Tensor) -> None:
         raise ValueError("Pair losses require the layout [p1..pk, n1..nk]")
 
 
-def supervised_contrastive_loss(
-    embeddings: torch.Tensor, labels: torch.Tensor, temperature: float
-) -> torch.Tensor:
+def supervised_contrastive_loss(embeddings: torch.Tensor, labels: torch.Tensor, temperature: float) -> torch.Tensor:
     with torch.autocast(device_type=embeddings.device.type, enabled=False):
-        normalized = F.normalize(embeddings.float(), dim=-1)
+        if embeddings.dtype != torch.float64:
+            embeddings = embeddings.float()
+        normalized = F.normalize(embeddings, dim=-1)
         similarity = normalized @ normalized.T / temperature
         itself = torch.eye(len(labels), dtype=torch.bool, device=labels.device)
-        log_denominator = similarity.masked_fill(itself, float("-inf")).logsumexp(
-            dim=1, keepdim=True
-        )
         positives = (labels[:, None] == labels[None, :]) & ~itself
         counts = positives.sum(dim=1)
         anchors = counts > 0
         if not anchors.any():
             return normalized.sum() * 0.0
-        log_probability = (similarity - log_denominator).masked_fill(~positives, 0.0)
-        return -(log_probability.sum(dim=1)[anchors] / counts[anchors]).mean()
+        valid = similarity[anchors].masked_fill(itself[anchors], float("-inf"))
+        log_probability = F.log_softmax(valid, dim=1).masked_fill(~positives[anchors], 0.0)
+        return -(log_probability.sum(dim=1) / counts[anchors]).mean()
