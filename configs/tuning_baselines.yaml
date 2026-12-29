@@ -1,0 +1,78 @@
+name: tuning_baselines
+seeds: [7]
+corpora:
+  puntuguese:
+    max_length: 128
+  fakebr:
+    max_length: 512
+  imdb_cad:
+    max_length: 512
+  paradetox:
+    max_length: 128
+    lowercase_input: true
+models:
+  tfidf_logreg:
+    baseline: tfidf_logreg
+    corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+  tfidf_svm:
+    baseline: tfidf_svm
+    corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+  tfidf_random_forest:
+    baseline: tfidf_random_forest
+    corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+  pairwise_logreg:
+    baseline: pairwise_logreg
+    corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+  pairwise_svm:
+    baseline: pairwise_svm
+    corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+grids:
+  - corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+    models: [tfidf_logreg, tfidf_svm]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      uni_stop_c0p1: {ngram_range: [1, 1], stop_words: corpus, C: 0.1}
+      uni_stop_c1p0: {ngram_range: [1, 1], stop_words: corpus, C: 1.0}
+      uni_stop_c10p0: {ngram_range: [1, 1], stop_words: corpus, C: 10.0}
+      uni_nostop_c0p1: {ngram_range: [1, 1], stop_words: none, C: 0.1}
+      uni_nostop_c1p0: {ngram_range: [1, 1], stop_words: none, C: 1.0}
+      uni_nostop_c10p0: {ngram_range: [1, 1], stop_words: none, C: 10.0}
+      bi_stop_c0p1: {ngram_range: [1, 2], stop_words: corpus, C: 0.1}
+      bi_stop_c1p0: {ngram_range: [1, 2], stop_words: corpus, C: 1.0}
+      bi_stop_c10p0: {ngram_range: [1, 2], stop_words: corpus, C: 10.0}
+      bi_nostop_c0p1: {ngram_range: [1, 2], stop_words: none, C: 0.1}
+      bi_nostop_c1p0: {ngram_range: [1, 2], stop_words: none, C: 1.0}
+      bi_nostop_c10p0: {ngram_range: [1, 2], stop_words: none, C: 10.0}
+  - corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+    models: [tfidf_random_forest]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      uni_stop_depth15: {ngram_range: [1, 1], stop_words: corpus, rf_max_depth: 15}
+      uni_stop_depth50: {ngram_range: [1, 1], stop_words: corpus, rf_max_depth: 50}
+      uni_nostop_depth15: {ngram_range: [1, 1], stop_words: none, rf_max_depth: 15}
+      uni_nostop_depth50: {ngram_range: [1, 1], stop_words: none, rf_max_depth: 50}
+      bi_stop_depth15: {ngram_range: [1, 2], stop_words: corpus, rf_max_depth: 15}
+      bi_stop_depth50: {ngram_range: [1, 2], stop_words: corpus, rf_max_depth: 50}
+      bi_nostop_depth15: {ngram_range: [1, 2], stop_words: none, rf_max_depth: 15}
+      bi_nostop_depth50: {ngram_range: [1, 2], stop_words: none, rf_max_depth: 50}
+  - corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+    models: [pairwise_logreg, pairwise_svm]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+    overrides:
+      uni_stop_c0p1: {ngram_range: [1, 1], stop_words: corpus, C: 0.1}
+      uni_stop_c1p0: {ngram_range: [1, 1], stop_words: corpus, C: 1.0}
+      uni_stop_c10p0: {ngram_range: [1, 1], stop_words: corpus, C: 10.0}
+      uni_nostop_c0p1: {ngram_range: [1, 1], stop_words: none, C: 0.1}
+      uni_nostop_c1p0: {ngram_range: [1, 1], stop_words: none, C: 1.0}
+      uni_nostop_c10p0: {ngram_range: [1, 1], stop_words: none, C: 10.0}
+      bi_stop_c0p1: {ngram_range: [1, 2], stop_words: corpus, C: 0.1}
+      bi_stop_c1p0: {ngram_range: [1, 2], stop_words: corpus, C: 1.0}
+      bi_stop_c10p0: {ngram_range: [1, 2], stop_words: corpus, C: 10.0}
+      bi_nostop_c0p1: {ngram_range: [1, 2], stop_words: none, C: 0.1}
+      bi_nostop_c1p0: {ngram_range: [1, 2], stop_words: none, C: 1.0}
+      bi_nostop_c10p0: {ngram_range: [1, 2], stop_words: none, C: 10.0}

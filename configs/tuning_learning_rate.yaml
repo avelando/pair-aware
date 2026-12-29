@@ -1,0 +1,42 @@
+name: tuning_learning_rate
+seeds: [7, 11]
+corpora:
+  puntuguese:
+    max_length: 128
+  fakebr:
+    max_length: 512
+  imdb_cad:
+    max_length: 512
+  paradetox:
+    max_length: 128
+    lowercase_input: true
+models:
+  bertimbau-base:
+    name: neuralmind/bert-base-portuguese-cased
+    revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+    corpora: [puntuguese, fakebr]
+  bertimbau-large:
+    name: neuralmind/bert-large-portuguese-cased
+    revision: aa302f6ea73b759f7df9cad58bd272127b67ec28
+    corpora: [puntuguese]
+  bert-base:
+    name: google-bert/bert-base-uncased
+    revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+    corpora: [imdb_cad, paradetox]
+  mbert:
+    name: google-bert/bert-base-multilingual-cased
+    revision: 3f076fdb1ab68d5b2880cb87a0886f315b8146f8
+    corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+defaults:
+  epochs: 5
+objectives:
+  ce:
+    objective: ce
+grids:
+  - corpora: [puntuguese, fakebr, imdb_cad, paradetox]
+    models: [bertimbau-base, bertimbau-large, bert-base, mbert]
+    conditions:
+      - {strategy: individual, loss: ce}
+    overrides:
+      lr2e5: {learning_rate: 2e-5}
+      lr3e5: {learning_rate: 3e-5}
