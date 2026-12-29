@@ -1,5 +1,5 @@
 x-base: &base
-  image: localhost/pair-aware:1.0.0
+  image: localhost/pair-aware:1.1.0
   build:
     context: .
     dockerfile: containers/Containerfile
