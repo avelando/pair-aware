@@ -9,8 +9,11 @@ def select_fraction(train: pd.DataFrame, fraction: float, seed: int) -> pd.DataF
         raise ValueError("fraction must be in (0, 1]")
     sizes = train.groupby("group_id").size().sort_index()
     order = np.random.default_rng([seed, FRACTION_STREAM]).permutation(len(sizes))
-    cumulative = sizes.to_numpy()[order].cumsum()
+    ordered_sizes = sizes.to_numpy()[order]
+    cumulative = ordered_sizes.cumsum()
+    feasible = 2 * np.maximum.accumulate(ordered_sizes) <= cumulative
     target = max(1, round(fraction * len(train)))
-    count = int(np.searchsorted(cumulative, target)) + 1
+    candidates = np.flatnonzero((cumulative >= target) & feasible)
+    count = int(candidates[0]) + 1 if len(candidates) else len(sizes)
     chosen = sizes.index[order[:count]]
     return train[train["group_id"].isin(chosen)].reset_index(drop=True)
