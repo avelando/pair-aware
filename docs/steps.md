@@ -4,7 +4,7 @@ States: `pending`, `in progress`, `in review`, `done`, `blocked`. At most three 
 
 | Step | Objective | Depends on | Responsible | State |
 |---|---|---|---|---|
-| STEP-001 | Server diagnosis, repository and container setup | – | Lead | in progress |
+| STEP-001 | Server diagnosis, repository and container setup | – | Lead | done |
 | STEP-002 | Review of context materials, protocol draft and module contracts | – | Lead | done |
 | STEP-003 | Corpus acquisition, standardization, splits and audit | 001, 002 | Claude Sonnet 5.6 (medium) | in progress |
 | STEP-004 | Pairing, objectives, models and training loop | 001, 002 | Claude Sonnet 5.6 (medium) | in progress |

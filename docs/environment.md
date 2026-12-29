@@ -19,3 +19,7 @@ The project container is limited to 24 GiB because the 32 GiB account limit also
 ## GPU use
 
 The laboratory reservation was registered by the user. Every GPU job is preceded by an `nvidia-smi` check for other users' processes. Only one training job runs at a time.
+
+## Container image
+
+`localhost/pair-aware:1.0.0`, 5.72 GB, built from `containers/Containerfile` and `uv.lock`. Verified on the GPU: Python 3.12.12, PyTorch 2.13.0+cu130, CUDA runtime 13.0, Transformers 5.15.0, BF16 supported.
