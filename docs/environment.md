@@ -53,4 +53,23 @@ Verified in this image: CUDA computation, BF16 support, 33.7 GB visible on the G
 
 ## Benchmark
 
-To be measured with the revised code in STEP-027. Earlier measurements were made with code that has since changed and are not used.
+Measured by the pilot on 2026-12-29 (seed 7, one epoch, batches of 16 texts, BF16), with the GPU and CPU campaigns running at the same time. Times include loading and validation.
+
+| Corpus | Model | Updates per epoch | Total time, one epoch (s) | Training, one epoch (s) | GPU memory (GiB) | RAM (GiB) |
+|---|---|---:|---:|---:|---:|---:|
+| `puntuguese` | BERTimbau base | 248 | 7.8 | 6.4 | 2.1 | 3.3 |
+| `puntuguese` | BERTimbau large | 248 | 19.2 | 16.3 | 6.3 | 6.2 |
+| `puntuguese` | mBERT | 248 | 10.0 | 8.4 | 3.4 | 4.2 |
+| `fakebr` | BERTimbau base | 317 | 33.0 | 27.3 | 4.7 | 3.5 |
+| `fakebr` | BERTimbau large | 317 | 102.0 | 86.9 | 12.6 | 5.8 |
+| `fakebr` | mBERT | 317 | 38.5 | 31.9 | 5.4 | 4.4 |
+| `imdb_cad` | BERT base | 213 | 18.9 | 14.9 | 4.6 | 3.7 |
+| `imdb_cad` | mBERT | 213 | 22.3 | 18.0 | 5.4 | 4.2 |
+| `paradetox` | BERT base | 1,031 | 27.8 | 25.8 | 2.1 | 3.4 |
+| `paradetox` | mBERT | 1,031 | 37.5 | 35.2 | 3.4 | 4.3 |
+
+Traditional models take 0.3 to 9.3 s, except those with the RBF SVM: the SVM and the ensemble take about 4 s on `puntuguese`, 31 s on `imdb_cad`, 59 s on `paradetox` and 80 s on `fakebr`. They use at most 1.5 GiB.
+
+Preparation of the pilot (28,922 texts encoded and 101 pair tables) took 3 min 42 s.
+
+GPU campaigns run one training at a time. Two simultaneous trainings were not evaluated.
