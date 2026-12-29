@@ -77,7 +77,8 @@ def test_conventional_rejects_pairs(data, name):
 def test_pairwise_rejects_bad_pairs(data, name):
     train, held_out = data
     swapped = pair_frame(train).rename(columns={"positive_id": "negative_id", "negative_id": "positive_id"})
-    for pairs in (None, swapped, pair_frame(held_out)):
+    repeated = pd.concat([pair_frame(train).head(1)] * len(pair_frame(train)), ignore_index=True)
+    for pairs in (None, swapped, repeated, pair_frame(held_out)):
         with pytest.raises(ValueError):
             train_baseline(name, train, held_out, pairs, 13, PARAMS)
 

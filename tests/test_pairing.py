@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from pair_aware.pairing import embeddings
 from pair_aware.pairing import (
     build_pairs,
     compute_similarity,
@@ -126,23 +127,26 @@ def test_broken_pair_table_is_rejected():
         build_pairs(make_frame([1, 1]).iloc[1:], "real", 0)
 
 
-def test_compute_similarity_uses_train_only_and_caches(tmp_path):
+def test_compute_similarity_uses_train_only_and_caches(tmp_path, monkeypatch):
     calls = []
 
-    def embed(texts):
+    def encode(texts, name, revision):
         calls.append(texts)
         return np.eye(len(texts), 8, dtype=np.float32)
 
+    monkeypatch.setattr(embeddings, "_encode", encode)
     frame = make_frame([1, 1])
-    first = compute_similarity(frame, cache_dir=tmp_path, embed=embed)
-    second = compute_similarity(frame, cache_dir=tmp_path, embed=embed)
+    first = compute_similarity(frame, cache_dir=tmp_path)
+    second = compute_similarity(frame, cache_dir=tmp_path)
     assert first.dtype == np.float32
     assert first.shape == (2, 2)
     np.testing.assert_array_equal(first, second)
     assert len(calls) == 1
+    override = compute_similarity(frame, cache_dir=tmp_path, embed=lambda texts: np.ones((len(texts), 2)))
+    np.testing.assert_array_equal(override, np.full((2, 2), 2, dtype=np.float32))
     mixed = frame.assign(split=["train", "train", "validation", "validation"])
     with pytest.raises(ValueError, match="train"):
-        compute_similarity(mixed, cache_dir=tmp_path, embed=embed)
+        compute_similarity(mixed, cache_dir=tmp_path)
 
 
 def test_fractions_are_nested_whole_groups_and_order_independent():

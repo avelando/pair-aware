@@ -40,7 +40,7 @@ def identical_scores(runs: list[Run]) -> bool:
 
 def is_deterministic(runs: list[Run]) -> bool:
     declared = all(run.config.get("seed_dependent", True) is False for run in runs)
-    return declared and identical_scores(runs)
+    return declared and identical_scores(runs) and all(run.metrics == runs[0].metrics for run in runs[1:])
 
 
 def condition_summary(runs: list[Run]) -> dict:

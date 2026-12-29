@@ -1,5 +1,3 @@
-from dataclasses import replace
-
 import numpy as np
 import pandas as pd
 import pytest
@@ -228,12 +226,21 @@ def test_weight_decay_excludes_bias_and_layer_norm():
     assert all(parameter.ndim == 1 for parameter in plain["params"])
 
 
-def test_inference_is_full_precision_after_bf16_training():
+def test_inference_encoder_runs_in_full_precision_after_bf16_training():
     result = run("real", precision="bf16", epochs=1)
-    texts = VALIDATION["text"].tolist()
-    mixed = result.predict(texts)
-    result.config = replace(result.config, precision="fp32")
-    np.testing.assert_array_equal(mixed.scores, result.predict(texts).scores)
+    observed = []
+    layer = result.model.encoder.encoder.layer[0].attention.self.query
+    layer.register_forward_hook(lambda module, inputs, output: observed.append(output.dtype))
+    result.predict(VALIDATION["text"].tolist())
+    assert observed and set(observed) == {torch.float32}
+
+
+def test_training_rejects_misplaced_splits():
+    misplaced = TRAIN.assign(split="validation")
+    with pytest.raises(ValueError, match="Expected only train"):
+        train_classifier(make_config("individual"), misplaced, VALIDATION, None)
+    with pytest.raises(ValueError, match="Expected only validation"):
+        train_classifier(make_config("individual"), TRAIN, VALIDATION.assign(split="test"), None)
 
 
 def test_head_is_full_precision_under_autocast():

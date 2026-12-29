@@ -1,6 +1,7 @@
 import gc
 import hashlib
 import json
+import os
 from collections.abc import Callable
 from pathlib import Path
 
@@ -60,16 +61,14 @@ def _cached_embeddings(
     cache_dir: Path,
     embed: Embedder | None,
 ) -> np.ndarray:
+    if embed is not None:
+        return np.asarray(embed(texts), dtype=np.float32)
     path = Path(cache_dir) / f"embeddings-{_content_hash(texts, name, revision)}.npy"
     if path.exists():
         return np.load(path)
-    if embed is None:
-        embeddings = _encode(texts, name, revision)
-    else:
-        embeddings = embed(texts)
-    embeddings = np.asarray(embeddings, dtype=np.float32)
+    embeddings = np.asarray(_encode(texts, name, revision), dtype=np.float32)
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(".tmp.npy")
+    temporary = path.with_name(f"{path.stem}.{os.getpid()}.tmp.npy")
     np.save(temporary, embeddings)
     temporary.replace(path)
     return embeddings

@@ -20,6 +20,8 @@ def pair_positions(train: pd.DataFrame, pairs: pd.DataFrame) -> tuple[np.ndarray
         if (train["label"].to_numpy()[found] != label).any():
             raise ValueError(f"{column} refers to examples with the wrong label")
         positions.append(found)
+    if sorted(np.concatenate(positions).tolist()) != list(range(len(train))):
+        raise ValueError("Pairs must use every training text exactly once")
     return positions[0], positions[1]
 
 

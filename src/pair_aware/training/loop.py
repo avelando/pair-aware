@@ -10,7 +10,7 @@ from sklearn.metrics import f1_score
 from transformers import get_linear_schedule_with_warmup
 
 from pair_aware.models import Classifier, load_classifier, load_tokenizer
-from pair_aware.schema import NEGATIVE, POSITIVE
+from pair_aware.schema import NEGATIVE, POSITIVE, require_split
 from pair_aware.training.config import TrainingConfig
 from pair_aware.training.data import (
     Encoding,
@@ -167,9 +167,8 @@ def _validate_inputs(
 ) -> None:
     if train.empty or validation.empty:
         raise ValueError("Train and validation must not be empty")
-    for frame in (train, validation):
-        if "split" in frame.columns and (frame["split"] == "test").any():
-            raise ValueError("Test data must not reach training")
+    for frame, split in ((train, "train"), (validation, "validation")):
+        require_split(frame, split)
         if not frame["label"].isin((NEGATIVE, POSITIVE)).all():
             raise ValueError("Labels must be 0 or 1")
     if train["example_id"].duplicated().any():

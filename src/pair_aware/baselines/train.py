@@ -10,6 +10,7 @@ from pair_aware.baselines.estimators import ForestModel, LogisticModel, SoftVoti
 from pair_aware.baselines.features import build_vectorizer
 from pair_aware.baselines.pairwise import PairwiseModel
 from pair_aware.baselines.parameters import MAX_THREADS, resolve_parameters
+from pair_aware.schema import require_split
 
 CONVENTIONAL = {
     "tfidf_logreg": LogisticModel,
@@ -64,7 +65,10 @@ def train_baseline(
 ) -> Baseline:
     check_request(name, pairs)
     resolved = resolve_parameters(params)
-    train = train.reset_index(drop=True)
+    require_split(train, "train")
+    if validation is not None:
+        require_split(validation, "validation")
+    train = train.sort_values("example_id", kind="stable").reset_index(drop=True)
     with threadpool_limits(MAX_THREADS):
         vectorizer = build_vectorizer(train, resolved)
         model = fit_model(name, vectorizer.transform(train["text"]), train, pairs, seed, resolved)

@@ -59,6 +59,11 @@ def read_examples(path: Path) -> pd.DataFrame:
     return frame[list(EXAMPLE_COLUMNS)]
 
 
+def require_split(frame: pd.DataFrame, split: str) -> None:
+    if "split" in frame.columns and not (frame["split"] == split).all():
+        raise ValueError(f"Expected only {split} examples")
+
+
 def load_corpus(corpus: str, split: str | None = None) -> pd.DataFrame:
     frame = read_examples(PROCESSED_DIR / corpus / "examples.jsonl")
     if split is None:

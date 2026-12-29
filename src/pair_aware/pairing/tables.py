@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
 
-from pair_aware.schema import NEGATIVE, POSITIVE
+from pair_aware.schema import NEGATIVE, POSITIVE, require_split
 
 PAIR_STRATEGIES = ("random", "similarity", "real")
 PAIR_COLUMNS = ("positive_id", "negative_id")
@@ -52,6 +52,7 @@ def similarity_diagnostics(
 def _validate_frame(train: pd.DataFrame) -> None:
     if train.empty:
         raise ValueError("Training frame is empty")
+    require_split(train, "train")
     if train["example_id"].duplicated().any():
         raise ValueError("Duplicated example_id in training frame")
     counts = train.groupby("pair_id")["label"].agg(["size", "sum"])
