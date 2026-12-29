@@ -103,15 +103,16 @@ Fractions 10, 25, 50 and 100% of the training groups, nested for a seed. Validat
 
 Only train and validation. The selection metric is validation macro-F1 at the natural threshold, averaged over seeds. General rules:
 
-- **Tie:** settings within 0.002 of the best mean are tied. The tie goes to the cheaper model, then to the value nearest the middle of the grid, then to the smaller value.
+- **Tie:** settings within 0.002 of the best mean are tied. Between models, the tie goes to the lower mean run time. Between settings, it goes to the one nearest the middle of the grid, adding the distances of all parameters in grid positions, then to the smaller values in the order in which the parameters are listed, with removal of stop words before keeping them.
 - **Stability:** a setting is discarded if a run fails or predicts a single class in any seed. Standard deviations are reported with every choice.
-- **Grid edge:** if the choice lies on an edge, the grid is extended once by one value.
+- **Grid edge:** if the choice lies on an edge of a grid with three or more values, the grid is extended once by one value on that side: learning rate 1e-5 or 7e-5; weight of `margin` and `logistic` 0.25 or 4; weight of `contrastive` 0.25 or 4; C 0.01 or 100.
+- **Application:** `tools/choose_settings.py` applies these rules to complete campaigns and writes the tables of `docs/selection/`.
 - **No repetition** of a search because its outcome is unfavourable to any strategy.
 
 | Stage | Search | Conditions | Selection |
 |---|---|---|---|
-| E1 | Transformer and learning rate: BERTimbau base, BERTimbau large and mBERT for Portuguese; BERT base and mBERT for English; 2e-5, 3e-5, 5e-5 | `individual`/`ce`, 3 seeds | per corpus, one model and one rate. A larger model must exceed the base model by more than 0.005 to justify its cost |
-| E2 | Relation parameters with the model and rate of E1: `margin` w 0.5, 1, 2 and m 1, 2; `logistic` w 0.5, 1, 2; `contrastive` w 0.43, 1, 2.33 and temperature 0.1, 0.3 | `random`, `similarity`, `real`; also `individual` for `contrastive`; seeds 7 and 11 | per corpus and loss, one setting for all strategies: highest mean over the strategies |
+| E1 | Transformer and learning rate: BERTimbau base, BERTimbau large and mBERT for Portuguese; BERT base and mBERT for English; 2e-5, 3e-5, 5e-5 | `individual`/`ce`, 3 seeds | per corpus, the best rate of each model, then one model. BERTimbau large is chosen only if it exceeds the best of the other models by more than 0.005 |
+| E2 | Relation parameters with the model and rate of E1: `margin` w 0.5, 1, 2 and m 1, 2; `logistic` w 0.5, 1, 2; `contrastive` w 0.43, 1, 2.33 and temperature 0.1, 0.3 | `random`, `similarity`, `real`; also `individual` for `contrastive`; seeds 7 and 11 | per corpus and loss, one setting for all strategies: highest mean over the strategies, including `individual` for `contrastive` |
 | E3 | Candidate strategies and controls with the chosen settings | `balanced`, `random_dynamic`, `dissimilarity` | descriptive; inclusion follows the rules above |
 | E4 | Traditional models: n-grams (1,1), (1,2); stop words kept or removed; C 0.1, 1, 10; forest depth 15, 50 | all seven models | per corpus. An individual linear model and its relational counterpart share one setting: the highest mean of the individual score and the mean relational score over strategies |
 | E5 | Relational loss for reduced data | results of E2 | the loss among `margin`, `logistic` and `contrastive` with the highest mean over corpora of its selected setting; if `contrastive`, its `individual` control is added |
