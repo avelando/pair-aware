@@ -153,8 +153,8 @@ def meter(status: Status, width: int, indent: int = 0) -> str:
         status.done,
         status.total,
         0,
-        ncols=min(width, 72),
-        bar_format=f"{label:<34}{{percentage:3.0f}}%|{{bar}}| {{n_fmt}}/{{total_fmt}}",
+        ncols=min(width, 78),
+        bar_format=f"{label:<40}{{percentage:3.0f}}%|{{bar}}| {{n_fmt}}/{{total_fmt}}",
     )
 
 
@@ -171,15 +171,22 @@ def grouped(campaign: Campaign, runs: list[Finished | None], key) -> dict[str, t
     return groups
 
 
-def campaign_lines(campaign: Campaign, runs: list, estimator: Estimator, now: float, width: int) -> list[str]:
+def block_name(spec: RunSpec) -> str:
+    scope = "" if spec.fraction == 1 else " (reduced)"
+    return f"{spec.corpus} {spec.model}{scope}"
+
+
+def campaign_lines(
+    campaign: Campaign, runs: list, estimator: Estimator, now: float, width: int, details: bool
+) -> list[str]:
     lines = []
     for name, (specs, results) in grouped(campaign, runs, device).items():
         status = build_status(f"{campaign.name} ({name})", campaign.name, specs, results, estimator, now)
         lines.append(f"{meter(status, width)}  {describe(status, now)}")
-        if status.done == status.total or name == "CPU":
+        if status.done == status.total and not details:
             continue
         part = Campaign(campaign.name, campaign.root, specs, campaign.frozen)
-        for block, (members, partial) in grouped(part, results, lambda spec: f"{spec.corpus} {spec.model}").items():
+        for block, (members, partial) in grouped(part, results, block_name).items():
             detail = build_status(block, campaign.name, members, partial, estimator, now)
             left = f"~{duration(detail.remaining)}" if detail.total > detail.done else "done"
             lines.append(f"{meter(detail, width, indent=2)}  {left}")
@@ -197,7 +204,7 @@ def gpu_total(campaigns: list[Campaign], results: dict, estimator: Estimator, no
     return f"ALL GPU WORK: {left} runs left, ~{duration(remaining)}; without pauses it ends ~{finish_time(remaining, now)}"
 
 
-def render(campaigns: list[Campaign], cache: RunCache, now: float, width: int) -> str:
+def render(campaigns: list[Campaign], cache: RunCache, now: float, width: int, details: bool = False) -> str:
     estimator = Estimator()
     results = {}
     for campaign in campaigns:
@@ -209,7 +216,7 @@ def render(campaigns: list[Campaign], cache: RunCache, now: float, width: int) -
     for campaign in campaigns:
         if campaign.name == OFFICIAL:
             lines += ["", "OFFICIAL" if campaign.frozen else "OFFICIAL (draft plan, not frozen)"]
-        lines += campaign_lines(campaign, results[campaign.name], estimator, now, width)
+        lines += campaign_lines(campaign, results[campaign.name], estimator, now, width, details)
     if all(campaign.name != OFFICIAL for campaign in campaigns):
         lines += ["", "OFFICIAL", "configs/official.yaml does not exist yet"]
     lines += ["", gpu_total(campaigns, results, estimator, now)]
@@ -219,6 +226,7 @@ def render(campaigns: list[Campaign], cache: RunCache, now: float, width: int) -
 def parse(arguments: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="tools/progress.py")
     parser.add_argument("--once", action="store_true")
+    parser.add_argument("--details", action="store_true")
     parser.add_argument("--interval", type=float, default=10.0)
     return parser.parse_args(arguments)
 
@@ -229,7 +237,8 @@ def main(arguments: list[str] | None = None, project: Project | None = None) -> 
     cache = RunCache()
     while True:
         try:
-            text = render(load_campaigns(project), cache, time.time(), shutil.get_terminal_size((140, 40)).columns)
+            columns = shutil.get_terminal_size((140, 40)).columns
+            text = render(load_campaigns(project), cache, time.time(), columns, options.details)
         except CampaignError as error:
             text = f"error: {error}"
         if options.once:

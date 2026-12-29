@@ -83,3 +83,8 @@ def test_meter_shows_counts():
     line = progress.meter(status, 100)
     assert "75%" in line
     assert "3/4" in line
+
+
+def test_blocks_separate_reduced_data_and_name_baselines():
+    assert progress.block_name(make_spec(1, model="tfidf_ensemble", baseline="tfidf_ensemble")) == "a tfidf_ensemble"
+    assert progress.block_name(make_spec(1, fraction=0.5)) == "a m (reduced)"
