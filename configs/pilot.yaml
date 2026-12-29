@@ -1,0 +1,73 @@
+name: pilot
+seeds: [13, 21]
+corpora:
+  puntuguese:
+    max_length: 128
+    lowercase_input: false
+models:
+  tfidf_logreg:
+    baseline: tfidf_logreg
+    corpora: [puntuguese]
+  tfidf_svm:
+    baseline: tfidf_svm
+    corpora: [puntuguese]
+  tfidf_random_forest:
+    baseline: tfidf_random_forest
+    corpora: [puntuguese]
+  tfidf_ensemble:
+    baseline: tfidf_ensemble
+    corpora: [puntuguese]
+  pairwise_logreg:
+    baseline: pairwise_logreg
+    corpora: [puntuguese]
+  pairwise_svm:
+    baseline: pairwise_svm
+    corpora: [puntuguese]
+  bertimbau-base:
+    name: neuralmind/bert-base-portuguese-cased
+    revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+    corpora: [puntuguese]
+defaults:
+  epochs: 5
+  learning_rate: 2e-5
+objectives:
+  ce:
+    objective: ce
+  margin:
+    objective: margin
+    margin: 1.0
+    relation_weight: 1.0
+  logistic:
+    objective: logistic
+    relation_weight: 1.0
+  contrastive:
+    objective: contrastive
+    temperature: 0.3
+    relation_weight: 2.33
+grids:
+  - corpora: [puntuguese]
+    models: [tfidf_logreg, tfidf_svm, tfidf_random_forest, tfidf_ensemble]
+    conditions:
+      - {strategy: individual, loss: none}
+  - corpora: [puntuguese]
+    models: [pairwise_logreg, pairwise_svm]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+  - corpora: [puntuguese]
+    models: [bertimbau-base]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: random, loss: margin}
+      - {strategy: random, loss: logistic}
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: ce}
+      - {strategy: similarity, loss: margin}
+      - {strategy: similarity, loss: logistic}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: ce}
+      - {strategy: real, loss: margin}
+      - {strategy: real, loss: logistic}
+      - {strategy: real, loss: contrastive}
