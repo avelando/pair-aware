@@ -21,7 +21,7 @@ States: `pending`, `in progress`, `in review`, `done`, `blocked`. At most three 
 | STEP-015 | Official reduced-data runs | 014 | Lead | pending |
 | STEP-016 | Aggregation, tables and validation of official results | 013, 014, 015 | To assign | pending |
 | STEP-017 | Reproduction guide, cleanup, container shutdown, merge to `main` | 016 | Lead | pending |
-| STEP-018 | Independent audit of the committed code | 003, 004, 005 | Codex GPT-6.2-Sol (medium) | in progress |
+| STEP-018 | Independent audit of the committed code | 003, 004, 005 | Codex GPT-6.2-Sol (medium) | done |
 
 ## Details
 
