@@ -41,7 +41,15 @@ Exclusions are applied in this order.
 5. `validation_duplicates_test` and `train_duplicates_heldout` remove whole development pairs with a loose-key match to a higher-priority author partition. Test has priority over validation, and validation over train.
 6. `validation_near_duplicates_heldout` and `train_near_duplicates_heldout` remove development pairs linked to higher-priority partitions at cosine similarity of at least 0.9 on character 4–5-gram TF-IDF of the loose keys. Near duplicates are checked again after removals.
 
-`puntuguese`, `imdb_cad` and `imdb_contrast` use author partitions. For the other corpora, groups are assigned to 70/10/20 partitions with seed 42. Groups are connected components of pairs linked by loose keys or, for corpora without author partitions, near duplicates. Group ordering uses a hash of the group texts.
+`puntuguese`, `imdb_cad` and `imdb_contrast` use author partitions. For the other corpora, groups are assigned to 70/10/20 partitions with seed 42. Group ordering uses a hash of the group texts.
+
+A group is a connected component of pairs joined by any of three links between their texts:
+
+- the same loose key;
+- cosine similarity of at least 0.9 (near duplicate);
+- a shared passage: word 5-gram containment of at least 0.5 and at least 10 distinct 5-grams in common.
+
+The minimum of 10 keeps short formulaic texts apart, such as ParaDetox sentences that share one common phrase. In corpora with author partitions, links only join pairs of the same partition, so groups describe related pairs and the partitions stay as published. No random or similarity pair joins two members of one group.
 
 ## Counts
 
@@ -50,8 +58,8 @@ Each pair contains two examples, one per label. Zero-row development files are w
 | Corpus | Raw pairs | Kept before → after | Train before → after | Validation before → after | Test before → after |
 |---|---:|---:|---:|---:|---:|
 | `puntuguese` | 2,850 | 2,833 → 2,835 | 1,980 → 1,981 | 284 → 284 | 569 → 570 |
-| `fakebr` | 3,600 | 3,599 → 3,599 | 2,521 → 2,521 | 359 → 359 | 719 → 719 |
-| `faketruebr` | 1,791 | 1,391 → 1,395 | 971 → 974 | 140 → 140 | 280 → 281 |
+| `fakebr` | 3,600 | 3,599 → 3,599 | 2,521 → 2,529 | 359 → 357 | 719 → 713 |
+| `faketruebr` | 1,791 | 1,391 → 1,395 | 971 → 998 | 140 → 133 | 280 → 264 |
 | `imdb_cad` | 2,440 | 2,434 → 2,435 | 1,702 → 1,703 | 245 → 245 | 487 → 487 |
 | `imdb_contrast` | 488 | 488 → 488 | 0 → 0 | 0 → 0 | 488 → 488 |
 | `paradetox` | 19,744 | 11,748 → 11,782 | 8,220 → 8,248 | 1,177 → 1,177 | 2,351 → 2,357 |
@@ -93,13 +101,20 @@ The maximum observed cosine similarity and containment against IMDb CAD test wer
 
 ## Shared passages across internal partitions
 
-These counts are text pairs meeting the 0.5 containment threshold. The check is diagnostic and leaves the partitions intact.
+The counts are text pairs with containment of at least 0.5. The number in parentheses counts those with at least 10 shared 5-grams. The audit fails when a long passage crosses partitions in a corpus partitioned by this project.
 
-| Corpus | Train–validation | Train–test | Validation–test |
-|---|---:|---:|---:|
-| `imdb_cad` | 0 | 0 | 0 |
-| `puntuguese` | 26 | 54 | 7 |
-| `fakebr` | 17 | 31 | 2 |
+| Corpus | Partitions | Train–validation | Train–test | Validation–test |
+|---|---|---:|---:|---:|
+| `imdb_cad` | authors | 0 (0) | 0 (0) | 0 (0) |
+| `puntuguese` | authors | 26 (4) | 54 (0) | 7 (0) |
+| `fakebr` | project | 1 (0) | 0 (0) | 0 (0) |
+| `faketruebr` | project | 0 (0) | 0 (0) | 0 (0) |
+| `paradetox` | project | 63 (0) | 212 (0) | 17 (0) |
+
+- `fakebr`: an earlier split had 50 text pairs crossing partitions, with a median of 106 shared 5-grams, because the same article appears in several pairs. The passage link was added for this reason and moved those pairs into 75 groups with several pairs (largest: 5). The remaining case is one short headline quoted inside a longer article, between train and validation.
+- `faketruebr`: the passage link raises the largest group from 3 to 51 pairs. The partition sizes follow whole groups and are 998, 133 and 264 pairs.
+- `puntuguese`: 41 pairs share a question opening with a pair in another partition and have a different answer. The four long cases come from two questions repeated between train and validation. The author partitions are kept, so this is a known limitation of the corpus.
+- `paradetox`: the links are short common phrases.
 
 ## Development text artefacts
 
@@ -108,14 +123,14 @@ ROC-AUC uses each property as a score. AUC below 0.5 indicates higher values in 
 | Corpus | Observation |
 |---|---|
 | `puntuguese` | Surface AUCs range from 0.490 to 0.524. The median word count is 11 in both classes, and median word Jaccard similarity between partners is 0.778. |
-| `fakebr` | Word count AUC is 0.495. Ending punctuation has AUC 0.800 and occurs in 66.7% of fake texts and 6.6% of true texts. Quotes and exclamation marks have AUCs of 0.666 and 0.631. The highest-frequency exclusive markers occur in 3.4% of fake texts and 4.4% of true texts. |
-| `faketruebr` | Word count AUC is 0.096, with medians of 105 words for fake and 371 for true texts. Uppercase appears in 18.0% of true texts and in zero fake texts. Non-ASCII letters occur in 68.4% of fake texts and all true texts. The highest-frequency exclusive markers occur in 14.8% of fake texts and 26.0% of true texts. |
+| `fakebr` | Word count AUC is 0.494. Ending punctuation has AUC 0.801 and occurs in 66.8% of fake texts and 6.6% of true texts. Quotes and exclamation marks have AUCs of 0.666 and 0.631. The highest-frequency exclusive markers occur in 3.4% of fake texts and 4.4% of true texts. |
+| `faketruebr` | Word count AUC is 0.094, with medians of 105 words for fake and 371 for true texts. Uppercase appears in 18.3% of true texts and in zero fake texts. Non-ASCII letters occur in 67.8% of fake texts and all true texts. The highest-frequency exclusive markers occur in 15.7% of fake texts and 25.8% of true texts. |
 | `imdb_cad` | Surface AUCs range from 0.489 to 0.513. Median word Jaccard similarity between partners is 0.815. |
 | `imdb_contrast` | The development partitions are empty. |
 | `paradetox` | Uppercase occurs in 56.5% of neutral texts and in zero toxic texts. Word count AUC is 0.677, with medians of 12 words for toxic and 9 for neutral texts. The highest-frequency toxic-only marker occurs in 15.7% of toxic texts. |
 
 Tokenizer diagnostics report truncation and collisions within each partition and across the combined development data. A collision between opposite labels counts every positive–negative combination with the same representation, including real partners. TF-IDF is fit on train and evaluated on both partitions with unigrams or unigrams plus bigrams, with and without corpus stop words, and with both vectorizer casing settings. The casing settings act on the model input, which is already lowercase for `paradetox`.
 
-On Fake.br, 5.35%–14.18% of texts and 5.80%–14.90% of pairs were truncated at 512 tokens, depending on tokenizer. On IMDb CAD, at most 0.69% of texts and 0.87% of pairs were truncated at 512. BERT and multilingual BERT each mapped one IMDb CAD pair and four ParaDetox pairs to identical token IDs. ParaDetox and Puntuguese had zero truncation at 128 tokens. Puntuguese had 66–108 TF-IDF collisions, all between real partners. ParaDetox had 14–24 opposite-class TF-IDF collisions and up to 25 empty validation vectors. IMDb CAD had one to five TF-IDF collisions, all between real partners. Fake.br had zero tokenizer or TF-IDF collisions.
+On Fake.br, 5.27%–14.21% of texts and 5.72%–14.93% of pairs were truncated at 512 tokens, depending on tokenizer. On IMDb CAD, at most 0.69% of texts and 0.87% of pairs were truncated at 512. BERT and multilingual BERT each mapped one IMDb CAD pair and four ParaDetox pairs to identical token IDs. ParaDetox and Puntuguese had zero truncation at 128 tokens. Puntuguese had 66–108 TF-IDF collisions, all between real partners. ParaDetox had 14–24 opposite-class TF-IDF collisions and up to 25 empty validation vectors. IMDb CAD had one to five TF-IDF collisions, all between real partners. Fake.br had zero tokenizer or TF-IDF collisions.
 
 `paradetox`, `puntuguese` and the news corpora contain offensive or sensitive content.

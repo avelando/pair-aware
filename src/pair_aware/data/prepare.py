@@ -1,45 +1,52 @@
 import argparse
 import json
 from collections import Counter
+from dataclasses import asdict
 from pathlib import Path
 
-from pair_aware.data.clean import clean_pairs, keys
+import pandas as pd
+
+from pair_aware.data.clean import clean_pairs, loose_keys
 from pair_aware.data.config import load_config, selected_corpora
 from pair_aware.data.download import ensure_raw, file_sha256
 from pair_aware.data.grouping import (
-    NEAR_THRESHOLD,
     build_groups,
     group_digest,
     near_duplicates,
 )
+from pair_aware.data.overlap import LONG_PASSAGE_SHINGLES, score_links
 from pair_aware.data.readers import READERS
 from pair_aware.data.records import RawPair
+from pair_aware.data.reference import edited_example_ids, exclude_reference_overlap, internal_test_overlap
 from pair_aware.data.split import SPLIT_SEED, split_groups
-from pair_aware.data.text import NORMALIZATION, text_key
-from pair_aware.paths import PROCESSED_DIR, RAW_DIR
+from pair_aware.data.storage import partition_path, write_examples, write_report
+from pair_aware.data.text import NORMALIZATION
+from pair_aware.paths import MANIFEST_DIR, RAW_DIR
 from pair_aware.schema import (
+    EXAMPLE_COLUMNS,
     NEGATIVE,
     POSITIVE,
+    SPLITS,
     Example,
-    read_examples,
-    write_examples,
 )
 
 
 def near_links(pairs: list[RawPair]) -> list[tuple[int, int]]:
-    texts = [key for pair in pairs for key in keys(pair)]
+    texts = [key for pair in pairs for key in loose_keys(pair)]
     found = near_duplicates(texts)
     return [(left // 2, right // 2) for left, right in found if left // 2 != right // 2]
 
 
+def passage_links(pairs: list[RawPair]) -> list[tuple[int, int]]:
+    texts = [key for pair in pairs for key in loose_keys(pair)]
+    found, _ = score_links(texts, texts, passage=True, minimum_shared=LONG_PASSAGE_SHINGLES)
+    return sorted({(left // 2, right // 2) for left, right in found if left // 2 < right // 2})
+
+
 def crossing_pairs(pairs: list[RawPair]) -> set[int]:
     priority = {"train": 0, "validation": 1, "test": 2}
-    crossing = [
-        (left, right)
-        for left, right in near_links(pairs)
-        if pairs[left].split != pairs[right].split
-    ]
-    return {min(link, key=lambda index: priority[pairs[index].split]) for link in crossing}
+    crossing = [(left, right) for left, right in near_links(pairs) if pairs[left].split != pairs[right].split]
+    return {min(link, key=lambda index: priority[str(pairs[index].split)]) for link in crossing}
 
 
 def drop_near_overlap(pairs: list[RawPair], excluded: Counter) -> list[RawPair]:
@@ -55,17 +62,18 @@ def drop_near_overlap(pairs: list[RawPair], excluded: Counter) -> list[RawPair]:
 
 
 def assign_groups(pairs: list[RawPair]) -> tuple[list[str], list[str], dict]:
-    pair_keys = [keys(pair) for pair in pairs]
+    pair_keys = [loose_keys(pair) for pair in pairs]
     authored = all(pair.split is not None for pair in pairs)
-    links = [] if authored else near_links(pairs)
-    groups = build_groups(pair_keys, links)
+    near = [(left, right) for left, right in near_links(pairs) if pairs[left].split == pairs[right].split]
+    passages = [(left, right) for left, right in passage_links(pairs) if pairs[left].split == pairs[right].split]
+    groups = build_groups(pair_keys, near + passages)
     digests = [""] * len(pairs)
     for group in groups:
         digest = group_digest(pair_keys, group)
         for index in group:
             digests[index] = digest
     if authored:
-        splits = [pair.split for pair in pairs]
+        splits = [pair.split for pair in pairs if pair.split is not None]
     else:
         assignment = split_groups(digests)
         splits = [assignment[digest] for digest in digests]
@@ -73,7 +81,8 @@ def assign_groups(pairs: list[RawPair]) -> tuple[list[str], list[str], dict]:
         "groups": len(groups),
         "groups_with_several_pairs": sum(len(group) > 1 for group in groups),
         "largest_group_pairs": max(map(len, groups), default=0),
-        "near_duplicate_links_merged": len(links),
+        "near_duplicate_links_merged": len(near),
+        "shared_passage_links_merged": len(passages),
     }
     return digests, splits, summary
 
@@ -110,45 +119,25 @@ def to_examples(
     return examples
 
 
-def drop_reference_overlap(
-    pairs: list[RawPair], reference: set[str], excluded: Counter, name: str
-) -> list[RawPair]:
-    kept = [pair for pair in pairs if not reference.intersection(keys(pair))]
-    if len(kept) < len(pairs):
-        excluded[f"overlaps_{name}_development"] += len(pairs) - len(kept)
-    return kept
-
-
-def development_keys(corpus: str) -> set[str]:
-    path = PROCESSED_DIR / corpus / "examples.jsonl"
-    if not path.exists():
-        raise FileNotFoundError(f"Prepare {corpus} first: {path} is missing")
-    frame = read_examples(path)
-    return {text_key(text) for text in frame[frame["split"] != "test"]["text"]}
-
-
 def count_examples(examples: list[Example]) -> dict:
-    counts: dict[str, Counter] = {}
+    counts: dict[str, Counter] = {split: Counter() for split in SPLITS}
     for example in examples:
-        counts.setdefault(example.split, Counter())[example.label_name] += 1
+        counts[example.split][example.label_name] += 1
     return {split: dict(sorted(counter.items())) for split, counter in counts.items()}
 
 
 def count_varieties(examples: list[Example]) -> dict:
-    counts = Counter(
-        f"{example.split}/{example.variety}" for example in examples if example.variety
-    )
+    counts = Counter(f"{example.split}/{example.variety}" for example in examples if example.variety)
     return dict(sorted(counts.items()))
 
 
-def process(corpus: str, specification: dict, directory: Path) -> tuple[list, dict]:
+def process(corpus: str, specification: dict, directory: Path) -> tuple[list[Example], dict]:
     raw_pairs = READERS[corpus](directory, specification)
-    pairs, excluded = clean_pairs(raw_pairs)
+    pairs, excluded = clean_pairs(raw_pairs, specification.get("lowercase_input", False))
     reference = specification.get("evaluation_for")
+    development: dict = {}
     if reference:
-        pairs = drop_reference_overlap(
-            pairs, development_keys(reference), excluded, reference
-        )
+        pairs, development = exclude_reference_overlap(pairs, reference, excluded)
     pairs = drop_near_overlap(pairs, excluded)
     digests, splits, grouping = assign_groups(pairs)
     examples = to_examples(corpus, specification, pairs, digests, splits)
@@ -160,6 +149,19 @@ def process(corpus: str, specification: dict, directory: Path) -> tuple[list, di
         "variety_counts": count_varieties(examples),
         "grouping": grouping,
     }
+    if reference:
+        edited_ids = edited_example_ids(corpus, pairs)
+        frame = pd.DataFrame([asdict(example) for example in examples], columns=EXAMPLE_COLUMNS)
+        test, test_ids = internal_test_overlap(frame, reference, edited_ids)
+        report.update(
+            {
+                "evaluation_for": reference,
+                "reference_development_overlap": development,
+                "reference_test_overlap": test,
+                "edited_example_ids": edited_ids,
+                "reference_test_overlap_example_ids": test_ids,
+            }
+        )
     return examples, report
 
 
@@ -167,8 +169,11 @@ def prepare(corpus: str, specification: dict) -> dict:
     directory = RAW_DIR / corpus
     checksums = ensure_raw(specification, directory)
     examples, report = process(corpus, specification, directory)
-    output = PROCESSED_DIR / corpus / "examples.jsonl"
-    write_examples(examples, output)
+    partition_sha256 = {}
+    for split in SPLITS:
+        output = partition_path(corpus, split)
+        write_examples([example for example in examples if example.split == split], output)
+        partition_sha256[split] = file_sha256(output)
     authored = specification["author_splits"]
     manifest = {
         "corpus": corpus,
@@ -178,16 +183,15 @@ def prepare(corpus: str, specification: dict) -> dict:
         "language": specification["language"],
         "pair_type": specification["pair_type"],
         "normalization": NORMALIZATION,
+        "lowercase_input": specification.get("lowercase_input", False),
         "split_rule": "author partitions"
         if authored
-        else f"70/10/20 over groups, seed {SPLIT_SEED}, "
-        f"near-duplicate threshold {NEAR_THRESHOLD}",
+        else f"70/10/20 over groups, seed {SPLIT_SEED}, near-duplicate and shared-passage links",
         "raw_sha256": checksums,
         **report,
-        "processed_sha256": file_sha256(output),
+        "partition_sha256": partition_sha256,
     }
-    path = PROCESSED_DIR / corpus / "manifest.json"
-    path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    write_report(MANIFEST_DIR / f"{corpus}.json", manifest)
     return manifest
 
 
@@ -198,10 +202,7 @@ def main(arguments: list[str] | None = None) -> None:
     config = load_config()
     for corpus in selected_corpora(config, options.corpus):
         manifest = prepare(corpus, config["corpora"][corpus])
-        summary = {
-            key: manifest[key]
-            for key in ("raw_pairs", "kept_pairs", "exclusions_in_pairs", "counts")
-        }
+        summary = {key: manifest[key] for key in ("raw_pairs", "kept_pairs", "exclusions_in_pairs", "counts")}
         print(corpus, json.dumps(summary), flush=True)
 
 

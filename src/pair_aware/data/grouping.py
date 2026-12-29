@@ -33,23 +33,25 @@ class UnionFind:
 def shared_text_links(pair_keys: list[tuple[str, str]]) -> Iterable[tuple[int, int]]:
     owner: dict[str, int] = {}
     for index, members in enumerate(pair_keys):
-        for key in members:
+        for key in dict.fromkeys(members):
             first = owner.setdefault(key, index)
             if first != index:
                 yield first, index
 
 
-def near_duplicates(
-    texts: list[str], threshold: float = NEAR_THRESHOLD
-) -> list[tuple[int, int]]:
-    if len(texts) < 2:
-        return []
-    vectorizer = TfidfVectorizer(
+def near_vectorizer() -> TfidfVectorizer:
+    return TfidfVectorizer(
         analyzer="char",
         ngram_range=NGRAM_RANGE,
         max_features=MAX_FEATURES,
         dtype=np.float32,
     )
+
+
+def near_duplicates(texts: list[str], threshold: float = NEAR_THRESHOLD) -> list[tuple[int, int]]:
+    if len(texts) < 2:
+        return []
+    vectorizer = near_vectorizer()
     try:
         matrix = vectorizer.fit_transform(texts)
     except ValueError:
@@ -70,9 +72,7 @@ def group_digest(pair_keys: list[tuple[str, str]], group: list[int]) -> str:
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
-def build_groups(
-    pair_keys: list[tuple[str, str]], extra_links: Iterable[tuple[int, int]] = ()
-) -> list[list[int]]:
+def build_groups(pair_keys: list[tuple[str, str]], extra_links: Iterable[tuple[int, int]] = ()) -> list[list[int]]:
     union = UnionFind(len(pair_keys))
     for left, right in shared_text_links(pair_keys):
         union.union(left, right)

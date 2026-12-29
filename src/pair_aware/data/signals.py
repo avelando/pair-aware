@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from pair_aware.data.text import text_key
+from pair_aware.data.text import loose_key
 from pair_aware.schema import NEGATIVE, POSITIVE
 
 URL = re.compile(r"https?://|www\.|\.com\b", re.IGNORECASE)
@@ -26,7 +26,7 @@ SURFACE_FEATURES = {
     "has_non_ascii_letter": lambda text: any(c.isalpha() and not c.isascii() for c in text),
     "ends_with_punctuation": lambda text: text.rstrip("\"'”’)")[-1:] in set(".!?…"),
     "has_exclamation": lambda text: "!" in text,
-    "has_quote": lambda text: any(mark in text for mark in "\"“”"),
+    "has_quote": lambda text: any(mark in text for mark in '"“”'),
 }
 
 
@@ -59,12 +59,8 @@ def surface_signals(frame: pd.DataFrame) -> dict:
 
 
 def ngrams(text: str) -> set[str]:
-    words = text_key(text).split()
-    return {
-        " ".join(words[start : start + size])
-        for size in NGRAM_SIZES
-        for start in range(len(words) - size + 1)
-    }
+    words = loose_key(text).split()
+    return {" ".join(words[start : start + size]) for size in NGRAM_SIZES for start in range(len(words) - size + 1)}
 
 
 def document_frequency(texts: pd.Series) -> Counter:
@@ -75,9 +71,7 @@ def document_frequency(texts: pd.Series) -> Counter:
 
 
 def exclusive_markers(frame: pd.DataFrame) -> dict:
-    texts = {
-        label: frame[frame["label"] == label]["text"] for label in (POSITIVE, NEGATIVE)
-    }
+    texts = {label: frame[frame["label"] == label]["text"] for label in (POSITIVE, NEGATIVE)}
     counts = {label: document_frequency(part) for label, part in texts.items()}
     report = {}
     for label, other, name in (
@@ -92,7 +86,6 @@ def exclusive_markers(frame: pd.DataFrame) -> dict:
         ]
         found.sort(key=lambda item: (-item[1], item[0]))
         report[name] = [
-            {"text": marker, "share": round(count / len(texts[label]), 4)}
-            for marker, count in found[:MARKER_LIMIT]
+            {"text": marker, "share": round(count / len(texts[label]), 4)} for marker, count in found[:MARKER_LIMIT]
         ]
     return report

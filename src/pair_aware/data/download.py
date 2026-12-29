@@ -6,6 +6,8 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
+from pair_aware.data.storage import write_atomically
+
 USER_AGENT = "generic-fetch/1.0"
 TIMEOUT_SECONDS = 300
 
@@ -33,20 +35,17 @@ def fetch_bytes(url: str) -> bytes:
         return response.read()
 
 
-def write_atomically(path: Path, content: bytes) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".part")
-    temporary.write_bytes(content)
-    temporary.replace(path)
-
-
 def extract_members(archive: bytes, pattern: str, directory: Path) -> None:
     matcher = re.compile(pattern)
     with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as tar:
         for member in tar:
             relative = member.name.split("/", 1)[-1]
             if member.isfile() and matcher.fullmatch(relative):
-                write_atomically(directory / relative, tar.extractfile(member).read())
+                source = tar.extractfile(member)
+                if source is None:
+                    raise ValueError(f"Archive member has no file data: {relative}")
+                with source:
+                    write_atomically(directory / relative, source.read())
 
 
 def verify(name: str, actual: str, expected: str) -> None:

@@ -6,20 +6,26 @@ from itertools import combinations
 import pandas as pd
 
 from pair_aware.data.config import load_config, selected_corpora
-from pair_aware.data.download import ensure_raw, file_sha256
+from pair_aware.data.download import file_sha256, tree_sha256
 from pair_aware.data.grouping import NEAR_THRESHOLD, near_duplicates
-from pair_aware.data.signals import exclusive_markers, length_summary, surface_signals
-from pair_aware.data.text import text_key
-from pair_aware.paths import AUDIT_DIR, PROCESSED_DIR, RAW_DIR
-from pair_aware.schema import NEGATIVE, POSITIVE, SPLITS, read_examples
+from pair_aware.data.overlap import LONG_PASSAGE_SHINGLES, PASSAGE_THRESHOLD, score_links
+from pair_aware.data.reference import comparison_report, development_overlap, internal_test_overlap
+from pair_aware.data.storage import partition_path, read_examples, write_report
+from pair_aware.data.text import loose_key, model_input
+from pair_aware.paths import AUDIT_DIR, MANIFEST_DIR, RAW_DIR
+from pair_aware.schema import NEGATIVE, PAIR_TYPES, POSITIVE, SPLITS
 
 
 def integrity(frame: pd.DataFrame) -> dict:
     return {
         "rows": len(frame),
         "duplicate_example_ids": int(frame["example_id"].duplicated().sum()),
-        "empty_texts": int((frame["text"].str.strip() == "").sum()),
+        "empty_ids": sum(
+            int(frame[column].fillna("").eq("").sum()) for column in ("example_id", "pair_id", "group_id")
+        ),
+        "empty_texts": int(frame["text"].fillna("").str.strip().eq("").sum()) if len(frame) else 0,
         "unknown_splits": int((~frame["split"].isin(SPLITS)).sum()),
+        "unknown_pair_types": int((~frame["pair_type"].isin(PAIR_TYPES)).sum()),
         "unknown_labels": int((~frame["label"].isin([NEGATIVE, POSITIVE])).sum()),
     }
 
@@ -27,47 +33,47 @@ def integrity(frame: pd.DataFrame) -> dict:
 def pair_report(frame: pd.DataFrame) -> dict:
     grouped = frame.groupby("pair_id")
     sizes = grouped.size()
-    positives = grouped["label"].sum()
+    positives = frame["label"].eq(POSITIVE).groupby(frame["pair_id"]).sum()
+    negatives = frame["label"].eq(NEGATIVE).groupby(frame["pair_id"]).sum()
     return {
         "pairs": len(sizes),
         "pairs_without_two_members": int((sizes != 2).sum()),
-        "pairs_without_one_positive_and_one_negative": int(
-            ((sizes != 2) | (positives != 1)).sum()
-        ),
+        "pairs_without_one_positive_and_one_negative": int(((sizes != 2) | (positives != 1) | (negatives != 1)).sum()),
         "pairs_crossing_splits": int((grouped["split"].nunique() > 1).sum()),
         "pairs_crossing_groups": int((grouped["group_id"].nunique() > 1).sum()),
         "groups": int(frame["group_id"].nunique()),
-        "groups_crossing_splits": int(
-            (frame.groupby("group_id")["split"].nunique() > 1).sum()
-        ),
+        "groups_crossing_splits": int((frame.groupby("group_id")["split"].nunique() > 1).sum()),
     }
 
 
 def class_distribution(frame: pd.DataFrame) -> dict:
-    counts = frame.groupby(["split", "label_name"]).size()
-    report: dict = {}
-    for (split, name), count in counts.items():
-        report.setdefault(split, {})[name] = int(count)
+    report: dict[str, dict[str, int]] = {split: {} for split in SPLITS}
+    for split, part in frame.groupby("split"):
+        report[str(split)] = {str(name): int(count) for name, count in part["label_name"].value_counts().items()}
     return report
 
 
-def duplicate_report(frame: pd.DataFrame) -> dict:
-    text_keys = frame["text"].map(text_key)
-    grouped = frame.groupby(text_keys)
+def duplicate_report(frame: pd.DataFrame, lowercase: bool) -> dict:
+    inputs = frame["text"].fillna("").map(lambda text: model_input(text, lowercase))
+    loose = frame.groupby(frame["text"].fillna("").map(loose_key))
     return {
-        "repeated_normalized_texts": int((grouped.size() > 1).sum()),
-        "contradictory_normalized_texts": int((grouped["label"].nunique() > 1).sum()),
-        "exact_cross_split_texts": int((grouped["split"].nunique() > 1).sum()),
+        "repeated_model_inputs_within_split": int(
+            pd.DataFrame({"input": inputs, "split": frame["split"]}).duplicated().sum()
+        ),
+        "contradictory_model_inputs": int((frame.groupby(inputs)["label"].nunique() > 1).sum()),
+        "loose_keys_crossing_splits": int((loose["split"].nunique() > 1).sum()),
+        "loose_keys_crossing_groups": int((loose["group_id"].nunique() > 1).sum()),
     }
 
 
 def near_report(frame: pd.DataFrame) -> dict:
-    texts = frame["text"].map(text_key).tolist()
+    texts = frame["text"].fillna("").map(loose_key).tolist()
     splits = frame["split"].tolist()
     pairs = frame["pair_id"].tolist()
     labels = frame["label"].tolist()
     crossing = {f"{a}-{b}": 0 for a, b in combinations(SPLITS, 2)}
-    within, different_labels, affected = 0, 0, set()
+    within, different_labels = 0, 0
+    affected: set[int] = set()
     for left, right in near_duplicates(texts):
         if pairs[left] == pairs[right]:
             continue
@@ -87,115 +93,112 @@ def near_report(frame: pd.DataFrame) -> dict:
     }
 
 
-def member_similarity(frame: pd.DataFrame) -> dict:
-    ordered = frame.sort_values(["pair_id", "label"])
-    words = [set(text_key(text).split()) for text in ordered["text"]]
-    overlap = [
-        len(left & right) / len(left | right)
-        for left, right in zip(words[::2], words[1::2])
-        if left | right
-    ]
-    series = pd.Series(overlap, dtype=float)
-    return {
-        "word_jaccard_mean": round(float(series.mean()), 4),
-        "word_jaccard_median": round(float(series.median()), 4),
-    }
-
-
-def reference_overlap(frame: pd.DataFrame, reference: pd.DataFrame) -> dict:
-    own = frame["text"].map(text_key).tolist()
-    other = reference["text"].map(text_key).tolist()
-    splits = reference["split"].tolist()
-    keys_by_split = {
-        split: {key for key, name in zip(other, splits) if name == split}
-        for split in SPLITS
-    }
-    near = {split: set() for split in SPLITS}
-    for left, right in near_duplicates(own + other):
-        if left < len(own) <= right:
-            near[splits[right - len(own)]].add(left)
-    report = {}
-    for name, label in (("all", None), ("negative", NEGATIVE), ("positive", POSITIVE)):
-        chosen = [
-            index
-            for index, value in enumerate(frame["label"])
-            if label is None or value == label
-        ]
-        report[name] = {
-            split: {
-                "exact": sum(own[i] in keys_by_split[split] for i in chosen),
-                "near": sum(i in near[split] for i in chosen),
-            }
-            for split in SPLITS
+def shared_passage_report(frame: pd.DataFrame) -> dict:
+    keys = {split: frame.loc[frame["split"] == split, "text"].map(loose_key).tolist() for split in SPLITS}
+    crossing = {}
+    for left, right in combinations(SPLITS, 2):
+        links, maximum = score_links(keys[left], keys[right], passage=True)
+        long, _ = score_links(keys[left], keys[right], passage=True, minimum_shared=LONG_PASSAGE_SHINGLES)
+        crossing[f"{left}-{right}"] = {
+            "text_pairs": len(links),
+            "long_passage_text_pairs": len(long),
+            "max_containment": maximum,
         }
-    return report
+    return {"threshold": PASSAGE_THRESHOLD, "cross_split": crossing}
 
 
 def failures(report: dict) -> list[str]:
     zero = {
         **{f"integrity.{k}": v for k, v in report["integrity"].items() if k != "rows"},
-        **{
-            f"pairs.{k}": v
-            for k, v in report["pairs"].items()
-            if k not in ("pairs", "groups")
-        },
-        "duplicates.contradictory_normalized_texts": report["duplicates"][
-            "contradictory_normalized_texts"
-        ],
-        "duplicates.exact_cross_split_texts": report["duplicates"][
-            "exact_cross_split_texts"
-        ],
+        **{f"pairs.{k}": v for k, v in report["pairs"].items() if k not in ("pairs", "groups")},
+        **{f"duplicates.{k}": v for k, v in report["duplicates"].items()},
+        "near_duplicates.cross_split_text_pairs": sum(report["near_duplicates"]["cross_split_text_pairs"].values()),
     }
-    crossing = report["near_duplicates"]["cross_split_text_pairs"]
-    zero["near_duplicates.cross_split_text_pairs"] = sum(crossing.values())
-    if "reference_overlap" in report:
-        overlap = report["reference_overlap"]["all"]
-        for split in ("train", "validation"):
-            zero[f"reference_overlap.{split}"] = overlap[split]["exact"]
+    if "reference_development_overlap" in report:
+        zero["reference_development_overlap"] = report["reference_development_overlap"]["any_rule"]
     failed = [name for name, value in zero.items() if value]
+    failed.extend(name for name, passed in report.get("checks", {}).items() if not passed)
     if not report["integrity"]["rows"]:
         failed.append("integrity.rows")
-    if not report["processed_checksum_matches_manifest"]:
-        failed.append("processed_checksum_matches_manifest")
     return failed
 
 
-def analyse(frame: pd.DataFrame) -> dict:
+def inspect_partitions(frame: pd.DataFrame, lowercase: bool) -> dict:
     return {
         "integrity": integrity(frame),
         "class_distribution": class_distribution(frame),
         "pairs": pair_report(frame),
-        "duplicates": duplicate_report(frame),
+        "duplicates": duplicate_report(frame, lowercase),
         "near_duplicates": near_report(frame),
-        "pair_member_similarity": member_similarity(frame),
-        "words_per_class": {
-            name: length_summary(part["text"])
-            for name, part in frame.groupby("label_name")
+    }
+
+
+def check_raw(corpus: str, specification: dict, manifest: dict) -> dict[str, bool]:
+    checksums = {}
+    for entry in specification["files"]:
+        name = entry["name"]
+        path = RAW_DIR / corpus / name
+        actual = tree_sha256(path) if path.is_dir() else file_sha256(path) if path.is_file() else None
+        checksums[f"raw_checksum.{name}"] = actual == entry["sha256"] == manifest["raw_sha256"].get(name)
+    return checksums
+
+
+def manifest_checks(
+    corpus: str, frames: dict[str, pd.DataFrame], specification: dict, manifest: dict, report: dict
+) -> dict:
+    labels = dict(zip((POSITIVE, NEGATIVE), specification["label_names"]))
+    return {
+        **check_raw(corpus, specification, manifest),
+        **{
+            f"partition_checksum.{split}": file_sha256(partition_path(corpus, split))
+            == manifest["partition_sha256"].get(split)
+            for split in SPLITS
         },
-        "surface_signals": surface_signals(frame),
-        "exclusive_markers": exclusive_markers(frame),
+        **{f"partition_membership.{split}": bool((part["split"] == split).all()) for split, part in frames.items()},
+        **{
+            f"partition_metadata.{split}": bool(
+                part["corpus"].eq(corpus).all()
+                and part["language"].eq(specification["language"]).all()
+                and part["pair_type"].eq(specification["pair_type"]).all()
+                and part["label"].map(labels).eq(part["label_name"]).all()
+            )
+            for split, part in frames.items()
+        },
+        "class_distribution_matches_manifest": report["class_distribution"] == manifest["counts"],
+        "pair_count_matches_manifest": report["pairs"]["pairs"] == manifest["kept_pairs"],
+        "group_count_matches_manifest": report["pairs"]["groups"] == manifest["grouping"]["groups"],
+        "exclusions_match_manifest": manifest["raw_pairs"]
+        == manifest["kept_pairs"] + sum(manifest["exclusions_in_pairs"].values()),
     }
 
 
 def audit(corpus: str, specification: dict) -> dict:
-    ensure_raw(specification, RAW_DIR / corpus)
-    directory = PROCESSED_DIR / corpus
-    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
-    frame = read_examples(directory / "examples.jsonl")
-    report = {"corpus": corpus, **analyse(frame)}
-    report["processed_checksum_matches_manifest"] = (
-        file_sha256(directory / "examples.jsonl") == manifest["processed_sha256"]
-    )
+    manifest = json.loads((MANIFEST_DIR / f"{corpus}.json").read_text(encoding="utf-8"))
+    frames = {split: read_examples(partition_path(corpus, split)) for split in SPLITS}
+    frame = pd.concat(list(frames.values()), ignore_index=True)
+    report = {"corpus": corpus, **inspect_partitions(frame, specification.get("lowercase_input", False))}
+    report["checks"] = manifest_checks(corpus, frames, specification, manifest, report)
     report["exclusions_in_pairs"] = manifest["exclusions_in_pairs"]
+    report["shared_passages"] = shared_passage_report(frame)
+    if not specification["author_splits"]:
+        report["checks"]["no_long_passage_crosses_splits"] = not any(
+            counts["long_passage_text_pairs"] for counts in report["shared_passages"]["cross_split"].values()
+        )
     reference = specification.get("evaluation_for")
     if reference:
-        other = read_examples(PROCESSED_DIR / reference / "examples.jsonl")
-        report["reference_overlap"] = reference_overlap(frame, other)
+        development = development_overlap(frame["text"].map(loose_key).tolist(), reference)
+        report["reference_development_overlap"] = comparison_report(development, set(range(len(frame))))
+        edited = manifest["edited_example_ids"]
+        test, overlap_ids = internal_test_overlap(frame, reference, edited)
+        report["reference_test_overlap"] = test
+        report["checks"]["reference_test_overlap_matches_manifest"] = (
+            overlap_ids == manifest["reference_test_overlap_example_ids"] and test == manifest["reference_test_overlap"]
+        )
+        report["checks"]["edited_members_match_manifest"] = sorted(edited) == sorted(
+            frame.loc[frame["example_id"].str.endswith(".contrast"), "example_id"]
+        )
     report["failures"] = failures(report)
-    AUDIT_DIR.mkdir(parents=True, exist_ok=True)
-    (AUDIT_DIR / f"{corpus}.json").write_text(
-        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    write_report(AUDIT_DIR / f"{corpus}.json", report)
     return report
 
 
@@ -207,7 +210,7 @@ def main(arguments: list[str] | None = None) -> None:
     failed = False
     for corpus in selected_corpora(config, options.corpus):
         report = audit(corpus, config["corpora"][corpus])
-        print(corpus, "FAIL " + ", ".join(report["failures"]) if report["failures"] else "OK")
+        print(corpus, "FAIL " + ", ".join(report["failures"]) if report["failures"] else "OK", flush=True)
         failed = failed or bool(report["failures"])
     sys.exit(1 if failed else 0)
 

@@ -6,7 +6,7 @@ TEST_SHARE = 0.2
 
 
 def rank(digest: str, seed: int) -> str:
-    return hashlib.sha256(f"{seed}:{digest}".encode("utf-8")).hexdigest()
+    return hashlib.sha256(f"{seed}:{digest}".encode()).hexdigest()
 
 
 def split_groups(digests: list[str], seed: int = SPLIT_SEED) -> dict[str, str]:

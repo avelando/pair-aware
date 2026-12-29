@@ -47,10 +47,7 @@ def puntuguese_pairs(rows: list[dict], split: str, specification: dict) -> list[
     incomplete = [key for key, sides in members.items() if len(sides) != 2]
     if incomplete:
         raise ValueError(f"Incomplete pairs in {split}: {incomplete[:5]}")
-    return [
-        RawPair(key, split, sides[POSITIVE], sides[NEGATIVE], POSITIVE)
-        for key, sides in members.items()
-    ]
+    return [RawPair(key, split, sides[POSITIVE], sides[NEGATIVE], POSITIVE) for key, sides in members.items()]
 
 
 def read_puntuguese(directory: Path, specification: dict) -> list[RawPair]:
@@ -107,8 +104,7 @@ def cad_pairs(rows: list[dict], split: str) -> list[RawPair]:
         if len(members) != 2 or set(sides) != {"Positive", "Negative"}:
             raise ValueError(f"Batch {batch} of {split} is not a sentiment pair")
         positive, negative = (
-            Member(f"{split}.{batch}.{name}", sides[name]["Text"])
-            for name in ("Positive", "Negative")
+            Member(f"{split}.{batch}.{name}", sides[name]["Text"]) for name in ("Positive", "Negative")
         )
         source = POSITIVE if members[0]["Sentiment"] == "Positive" else NEGATIVE
         pairs.append(RawPair(f"{split}.{batch}", split, positive, negative, source))
@@ -137,15 +133,11 @@ def contrast_pair(number: int, original: dict, contrast: dict) -> RawPair:
 
 def read_imdb_contrast(directory: Path, specification: dict) -> list[RawPair]:
     original, contrast = (
-        read_table(directory / f"test_{name}.tsv", "\t", ["Sentiment", "Text"])
-        for name in ("original", "contrast")
+        read_table(directory / f"test_{name}.tsv", "\t", ["Sentiment", "Text"]) for name in ("original", "contrast")
     )
     if len(original) != len(contrast):
         raise ValueError("Original and contrast files have different lengths")
-    return [
-        contrast_pair(number, left, right)
-        for number, (left, right) in enumerate(zip(original, contrast), start=1)
-    ]
+    return [contrast_pair(number, left, right) for number, (left, right) in enumerate(zip(original, contrast), start=1)]
 
 
 def paradetox_pair(number: int, row: dict) -> RawPair:

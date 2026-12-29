@@ -80,6 +80,7 @@ corpora:
         url: https://raw.githubusercontent.com/allenai/contrast-sets/e2b87316ba7b30093bc9ffbc340e6550cab79f67/IMDb/data/test_contrast.tsv
         sha256: 3bcb3bd41218b6a5d7bef7fe020a243919f3df0f12f55291b25ef8bbdbe04173
   paradetox:
+    lowercase_input: true
     source: https://huggingface.co/datasets/s-nlp/paradetox
     revision: 958b799a4c3a7c16463632465aaaa8ad083235a8
     licence: openrail++ (Hugging Face card); CC0-1.0 (GitHub s-nlp/paradetox)

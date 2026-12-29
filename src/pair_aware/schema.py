@@ -1,10 +1,9 @@
-import json
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
 
-from pair_aware.paths import PROCESSED_DIR
+from pair_aware.paths import DEVELOPMENT_DIR
 
 NEGATIVE = 0
 POSITIVE = 1
@@ -41,33 +40,16 @@ class Example:
     split: str
 
 
-def write_examples(examples: list[Example], path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(".tmp")
-    with temporary.open("w", encoding="utf-8") as handle:
-        for example in examples:
-            handle.write(json.dumps(asdict(example), ensure_ascii=False) + "\n")
-    temporary.replace(path)
-
-
-def read_examples(path: Path) -> pd.DataFrame:
-    with path.open(encoding="utf-8") as handle:
-        frame = pd.DataFrame([json.loads(line) for line in handle])
-    missing = set(EXAMPLE_COLUMNS) - set(frame.columns)
-    if missing:
-        raise ValueError(f"Missing columns in {path}: {sorted(missing)}")
-    return frame[list(EXAMPLE_COLUMNS)]
-
-
 def require_split(frame: pd.DataFrame, split: str) -> None:
     if "split" in frame.columns and not (frame["split"] == split).all():
         raise ValueError(f"Expected only {split} examples")
 
 
-def load_corpus(corpus: str, split: str | None = None) -> pd.DataFrame:
-    frame = read_examples(PROCESSED_DIR / corpus / "examples.jsonl")
-    if split is None:
-        return frame
-    if split not in SPLITS:
-        raise ValueError(f"Unknown split: {split}")
-    return frame[frame["split"] == split].reset_index(drop=True)
+def load_development(corpus: str, root: Path = DEVELOPMENT_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
+    from pair_aware.data.storage import read_examples
+
+    train = read_examples(root / corpus / "train.jsonl")
+    validation = read_examples(root / corpus / "validation.jsonl")
+    require_split(train, "train")
+    require_split(validation, "validation")
+    return train, validation

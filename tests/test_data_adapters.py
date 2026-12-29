@@ -7,7 +7,7 @@ import pytest
 from pair_aware.data.config import load_config, selected_corpora
 from pair_aware.data.download import ensure_file, extract_members, tree_sha256
 from pair_aware.data.readers import READERS
-from pair_aware.data.text import clean_text, text_key
+from pair_aware.data.text import clean_text, loose_key, model_input
 from pair_aware.schema import NEGATIVE, POSITIVE
 
 
@@ -21,9 +21,11 @@ def test_clean_text_applies_only_the_recorded_normalization():
     assert clean_text("A <b>tag</b> stays") == "A <b>tag</b> stays"
 
 
-def test_text_key_ignores_case_space_and_punctuation():
-    assert text_key("Hello,   World!") == text_key("hello world")
-    assert text_key(":)") == ":)"
+def test_loose_key_ignores_case_space_and_punctuation():
+    assert loose_key("Hello,   World!") == loose_key("hello world")
+    assert loose_key(":)") == ":)"
+    assert model_input(" Hello, <br> World!", False) == "Hello, World!"
+    assert model_input(" Hello, <br> World!", True) == "hello, world!"
 
 
 def test_puntuguese_pairs_and_varieties(tmp_path):
@@ -69,7 +71,7 @@ def test_table_with_wrong_field_count_is_rejected(tmp_path):
 
 
 def test_cad_pairs_follow_batch_identifiers(tmp_path):
-    content = "Sentiment\tText\tbatch_id\nNegative\tbad\t7\nPositive\t\"a \"\"good\"\"\"\t7\n"
+    content = 'Sentiment\tText\tbatch_id\nNegative\tbad\t7\nPositive\t"a ""good"""\t7\n'
     for name in ("train", "dev", "test"):
         write(tmp_path / f"{name}_paired.tsv", content)
     pairs = READERS["imdb_cad"](tmp_path, {})
