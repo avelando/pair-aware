@@ -1,98 +1,127 @@
 # Experimental protocol
 
-Status: **draft under revision** (STEP-019 onward, see `docs/review.md`). It becomes binding when STEP-029 freezes it and records the commit.
+Status: **draft**. Rules for the exploratory phase are fixed when they are committed, before the runs they govern. STEP-029 freezes the official part and records the commit.
+
+## Question
+
+Does training on pairs of texts from opposite classes change the performance of a classifier that reads one text at a time? The protocol separates four possible sources of a difference: class balance of the batch, presence of a partner in the batch, correspondence between partners, and an objective that uses the pair.
+
+No result is assumed. Control conditions are kept whatever their validation performance.
 
 ## Data unit
 
-A processed corpus is a table of examples. Every `pair_id` has exactly two rows: one positive (label 1) and one negative (label 0). `group_id` joins pairs that share a source and never crosses partitions. When a source has several counterparts, one is retained by a deterministic rule recorded in the corpus manifest, so every text is seen equally often under every strategy.
+A processed corpus is a table of examples. Every `pair_id` has one positive (label 1) and one negative text (label 0). `group_id` joins related pairs and never crosses partitions. Partitions are fixed; experiment seeds never change them. Corpora, rules and counts are in `docs/corpora.md`.
 
-Author-provided partitions are used when they keep pairs intact. Otherwise a 70/10/20 split is drawn over groups with split seed 42. Partitions are fixed; experiment seeds never change them.
+| Corpus | Language | Relation between partners |
+|---|---|---|
+| `puntuguese` | Portuguese | counterfactual: minimal edit that removes the pun |
+| `imdb_cad` | English | counterfactual: minimal edit that flips the sentiment |
+| `paradetox` | English | parallel: neutral paraphrase of a toxic sentence |
+| `fakebr` | Portuguese | topic: true article on the subject of a fake one |
+| `imdb_contrast` | English | counterfactual, evaluation only, for models trained on `imdb_cad` |
 
-## Seeds
-
-`13, 21, 42, 73, 101`, shared by all compared conditions. The seed controls initialization, dropout, batch order, random pairing and reduced-data subsets.
+The relations are not equivalent. Results are reported per corpus and never pooled across relation types. Different corpora may use different architectures, so differences between corpora are not attributable to language or relation alone.
 
 ## Training strategies
 
-| Strategy | Pair table | Batches |
+| Strategy | Partners | Batch of 16 texts |
 |---|---|---|
-| `individual` | none | 16 shuffled texts |
-| `random` | one-to-one derangement; no original partners or same-group texts | 8 pairs = 16 texts |
-| `similarity` | one-to-one assignment maximizing semantic similarity in training data; original partners and same-group texts excluded | 8 pairs = 16 texts |
-| `real` | corpus pairs | 8 pairs = 16 texts |
+| `individual` | none | shuffled texts; class proportion varies |
+| `balanced` | none | 8 positives and 8 negatives drawn independently |
+| `random` | fixed one-to-one derangement, no original partner or group | 8 pairs |
+| `similarity` | fixed one-to-one assignment of maximum total semantic similarity, same exclusions | 8 pairs |
+| `real` | corpus pairs | 8 pairs |
+| `random_dynamic` | new derangement in every epoch | 8 pairs; candidate |
+| `dissimilarity` | assignment of minimum total similarity, same exclusions | 8 pairs; candidate |
 
-All four process the same texts, once per epoch, with the same number of optimizer updates. Pair tables are fixed throughout a run. Excluding original partners from `similarity` prevents it from collapsing into `real` on counterfactual corpora; the overlap an unconstrained search would have is recorded.
+Under every strategy each training text is used once per epoch, with the same number and sizes of batches, updates, schedule and initial weights.
+
+The candidates enter the official matrix only if they add a comparison that the others do not provide. The decision uses pair statistics and cost, not performance:
+
+- `random_dynamic` differs from `balanced` only when the objective uses partners, because cross-entropy and SupCon see just the batch composition. It is considered for ranking objectives only.
+- `dissimilarity` is included only if its mean partner similarity on development data lies more than half a standard deviation below that of `random` in at least three corpora.
 
 ## Objectives
 
-`L = ce_weight * CE + relation_weight * R`. The relevance score of a text is `s = logit_positive - logit_negative`.
+`L = CE + w * R`, with `s = logit_positive - logit_negative` for one text.
 
-| Loss | R |
-|---|---|
-| `ce` | 0; with a pair strategy this is the batch-organization control |
-| `margin` | `mean(max(0, m - (s_pos - s_neg)))` |
-| `logistic` | `mean(softplus(-(s_pos - s_neg)))` |
-| `contrastive` | supervised contrastive loss with temperature on L2-normalized `[CLS]` states of the batch |
+| Name | R | Uses partners |
+|---|---|---|
+| `ce` | 0 | no |
+| `margin` | `mean(max(0, m - (s_pos - s_neg)))` over the pairs | yes |
+| `logistic` | `mean(softplus(-(s_pos - s_neg)))` over the pairs | yes |
+| `contrastive` | supervised contrastive loss (SupCon) with temperature on normalized `[CLS]` states of the batch | no |
 
-`individual` uses `ce` only. Every text is scored from its own content only; texts are batched for speed, never joined. Joint-input models are outside the main matrix.
+SupCon attracts texts of the same class and repels texts of opposite classes in the batch. It never reads which texts are partners, so a pair strategy affects it only through the batch composition. `individual` and `balanced` with SupCon are its controls.
+
+## Comparisons
+
+| Id | Question | Conditions |
+|---|---|---|
+| C1 | Batch balance | `individual`/`ce` and `balanced`/`ce` |
+| C2 | Partner in the batch | `balanced`/`ce` and `random`, `similarity`, `real` with `ce` |
+| C3 | Correspondence between partners | `random`, `similarity` and `real` under the same loss |
+| C4 | Objective that uses the pair | `ce` and `margin`, `logistic` under the same pair strategy |
+| C5 | SupCon with and without paired batches | `individual`, `balanced`, `random`, `similarity`, `real` with `contrastive` |
+| C6 | Pairs in linear models | `tfidf_linear_svm` and `pairwise_linear_svm`; `tfidf_logreg` and `pairwise_logreg` |
+| C7 | Amount of training data | the above at 10, 25, 50 and 100% |
+
+`tfidf_rbf_svm`, `tfidf_random_forest` and `tfidf_ensemble` are conventional references of performance, not controls for the effect of pairs.
 
 ## Training budget
 
-Fixed number of epochs, no early stopping, therefore equal updates across conditions. The epoch with the best validation macro-F1 is evaluated; ties go to lower validation cross-entropy, then the earlier epoch. The best state is kept in memory, not on disk.
+- 16 texts per batch, fixed number of epochs, no early stopping. The last batch may be smaller; its size is equal under every strategy.
+- AdamW, weight decay 0.01, linear schedule with warmup 0.1, gradient norm 1.0. BF16 autocast with FP32 weights, head and losses; inference in FP32.
+- The epoch with the best validation macro-F1 is evaluated; ties go to the lower validation cross-entropy, then to the earlier epoch.
+- Totals of texts, tokens, updates and time are recorded for the whole run and, separately, up to the selected epoch.
+- With a fixed number of epochs, smaller fractions receive fewer updates. Strategies stay comparable within a fraction; differences between fractions combine data and updates.
 
-Training uses BF16 autocast with FP32 weights, classification head and losses. Validation and test inference use FP32: in a check on Puntuguese validation, BF16 inference collapsed 570 scores into 506 distinct values and changed 2 decisions. The last batch of an epoch may be smaller; its size is the same for every strategy.
+## Seeds and fractions
 
-## Decision rule and metrics
+Exploratory seeds: 7, 11, 19. Official seeds: 13, 21, 42, 73, 101, shared by all conditions. A seed controls head initialization, dropout, batch order, random partners and reduced subsets.
 
-The main decision threshold is `s > 0`; `s = 0` is predicted negative. Results with a threshold fitted on validation are reported separately for every method.
+Fractions 10, 25, 50 and 100% of the training groups, nested for a seed. Validation and test never shrink. Nominal and effective percentages are recorded. Hyperparameters are tuned on the full training set and reused for the fractions.
 
-- Main metric: macro-F1. Also accuracy, macro and per-class precision/recall/F1, balanced accuracy, MCC, ROC-AUC and the confusion matrix.
-- Pairwise Accuracy: mean over real pairs of 1 if `s_pos > s_neg`, 0.5 if equal, 0 otherwise. The strict version (ties count 0) and the tie count are also reported.
-- Pair Exact Match: share of pairs with both members classified correctly.
-- Score Margin: mean, median and sample standard deviation (`ddof=1`) of `s_pos - s_neg`, plus the mean margin on probabilities, which is comparable across model families.
+## Decision, ranking and calibration
 
-All pair metrics use the real test pairs, whatever the training strategy.
+- **Decision.** The main rule is the natural threshold: positive if `s > 0`. Results with a threshold fitted on validation macro-F1 are reported separately. A fitted threshold is chosen once per model and applied unchanged to the internal and external test sets.
+- **Classification metrics.** Macro-F1 (main), accuracy, precision, recall, F1 per class, balanced accuracy, MCC.
+- **Ranking metrics**, independent of the threshold: ROC-AUC and Pairwise Accuracy. The main Pairwise Accuracy is strict: a pair counts only if `s_pos > s_neg`. The variant with half a point for ties and the number of ties are complementary.
+- **Pair Exact Match:** both members of a pair classified correctly.
+- **Score Margin:** `s_pos - s_neg` in the native scale of each model. Native scales of Transformers, SVMs, logistic regression, forests and ensembles are not comparable. The margin between probabilities is reported next to it, with the calibration of each family stated in `docs/methods.md`.
+- Pair metrics always use the original pairs of the evaluated set, also for models trained on single texts.
+- The Brier score describes the probabilities only.
 
-Logistic regression, SVM and pairwise linear models do not depend on the seed by themselves. When all seeds give identical scores, their standard deviation is reported as `n/a`, not 0. With random pairing or reduced data the seed changes the training input, and the standard deviation is real.
+## Access to test data
 
-## Exploratory and official runs
+- Test partitions are separate files in a directory that exploratory containers do not mount.
+- Structural audits (duplicates, contradictions, overlap) run on all partitions with rules fixed beforehand. Lexical, surface, length, truncation and similarity analyses use train and validation only.
+- Official mode opens a test file only after the preflight has verified: branch `main` equal to `origin/main`, clean tree, committed lock and manifest, hashes of configuration, code, corpora and lockfile, library versions, resources, and a passing test report for the same commit.
+- The `puntuguese` test partition was evaluated by versions 1 to 3 of this repository, and the first cleaning audit computed surface statistics on all partitions. Neither is used for any choice here.
 
-Exploratory runs load only train and validation and write to `artifacts/exploratory/`. Official runs require a frozen configuration and a clean Git tree, start from the pretrained weights and write to `results/official/`. Test partitions are loadable only in official mode.
+## Exploratory phase
 
-## Known prior exposure
+Only train and validation. The selection metric is validation macro-F1 at the natural threshold, averaged over seeds. General rules:
 
-The Puntuguese pair-controlled test partition was evaluated by earlier versions of this repository (v1 to v3). Those results are not used for any decision here, but the partition is not strictly unseen by the project.
+- **Tie:** settings within 0.002 of the best mean are tied. The tie goes to the cheaper model, then to the value nearest the middle of the grid, then to the smaller value.
+- **Stability:** a setting is discarded if a run fails or predicts a single class in any seed. Standard deviations are reported with every choice.
+- **Grid edge:** if the choice lies on an edge, the grid is extended once by one value.
+- **No repetition** of a search because its outcome is unfavourable to any strategy.
 
-## Initial hyperparameters
+| Stage | Search | Conditions | Selection |
+|---|---|---|---|
+| E1 | Transformer and learning rate: BERTimbau base, BERTimbau large and mBERT for Portuguese; BERT base and mBERT for English; 2e-5, 3e-5, 5e-5 | `individual`/`ce`, 3 seeds | per corpus, one model and one rate. A larger model must exceed the base model by more than 0.005 to justify its cost |
+| E2 | Relation parameters with the model and rate of E1: `margin` w 0.5, 1, 2 and m 1, 2; `logistic` w 0.5, 1, 2; `contrastive` w 0.43, 1, 2.33 and temperature 0.1, 0.3 | `random`, `similarity`, `real`; also `individual` for `contrastive`; seeds 7 and 11 | per corpus and loss, one setting for all strategies: highest mean over the strategies |
+| E3 | Candidate strategies and controls with the chosen settings | `balanced`, `random_dynamic`, `dissimilarity` | descriptive; inclusion follows the rules above |
+| E4 | Traditional models: n-grams (1,1), (1,2); stop words kept or removed; C 0.1, 1, 10; forest depth 15, 50 | all seven models | per corpus. An individual linear model and its relational counterpart share one setting: the highest mean of the individual score and the mean relational score over strategies |
+| E5 | Relational loss for reduced data | results of E2 | the loss among `margin`, `logistic` and `contrastive` with the highest mean over corpora of its selected setting; if `contrastive`, its `individual` control is added |
 
-Starting points from the supplied materials, to be adjusted only on train and validation (STEP-010).
+Search ranges follow the literature: learning rates and `[CLS]` representation from CAD and PairCFR; SupCon weight written as `w = λ / (1 - λ)` for PairCFR's trade-off λ of 0.3, 0.5 and 0.7, with temperature near its value for sentiment, 0.3; `logistic` is the RankNet cost; TF-IDF and forest settings from the pun detection ensemble.
 
-| Parameter | Initial value | Source |
-|---|---|---|
-| Learning rate | 2e-5 (candidates 2e-5, 3e-5) | Portuguese pun studies; PairCFR BERT-base |
-| Texts per batch | 16 (8 pairs) | PairCFR BERT-base |
-| Weight decay, warmup ratio, gradient norm | 0.01, 0.1, 1.0 | Pair-controlled Puntuguese study |
-| Contrastive temperature | 0.3 | PairCFR, sentiment |
-| Contrastive relation weight | 2.33 with `ce_weight` 1, equal to a trade-off of 0.7 in PairCFR's convex form | PairCFR, sentiment |
-| Ranking relation weight, margin | 1.0, 1.0 | Earlier version of this repository |
-| TF-IDF | unigrams and bigrams, stopword removal | `liara-ifpi/soltando-puns` (MIT) |
-| Random Forest | 100 trees, entropy, depth 15 | `liara-ifpi/soltando-puns` (MIT) |
+## Counting
 
-## Corpora in the matrix
+A **condition** is a combination of corpus, model, strategy, loss and fraction. A **fit** is one training. Deterministic models give the same fit for all seeds at 100% of the data unless pairs are random: it is trained once, its copies are marked as reused, and no standard deviation is reported. Predictions of an `imdb_cad` model on `imdb_contrast` are an additional **evaluation**, not a fit.
 
-Decided on 2026-12-29 from the corpus audit, before any model was trained.
+## Out of scope
 
-| Corpus | Role | Reason |
-|---|---|---|
-| `puntuguese` | main, Portuguese, counterfactual | |
-| `fakebr` | main, Portuguese, topic pairs | Length-normalized version; the sentence-final punctuation artefact is documented in `docs/corpora.md` |
-| `imdb_cad` | main, English, counterfactual | |
-| `paradetox` | main, English, parallel | Model input is lowercased for every method because capitalization occurs only in the neutral class |
-| `imdb_contrast` | evaluation only, for models trained on `imdb_cad` | Its original members repeat `imdb_cad` test texts; only the edited members are new |
-| `faketruebr` | prepared, outside the main matrix | Word count alone separates the classes (ROC-AUC 0.91 after orienting the score), and many true texts are fact-checks of the paired claim |
-
-Stored texts are never altered; lowercasing is applied when texts are passed to a model.
-
-## Sequence length
-
-Token percentiles on train and validation. No text of `puntuguese` or `paradetox` exceeds 64 tokens; the limit is 128. For `fakebr` and `imdb_cad` the limit is 512, which truncates 5.3% (BERTimbau) and 8.4% (mBERT) of `fakebr` texts and at most 0.1% of `imdb_cad` texts.
+Significance tests, other inferential statistics, causal interpretation and scientific conclusions are left to the researcher. Negative and inconsistent results are kept.

@@ -10,8 +10,8 @@ Lead: Claude Opus 5.6 (high). Subagents: Claude Sonnet 5.6 (medium) or Codex GPT
 |---|---|---|---|---|
 | STEP-019 | Review of the existing project, controlled shutdown and cleanup | – | Lead | done |
 | STEP-020 | Environment: diagnosis, dependencies, static analysis, image | 019 | Lead | in progress |
-| STEP-021 | Corpora: cleaning keys, separate partitions, audit, development analysis | 019 | Claude Sonnet 5.6 (medium) | in progress |
-| STEP-022 | Pairing, objectives and training controls | 019 | Claude Sonnet 5.6 (medium) | in progress |
+| STEP-021 | Corpora: cleaning keys, separate partitions, audit, development analysis | 019 | Codex GPT-6.2-Sol (medium) | in progress |
+| STEP-022 | Pairing, objectives and training controls | 019 | Codex GPT-6.2-Sol (medium) | in progress |
 | STEP-023 | Comparable baselines, calibration and metrics | 019 | Codex GPT-6.2-Sol (medium) | in progress |
 | STEP-024 | Runner: isolation, preflight, manifest, integrity, resume, registry | 021, 022, 023 | Subagent | pending |
 | STEP-025 | Campaign manager and live progress interface | 024 (state file contract) | Subagent | pending |
