@@ -1,0 +1,21 @@
+# Execution environment
+
+Diagnosed on 2026-12-29.
+
+| Resource | Observed |
+|---|---|
+| Operating system | Ubuntu 26.04.1 LTS, kernel 7.0.0-48-generic |
+| CPU | Intel Core i9-14900KF, 24 cores, 32 threads |
+| RAM | 61 GiB physical; 32 GiB limit for the whole user account (cgroup `memory.max`) |
+| Disk quota | 512 GiB; 19 GiB used at the start |
+| GPU | NVIDIA RTX PRO 4500 Blackwell, 32,623 MiB, 200 W |
+| NVIDIA driver | 595.112.07, CUDA 13.2 |
+| Container runtime | Podman 5.7.0 rootless, CDI device `nvidia.com/gpu=0` |
+
+The laboratory manual lists an RTX 5090; this server has an RTX PRO 4500 Blackwell. Timings from earlier versions of this repository came from another machine and are not comparable.
+
+The project container is limited to 24 GiB because the 32 GiB account limit also covers the IDE and the agents.
+
+## GPU use
+
+The laboratory reservation was registered by the user. Every GPU job is preceded by an `nvidia-smi` check for other users' processes. Only one training job runs at a time.

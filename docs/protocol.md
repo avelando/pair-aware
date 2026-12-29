@@ -1,0 +1,60 @@
+# Experimental protocol
+
+Status: **draft**. This file becomes binding when STEP-012 freezes it and records the implementation commit.
+
+## Data unit
+
+A processed corpus is a table of examples. Every `pair_id` has exactly two rows: one positive (label 1) and one negative (label 0). `group_id` joins pairs that share a source and never crosses partitions. When a source has several counterparts, one is retained by a deterministic rule recorded in the corpus manifest, so every text is seen equally often under every strategy.
+
+Author-provided partitions are used when they keep pairs intact. Otherwise a 70/10/20 split is drawn over groups with split seed 42. Partitions are fixed; experiment seeds never change them.
+
+## Seeds
+
+`13, 21, 42, 73, 101`, shared by all compared conditions. The seed controls initialization, dropout, batch order, random pairing and reduced-data subsets.
+
+## Training strategies
+
+| Strategy | Pair table | Batches |
+|---|---|---|
+| `individual` | none | 16 shuffled texts |
+| `random` | one-to-one derangement; no original partners or same-group texts | 8 pairs = 16 texts |
+| `similarity` | one-to-one assignment maximizing semantic similarity in training data; original partners and same-group texts excluded | 8 pairs = 16 texts |
+| `real` | corpus pairs | 8 pairs = 16 texts |
+
+All four process the same texts, once per epoch, with the same number of optimizer updates. Pair tables are fixed throughout a run. Excluding original partners from `similarity` prevents it from collapsing into `real` on counterfactual corpora; the overlap an unconstrained search would have is recorded.
+
+## Objectives
+
+`L = ce_weight * CE + relation_weight * R`. The relevance score of a text is `s = logit_positive - logit_negative`.
+
+| Loss | R |
+|---|---|
+| `ce` | 0; with a pair strategy this is the batch-organization control |
+| `margin` | `mean(max(0, m - (s_pos - s_neg)))` |
+| `logistic` | `mean(softplus(-(s_pos - s_neg)))` |
+| `contrastive` | supervised contrastive loss with temperature on L2-normalized `[CLS]` states of the batch |
+
+`individual` uses `ce` only. Inference always scores one text at a time. Joint-input models are outside the main matrix.
+
+## Training budget
+
+Fixed number of epochs, no early stopping, therefore equal updates across conditions. The epoch with the best validation macro-F1 is evaluated; ties go to lower validation cross-entropy, then the earlier epoch. The best state is kept in memory, not on disk.
+
+## Decision rule and metrics
+
+The main decision threshold is `s > 0`; `s = 0` is predicted negative. Results with a threshold fitted on validation are reported separately for every method.
+
+- Main metric: macro-F1. Also accuracy, macro and per-class precision/recall/F1, balanced accuracy, MCC, ROC-AUC and the confusion matrix.
+- Pairwise Accuracy: mean over real pairs of 1 if `s_pos > s_neg`, 0.5 if equal, 0 otherwise. The strict version (ties count 0) and the tie count are also reported.
+- Pair Exact Match: share of pairs with both members classified correctly.
+- Score Margin: mean, median and standard deviation of `s_pos - s_neg`, plus the mean margin on probabilities, which is comparable across model families.
+
+All pair metrics use the real test pairs, whatever the training strategy.
+
+## Exploratory and official runs
+
+Exploratory runs load only train and validation and write to `artifacts/exploratory/`. Official runs require a frozen configuration and a clean Git tree, start from the pretrained weights and write to `results/official/`. Test partitions are loadable only in official mode.
+
+## Known prior exposure
+
+The Puntuguese pair-controlled test partition was evaluated by earlier versions of this repository (v1 to v3). Those results are not used for any decision here, but the partition is not strictly unseen by the project.
