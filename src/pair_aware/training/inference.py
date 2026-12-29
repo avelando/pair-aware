@@ -28,9 +28,7 @@ def predict_logits(
 ) -> torch.Tensor:
     model.eval()
     device = next(model.parameters()).device
-    order = sorted(
-        range(len(encodings)), key=lambda index: len(encodings[index]["input_ids"])
-    )
+    order = sorted(range(len(encodings)), key=lambda index: len(encodings[index]["input_ids"]))
     logits = torch.empty((len(encodings), 2), dtype=torch.float64)
     for indices in chunk(order, batch_size):
         inputs = collate([encodings[i] for i in indices], pad_token_id, device)
