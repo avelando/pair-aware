@@ -34,11 +34,13 @@ All four process the same texts, once per epoch, with the same number of optimiz
 | `logistic` | `mean(softplus(-(s_pos - s_neg)))` |
 | `contrastive` | supervised contrastive loss with temperature on L2-normalized `[CLS]` states of the batch |
 
-`individual` uses `ce` only. Inference always scores one text at a time. Joint-input models are outside the main matrix.
+`individual` uses `ce` only. Every text is scored from its own content only; texts are batched for speed, never joined. Joint-input models are outside the main matrix.
 
 ## Training budget
 
 Fixed number of epochs, no early stopping, therefore equal updates across conditions. The epoch with the best validation macro-F1 is evaluated; ties go to lower validation cross-entropy, then the earlier epoch. The best state is kept in memory, not on disk.
+
+Training uses BF16 autocast with FP32 weights, classification head and losses. Validation and test inference use FP32: in a check on Puntuguese validation, BF16 inference collapsed 570 scores into 506 distinct values and changed 2 decisions. The last batch of an epoch may be smaller; its size is the same for every strategy.
 
 ## Decision rule and metrics
 
@@ -90,3 +92,7 @@ Decided on 2026-12-29 from the corpus audit, before any model was trained.
 | `faketruebr` | prepared, outside the main matrix | Word count alone separates the classes (ROC-AUC 0.91 after orienting the score), and many true texts are fact-checks of the paired claim |
 
 Stored texts are never altered; lowercasing is applied when texts are passed to a model.
+
+## Sequence length
+
+Token percentiles on train and validation. No text of `puntuguese` or `paradetox` exceeds 64 tokens; the limit is 128. For `fakebr` and `imdb_cad` the limit is 512, which truncates 5.3% (BERTimbau) and 8.4% (mBERT) of `fakebr` texts and at most 0.1% of `imdb_cad` texts.

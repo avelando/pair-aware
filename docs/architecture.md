@@ -8,7 +8,7 @@ Package root: `src/pair_aware/`. `schema.py` and `paths.py` are shared and chang
 | `pairing/` | STEP-004 | `build_pairs(train: DataFrame, strategy: str, seed: int, similarity: ndarray \| None = None) -> DataFrame[positive_id, negative_id]`; `select_fraction(train, fraction, seed) -> DataFrame` |
 | `losses/` | STEP-004 | `RelationalObjective(name, ce_weight, relation_weight, margin, temperature)`; call with `logits, labels, embeddings` |
 | `models/` | STEP-004 | `load_classifier(name, revision)`, `load_tokenizer(name, revision)`; output has `logits` and `embedding` |
-| `training/` | STEP-004 | `train_classifier(config: TrainingConfig, train, validation, pairs) -> TrainingResult` with `predict(texts) -> scores` |
+| `training/` | STEP-004 | `train_classifier(config: TrainingConfig, train, validation, pairs) -> TrainingResult` with `predict(texts) -> (scores, probabilities)` |
 | `evaluation/` | STEP-005 | `evaluate(predictions: DataFrame, threshold=0.0) -> dict`; `fit_threshold(predictions) -> float` |
 | `baselines/` | STEP-005 | `train_baseline(name, train, validation, pairs, seed, params) -> object` with `score(texts)`, `probability(texts)` |
 | `results/` | STEP-005 | run writer, aggregation and tables |

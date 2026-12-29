@@ -23,3 +23,19 @@ The laboratory reservation was registered by the user. Every GPU job is preceded
 ## Container image
 
 `localhost/pair-aware:1.0.0`, 5.72 GB, built from `containers/Containerfile` and `uv.lock`. Verified on the GPU: Python 3.12.12, PyTorch 2.13.0+cu130, CUDA runtime 13.0, Transformers 5.15.0, BF16 supported.
+
+## Benchmark
+
+Measured on 2026-12-29 with 320 training texts, 16 texts per batch, BF16, contrastive objective, AdamW. Every setting gave identical losses and scores when repeated.
+
+| Corpus | Model | Max length | Attention | ms per update | Peak VRAM (GB) | Peak RAM (GB) |
+|---|---|---|---|---|---|---|
+| puntuguese | BERTimbau base | 128 | eager | 27 | 2.1 | 4.5 |
+| puntuguese | BERTimbau base | 128 | SDPA | 25 | 2.1 | 4.5 |
+| puntuguese | BERTimbau large | 128 | SDPA | 63 | 6.3 | 8.2 |
+| paradetox | BERT base | 128 | SDPA | 25 | 2.1 | 4.1 |
+| imdb_cad | BERT base | 512 | eager | 36 | 2.8 | 4.4 |
+| imdb_cad | BERT base | 512 | SDPA | 33 | 2.5 | 4.3 |
+| fakebr | BERTimbau base | 512 | SDPA | 75 | 4.7 | 4.5 |
+
+The code uses eager attention; SDPA was at most about 8% faster in these measurements.
