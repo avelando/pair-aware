@@ -1,16 +1,18 @@
 # Corpora
 
-Configuration and raw checksums are in `configs/corpora.yaml`. Raw files are stored unmodified in `data/raw/<corpus>/`; processed files are `data/processed/<corpus>/examples.jsonl` and `manifest.json`; audit reports are `data/audit/<corpus>.json`. `data/` is not versioned.
+Source revisions and raw checksums are pinned in `configs/corpora.yaml`. Source files live in `data/raw/<corpus>/`. Preparation writes `train.jsonl` and `validation.jsonl` under `data/development/<corpus>/` and `test.jsonl` under `data/evaluation/<corpus>/`. Each partition is written atomically in stable source order, with the positive member first. `data/manifests/<corpus>.json` records the SHA-256 of each partition, the source checksums, counts and exclusions. These directories are generated locally.
 
 ## Commands
 
-```
+```sh
 podman compose run --rm cpu python -m pair_aware.data.prepare --corpus all
 podman compose run --rm cpu python -m pair_aware.data.audit --corpus all
+podman compose run --rm cpu python -m pair_aware.data.analysis --corpus all
+podman compose run --rm cpu python -m pair_aware.data.representation --corpus puntuguese
 podman compose run --rm cpu python -m pytest tests/test_data_*.py
 ```
 
-`--corpus` also accepts one name. `imdb_contrast` requires a prepared `imdb_cad`. `prepare` downloads missing files from pinned revisions and verifies every checksum; the audit verifies them again. The `Fake.br` checksum covers the extracted text tree, not the downloaded archive.
+A single corpus name is also accepted by preparation, audit and analysis. Preparing or auditing `imdb_contrast` requires prepared `imdb_cad` partitions. Preparation downloads missing source files and verifies their checksums. The Fake.br checksum covers the extracted text tree. Audit verifies existing files and records structural checks over all partitions at `data/audit/<corpus>.json`. Analysis and representation run with only development data mounted and write to `artifacts/diagnostics/analysis/` and `artifacts/diagnostics/representation/`. The representation CLI accepts repeated `--tokenizer NAME REVISION MAX_LENGTH` arguments and loads tokenizers from the local Hugging Face cache.
 
 ## Sources
 
@@ -25,40 +27,43 @@ podman compose run --rm cpu python -m pytest tests/test_data_*.py
 
 ## Processing
 
-Text normalization is Unicode NFC, HTML line-break tags replaced by spaces and whitespace collapsed. No other change is made. Texts are compared by a normalized key: casefolded word characters separated by single spaces.
+Stored text uses Unicode NFC, replaces HTML line breaks with spaces, and collapses whitespace. Each corpus has two text comparisons.
 
-Pair exclusions are applied in this order:
+- Model input is the cleaned text, lowercased only for `paradetox`. Identical members, contradictions and repeated inputs use this comparison. Lowercasing happens when a model consumes the text.
+- The loose key casefolds text and joins word characters with spaces. It is used for groups, relatedness across pairs, and identifying repeated sources. Casing or punctuation can distinguish the two members even when their loose keys are equal.
 
-1. `empty_text`.
-2. `identical_members`: both members have the same key.
-3. `contradictory_label`: a member key occurs with both labels anywhere in the corpus. Pairs with identical members count as evidence of a contradiction, although they are themselves excluded by rule 2.
-4. `extra_counterpart_of_source`, `repeated_counterpart_text`: a key is used by one pair only (per author partition when there is one); the first pair in file order is kept. The source side is the toxic text, the true article, the original pun or the original review.
-5. `validation_duplicates_test`, `train_duplicates_heldout`: author partitions only; test is never reduced by this rule.
-6. `validation_near_duplicates_heldout`, `train_near_duplicates_heldout`: author partitions only; the development pair of a near-duplicate link that crosses partitions is removed, test before validation before train.
+Exclusions are applied in this order.
 
-Split rule: author partitions for `puntuguese`, `imdb_cad` and `imdb_contrast` (all `test`). Otherwise 70/10/20 over groups, seed 42, ordered by a hash of the group texts, so assignment does not depend on row order. A group is a connected set of pairs linked by a shared key or by a near duplicate between members of different pairs (TF-IDF character 4-5-grams, cosine >= 0.9). For author partitions near duplicates do not change the partitions; rule 6 applies.
+1. `empty_text` removes pairs with an empty cleaned member.
+2. `identical_members` removes pairs with identical model inputs.
+3. `contradictory_label` removes pairs when a member's model input occurs with both labels anywhere in the corpus. Pairs with identical members contribute a contradiction.
+4. `extra_counterpart_of_source` retains the first eligible pair in source order for each loose source key, separately within each author partition. The source is the toxic text, true article, original pun or original review. `repeated_counterpart_text` checks both candidate members against previously retained model inputs. This keeps case or punctuation variants with distinct inputs while ensuring each input occurs at most once per partition. A loose-key match to an earlier counterpart alone is insufficient for deduplication.
+5. `validation_duplicates_test` and `train_duplicates_heldout` remove whole development pairs with a loose-key match to a higher-priority author partition. Test has priority over validation, and validation over train.
+6. `validation_near_duplicates_heldout` and `train_near_duplicates_heldout` remove development pairs linked to higher-priority partitions at cosine similarity of at least 0.9 on character 4–5-gram TF-IDF of the loose keys. Near duplicates are checked again after removals.
+
+`puntuguese`, `imdb_cad` and `imdb_contrast` use author partitions. For the other corpora, groups are assigned to 70/10/20 partitions with seed 42. Groups are connected components of pairs linked by loose keys or, for corpora without author partitions, near duplicates. Group ordering uses a hash of the group texts.
 
 ## Counts
 
-Counts are pairs; each pair is one positive and one negative example.
+Each pair contains two examples, one per label. Zero-row development files are written for `imdb_contrast`.
 
-| Corpus | Raw | Kept | Train | Validation | Test |
-|---|---|---|---|---|---|
-| `puntuguese` | 2850 | 2833 | 1980 | 284 | 569 |
-| `fakebr` | 3600 | 3599 | 2521 | 359 | 719 |
-| `faketruebr` | 1791 | 1391 | 971 | 140 | 280 |
-| `imdb_cad` | 2440 | 2434 | 1702 | 245 | 487 |
-| `imdb_contrast` | 488 | 488 | 0 | 0 | 488 |
-| `paradetox` | 19744 | 11748 | 8220 | 1177 | 2351 |
+| Corpus | Raw pairs | Kept before → after | Train before → after | Validation before → after | Test before → after |
+|---|---:|---:|---:|---:|---:|
+| `puntuguese` | 2,850 | 2,833 → 2,835 | 1,980 → 1,981 | 284 → 284 | 569 → 570 |
+| `fakebr` | 3,600 | 3,599 → 3,599 | 2,521 → 2,521 | 359 → 359 | 719 → 719 |
+| `faketruebr` | 1,791 | 1,391 → 1,395 | 971 → 974 | 140 → 140 | 280 → 281 |
+| `imdb_cad` | 2,440 | 2,434 → 2,435 | 1,702 → 1,703 | 245 → 245 | 487 → 487 |
+| `imdb_contrast` | 488 | 488 → 488 | 0 → 0 | 0 → 0 | 488 → 488 |
+| `paradetox` | 19,744 | 11,748 → 11,782 | 8,220 → 8,248 | 1,177 → 1,177 | 2,351 → 2,357 |
 
-| Corpus | Exclusions (pairs) |
+| Corpus | Current exclusions in pairs |
 |---|---|
-| `puntuguese` | identical_members 2, extra_counterpart_of_source 1, repeated_counterpart_text 7, train_duplicates_heldout 2, train_near_duplicates_heldout 4, validation_near_duplicates_heldout 1 |
+| `puntuguese` | extra_counterpart_of_source 1, repeated_counterpart_text 7, train_duplicates_heldout 2, train_near_duplicates_heldout 4, validation_near_duplicates_heldout 1 |
 | `fakebr` | extra_counterpart_of_source 1 |
-| `faketruebr` | extra_counterpart_of_source 387, repeated_counterpart_text 13 |
-| `imdb_cad` | identical_members 5, train_duplicates_heldout 1 |
-| `imdb_contrast` | none |
-| `paradetox` | identical_members 151, contradictory_label 48, extra_counterpart_of_source 7731, repeated_counterpart_text 66 |
+| `faketruebr` | extra_counterpart_of_source 391, repeated_counterpart_text 5 |
+| `imdb_cad` | identical_members 4, train_duplicates_heldout 1 |
+| `imdb_contrast` | None |
+| `paradetox` | identical_members 132, contradictory_label 45, extra_counterpart_of_source 7,754, repeated_counterpart_text 31 |
 
 ## Published counts
 
@@ -71,27 +76,46 @@ Counts are pairs; each pair is one positive and one negative example.
 
 ## Variety
 
-`puntuguese` variety is assigned by source, not annotated per item. The first component of the ID is the source number (`data/README.md`), and the authors' dialect scripts at commit `136fe7b8f22f6de2884317e662d5694191f8e72b` treat source 4 as pt-PT and all others as pt-BR (`experiments/by_dialect/2-split_by_dialect.py`). Kept pairs: 2,084 pt-BR, 749 pt-PT. `fakebr` and `faketruebr` are marked pt-BR; English corpora have no variety.
+`puntuguese` assigns variety by the source number in each ID. The authors’ dialect scripts at commit `136fe7b8f22f6de2884317e662d5694191f8e72b` assign source 4 to pt-PT and the others to pt-BR. There are 2,086 pt-BR pairs and 749 pt-PT pairs. Its token-level annotations are omitted from the prepared partitions. `fakebr` and `faketruebr` are marked pt-BR. English corpora have an empty variety field.
 
-Token-level annotations of `puntuguese` are not exported.
+## IMDb Contrast overlap
 
-## `imdb_contrast` and `imdb_cad`
+The two source files are paired by line number and every pair flips the label. A pair is excluded if either member matches any IMDb CAD development text by loose key, cosine similarity at least 0.9, or shared-passage containment at least 0.5. Containment is the count of shared distinct word 5-grams of the loose keys divided by the smaller set's size. A text with fewer than five words has no 5-grams. The rules are counted independently, so a match can count under multiple rules. Similarity for this comparison uses only the contrast candidates and the IMDb CAD development texts in the TF-IDF fit.
 
-Contrast rows are paired by line number; every pair flips the label. No contrast-set text occurs in `imdb_cad` train or validation. 486 of the 488 original reviews are identical to `imdb_cad` test texts; none of the 488 edited reviews is. 156 edited reviews are near duplicates of an `imdb_cad` test text, 155 of them only of the pair sharing their original. The set is therefore not independent of `imdb_cad` test: only the edited members are new.
+Every rule found zero matches against development. Maximum cosine similarity was 0.4582 and maximum containment was 0.1064. Matches against IMDb CAD test are reported for each member role and are retained.
 
-## Known artefacts
+| IMDb Contrast member role | Loose key | Near duplicate | Shared passage | Any rule |
+|---|---:|---:|---:|---:|
+| Original | 486 | 487 | 487 | 487 |
+| Edited | 0 | 156 | 404 | 404 |
 
-ROC-AUC values use one surface property of the text as the score; 0.5 means no signal and values below 0.5 favour the negative class.
+The maximum observed cosine similarity and containment against IMDb CAD test were both 1. The manifest lists edited example IDs in `edited_example_ids` and the IDs of all contrast members meeting any test overlap rule in `reference_test_overlap_example_ids`.
+
+## Shared passages across internal partitions
+
+These counts are text pairs meeting the 0.5 containment threshold. The check is diagnostic and leaves the partitions intact.
+
+| Corpus | Train–validation | Train–test | Validation–test |
+|---|---:|---:|---:|
+| `imdb_cad` | 0 | 0 | 0 |
+| `puntuguese` | 26 | 54 | 7 |
+| `fakebr` | 17 | 31 | 2 |
+
+## Development text artefacts
+
+ROC-AUC uses each property as a score. AUC below 0.5 indicates higher values in the negative class. Measurements combine train and validation. Surface statistics use the stored texts.
 
 | Corpus | Observation |
 |---|---|
-| `puntuguese` | No surface signal (AUC 0.49-0.53). The author partitions had 5 near-duplicate text pairs across partitions, 3 of them with different labels; rule 6 removes them. |
-| `fakebr` | Length is balanced (AUC 0.49). Ending with punctuation has AUC 0.80 (66% fake, 6% true), consistent with truncation of the longer member. Quotes (0.67) and exclamation marks (0.63) also differ. One news-site name occurs only in fake texts (3.5%) and a newsletter formula only in true texts (4.5%). |
-| `faketruebr` | Word count has AUC 0.09 (median 105 fake, 374 true). Fake texts contain no uppercase letter; 17% of true texts do. Accented letters appear in 70% of fake and all true texts. A fact-checking site footer occurs in about 13% of fake texts. Many true texts are fact-checking articles about the false claim: the word for "false" occurs in 54% of true and 3% of fake texts, a fact-check section label in 13% of true and no fake texts. |
-| `imdb_cad` | No surface signal (AUC 0.49-0.51). |
-| `imdb_contrast` | No surface signal (AUC 0.47-0.51). |
-| `paradetox` | No toxic text contains an uppercase letter; 57% of neutral texts do (AUC of its presence 0.22). Toxic texts are longer (AUC 0.68). Profanity is largely exclusive to the toxic class, as expected from the task. |
+| `puntuguese` | Surface AUCs range from 0.490 to 0.524. The median word count is 11 in both classes, and median word Jaccard similarity between partners is 0.778. |
+| `fakebr` | Word count AUC is 0.495. Ending punctuation has AUC 0.800 and occurs in 66.7% of fake texts and 6.6% of true texts. Quotes and exclamation marks have AUCs of 0.666 and 0.631. The highest-frequency exclusive markers occur in 3.4% of fake texts and 4.4% of true texts. |
+| `faketruebr` | Word count AUC is 0.096, with medians of 105 words for fake and 371 for true texts. Uppercase appears in 18.0% of true texts and in zero fake texts. Non-ASCII letters occur in 68.4% of fake texts and all true texts. The highest-frequency exclusive markers occur in 14.8% of fake texts and 26.0% of true texts. |
+| `imdb_cad` | Surface AUCs range from 0.489 to 0.513. Median word Jaccard similarity between partners is 0.815. |
+| `imdb_contrast` | The development partitions are empty. |
+| `paradetox` | Uppercase occurs in 56.5% of neutral texts and in zero toxic texts. Word count AUC is 0.677, with medians of 12 words for toxic and 9 for neutral texts. The highest-frequency toxic-only marker occurs in 15.7% of toxic texts. |
 
-A cased model can exploit the capitalization differences in `faketruebr` and `paradetox`. Texts are left unchanged.
+Tokenizer diagnostics report truncation and collisions within each partition and across the combined development data. A collision between opposite labels counts every positive–negative combination with the same representation, including real partners. TF-IDF is fit on train and evaluated on both partitions with unigrams or unigrams plus bigrams, with and without corpus stop words, and with both vectorizer casing settings. The casing settings act on the model input, which is already lowercase for `paradetox`.
+
+On Fake.br, 5.35%–14.18% of texts and 5.80%–14.90% of pairs were truncated at 512 tokens, depending on tokenizer. On IMDb CAD, at most 0.69% of texts and 0.87% of pairs were truncated at 512. BERT and multilingual BERT each mapped one IMDb CAD pair and four ParaDetox pairs to identical token IDs. ParaDetox and Puntuguese had zero truncation at 128 tokens. Puntuguese had 66–108 TF-IDF collisions, all between real partners. ParaDetox had 14–24 opposite-class TF-IDF collisions and up to 25 empty validation vectors. IMDb CAD had one to five TF-IDF collisions, all between real partners. Fake.br had zero tokenizer or TF-IDF collisions.
 
 `paradetox`, `puntuguese` and the news corpora contain offensive or sensitive content.

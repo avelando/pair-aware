@@ -1,50 +1,56 @@
 # Execution environment
 
-Diagnosed on 2026-12-29.
+Diagnosed on the server on 2026-12-29 with unprivileged commands.
 
-| Resource | Observed |
+## Server
+
+| Resource | Total |
 |---|---|
-| Operating system | Ubuntu 26.04.1 LTS, kernel 7.0.0-48-generic |
-| CPU | Intel Core i9-14900KF, 24 cores, 32 threads |
-| RAM | 61 GiB physical; 32 GiB limit for the whole user account (cgroup `memory.max`) |
-| Disk quota | 512 GiB; 19 GiB used at the start |
-| GPU | NVIDIA RTX PRO 4500 Blackwell, 32,623 MiB, 200 W |
-| NVIDIA driver | 595.112.07, CUDA 13.2 |
-| Container runtime | Podman 5.7.0 rootless, CDI device `nvidia.com/gpu=0` |
+| Operating system | Ubuntu 26.04.1 LTS, kernel 7.0.0-48-generic, x86_64 |
+| CPU | Intel Core i9-14900KF, 24 physical cores, 32 threads |
+| RAM | 61 GiB, 8 GiB swap |
+| Disk | 1.8 TB NVMe, 1.5 TB free |
+| GPU | one NVIDIA RTX PRO 4500 Blackwell, 32,623 MiB, power limit 200 W |
+| NVIDIA driver | 595.112.07, supports CUDA up to 13.2 |
+| Container runtime | Podman 5.7.0 rootless, crun, cgroups v2, CDI device `nvidia.com/gpu=0` |
 
-The laboratory manual lists an RTX 5090; this server has an RTX PRO 4500 Blackwell. Timings from earlier versions of this repository came from another machine and are not comparable.
+The laboratory manual lists an RTX 5090; the installed card is the one above.
 
-The project container is limited to 24 GiB because the 32 GiB account limit also covers the IDE and the agents.
+## Available to this project
 
-## GPU use
+| Resource | Limit |
+|---|---|
+| RAM | 32 GiB for the whole user account (cgroup `memory.max`), including the IDE and the agents |
+| Disk | 512 GiB quota, 36 GiB used at the diagnosis |
+| CPU | no quota; the project uses at most 16 threads in total |
+| GPU | shared; reserved by the user, checked for other processes before every run |
 
-The laboratory reservation was registered by the user. Every GPU job is preceded by an `nvidia-smi` check for other users' processes. Only one training job runs at a time.
+Container memory limits: GPU campaign 14 GiB, CPU campaign 10 GiB, progress interface 1 GiB. The sum, 25 GiB, leaves 7 GiB of the account limit for the IDE and the agents.
 
-## Container image
+User lingering is enabled, so detached containers survive the end of every session. They do not restart by themselves after a reboot; the campaign is then resumed with one command.
 
-`localhost/pair-aware:1.0.0`, 5.72 GB, built from `containers/Containerfile` and `uv.lock`. Verified on the GPU: Python 3.12.12, PyTorch 2.13.0+cu130, CUDA runtime 13.0, Transformers 5.15.0, BF16 supported.
+## Container
+
+`localhost/pair-aware:1.1.0`, 5.81 GB, Debian 12, built from `containers/Containerfile` (base image pinned by digest) and `uv.lock` (every package pinned with hashes).
+
+| Package | Version | Package | Version |
+|---|---|---|---|
+| Python | 3.12.12 | transformers | 5.15.0 |
+| PyTorch | 2.13.0+cu130 | tokenizers | 0.22.2 |
+| CUDA runtime | 13.0 | scikit-learn | 1.9.0 |
+| cuDNN | 9.20.0 | scipy | 1.17.0 |
+| numpy | 2.5.3 | pandas | 2.3.2 |
+| nltk | 3.10.4 | threadpoolctl | 3.8.0 |
+| sentencepiece | 0.2.3 | protobuf | 7.37.1 |
+| PyYAML | 6.0.5 | tqdm | 4.70.2 |
+| pytest | 9.2.0 | ruff, mypy | 0.17.8, 2.5.0 |
+
+Verified in this image: CUDA computation, BF16 support, 33.7 GB visible on the GPU.
+
+## Deterministic settings
+
+`CUBLAS_WORKSPACE_CONFIG=:4096:8`, `torch.use_deterministic_algorithms(True)`, `cudnn.deterministic=True`, `cudnn.benchmark=False`, seeded Python, NumPy and PyTorch generators, SDPA attention for BERT models.
 
 ## Benchmark
 
-Measured on 2026-12-29 with 320 training texts, 16 texts per batch, BF16, contrastive objective, AdamW. Every setting gave identical losses and scores when repeated.
-
-| Corpus | Model | Max length | Attention | ms per update | Peak VRAM (GB) | Peak RAM (GB) |
-|---|---|---|---|---|---|---|
-| puntuguese | BERTimbau base | 128 | eager | 27 | 2.1 | 4.5 |
-| puntuguese | BERTimbau base | 128 | SDPA | 25 | 2.1 | 4.5 |
-| puntuguese | BERTimbau large | 128 | SDPA | 63 | 6.3 | 8.2 |
-| paradetox | BERT base | 128 | SDPA | 25 | 2.1 | 4.1 |
-| imdb_cad | BERT base | 512 | eager | 36 | 2.8 | 4.4 |
-| imdb_cad | BERT base | 512 | SDPA | 33 | 2.5 | 4.3 |
-| fakebr | BERTimbau base | 512 | SDPA | 75 | 4.7 | 4.5 |
-
-These figures underestimate long-text runs: the 320 texts of `imdb_cad` averaged 133 tokens per padded batch, against 370 in the full training set. Measured on random subsets of representative length:
-
-| Corpus | Model | Eager ms per update | SDPA ms per update | SDPA peak VRAM (GB) |
-|---|---|---|---|---|
-| fakebr | BERTimbau base | 148 | 81 | 4.7 |
-| imdb_cad | BERT base | 99 | 65 | 4.3 |
-| fakebr | mBERT | 160 | 95 | 5.5 |
-| puntuguese | BERTimbau large | 68 | 64 | 6.3 |
-
-BERT models use SDPA. The GPU runs at its 200 W power cap during training.
+To be measured with the revised code in STEP-027. Earlier measurements were made with code that has since changed and are not used.
