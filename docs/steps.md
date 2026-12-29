@@ -8,7 +8,7 @@ States: `pending`, `in progress`, `in review`, `done`, `blocked`. At most three 
 | STEP-002 | Review of context materials, protocol draft and module contracts | – | Lead | done |
 | STEP-003 | Corpus acquisition, standardization, splits and audit | 001, 002 | Claude Sonnet 5.6 (medium) | done |
 | STEP-004 | Pairing, objectives, models and training loop | 001, 002 | Claude Sonnet 5.6 (medium) | in progress |
-| STEP-005 | Metrics, traditional baselines and result aggregation | 001, 002 | Claude Sonnet 5.6 (medium) | in progress |
+| STEP-005 | Metrics, traditional baselines and result aggregation | 001, 002 | Claude Sonnet 5.6 (medium) | done |
 | STEP-006 | Experiment matrix, runner, isolation and resume | 003, 004, 005 | To assign | pending |
 | STEP-007 | Integration tests and lead review of the pipeline | 006 | Lead | pending |
 | STEP-008 | Resource benchmark | 007 | Lead | pending |

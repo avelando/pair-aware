@@ -19,5 +19,7 @@ Package root: `src/pair_aware/`. `schema.py` and `paths.py` are shared and chang
 - Labels: 1 is the positive class, 0 the negative class. Score is a signed value with natural threshold 0.
 - In a pair batch, positives and negatives are concatenated as `[p1..pk, n1..nk]`.
 - Predictions have the columns `example_id, pair_id, label, score, probability`; text is never written to results.
+- A run identity has `corpus, language, model, strategy, loss, configuration, seed`. `config["seed_dependent"]` states whether the model uses the seed.
+- `metrics.json` holds the metrics at threshold 0; results with a validation-fitted threshold are under `fitted`, with the `threshold` used.
 - Code is in English and contains no comments or docstrings. Third-party licence notices are kept.
 - Everything runs in the project container: `podman compose run --rm cpu <command>`; only training jobs use `gpu`.

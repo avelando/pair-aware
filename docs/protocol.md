@@ -47,9 +47,11 @@ The main decision threshold is `s > 0`; `s = 0` is predicted negative. Results w
 - Main metric: macro-F1. Also accuracy, macro and per-class precision/recall/F1, balanced accuracy, MCC, ROC-AUC and the confusion matrix.
 - Pairwise Accuracy: mean over real pairs of 1 if `s_pos > s_neg`, 0.5 if equal, 0 otherwise. The strict version (ties count 0) and the tie count are also reported.
 - Pair Exact Match: share of pairs with both members classified correctly.
-- Score Margin: mean, median and standard deviation of `s_pos - s_neg`, plus the mean margin on probabilities, which is comparable across model families.
+- Score Margin: mean, median and sample standard deviation (`ddof=1`) of `s_pos - s_neg`, plus the mean margin on probabilities, which is comparable across model families.
 
 All pair metrics use the real test pairs, whatever the training strategy.
+
+Logistic regression, SVM and pairwise linear models do not depend on the seed by themselves. When all seeds give identical scores, their standard deviation is reported as `n/a`, not 0. With random pairing or reduced data the seed changes the training input, and the standard deviation is real.
 
 ## Exploratory and official runs
 
