@@ -4,7 +4,7 @@ Does training on pairs of texts from opposite classes change the performance of 
 
 This repository contains the corpora preparation, the models, the experiment runner and the results of a study of that question in Portuguese and English. No answer is assumed: every comparison has control conditions, and unfavourable results are kept.
 
-**Status:** the official settings were chosen on training and validation data. No official result exists yet; they will be added under `results/official/`. Earlier versions of the project are kept as the tags `v1.0.0`, `v2.0.0` and `v3.0.0`, and their results are not used here.
+**Status:** the protocol is frozen and the official campaign follows. Its results will be added under `results/official/` when all runs are complete and verified. Earlier versions of the project are kept as the tags `v1.0.0`, `v2.0.0` and `v3.0.0`, and their results are not used here.
 
 ## Contents
 
@@ -236,7 +236,7 @@ tools/watch.sh
 
 ### 5. Official campaign
 
-These commands become usable when `configs/official.yaml` is published with its lock and manifest. They run on a clean checkout of `main`.
+`configs/official.yaml` is frozen by its lock and manifest. The commands run on a clean checkout of `main`, which must not change during the campaign.
 
 ```bash
 python3 tools/campaign.py prepare --config configs/official.yaml

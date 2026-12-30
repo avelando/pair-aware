@@ -1,6 +1,6 @@
 # Experimental protocol
 
-Status: **ready to freeze**. Rules for the exploratory phase were fixed when they were committed, before the runs they govern. The official part is frozen by `configs/official.lock.json` and `configs/official.manifest.json`, which record the commit and the hash of every input.
+Status: **frozen on 2026-12-30**, before any official run. Rules for the exploratory phase were fixed when they were committed, before the runs they govern. The official part is fixed by `configs/official.lock.json` and `configs/official.manifest.json`, which record the commit and the hash of every input. Any later problem is documented as an incident and never corrected silently.
 
 ## Question
 
