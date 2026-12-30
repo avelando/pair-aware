@@ -52,10 +52,19 @@ def group_by_condition(runs: list[Run]) -> dict[tuple, list[Run]]:
     return dict(sorted(groups.items()))
 
 
+def predicts_single_class(run: Run) -> bool:
+    positive, negative = run.metrics["tp"] + run.metrics["fp"], run.metrics["tn"] + run.metrics["fn"]
+    return not (positive and negative)
+
+
 def condition_summary(runs: list[Run]) -> dict:
     table = pd.DataFrame([flat_metrics(run.metrics) for run in runs])
     deterministic = all(run.config.get("deterministic", False) for run in runs)
-    summary: dict = {"n": len(runs), "deterministic": deterministic}
+    summary: dict = {
+        "n": len(runs),
+        "deterministic": deterministic,
+        "single_class_runs": sum(predicts_single_class(run) for run in runs),
+    }
     for name in table.columns:
         values = table[name].dropna().astype(float)
         summary[f"{name}_mean"] = float(values.mean())

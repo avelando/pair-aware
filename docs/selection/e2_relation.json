@@ -116,9 +116,7 @@
     },
     {
       "corpus": "puntuguese",
-      "edge": [
-        "relation_weight=0.5"
-      ],
+      "edge": [],
       "family": "logistic",
       "mean": 0.770621874976733,
       "model": "bertimbau-large",
@@ -128,9 +126,7 @@
     },
     {
       "corpus": "puntuguese",
-      "edge": [
-        "relation_weight=0.5"
-      ],
+      "edge": [],
       "family": "margin",
       "mean": 0.7734002579555618,
       "model": "bertimbau-large",

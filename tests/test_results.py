@@ -250,6 +250,29 @@ def test_aggregation(tmp_path):
     assert set(pd.read_csv(output / "native_score_margins.csv")["model_family"]) == {"logreg", "transformer"}
 
 
+def test_summary_counts_collapsed_runs_and_keeps_them_in_the_means(tmp_path):
+    root, output = tmp_path / "runs", tmp_path / "summary"
+    save(root, identity(13))
+    save(root, identity(13, strategy="random"))
+    collapsed = predictions().assign(score=[1.0, 2.0, 3.0, 4.0])
+    collapsed["probability"] = 1 / (1 + np.exp(-collapsed["score"]))
+    write_run(
+        root,
+        identity(21),
+        {"deterministic": False, "nominal_fraction": 1.0},
+        metrics_for(collapsed, 0.5, {}),
+        collapsed,
+        [{"epoch": 1, "loss": 0.7}],
+        {"total_seconds": 1.0},
+    )
+    summarize(root, output)
+    summary = pd.read_csv(output / "summary.csv").set_index("strategy")
+    assert summary["single_class_runs"].to_dict() == {"real": 1, "random": 0}
+    assert summary.loc["real", "n"] == 2
+    assert summary.loc["real", "accuracy_mean"] == pytest.approx(0.75)
+    assert "single_class_runs" in (output / "comparison_strategy_puns_pt.md").read_text()
+
+
 def test_verification_detects_missing_duplicated_and_unexpected(tmp_path):
     first, fit = official(tmp_path, identity(13))
     other_root = tmp_path / "outside"

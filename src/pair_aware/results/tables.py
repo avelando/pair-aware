@@ -14,7 +14,7 @@ COMPARED_METRICS = (
     "pair_exact_match",
     "probability_margin_mean",
 )
-ROW_FIELDS = (*CONDITION_FIELDS[2:], "nominal_fraction", "baseline", "n", "deterministic")
+ROW_FIELDS = (*CONDITION_FIELDS[2:], "nominal_fraction", "baseline", "n", "deterministic", "single_class_runs")
 NOT_APPLICABLE = "n/a"
 
 

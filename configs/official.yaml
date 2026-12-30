@@ -1,0 +1,507 @@
+name: official
+seeds: [13, 21, 42, 73, 101]
+corpora:
+  puntuguese: {max_length: 128, learning_rate: 3.0e-05}
+  fakebr: {max_length: 512, learning_rate: 5.0e-05}
+  imdb_cad: {max_length: 512, external: [imdb_contrast], learning_rate: 5.0e-05}
+  paradetox: {max_length: 128, learning_rate: 3.0e-05}
+models:
+  bertimbau-base:
+    name: neuralmind/bert-base-portuguese-cased
+    revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+    corpora: [fakebr]
+  bertimbau-large:
+    name: neuralmind/bert-large-portuguese-cased
+    revision: aa302f6ea73b759f7df9cad58bd272127b67ec28
+    corpora: [puntuguese]
+  bert-base:
+    name: google-bert/bert-base-uncased
+    revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+    corpora: [imdb_cad, paradetox]
+  tfidf_logreg: {baseline: tfidf_logreg, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
+  tfidf_linear_svm: {baseline: tfidf_linear_svm, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
+  tfidf_rbf_svm: {baseline: tfidf_rbf_svm, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
+  tfidf_random_forest: {baseline: tfidf_random_forest, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
+  tfidf_ensemble: {baseline: tfidf_ensemble, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
+  pairwise_logreg: {baseline: pairwise_logreg, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
+  pairwise_linear_svm: {baseline: pairwise_linear_svm, corpora: [puntuguese, fakebr, imdb_cad, paradetox]}
+defaults:
+  epochs: 5
+objectives:
+  ce: {objective: ce}
+  margin: {objective: margin}
+  logistic: {objective: logistic}
+  contrastive: {objective: contrastive}
+grids:
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: balanced, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: similarity, loss: ce}
+      - {strategy: real, loss: ce}
+      - {strategy: dissimilarity, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    fractions: [1.0]
+    conditions:
+      - {strategy: random, loss: margin}
+      - {strategy: similarity, loss: margin}
+      - {strategy: real, loss: margin}
+      - {strategy: random_dynamic, loss: margin}
+    overrides:
+      selected: {margin: 2.0, relation_weight: 0.5}
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    fractions: [1.0]
+    conditions:
+      - {strategy: random, loss: logistic}
+      - {strategy: similarity, loss: logistic}
+      - {strategy: real, loss: logistic}
+    overrides:
+      selected: {relation_weight: 0.5}
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: contrastive}
+      - {strategy: balanced, loss: contrastive}
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+      - {strategy: dissimilarity, loss: contrastive}
+    overrides:
+      selected: {relation_weight: 1.0, temperature: 0.1}
+  - corpora: [fakebr]
+    models: [bertimbau-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: balanced, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: similarity, loss: ce}
+      - {strategy: real, loss: ce}
+      - {strategy: dissimilarity, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [fakebr]
+    models: [bertimbau-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: random, loss: margin}
+      - {strategy: similarity, loss: margin}
+      - {strategy: real, loss: margin}
+      - {strategy: random_dynamic, loss: margin}
+    overrides:
+      selected: {margin: 1.0, relation_weight: 1.0}
+  - corpora: [fakebr]
+    models: [bertimbau-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: random, loss: logistic}
+      - {strategy: similarity, loss: logistic}
+      - {strategy: real, loss: logistic}
+    overrides:
+      selected: {relation_weight: 1.0}
+  - corpora: [fakebr]
+    models: [bertimbau-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: contrastive}
+      - {strategy: balanced, loss: contrastive}
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+      - {strategy: dissimilarity, loss: contrastive}
+    overrides:
+      selected: {relation_weight: 1.0, temperature: 0.1}
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: balanced, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: similarity, loss: ce}
+      - {strategy: real, loss: ce}
+      - {strategy: dissimilarity, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: random, loss: margin}
+      - {strategy: similarity, loss: margin}
+      - {strategy: real, loss: margin}
+      - {strategy: random_dynamic, loss: margin}
+    overrides:
+      selected: {margin: 2.0, relation_weight: 1.0}
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: random, loss: logistic}
+      - {strategy: similarity, loss: logistic}
+      - {strategy: real, loss: logistic}
+    overrides:
+      selected: {relation_weight: 1.0}
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: contrastive}
+      - {strategy: balanced, loss: contrastive}
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+      - {strategy: dissimilarity, loss: contrastive}
+    overrides:
+      selected: {relation_weight: 1.0, temperature: 0.3}
+  - corpora: [paradetox]
+    models: [bert-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: balanced, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: similarity, loss: ce}
+      - {strategy: real, loss: ce}
+      - {strategy: dissimilarity, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [paradetox]
+    models: [bert-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: random, loss: margin}
+      - {strategy: similarity, loss: margin}
+      - {strategy: real, loss: margin}
+      - {strategy: random_dynamic, loss: margin}
+    overrides:
+      selected: {margin: 1.0, relation_weight: 1.0}
+  - corpora: [paradetox]
+    models: [bert-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: random, loss: logistic}
+      - {strategy: similarity, loss: logistic}
+      - {strategy: real, loss: logistic}
+    overrides:
+      selected: {relation_weight: 1.0}
+  - corpora: [paradetox]
+    models: [bert-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: contrastive}
+      - {strategy: balanced, loss: contrastive}
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+      - {strategy: dissimilarity, loss: contrastive}
+    overrides:
+      selected: {relation_weight: 1.0, temperature: 0.1}
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    fractions: [0.1, 0.25, 0.5]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: balanced, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: similarity, loss: ce}
+      - {strategy: real, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    fractions: [0.1, 0.25, 0.5]
+    conditions:
+      - {strategy: individual, loss: contrastive}
+      - {strategy: balanced, loss: contrastive}
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+    overrides:
+      selected: {relation_weight: 1.0, temperature: 0.1}
+  - corpora: [fakebr]
+    models: [bertimbau-base]
+    fractions: [0.1, 0.25, 0.5]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: balanced, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: similarity, loss: ce}
+      - {strategy: real, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [fakebr]
+    models: [bertimbau-base]
+    fractions: [0.1, 0.25, 0.5]
+    conditions:
+      - {strategy: individual, loss: contrastive}
+      - {strategy: balanced, loss: contrastive}
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+    overrides:
+      selected: {relation_weight: 1.0, temperature: 0.1}
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    fractions: [0.1, 0.25, 0.5]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: balanced, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: similarity, loss: ce}
+      - {strategy: real, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    fractions: [0.1, 0.25, 0.5]
+    conditions:
+      - {strategy: individual, loss: contrastive}
+      - {strategy: balanced, loss: contrastive}
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+    overrides:
+      selected: {relation_weight: 1.0, temperature: 0.3}
+  - corpora: [paradetox]
+    models: [bert-base]
+    fractions: [0.1, 0.25, 0.5]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: balanced, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: similarity, loss: ce}
+      - {strategy: real, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [paradetox]
+    models: [bert-base]
+    fractions: [0.1, 0.25, 0.5]
+    conditions:
+      - {strategy: individual, loss: contrastive}
+      - {strategy: balanced, loss: contrastive}
+      - {strategy: random, loss: contrastive}
+      - {strategy: similarity, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+    overrides:
+      selected: {relation_weight: 1.0, temperature: 0.1}
+  - corpora: [puntuguese]
+    models: [tfidf_logreg]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {lr_C: 0.1, ngram_range: [1, 1], stop_words: corpus}
+  - corpora: [puntuguese]
+    models: [pairwise_logreg]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+    overrides:
+      selected: {lr_C: 0.1, ngram_range: [1, 1], stop_words: corpus}
+  - corpora: [puntuguese]
+    models: [tfidf_linear_svm]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 1], stop_words: corpus, svm_C: 0.01}
+  - corpora: [puntuguese]
+    models: [pairwise_linear_svm]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+    overrides:
+      selected: {ngram_range: [1, 1], stop_words: corpus, svm_C: 0.01}
+  - corpora: [puntuguese]
+    models: [tfidf_rbf_svm]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 1], stop_words: corpus, svm_C: 1.0}
+  - corpora: [puntuguese]
+    models: [tfidf_random_forest]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 2], rf_max_depth: 50, stop_words: corpus}
+  - corpora: [puntuguese]
+    models: [tfidf_ensemble]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 1], rf_max_depth: 15, stop_words: none, svm_C: 1.0}
+  - corpora: [fakebr]
+    models: [tfidf_logreg]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {lr_C: 10.0, ngram_range: [1, 2], stop_words: none}
+  - corpora: [fakebr]
+    models: [pairwise_logreg]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+    overrides:
+      selected: {lr_C: 10.0, ngram_range: [1, 2], stop_words: none}
+  - corpora: [fakebr]
+    models: [tfidf_linear_svm]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 2], stop_words: none, svm_C: 1.0}
+  - corpora: [fakebr]
+    models: [pairwise_linear_svm]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+    overrides:
+      selected: {ngram_range: [1, 2], stop_words: none, svm_C: 1.0}
+  - corpora: [fakebr]
+    models: [tfidf_rbf_svm]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 1], stop_words: none, svm_C: 1.0}
+  - corpora: [fakebr]
+    models: [tfidf_random_forest]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 1], rf_max_depth: 50, stop_words: none}
+  - corpora: [fakebr]
+    models: [tfidf_ensemble]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 2], rf_max_depth: 15, stop_words: none, svm_C: 10.0}
+  - corpora: [imdb_cad]
+    models: [tfidf_logreg]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {lr_C: 10.0, ngram_range: [1, 2], stop_words: corpus}
+  - corpora: [imdb_cad]
+    models: [pairwise_logreg]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+    overrides:
+      selected: {lr_C: 10.0, ngram_range: [1, 2], stop_words: corpus}
+  - corpora: [imdb_cad]
+    models: [tfidf_linear_svm]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 2], stop_words: none, svm_C: 1.0}
+  - corpora: [imdb_cad]
+    models: [pairwise_linear_svm]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+    overrides:
+      selected: {ngram_range: [1, 2], stop_words: none, svm_C: 1.0}
+  - corpora: [imdb_cad]
+    models: [tfidf_rbf_svm]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 1], stop_words: corpus, svm_C: 10.0}
+  - corpora: [imdb_cad]
+    models: [tfidf_random_forest]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 1], rf_max_depth: 50, stop_words: corpus}
+  - corpora: [imdb_cad]
+    models: [tfidf_ensemble]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 2], rf_max_depth: 50, stop_words: corpus, svm_C: 10.0}
+  - corpora: [paradetox]
+    models: [tfidf_logreg]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {lr_C: 10.0, ngram_range: [1, 1], stop_words: corpus}
+  - corpora: [paradetox]
+    models: [pairwise_logreg]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+    overrides:
+      selected: {lr_C: 10.0, ngram_range: [1, 1], stop_words: corpus}
+  - corpora: [paradetox]
+    models: [tfidf_linear_svm]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 1], stop_words: corpus, svm_C: 1.0}
+  - corpora: [paradetox]
+    models: [pairwise_linear_svm]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+    overrides:
+      selected: {ngram_range: [1, 1], stop_words: corpus, svm_C: 1.0}
+  - corpora: [paradetox]
+    models: [tfidf_rbf_svm]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 1], stop_words: none, svm_C: 10.0}
+  - corpora: [paradetox]
+    models: [tfidf_random_forest]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 1], rf_max_depth: 50, stop_words: corpus}
+  - corpora: [paradetox]
+    models: [tfidf_ensemble]
+    fractions: [0.1, 0.25, 0.5, 1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 1], rf_max_depth: 15, stop_words: corpus, svm_C: 10.0}
