@@ -34,6 +34,7 @@ class Context:
     project: Project
     root: Path
     device: str
+    mode: str = "exploratory"
     authorization: access.Authorization | None = None
 
 
@@ -262,7 +263,7 @@ def execute(
         )
         config = {
             **shared,
-            "mode": "official" if official else "exploratory",
+            "mode": context.mode,
             "fingerprint": target["fingerprint"],
             "corpus_sha256": target["corpus_sha256"],
             "source_sha256": target["source_sha256"],

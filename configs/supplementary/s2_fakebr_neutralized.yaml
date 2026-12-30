@@ -1,0 +1,94 @@
+name: s2_fakebr_neutralized
+seeds: [13, 21, 42, 73, 101]
+corpora:
+  fakebr_neutralized: {max_length: 512, learning_rate: 5.0e-05}
+models:
+  bertimbau-base:
+    name: neuralmind/bert-base-portuguese-cased
+    revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+    corpora: [fakebr_neutralized]
+  tfidf_logreg: {baseline: tfidf_logreg, corpora: [fakebr_neutralized]}
+  tfidf_linear_svm: {baseline: tfidf_linear_svm, corpora: [fakebr_neutralized]}
+  tfidf_rbf_svm: {baseline: tfidf_rbf_svm, corpora: [fakebr_neutralized]}
+  tfidf_random_forest: {baseline: tfidf_random_forest, corpora: [fakebr_neutralized]}
+  tfidf_ensemble: {baseline: tfidf_ensemble, corpora: [fakebr_neutralized]}
+  pairwise_logreg: {baseline: pairwise_logreg, corpora: [fakebr_neutralized]}
+  pairwise_linear_svm: {baseline: pairwise_linear_svm, corpora: [fakebr_neutralized]}
+defaults:
+  epochs: 5
+objectives:
+  ce: {objective: ce}
+  margin: {objective: margin}
+  logistic: {objective: logistic}
+  contrastive: {objective: contrastive}
+grids:
+  - corpora: [fakebr_neutralized]
+    models: [bertimbau-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: balanced, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: real, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [fakebr_neutralized]
+    models: [bertimbau-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: real, loss: margin}
+    overrides:
+      selected: {margin: 1.0, relation_weight: 1.0}
+  - corpora: [fakebr_neutralized]
+    models: [tfidf_logreg]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {lr_C: 10.0, ngram_range: [1, 2], stop_words: none}
+  - corpora: [fakebr_neutralized]
+    models: [pairwise_logreg]
+    fractions: [1.0]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+    overrides:
+      selected: {lr_C: 10.0, ngram_range: [1, 2], stop_words: none}
+  - corpora: [fakebr_neutralized]
+    models: [tfidf_linear_svm]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 2], stop_words: none, svm_C: 1.0}
+  - corpora: [fakebr_neutralized]
+    models: [pairwise_linear_svm]
+    fractions: [1.0]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+    overrides:
+      selected: {ngram_range: [1, 2], stop_words: none, svm_C: 1.0}
+  - corpora: [fakebr_neutralized]
+    models: [tfidf_rbf_svm]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 1], stop_words: none, svm_C: 1.0}
+  - corpora: [fakebr_neutralized]
+    models: [tfidf_random_forest]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 1], rf_max_depth: 50, stop_words: none}
+  - corpora: [fakebr_neutralized]
+    models: [tfidf_ensemble]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      selected: {ngram_range: [1, 2], rf_max_depth: 15, stop_words: none, svm_C: 10.0}

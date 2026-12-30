@@ -36,6 +36,7 @@ READONLY = (
     "data/manifests",
     ".cache",
 )
+FROZEN_MODES = ("official", "supplementary")
 NAME = r"[A-Za-z0-9][A-Za-z0-9_.-]*"
 NAME_LINE = re.compile(rf"""^name:[ \t]+(?:'({NAME})'|"({NAME})"|({NAME}))(?:(?:[ \t]+\#.*)|[ \t]*)$""", re.M)
 
@@ -113,7 +114,7 @@ def containers() -> dict[str, Container]:
         if labels.get("project") != "pair-aware" or not re.fullmatch(NAME, campaign) or device not in MEMORY:
             continue
         key = f"{campaign}-{device}"
-        if labels.get("mode") in {"official", "exploratory"} and container_name(key) in names:
+        if labels.get("mode") in {*FROZEN_MODES, "exploratory"} and container_name(key) in names:
             found[key] = Container(item["Id"], container_name(key), item["State"].lower(), labels)
     return found
 
@@ -225,6 +226,10 @@ def account_memory(cgroups: Path = Path("/sys/fs/cgroup")) -> int:
     return limit - int(stats["anon"])
 
 
+def results_path(mode: str, name: str) -> str:
+    return "results/official" if mode == "official" else f"results/supplementary/{name}"
+
+
 def preflight(root: Path, key: str, mode: str, device: str, found: dict[str, Container]) -> None:
     command("podman", "image", "exists", IMAGE)
     if key in found and found[key].alive:
@@ -247,7 +252,7 @@ def preflight(root: Path, key: str, mode: str, device: str, found: dict[str, Con
         raise CampaignError("The project CPU budget is already allocated")
     if account_memory() < MEMORY[device] * GIB:
         raise CampaignError(f"Need {MEMORY[device]} GiB of available account memory")
-    storage = ["artifacts"] if mode == "exploratory" else ["artifacts", "results/official"]
+    storage = ["artifacts"] if mode == "exploratory" else ["artifacts", results_path(mode, key.rsplit("-", 1)[0])]
     for path in storage:
         location = root / path
         filesystem = next(candidate for candidate in (location, *location.parents) if candidate.is_dir())
@@ -264,7 +269,7 @@ def preflight(root: Path, key: str, mode: str, device: str, found: dict[str, Con
         )
         if pids:
             raise CampaignError(f"GPU has existing compute processes: {', '.join(pids.splitlines())}")
-    if mode == "official":
+    if mode in FROZEN_MODES:
         command("git", "fetch", "origin", cwd=root, timeout=120)
         if command("git", "branch", "--show-current", cwd=root) != "main" or command(
             "git",
@@ -272,7 +277,7 @@ def preflight(root: Path, key: str, mode: str, device: str, found: dict[str, Con
             "HEAD",
             cwd=root,
         ) != command("git", "rev-parse", "origin/main", cwd=root):
-            raise CampaignError("Official mode requires main at the fetched origin/main")
+            raise CampaignError(f"{mode.capitalize()} mode requires main at the fetched origin/main")
 
 
 def config_metadata(root: Path, value: str) -> tuple[Path, str]:
@@ -285,10 +290,10 @@ def config_metadata(root: Path, value: str) -> tuple[Path, str]:
     return path.relative_to(root), next(filter(None, names[0]))
 
 
-def mounts(root: Path, mode: str) -> list[str]:
+def mounts(root: Path, mode: str, name: str) -> list[str]:
     writable = ["artifacts"]
-    if mode == "official":
-        writable.append("results/official")
+    if mode in FROZEN_MODES:
+        writable.append(results_path(mode, name))
         args = ["--volume", f"{root}:/workspace:ro", "--tmpfs", "/workspace/data/raw:ro,size=1m,notmpcopyup"]
     else:
         args = [part for path in READONLY for part in ("--volume", f"{root / path}:/workspace/{path}:ro")]
@@ -318,7 +323,7 @@ def prepare(root: Path, value: str, found: dict[str, Container]) -> None:
     limits = ["--memory", f"{MEMORY['gpu']}g", "--cpus", str(THREADS), "--network", "none", "--workdir", "/workspace"]
     module = ["python", "-m", "pair_aware.experiments.prepare_pairs", "--config", config.as_posix()]
     labels = ["--label", PROJECT_LABEL, "--label", "purpose=preparation"]
-    args = ["podman", "run", "--rm", *labels, *limits, *mounts(root, "exploratory"), *environment()]
+    args = ["podman", "run", "--rm", *labels, *limits, *mounts(root, "exploratory", name), *environment()]
     subprocess.run([*args, "--device", "nvidia.com/gpu=0", IMAGE, *module], check=True)
 
 
@@ -356,7 +361,7 @@ def launch_arguments(root: Path, config: Path, name: str, mode: str, device: str
         "--workdir",
         "/workspace",
     ]
-    args += mounts(root, mode)
+    args += mounts(root, mode, name)
     args += environment()
     if device == "gpu":
         args += ["--device", "nvidia.com/gpu=0"]
@@ -387,8 +392,8 @@ def start(
     if expected is not None and expected != key:
         raise CampaignError(f"The recorded config now names {key}, expected {expected}")
     preflight(root, key, mode, device, found)
-    if mode == "official":
-        (root / "results/official").mkdir(parents=True, exist_ok=True)
+    if mode in FROZEN_MODES:
+        (root / results_path(mode, name)).mkdir(parents=True, exist_ok=True)
     if key in found:
         archive(root, key, found[key])
     path = root / "artifacts/campaigns" / key
@@ -540,7 +545,7 @@ def main(arguments: list[str] | None = None, root: Path = ROOT) -> int:
     actions = parser.add_subparsers(dest="action", required=True)
     launch = actions.add_parser("start")
     launch.add_argument("--config", required=True)
-    launch.add_argument("--mode", required=True, choices=("exploratory", "official"))
+    launch.add_argument("--mode", required=True, choices=("exploratory", *FROZEN_MODES))
     launch.add_argument("--device", required=True, choices=MEMORY)
     preparation = actions.add_parser("prepare", help="Encode training texts and build pair tables")
     preparation.add_argument("--config", required=True)

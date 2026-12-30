@@ -8,6 +8,7 @@ from pair_aware.results.layout import (
     COMPLETED_FILE,
     CONFIG_FILE,
     FITTED,
+    FROZEN_MODES,
     HISTORY_FILE,
     METRICS_FILE,
     PREDICTIONS_FILE,
@@ -75,7 +76,7 @@ def check_semantics(run: Run, expected_signature: str | None = None) -> None:
     ):
         raise ValueError("Prediction ids, pairs or labels differ from the expected evaluation set")
     threshold = run.metrics[FITTED]["threshold"] if FITTED in run.metrics else None
-    if run.config.get("mode") == "official" and (
+    if run.config.get("mode") in FROZEN_MODES and (
         threshold is None or run.config.get("threshold") != {"procedure": THRESHOLD_PROCEDURE, "value": threshold}
     ):
         raise ValueError("Missing or inconsistent official fitted threshold")

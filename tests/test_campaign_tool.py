@@ -191,6 +191,17 @@ def test_official_fetch_and_isolation(project, monkeypatch):
     assert options(calls(project, "run")[0], "--tmpfs") == ["/workspace/data/raw:ro,size=1m,notmpcopyup"]
 
 
+def test_supplementary_campaigns_write_only_to_their_own_directory(project, monkeypatch):
+    monkeypatch.setenv("FAKE_REMOTE", "different")
+    assert start(project, mode="supplementary") == 1
+    monkeypatch.setenv("FAKE_REMOTE", "abc")
+    assert start(project, mode="supplementary") == 0
+    mounts = {value.split(":", 1)[1] for value in options(calls(project, "run")[0], "--volume")}
+    assert mounts == {"/workspace:ro", "/workspace/artifacts:rw", "/workspace/results/supplementary/demo:rw"}
+    assert (project / "results/supplementary/demo").is_dir()
+    assert not (project / "results/official").exists()
+
+
 def test_preparation_runs_in_the_foreground_without_test_data(project, monkeypatch):
     assert manager(project, "prepare", "--config", "configs/config.yaml") == 0
     args = calls(project, "run")[0]

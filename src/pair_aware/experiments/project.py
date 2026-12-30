@@ -33,6 +33,10 @@ class Project:
         return self.root / "results" / "official"
 
     @property
+    def supplementary_dir(self) -> Path:
+        return self.root / "results" / "supplementary"
+
+    @property
     def source_dir(self) -> Path:
         return self.root / "src"
 

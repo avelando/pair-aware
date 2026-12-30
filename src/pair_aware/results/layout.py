@@ -12,6 +12,8 @@ COMPLETED_FILE = "completed.json"
 RUN_DIRECTORY = re.compile(r"^seed_-?\d+$")
 TEMPORARY_PREFIX = ".seed_"
 FITTED = "fitted"
+OFFICIAL, SUPPLEMENTARY = "official", "supplementary"
+FROZEN_MODES = (OFFICIAL, SUPPLEMENTARY)
 
 
 def check_identity(identity: dict) -> None:

@@ -883,3 +883,30 @@ def test_deterministic_condition_is_deduplicated_across_seed_grids(project):
         ),
     )
     assert [(spec.model, spec.seed) for spec in specs] == [("logreg", 21), ("pairlog", 21), ("pairlog", 13)]
+
+
+def test_supplementary_campaign_is_frozen_verified_and_kept_apart(project, capsys):
+    source = config_of(project)
+    path = source.parent / "supplementary" / "extra.yaml"
+    path.parent.mkdir()
+    document = yaml.safe_load(source.read_text()) | {"name": "extra"}
+    path.write_text(yaml.safe_dump(document))
+    options = ["--config", str(path), "--model", "logreg", "--mode"]
+    assert prepare_pairs.main(["--config", str(path)], project) == 0
+    assert freeze.main(["--config", str(path)], project) == 0
+    commit(project, "freeze")
+    report(project)
+    assert run.main([*options, "official"], project) == 2
+    assert "cannot run in official mode" in capsys.readouterr().out
+    assert launch(project, "supplementary") == 2
+    assert run.main([*options, "supplementary"], project) == 0
+    assert not project.official_dir.exists()
+    root = project.supplementary_dir / "extra" / "runs"
+    runs, incomplete = load_runs(root)
+    assert not incomplete
+    assert {item.config["mode"] for item in runs} == {"supplementary"}
+    planned = json.loads(manifest_path(path).read_text())
+    planned["fits"] = [fit for fit in planned["fits"] if fit["model"] == "logreg"]
+    verified = verify_runs(root, planned, project.artifacts_dir / "validation_predictions")
+    assert not verified["incompatible"] and not verified["corrupted"]
+    assert run.main([*options, "supplementary"], project) == 0

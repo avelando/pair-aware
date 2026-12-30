@@ -8,7 +8,7 @@ import pandas as pd
 from pair_aware.evaluation import fit_threshold
 from pair_aware.experiments.hashing import file_sha256, value_sha256
 from pair_aware.experiments.store import COMPLETE, INCOMPATIBLE, INTERRUPTED, PENDING, inspect_run
-from pair_aware.results.layout import CONDITION_FIELDS, CONFIG_FILE, FITTED, relative_run_path
+from pair_aware.results.layout import CONDITION_FIELDS, CONFIG_FILE, FITTED, FROZEN_MODES, relative_run_path
 from pair_aware.results.loader import Run, read_json, read_predictions, read_run, run_directories
 from pair_aware.results.registry import verify_reference
 
@@ -128,7 +128,7 @@ def check_consistency(run: Run, fit: dict, train: list[str], seen: dict[tuple, o
 def compatible(run: Run, fit: dict, evaluation: dict) -> bool:
     config = run.config
     return (
-        config.get("mode") == "official"
+        config.get("mode") in FROZEN_MODES
         and config.get("fit_id") == fit["id"]
         and config.get("settings_sha256") == fit["settings_sha256"]
         and config.get("deterministic") is fit["deterministic"]
@@ -210,8 +210,8 @@ def main(arguments: list[str] | None = None) -> int:
     options = parser.parse_args(arguments)
     base = options.manifest.resolve().parent.parent
     root = options.root.resolve()
-    if root.parts[-3:] == ("results", "official", "runs"):
-        base = root.parents[2]
+    if root.name == "runs" and "results" in (parents := [parent.name for parent in root.parents]):
+        base = root.parents[parents.index("results") + 1]
     validation_root = options.validation_root or base / "artifacts/validation_predictions"
     try:
         report = verify_runs(

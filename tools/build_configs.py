@@ -1,5 +1,6 @@
 import argparse
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +29,12 @@ CONVENTIONAL = {
 RELATIONAL = {"logreg": "pairwise_logreg", "linear_svm": "pairwise_linear_svm"}
 REDUCED = "[0.1, 0.25, 0.5]"
 ALL_FRACTIONS = "[0.1, 0.25, 0.5, 1.0]"
+EPOCHS, TEXTS_PER_BATCH = 5, 16
+TRAINING_TEXTS = {"puntuguese": 3962, "fakebr": 5058, "imdb_cad": 3406, "paradetox": 16496}
+OFFICIAL_SEEDS = "[13, 21, 42, 73, 101]"
+NEW_SEEDS = "[103, 107, 109, 113, 127]"
+NEUTRALIZED = "fakebr_neutralized"
+SUPPLEMENTARY = ("s1_scarce_ranking", "s2_fakebr_neutralized", "s3_more_seeds", "s4_equal_updates")
 
 
 def selection(name: str) -> dict:
@@ -66,7 +73,18 @@ def control_conditions(reduced_loss: str) -> dict[str, list[str]]:
     return conditions
 
 
-def grid(corpus: str, models: list[str], conditions: list[tuple[str, str]], values: dict, fractions: str) -> list[str]:
+def full_updates(corpus: str) -> int:
+    return EPOCHS * math.ceil(TRAINING_TEXTS[corpus] / TEXTS_PER_BATCH)
+
+
+def grid(
+    corpus: str,
+    models: list[str],
+    conditions: list[tuple[str, str]],
+    values: dict,
+    fractions: str,
+    variant: str = "selected",
+) -> list[str]:
     return [
         f"  - corpora: [{corpus}]",
         f"    models: [{', '.join(models)}]",
@@ -74,69 +92,105 @@ def grid(corpus: str, models: list[str], conditions: list[tuple[str, str]], valu
         "    conditions:",
         *(f"      - {{strategy: {strategy}, loss: {loss}}}" for strategy, loss in conditions),
         "    overrides:",
-        f"      selected: {flow(values)}",
+        f"      {variant}: {flow(values)}",
     ]
 
 
-def transformer_grids(models: dict, relation: dict, conditions: dict[str, list[str]], fractions: str) -> list[str]:
+def transformer_grids(
+    models: dict,
+    relation: dict,
+    conditions: dict[str, list[str]],
+    fractions: str,
+    corpora: tuple[str, ...] = tuple(CORPORA),
+    fixed_updates: bool = False,
+) -> list[str]:
     lines = []
-    for corpus in CORPORA:
+    for corpus in corpora:
         model = models[corpus]
         for loss in OBJECTIVES:
             if strategies := conditions.get(loss):
                 values = relation[corpus, model, loss] if loss != "ce" else {}
-                lines += grid(corpus, [model], [(name, loss) for name in strategies], values, fractions)
+                pairs = [(name, loss) for name in strategies]
+                if fixed_updates:
+                    values = {**values, "updates": full_updates(corpus)}
+                variant = "selected_full_updates" if fixed_updates else "selected"
+                lines += grid(corpus, [model], pairs, values, fractions, variant)
     return lines
 
 
-def traditional_grids(settings: dict) -> list[str]:
+def traditional_grids(
+    settings: dict, corpora: tuple[str, ...] = tuple(CORPORA), fractions: str = ALL_FRACTIONS
+) -> list[str]:
     lines = []
-    for corpus in CORPORA:
+    for corpus in corpora:
         for family, model in CONVENTIONAL.items():
             values = settings[corpus, family, family]
-            lines += grid(corpus, [model], [("individual", "none")], values, ALL_FRACTIONS)
+            lines += grid(corpus, [model], [("individual", "none")], values, fractions)
             if family in RELATIONAL:
                 conditions = [(strategy, "pairwise") for strategy in PAIRED]
-                lines += grid(corpus, [RELATIONAL[family]], conditions, values, ALL_FRACTIONS)
+                lines += grid(corpus, [RELATIONAL[family]], conditions, values, fractions)
     return lines
 
 
-def header(name: str, seeds: str, models: dict, rates: dict, external: bool) -> list[str]:
+def header(
+    name: str, seeds: str, models: dict, rates: dict, external: bool, corpora: tuple[str, ...] = tuple(CORPORA)
+) -> list[str]:
     lines = [f"name: {name}", f"seeds: {seeds}", "corpora:"]
-    for corpus, settings in CORPORA.items():
-        values = {key: value for key, value in settings.items() if external or key != "external"}
+    for corpus in corpora:
+        values = {key: value for key, value in CORPORA[corpus].items() if external or key != "external"}
         rate = rates[corpus, models[corpus], "ce"]["learning_rate"]
         lines.append(f"  {corpus}: {flow({**values, 'learning_rate': f'{rate:.1e}'})}")
     lines.append("models:")
     for alias, (encoder, revision) in ENCODERS.items():
-        used = [corpus for corpus in CORPORA if models[corpus] == alias]
+        used = [corpus for corpus in corpora if models[corpus] == alias]
         if used:
-            corpora = f"    corpora: [{', '.join(used)}]"
-            lines += [f"  {alias}:", f"    name: {encoder}", f"    revision: {revision}", corpora]
+            lines += [f"  {alias}:", f"    name: {encoder}", f"    revision: {revision}"]
+            lines.append(f"    corpora: [{', '.join(used)}]")
     return lines
 
 
-def baseline_models() -> list[str]:
-    corpora = ", ".join(CORPORA)
+def baseline_models(corpora: tuple[str, ...] = tuple(CORPORA)) -> list[str]:
     names = [*CONVENTIONAL.values(), *RELATIONAL.values()]
-    return [f"  {name}: {{baseline: {name}, corpora: [{corpora}]}}" for name in names]
+    return [f"  {name}: {{baseline: {name}, corpora: [{', '.join(corpora)}]}}" for name in names]
 
 
 def training_sections() -> list[str]:
     objectives = [f"  {name}: {{objective: {name}}}" for name in OBJECTIVES]
-    return ["defaults:", "  epochs: 5", "objectives:", *objectives, "grids:"]
+    return ["defaults:", f"  epochs: {EPOCHS}", "objectives:", *objectives, "grids:"]
+
+
+def supplementary(name: str, models: dict, rates: dict, relation: dict, traditional: dict) -> list[str]:
+    seeds = NEW_SEEDS if name == "s3_more_seeds" else OFFICIAL_SEEDS
+    if name == "s2_fakebr_neutralized":
+        corpora = ("fakebr",)
+        lines = header(name, seeds, models, rates, False, corpora) + baseline_models(corpora) + training_sections()
+        conditions = {"ce": [*UNPAIRED, "random", "real"], "margin": ["real"]}
+        lines += transformer_grids(models, relation, conditions, "[1.0]", corpora)
+        lines += traditional_grids(traditional, corpora, "[1.0]")
+        return [lines[0], *(line.replace("fakebr", NEUTRALIZED) for line in lines[1:])]
+    lines = header(name, seeds, models, rates, external=True) + training_sections()
+    if name == "s1_scarce_ranking":
+        return lines + transformer_grids(models, relation, dict.fromkeys(RANKING, ["random", "real"]), REDUCED)
+    if name == "s3_more_seeds":
+        both, paired = [*UNPAIRED, *PAIRED], [*PAIRED]
+        conditions = {"ce": both, "margin": paired, "logistic": paired, "contrastive": both}
+        return lines + transformer_grids(models, relation, conditions, "[1.0]")
+    conditions = {"ce": [*UNPAIRED, "real"], "margin": ["real"]}
+    return lines + transformer_grids(models, relation, conditions, "[0.1, 0.25]", fixed_updates=True)
 
 
 def build(kind: str) -> str:
     e1, e2, e4 = selection("e1_models"), selection("e2_relation"), selection("e4_traditional")
     models, rates, relation = e1["models"], chosen(e1), chosen(e2)
     reduced_loss = e2["reduced_data_loss"]
-    if kind == "controls":
+    if kind in SUPPLEMENTARY:
+        lines = supplementary(kind, models, rates, relation, chosen(e4))
+    elif kind == "controls":
         lines = header("e3_controls", "[7, 11]", models, rates, external=False) + training_sections()
         lines += transformer_grids(models, relation, control_conditions(reduced_loss), "[1.0]")
     else:
         full, reduced = official_conditions(reduced_loss)
-        lines = header("official", "[13, 21, 42, 73, 101]", models, rates, external=True)
+        lines = header("official", OFFICIAL_SEEDS, models, rates, external=True)
         lines += baseline_models() + training_sections()
         lines += transformer_grids(models, relation, full, "[1.0]")
         lines += transformer_grids(models, relation, reduced, REDUCED)
@@ -146,9 +200,10 @@ def build(kind: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Write a campaign from docs/selection and the matrix of the protocol")
-    parser.add_argument("kind", choices=("controls", "official"))
+    parser.add_argument("kind", choices=("controls", "official", *SUPPLEMENTARY))
     parser.add_argument("--output", type=Path, required=True)
     options = parser.parse_args()
+    options.output.parent.mkdir(parents=True, exist_ok=True)
     options.output.write_text(build(options.kind))
 
 

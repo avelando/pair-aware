@@ -8,7 +8,14 @@ from pair_aware.experiments import access, preflight
 from pair_aware.experiments.campaign_state import CampaignState, campaign_lock
 from pair_aware.experiments.cli import add_filters, base_parser, matches
 from pair_aware.experiments.config import Campaign, load_campaign
-from pair_aware.experiments.errors import EXIT_FAILED, EXIT_SIGNAL, CampaignError, PreflightError, StaleRunError
+from pair_aware.experiments.errors import (
+    EXIT_FAILED,
+    EXIT_SIGNAL,
+    CampaignError,
+    ConfigError,
+    PreflightError,
+    StaleRunError,
+)
 from pair_aware.experiments.execute import Context, execute
 from pair_aware.experiments.gitstate import current_commit
 from pair_aware.experiments.gpu import GpuGuard, gpu_lock
@@ -30,13 +37,14 @@ from pair_aware.experiments.store import (
     quarantine,
 )
 from pair_aware.results.atomic import write_atomic
+from pair_aware.results.layout import FROZEN_MODES, OFFICIAL, SUPPLEMENTARY
 from pair_aware.results.loader import read_run
 from pair_aware.results.writer import run_directory, write_run
 
 
 def parse(arguments: list[str] | None) -> argparse.Namespace:
     parser = base_parser("run")
-    parser.add_argument("--mode", choices=("exploratory", "official"), required=True)
+    parser.add_argument("--mode", choices=("exploratory", *FROZEN_MODES), required=True)
     add_filters(parser)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--device", choices=("cpu", "gpu"), default="cpu")
@@ -59,9 +67,16 @@ def selected(spec: RunSpec, options: argparse.Namespace) -> bool:
 
 
 def output_root(project: Project, campaign: Campaign, mode: str) -> Path:
-    if mode == "official":
+    if mode == OFFICIAL:
         return project.official_dir / "runs"
+    if mode == SUPPLEMENTARY:
+        return project.supplementary_dir / campaign.name / "runs"
     return project.artifacts_dir / "exploratory" / campaign.name
+
+
+def check_mode(config: Path, mode: str) -> None:
+    if mode in FROZEN_MODES and (config.resolve().parent.name == SUPPLEMENTARY) != (mode == SUPPLEMENTARY):
+        raise ConfigError(f"{config.name} cannot run in {mode} mode")
 
 
 class Session:
@@ -69,19 +84,20 @@ class Session:
         self.options = options
         self.project = project
         self.signals = signals
+        check_mode(options.config, options.mode)
         self.campaign = load_campaign(options.config, project.corpora_config)
         self.specs = expand(self.campaign)
         self.root = output_root(project, self.campaign, options.mode)
         self.guard = GpuGuard()
         self.commit = current_commit(project.root)
-        self.context = Context(project, self.root, options.device)
+        self.context = Context(project, self.root, options.device, options.mode)
         self.locked: dict = {}
         self.fits: dict[str, dict] = {}
 
     def prepare(self) -> None:
         if self.options.cpu_transformers and torch.cuda.is_available():
             raise PreflightError("--cpu-transformers requires a CPU-only environment")
-        if self.options.mode == "official":
+        if self.options.mode in FROZEN_MODES:
             grant, self.locked, document = access.authorize(
                 self.project, self.options.config, self.specs, self.root, self.options.device, self.guard
             )
