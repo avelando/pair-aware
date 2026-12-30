@@ -27,7 +27,7 @@ State of a finding: `open`, `fixed` (with the step that fixed it) or `kept` (rev
 | R-17 | Runner | Training and validation ids and pair tables are not stored, only the hash of the pairs | Shared registry of id lists and pair tables, referenced by hash | 024 | fixed |
 | R-18 | Runner | A copy of a deterministic fit counts as a run | Fits, reused fits and external evaluations are counted separately | 024 | fixed |
 | R-19 | Runner | No heartbeat, campaign identifier or resource checks for RAM and disk | Campaign state file, heartbeat and resource guard | 024, 025 | fixed |
-| R-20 | Tuning | Relation weights excluded `fakebr` and used BERTimbau base for `puntuguese`, whose official model was the large one | Every official corpus, architecture and loss is tuned in the new exploratory phase | 028 | open |
+| R-20 | Tuning | Relation weights excluded `fakebr` and used BERTimbau base for `puntuguese`, whose official model was the large one | Every official corpus, architecture and loss is tuned in the new exploratory phase | 028 | fixed |
 | R-21 | Representation | Truncation of pairs and identical representations of opposite classes were never measured | Diagnostics on train and validation, before the freeze | 021, 027 | fixed |
 | R-22 | Data | Several `fakebr` pairs reuse the same article: 50 text pairs crossed our own partitions, with a median of 106 shared word 5-grams, undetected by the near-duplicate rule | Pairs that share a long passage form one group before the split, and the audit fails if one crosses partitions | 021 | fixed |
 

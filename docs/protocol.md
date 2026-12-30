@@ -92,6 +92,12 @@ Fractions of 10, 25, 50 and 100% of the training texts, nested for a seed. Whole
 - Pair metrics always use the original pairs of the evaluated set, also for models trained on single texts.
 - The Brier score describes the probabilities only.
 
+## Collapsed training
+
+Fine-tuning may collapse: the loss stays at its initial level and the model predicts one class. It happened once in the 408 runs of E2, with BERTimbau large on `puntuguese` (`random`, `margin`, w 1, m 2, seed 7), while the other five runs of the same setting trained normally.
+
+Rule for official runs, fixed on 2026-12-30 before any of them: a collapsed run is a valid result. It is not repeated, replaced or excluded, and it enters every mean and standard deviation. The summary gives, for each condition, the number of runs that predict a single class on the evaluated set at the natural threshold (`single_class_runs`), so that the reader can recognise means affected by it. The exploratory rule that discards an unstable setting applies only to the choice of settings.
+
 ## Access to test data
 
 - Test partitions are separate files in a directory that exploratory containers do not mount.
@@ -107,13 +113,14 @@ Only train and validation. The selection metric is validation macro-F1 at the na
 - **Stability:** a setting is discarded if a run fails or predicts a single class in any seed. Standard deviations are reported with every choice.
 - **Grid edge:** if the choice lies on an edge of a grid with three or more values, the grid is extended once by one value on that side: learning rate 1e-5 or 7e-5; weight of `margin` and `logistic` 0.25 or 4; weight of `contrastive` 0.25 or 4; C 0.01 or 100.
 - **Application:** `tools/choose_settings.py` applies these rules to complete campaigns and writes the tables of `docs/selection/`.
+- **Configurations:** `tools/build_configs.py` writes the E3 and official campaigns from the files of `docs/selection/`; a test compares them with the matrix below.
 - **No repetition** of a search because its outcome is unfavourable to any strategy.
 
 | Stage | Search | Conditions | Selection |
 |---|---|---|---|
 | E1 | Transformer and learning rate: BERTimbau base, BERTimbau large and mBERT for Portuguese; BERT base and mBERT for English; 2e-5, 3e-5, 5e-5 | `individual`/`ce`, 3 seeds | per corpus, the best rate of each model, then one model. BERTimbau large is chosen only if it exceeds the best of the other models by more than 0.005 |
 | E2 | Relation parameters with the model and rate of E1: `margin` w 0.5, 1, 2 and m 1, 2; `logistic` w 0.5, 1, 2; `contrastive` w 0.43, 1, 2.33 and temperature 0.1, 0.3 | `random`, `similarity`, `real`; also `individual` for `contrastive`; seeds 7 and 11 | per corpus and loss, one setting for all strategies: highest mean over the strategies, including `individual` for `contrastive` |
-| E3 | Candidate strategies and controls with the chosen settings | `balanced`, `random_dynamic`, `dissimilarity` | descriptive; inclusion follows the rules above |
+| E3 | Candidate strategies and controls with the chosen settings, in the losses they have in the official matrix, seeds 7 and 11 | `balanced`, `random_dynamic`, `dissimilarity` | descriptive; inclusion follows the rules above |
 | E4 | Traditional models: n-grams (1,1), (1,2); stop words kept or removed; C 0.1, 1, 10; forest depth 15, 50 | all seven models | per corpus. An individual linear model and its relational counterpart share one setting: the highest mean of the individual score and the mean relational score over strategies |
 | E5 | Relational loss for reduced data | results of E2 | the loss among `margin`, `logistic` and `contrastive` with the highest mean over corpora of its selected setting; if `contrastive`, its `individual` control is added |
 
