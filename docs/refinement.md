@@ -56,6 +56,8 @@ Each has its own configuration, lock, manifest and output directory, `results/su
 | S3 | Are the main contrasts stable with ten seeds? | `ce` and `contrastive` × `individual`, `balanced`, `random`, `similarity`, `real`; `margin`, `logistic` × `random`, `similarity`, `real`; 100%; 4 corpora; 5 new seeds | 320 | 10.3 h | 2 |
 | S4 | How much of the effect of less data is an effect of fewer updates? | `individual`, `balanced`, `real` with `ce` and `real` with `margin` × 10, 25% × 4 corpora × 5 official seeds, with the updates of 100% | 160 | 5.1 h | 3 |
 
+The researcher approved S1 to S4 on 2026-12-30, before the confirmatory results were read.
+
 Total: 745 fits and about 19 hours of GPU, estimated from the measured training and overhead times of each corpus.
 
 - **S1** takes only `random` and `real`, the contrast between arbitrary and original partners. Its controls are already in the official matrix.

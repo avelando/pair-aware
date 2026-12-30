@@ -30,8 +30,8 @@ Added on 2026-12-30 (`docs/refinement.md`). Technical steps deliver code, runs, 
 
 | Step | Objective | Type | Depends on | Owner | State |
 |---|---|---|---|---|---|
-| STEP-034 | Statistical analysis plan and refinement plan | scientific | – | Lead | done, margins to be confirmed by the researcher |
-| STEP-035 | Statistical module: contrasts, intervals, corrections, equivalence | technical | 034 | Agent, reviewed by the lead | pending |
+| STEP-034 | Statistical analysis plan and refinement plan | scientific | – | Lead | done |
+| STEP-035 | Statistical module: contrasts, intervals, corrections, equivalence | technical | 034 | Lead | in progress |
 | STEP-036 | Pair values, strata, agreement tables and sampling of cases | technical | 034 | Agent, reviewed by the lead | pending |
 | STEP-037 | Surface-only controls | technical | 034 | Agent, reviewed by the lead | pending |
 | STEP-038 | Runner changes for S2 and S4 | technical | 031 | Lead | pending |

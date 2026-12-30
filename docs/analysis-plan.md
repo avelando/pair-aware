@@ -93,7 +93,7 @@ A difference that is not significant is reported as inconclusive. Equivalence is
 | `paradetox` | 0.9820 | 0.0018 |
 | `fakebr` | 0.9958 | not assessed: 10% of the error is less than one test text |
 
-These margins are a proposal to the researcher. They may be changed only before the confirmatory results are read.
+The researcher approved these margins on 2026-12-30, before the confirmatory results were read. They do not change from here on.
 
 ## Training that did not learn
 
