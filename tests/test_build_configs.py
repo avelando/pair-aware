@@ -142,7 +142,7 @@ def test_supplementary_campaigns_have_the_approved_conditions(tmp_path):
     neutral = equal | {("ce", "random")}
     expected = {
         "s1_scarce_ranking": (240, corpora, {0.1, 0.25, 0.5}, scarce),
-        "s2_fakebr_neutralized": (25, {"fakebr_neutralized"}, {1.0}, neutral),
+        "s2_fakebr_neutralized": (50, set(build_configs.VARIANTS), {1.0}, neutral),
         "s3_more_seeds": (320, corpora, {1.0}, more),
         "s4_equal_updates": (160, corpora, {0.1, 0.25}, equal),
     }
@@ -158,7 +158,7 @@ def test_supplementary_runs_differ_from_the_official_ones_only_where_intended(tm
         identities |= {spec.fit_id for spec in specs}
         assert {spec.seed for spec in specs} == ({103, 107, 109, 113, 127} if name == "s3_more_seeds" else set(SEEDS))
         for spec in specs:
-            corpus = spec.corpus.removesuffix("_neutralized")
+            corpus = "fakebr" if spec.corpus in build_configs.VARIANTS else spec.corpus
             fraction = (
                 1.0 if (corpus, spec.model, spec.strategy, spec.loss, spec.fraction) not in known else spec.fraction
             )

@@ -96,3 +96,6 @@ variants:
   fakebr_neutralized:
     variant_of: fakebr
     neutralize: [capitalization, quotation_marks, repeated_punctuation, final_punctuation]
+  fakebr_unpunctuated:
+    variant_of: fakebr
+    neutralize: [capitalization, all_punctuation]

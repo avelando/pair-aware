@@ -8,7 +8,9 @@ from pair_aware.data.config import known_corpora, load_config
 from pair_aware.data.storage import read_examples, write_examples
 from pair_aware.schema import SPLITS, Example, rows_signature
 
-RULES = load_config()["variants"]["fakebr_neutralized"]["neutralize"]
+VARIANTS = load_config()["variants"]
+RULES = VARIANTS["fakebr_neutralized"]["neutralize"]
+UNPUNCTUATED = VARIANTS["fakebr_unpunctuated"]["neutralize"]
 
 
 @pytest.mark.parametrize(
@@ -23,6 +25,13 @@ RULES = load_config()["variants"]["fakebr_neutralized"]["neutralize"]
 def test_rules_change_only_the_intended_marks(text, expected):
     assert variant.neutralize(text, RULES) == expected
     assert variant.neutralize(expected, RULES) == expected
+
+
+def test_unpunctuated_variant_keeps_only_words_and_goes_beyond_the_other_rules():
+    text = "Ele disse: “Copo d'água, por R$ 3,50!!!” O_K… fim?"
+    result = variant.neutralize(text, UNPUNCTUATED)
+    assert result == "ele disse copo d água por r 3 50 o k fim"
+    assert variant.neutralize(variant.neutralize(text, RULES), UNPUNCTUATED) == result
 
 
 def test_words_and_sentence_marks_are_kept():

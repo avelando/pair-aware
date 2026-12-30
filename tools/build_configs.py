@@ -33,7 +33,7 @@ EPOCHS, TEXTS_PER_BATCH = 5, 16
 TRAINING_TEXTS = {"puntuguese": 3962, "fakebr": 5058, "imdb_cad": 3406, "paradetox": 16496}
 OFFICIAL_SEEDS = "[13, 21, 42, 73, 101]"
 NEW_SEEDS = "[103, 107, 109, 113, 127]"
-NEUTRALIZED = "fakebr_neutralized"
+VARIANTS = ("fakebr_neutralized", "fakebr_unpunctuated")
 SUPPLEMENTARY = ("s1_scarce_ranking", "s2_fakebr_neutralized", "s3_more_seeds", "s4_equal_updates")
 
 
@@ -167,7 +167,10 @@ def supplementary(name: str, models: dict, rates: dict, relation: dict, traditio
         conditions = {"ce": [*UNPAIRED, "random", "real"], "margin": ["real"]}
         lines += transformer_grids(models, relation, conditions, "[1.0]", corpora)
         lines += traditional_grids(traditional, corpora, "[1.0]")
-        return [lines[0], *(line.replace("fakebr", NEUTRALIZED) for line in lines[1:])]
+        settings = next(line for line in lines if line.startswith("  fakebr: "))
+        position = lines.index(settings)
+        lines[position : position + 1] = [settings.replace("fakebr", variant) for variant in VARIANTS]
+        return [line.replace("[fakebr]", f"[{', '.join(VARIANTS)}]") for line in lines]
     lines = header(name, seeds, models, rates, external=True) + training_sections()
     if name == "s1_scarce_ranking":
         return lines + transformer_grids(models, relation, dict.fromkeys(RANKING, ["random", "real"]), REDUCED)
