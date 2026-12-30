@@ -16,6 +16,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE = "localhost/pair-aware:1.1.0"
+DEFAULT_GPU = "nvidia.com/gpu=0"
 PROJECT_LABEL = "project=pair-aware"
 MEMORY = {"cpu": 10, "gpu": 14}
 THREADS = 7
@@ -219,11 +220,25 @@ def locked(root: Path) -> Iterator[None]:
         yield
 
 
-def account_memory(cgroups: Path = Path("/sys/fs/cgroup")) -> int:
+def gpu_device() -> list[str]:
+    return ["--device", os.environ.get("PAIR_AWARE_GPU") or DEFAULT_GPU]
+
+
+def machine_memory(meminfo: Path) -> int:
+    rows = meminfo.read_text(encoding="utf-8").splitlines()
+    return next(int(row.split()[1]) * 1024 for row in rows if row.startswith("MemAvailable:"))
+
+
+def account_memory(cgroups: Path = Path("/sys/fs/cgroup"), meminfo: Path = Path("/proc/meminfo")) -> int:
     user_slice = cgroups / f"user.slice/user-{os.getuid()}.slice"
-    limit = int((user_slice / "memory.max").read_text().strip())
+    try:
+        ceiling = (user_slice / "memory.max").read_text().strip()
+    except FileNotFoundError:
+        ceiling = "max"
+    if ceiling == "max":
+        return machine_memory(meminfo)
     stats = dict(line.split() for line in (user_slice / "memory.stat").read_text().splitlines())
-    return limit - int(stats["anon"])
+    return min(int(ceiling) - int(stats["anon"]), machine_memory(meminfo))
 
 
 def results_path(mode: str, name: str) -> str:
@@ -267,8 +282,9 @@ def preflight(root: Path, key: str, mode: str, device: str, found: dict[str, Con
             "--query-compute-apps=pid",
             "--format=csv,noheader,nounits",
         )
-        if pids:
-            raise CampaignError(f"GPU has existing compute processes: {', '.join(pids.splitlines())}")
+        active_pids = [line.strip() for line in pids.splitlines() if line.strip().isdigit()]
+        if active_pids:
+            raise CampaignError(f"GPU has existing compute processes: {', '.join(active_pids)}")
     if mode in FROZEN_MODES:
         command("git", "fetch", "origin", cwd=root, timeout=120)
         if command("git", "branch", "--show-current", cwd=root) != "main" or command(
@@ -324,7 +340,7 @@ def prepare(root: Path, value: str, found: dict[str, Container]) -> None:
     module = ["python", "-m", "pair_aware.experiments.prepare_pairs", "--config", config.as_posix()]
     labels = ["--label", PROJECT_LABEL, "--label", "purpose=preparation"]
     args = ["podman", "run", "--rm", *labels, *limits, *mounts(root, "exploratory", name), *environment()]
-    subprocess.run([*args, "--device", "nvidia.com/gpu=0", IMAGE, *module], check=True)
+    subprocess.run([*args, *gpu_device(), IMAGE, *module], check=True)
 
 
 def own_scope(key: str) -> list[str]:
@@ -364,7 +380,7 @@ def launch_arguments(root: Path, config: Path, name: str, mode: str, device: str
     args += mounts(root, mode, name)
     args += environment()
     if device == "gpu":
-        args += ["--device", "nvidia.com/gpu=0"]
+        args += gpu_device()
     return args + [
         IMAGE,
         "python",
