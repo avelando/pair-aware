@@ -29,6 +29,7 @@ class TrainingConfig:
     relation_weight: float = 1.0
     margin: float = 1.0
     temperature: float = 0.1
+    updates: int | None = None
 
     def __post_init__(self) -> None:
         if self.strategy not in STRATEGIES:
@@ -41,6 +42,11 @@ class TrainingConfig:
             raise ValueError("texts_per_batch must be a positive even number")
         if min(self.epochs, self.gradient_accumulation, self.eval_texts_per_batch) < 1:
             raise ValueError("epochs, accumulation and batch sizes must be positive")
+        if self.updates is not None:
+            if self.updates < self.epochs or self.updates % self.epochs:
+                raise ValueError("updates must be a positive multiple of epochs")
+            if self.strategy == "random_dynamic":
+                raise ValueError("Random dynamic pairing needs a number of epochs, not of updates")
         self.build_objective()
 
     def build_objective(self) -> RelationalObjective:

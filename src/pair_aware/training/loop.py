@@ -2,8 +2,9 @@ import logging
 import math
 import random
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
+from itertools import count, islice
 
 import numpy as np
 import pandas as pd
@@ -175,6 +176,10 @@ def updates_per_epoch(texts: int, config: TrainingConfig) -> int:
     return math.ceil(batches / config.gradient_accumulation)
 
 
+def updates_per_round(texts: int, config: TrainingConfig) -> int:
+    return updates_per_epoch(texts, config) if config.updates is None else config.updates // config.epochs
+
+
 def is_better(candidate: dict, best: dict | None) -> bool:
     if best is None:
         return True
@@ -256,6 +261,14 @@ def _prepare_data(
     )
 
 
+def _update_batches(config: TrainingConfig, data: _Data, generator: torch.Generator) -> Iterator[list[list[int]]]:
+    for index in count():
+        table = index if config.strategy == "random_dynamic" else 0
+        pairs = None if data.pairs is None else data.pairs[table]
+        batches = epoch_batches(len(data.encodings), pairs, config.texts_per_batch, generator, data.classes)
+        yield from chunk(batches, config.gradient_accumulation)
+
+
 def _fit(
     config: TrainingConfig,
     model: Classifier,
@@ -264,16 +277,18 @@ def _fit(
     on_progress: ProgressCallback | None,
 ) -> tuple[list[dict], int, dict]:
     optimizer = torch.optim.AdamW(parameter_groups(model, config.weight_decay), lr=config.learning_rate)
-    total_updates = config.epochs * updates_per_epoch(len(data.encodings), config)
+    round_updates = updates_per_round(len(data.encodings), config)
+    total_updates = config.epochs * round_updates
     scheduler = get_linear_schedule_with_warmup(optimizer, int(total_updates * config.warmup_ratio), total_updates)
-    generator = torch.Generator().manual_seed(config.seed)
+    updates = _update_batches(config, data, torch.Generator().manual_seed(config.seed))
     progress = _Progress(on_progress, config.epochs, total_updates, next(model.parameters()).device)
     history: list[dict] = []
     best_row, best_state = None, None
     for epoch in range(1, config.epochs + 1):
         progress.epoch = epoch
         row = {"epoch": epoch}
-        row |= _train_epoch(config, model, data, pad_token_id, optimizer, scheduler, generator, progress)
+        groups = islice(updates, round_updates)
+        row |= _train_epoch(config, model, data, pad_token_id, optimizer, scheduler, groups, progress)
         progress.emit("validation")
         row |= _validate(config, model, data, pad_token_id)
         history.append(row)
@@ -291,19 +306,16 @@ def _train_epoch(
     pad_token_id: int,
     optimizer: torch.optim.Optimizer,
     scheduler,
-    generator: torch.Generator,
+    groups: Iterator[list[list[int]]],
     progress: _Progress,
 ) -> dict:
     started = time.perf_counter()
     model.train()
-    table_index = progress.epoch - 1 if config.strategy == "random_dynamic" else 0
-    pairs = None if data.pairs is None else data.pairs[table_index]
-    batches = epoch_batches(len(data.encodings), pairs, config.texts_per_batch, generator, data.classes)
     sums = torch.zeros(3, dtype=torch.float64)
     examples = 0
     steps = 0
     tokens, padded_tokens = 0, 0
-    for group in chunk(batches, config.gradient_accumulation):
+    for group in groups:
         group_size = sum(len(batch) for batch in group)
         optimizer.zero_grad(set_to_none=True)
         for batch in group:

@@ -108,7 +108,10 @@ def transformer_settings(
         config = TrainingConfig(model=model.name, revision=model.revision, strategy=strategy, seed=seed, **values)
     except ValueError as error:
         raise ConfigError(f"{model.alias} {strategy}/{loss}: {error}") from error
-    return asdict(config)
+    settings = asdict(config)
+    if settings["updates"] is None:
+        del settings["updates"]
+    return settings
 
 
 def build_spec(
