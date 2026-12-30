@@ -290,6 +290,7 @@ A deterministic model gives the same fit for every seed. It is trained once, mar
 | [docs/methods.md](docs/methods.md) | models, calibration, thresholds, metrics |
 | [docs/corpora.md](docs/corpora.md) | sources, licences, cleaning, partitions, artefacts |
 | [docs/selection/](docs/selection/) | validation results behind each choice |
+| [docs/incidents.md](docs/incidents.md) | problems found after the protocol was frozen |
 | [docs/environment.md](docs/environment.md) | server, versions, benchmark |
 | [docs/architecture.md](docs/architecture.md) | modules, data layout and file contracts |
 | [docs/review.md](docs/review.md), [docs/code-audit.md](docs/code-audit.md) | defects found and corrected |

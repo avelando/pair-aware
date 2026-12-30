@@ -188,7 +188,7 @@ def test_official_fetch_and_isolation(project, monkeypatch):
     assert start(project, mode="official") == 0
     mounts = {value.split(":", 1)[1] for value in options(calls(project, "run")[0], "--volume")}
     assert mounts == {"/workspace:ro", "/workspace/artifacts:rw", "/workspace/results/official:rw"}
-    assert options(calls(project, "run")[0], "--tmpfs") == ["/workspace/data/raw:ro,size=1m"]
+    assert options(calls(project, "run")[0], "--tmpfs") == ["/workspace/data/raw:ro,size=1m,notmpcopyup"]
 
 
 def test_preparation_runs_in_the_foreground_without_test_data(project, monkeypatch):

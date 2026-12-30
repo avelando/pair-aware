@@ -289,7 +289,7 @@ def mounts(root: Path, mode: str) -> list[str]:
     writable = ["artifacts"]
     if mode == "official":
         writable.append("results/official")
-        args = ["--volume", f"{root}:/workspace:ro", "--tmpfs", "/workspace/data/raw:ro,size=1m"]
+        args = ["--volume", f"{root}:/workspace:ro", "--tmpfs", "/workspace/data/raw:ro,size=1m,notmpcopyup"]
     else:
         args = [part for path in READONLY for part in ("--volume", f"{root / path}:/workspace/{path}:ro")]
     for path in writable:
