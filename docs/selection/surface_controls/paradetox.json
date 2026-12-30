@@ -1,0 +1,284 @@
+[
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "all",
+    "model": "logistic_regression",
+    "setting": 10.0,
+    "validation_f1_macro": 0.6304035137960036,
+    "importance": {
+      "characters": 0.1661,
+      "words": 0.0588,
+      "mean_word_length": 0.0419,
+      "sentences": 0.034,
+      "quotes": 0.0149
+    }
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "all",
+    "model": "decision_tree",
+    "setting": 5,
+    "validation_f1_macro": 0.6331033434072723,
+    "importance": {
+      "characters": 0.0619,
+      "sentences": 0.0597,
+      "quotes": 0.0172,
+      "special_share": 0.0055,
+      "words": 0.0049
+    }
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "all",
+    "model": "random_forest",
+    "setting": 20,
+    "validation_f1_macro": 0.658322211681947,
+    "importance": {
+      "characters": 0.0714,
+      "words": 0.0406,
+      "ends_with_period": 0.0402,
+      "periods": 0.0354,
+      "ends_without_punctuation": 0.0353
+    }
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "length",
+    "model": "logistic_regression",
+    "setting": 1.0,
+    "validation_f1_macro": 0.6260782662058345
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "length",
+    "model": "decision_tree",
+    "setting": 8,
+    "validation_f1_macro": 0.6354312313635501
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "length",
+    "model": "random_forest",
+    "setting": 20,
+    "validation_f1_macro": 0.704165966471771
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "punctuation",
+    "model": "logistic_regression",
+    "setting": 0.1,
+    "validation_f1_macro": 0.5905774191608298
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "punctuation",
+    "model": "decision_tree",
+    "setting": 5,
+    "validation_f1_macro": 0.6125516874956687
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "punctuation",
+    "model": "random_forest",
+    "setting": 5,
+    "validation_f1_macro": 0.620763534100256
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "capitalization",
+    "model": "logistic_regression",
+    "setting": 0.1,
+    "validation_f1_macro": 0.3333333333333333
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "capitalization",
+    "model": "decision_tree",
+    "setting": 3,
+    "validation_f1_macro": 0.3333333333333333
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "capitalization",
+    "model": "random_forest",
+    "setting": 5,
+    "validation_f1_macro": 0.3333333333333333
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "characters",
+    "model": "logistic_regression",
+    "setting": 0.1,
+    "validation_f1_macro": 0.49855005930571494
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "characters",
+    "model": "decision_tree",
+    "setting": 3,
+    "validation_f1_macro": 0.5022682616984373
+  },
+  {
+    "corpus": "paradetox",
+    "view": "read_by_models",
+    "features": "characters",
+    "model": "random_forest",
+    "setting": 5,
+    "validation_f1_macro": 0.5048974208334358
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "all",
+    "model": "logistic_regression",
+    "setting": 1.0,
+    "validation_f1_macro": 0.7801428395587214,
+    "importance": {
+      "capitalized_words": 0.0748,
+      "starts_uppercase": 0.0729,
+      "uppercase_share": 0.0706,
+      "characters": 0.0509,
+      "sentences": 0.0156
+    }
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "all",
+    "model": "decision_tree",
+    "setting": 5,
+    "validation_f1_macro": 0.7918849422793368,
+    "importance": {
+      "uppercase_share": 0.2594,
+      "words": 0.0355,
+      "sentences": 0.0059,
+      "repeated_punctuation": 0.0016,
+      "periods": 0.0
+    }
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "all",
+    "model": "random_forest",
+    "setting": 20,
+    "validation_f1_macro": 0.791010791675526,
+    "importance": {
+      "uppercase_share": 0.0795,
+      "capitalized_words": 0.0736,
+      "words": 0.012,
+      "characters": 0.0116,
+      "starts_uppercase": 0.0092
+    }
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "length",
+    "model": "logistic_regression",
+    "setting": 1.0,
+    "validation_f1_macro": 0.6260782662058345
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "length",
+    "model": "decision_tree",
+    "setting": 8,
+    "validation_f1_macro": 0.6354312313635501
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "length",
+    "model": "random_forest",
+    "setting": 20,
+    "validation_f1_macro": 0.709222278249177
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "punctuation",
+    "model": "logistic_regression",
+    "setting": 0.1,
+    "validation_f1_macro": 0.5905774191608298
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "punctuation",
+    "model": "decision_tree",
+    "setting": 5,
+    "validation_f1_macro": 0.6125516874956687
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "punctuation",
+    "model": "random_forest",
+    "setting": 5,
+    "validation_f1_macro": 0.620763534100256
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "capitalization",
+    "model": "logistic_regression",
+    "setting": 0.1,
+    "validation_f1_macro": 0.7682594028211547
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "capitalization",
+    "model": "decision_tree",
+    "setting": 3,
+    "validation_f1_macro": 0.7682594028211547
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "capitalization",
+    "model": "random_forest",
+    "setting": 5,
+    "validation_f1_macro": 0.7682594028211547
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "characters",
+    "model": "logistic_regression",
+    "setting": 0.1,
+    "validation_f1_macro": 0.49855005930571494
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "characters",
+    "model": "decision_tree",
+    "setting": 3,
+    "validation_f1_macro": 0.5022682616984373
+  },
+  {
+    "corpus": "paradetox",
+    "view": "original_case",
+    "features": "characters",
+    "model": "random_forest",
+    "setting": 5,
+    "validation_f1_macro": 0.5046911480440975
+  }
+]

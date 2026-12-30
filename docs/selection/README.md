@@ -8,6 +8,7 @@ How the models and settings of the official experiments were chosen. Only traini
 | [e2_relation.md](e2_relation.md) | parameters of the relational objectives and the objective used on reduced data |
 | [e3_controls.md](e3_controls.md) | control strategies with the chosen settings, descriptive only |
 | [e4_traditional.md](e4_traditional.md) | settings of the traditional models |
+| [surface_controls/](surface_controls) | settings of the models that read only surface features |
 
 The `.json` files hold the same choices and are the input of `configs/official.yaml`.
 
@@ -46,3 +47,17 @@ Written to `configs/official.yaml` by `tools/build_configs.py` from the files of
 E5 selected `contrastive` as `R`, with a mean over corpora of 0.9242, against 0.9225 for `margin` and 0.9212 for `logistic`. This mean includes the `individual` control, as fixed for E2. `random_dynamic` therefore uses `margin`. The differences are small and only decide which objective is trained on reduced data; they are not a result.
 
 The extension of E2 tested weight 0.25 on `puntuguese` for `margin` and `logistic`, and the choice stayed at 0.5.
+
+## Surface-only controls
+
+Logistic regression, decision tree and random forest that read 22 properties of length, punctuation, capitalization and characters, and no words. They show how far each corpus can be classified without its content. Regularization (0.1, 1, 10), tree depth (3, 5, 8) and forest depth (5, 10, 20) were chosen by validation macro-F1, one seed, before any evaluation on test. Models read the same text as the classifiers, which is lowercase for `paradetox`; its original capitalization is shown apart.
+
+| Corpus | Best model with all features, validation macro-F1 | Strongest group of features |
+|---|---|---|
+| `puntuguese` | 0.546 | length, 0.541 |
+| `fakebr` | 0.912 | punctuation, 0.891 |
+| `imdb_cad` | 0.549 | length, 0.526 |
+| `paradetox`, lowercase | 0.658 | length, 0.704 |
+| `paradetox`, original capitalization | 0.792 | capitalization, 0.768 |
+
+A property that predicts the label shows that a shortcut is available, not that a classifier uses it.
