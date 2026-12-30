@@ -1,6 +1,6 @@
 # Experimental protocol
 
-Status: **draft**. Rules for the exploratory phase are fixed when they are committed, before the runs they govern. STEP-029 freezes the official part and records the commit.
+Status: **ready to freeze**. Rules for the exploratory phase were fixed when they were committed, before the runs they govern. The official part is frozen by `configs/official.lock.json` and `configs/official.manifest.json`, which record the commit and the hash of every input.
 
 ## Question
 
@@ -151,9 +151,26 @@ Reasons for the candidates, from the pilot statistics on training data:
 
 mBERT, and BERTimbau of the size not chosen, stay out: they were candidates for one architecture per corpus, and comparisons between strategies do not need a second one. `faketruebr` is prepared but not used: its true articles are much longer than the fake ones, so length alone separates the classes.
 
+### Selected settings
+
+Written to `configs/official.yaml` by `tools/build_configs.py` from the files of `docs/selection/`. The same setting serves every strategy and fraction of a corpus. In that file and in the results, `selected` in the name of a configuration refers to these values.
+
+| Corpus | Model | Learning rate | `margin` | `logistic` | `contrastive` |
+|---|---|---|---|---|---|
+| `puntuguese` | BERTimbau large | 3e-5 | w 0.5, m 2 | w 0.5 | w 1, temperature 0.1 |
+| `fakebr` | BERTimbau base | 5e-5 | w 1, m 1 | w 1 | w 1, temperature 0.1 |
+| `imdb_cad` | BERT base | 5e-5 | w 1, m 2 | w 1 | w 1, temperature 0.3 |
+| `paradetox` | BERT base | 3e-5 | w 1, m 1 | w 1 | w 1, temperature 0.1 |
+
+E5 selected `contrastive` as `R`, with a mean over corpora of 0.9242, against 0.9225 for `margin` and 0.9212 for `logistic`. This mean includes the `individual` control, as fixed for E2. `random_dynamic` therefore uses `margin`. The differences are small and only decide which objective is trained on reduced data; they are not a result.
+
+The extension of E2 tested weight 0.25 on `puntuguese` for `margin` and `logistic`, and the choice stayed at 0.5.
+
 ## Counting
 
 A **condition** is a combination of corpus, model, strategy, loss and fraction. A **fit** is one training. Deterministic models give the same fit for all seeds at 100% of the data unless pairs are random: it is trained once and listed under the first seed with the mark `deterministic`. Its result stands for every seed and no standard deviation is reported. Predictions of an `imdb_cad` model on `imdb_contrast` are an additional **evaluation**, not a fit.
+
+The official matrix has 372 conditions (196 with Transformers and 176 with traditional models) and 1,748 fits: 980 on the GPU and 768 on the CPU. The 437 fits on `imdb_cad` are also evaluated on `imdb_contrast`.
 
 ## Out of scope
 

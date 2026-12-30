@@ -18,7 +18,7 @@ Lead: Claude Opus 5.6 (high). Subagents: Claude Sonnet 5.6 (medium) or Codex GPT
 | STEP-026 | Integration tests, persistence test and independent audit | 024, 025 | Lead; audit by Codex GPT-6.2-Sol (medium) | done |
 | STEP-027 | Development diagnostics, benchmark and pilot | 026 | Lead | done |
 | STEP-028 | Exploratory campaigns and selection | 027 | Lead | in progress |
-| STEP-029 | Official protocol, matrix, manifest and freeze | 028 | Lead | pending |
+| STEP-029 | Official protocol, matrix, manifest and freeze | 028 | Lead | in progress |
 | STEP-030 | Documentation and integration into `main` | 029 | Lead | pending |
 | STEP-031 | Official campaign | 030 | Lead | pending |
 | STEP-032 | Verification, summaries and versioned results | 031 | Lead | pending |
@@ -72,8 +72,9 @@ Lead: Claude Opus 5.6 (high). Subagents: Claude Sonnet 5.6 (medium) or Codex GPT
 - **Evidence:** the pilot finished 78 of 78 runs without failures, with all strategies, losses and models; times and memory in `docs/environment.md`.
 
 ### STEP-028 – Exploratory campaigns
-- **Deliverables:** configurations in `configs/`, `docs/selection.md`.
+- **Deliverables:** configurations in `configs/`, tables in `docs/selection/`, `tools/choose_settings.py`.
 - **Acceptance:** selection rules committed before the results are read; every official setting traceable to validation results.
+- **Evidence:** E1 with 90 runs and 12 of extension, E4 with 1,008 and 200, E2 with 408 and 18, all without failed runs. One run of E2 collapsed to a single class and its setting was discarded by the stability rule. The matrix was committed (64a7f6f) before the results of E2 were read, and a test compares `configs/official.yaml` with the selection files and the matrix.
 
 ### STEP-029 – Freeze
 - **Deliverables:** `docs/protocol.md`, `configs/official.yaml`, lock and manifest.

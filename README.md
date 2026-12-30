@@ -4,7 +4,7 @@ Does training on pairs of texts from opposite classes change the performance of 
 
 This repository contains the corpora preparation, the models, the experiment runner and the results of a study of that question in Portuguese and English. No answer is assumed: every comparison has control conditions, and unfavourable results are kept.
 
-**Status:** exploratory phase. Settings are being chosen on training and validation data. No official result exists yet; they will be added under `results/official/`. Earlier versions of the project are kept as the tags `v1.0.0`, `v2.0.0` and `v3.0.0`, and their results are not used here.
+**Status:** the official settings were chosen on training and validation data. No official result exists yet; they will be added under `results/official/`. Earlier versions of the project are kept as the tags `v1.0.0`, `v2.0.0` and `v3.0.0`, and their results are not used here.
 
 ## Contents
 
@@ -119,6 +119,15 @@ An individual linear model and its relational counterpart share solver, penalty 
 | `logistic` | `mean(softplus(-(s_pos - s_neg)))` | yes |
 | `contrastive` | supervised contrastive loss (SupCon) on the `[CLS]` states of the batch | no |
 
+Parameters chosen on validation data, equal for every strategy of a corpus:
+
+| Corpus | `margin` | `logistic` | `contrastive` |
+|---|---|---|---|
+| `puntuguese` | w 0.5, m 2 | w 0.5 | w 1, temperature 0.1 |
+| `fakebr` | w 1, m 1 | w 1 | w 1, temperature 0.1 |
+| `imdb_cad` | w 1, m 2 | w 1 | w 1, temperature 0.3 |
+| `paradetox` | w 1, m 1 | w 1 | w 1, temperature 0.1 |
+
 SupCon attracts texts of the same class and repels texts of opposite classes. It does not read which texts are partners: a pair strategy affects it only through the composition of the batch.
 
 ## Controls and comparisons
@@ -133,7 +142,7 @@ SupCon attracts texts of the same class and repels texts of opposite classes. It
 | Pairs in linear models | individual and relational versions of the same model |
 | Amount of training data | the above with 10, 25, 50 and 100% of the training texts |
 
-Subsets are nested for a seed and made of whole groups. Validation and test never shrink. The complete matrix, with the reason for each inclusion and exclusion, is in [docs/protocol.md](docs/protocol.md).
+Subsets are nested for a seed and made of whole groups. Validation and test never shrink. The matrix has 372 conditions and 1,748 trained models: 980 on the GPU and 768 on the CPU. It is described in full, with the reason for each inclusion and exclusion, in [docs/protocol.md](docs/protocol.md).
 
 ## Phases and access to test data
 
@@ -206,10 +215,11 @@ python3 tools/campaign.py start --config configs/pilot.yaml --mode exploratory -
 |---|---|
 | `pilot` | checks of every model, strategy and loss, and cost measurements |
 | `e1_models`, `e1_extension` | Transformer and learning rate |
-| `e2_relation` | parameters of the relational objectives |
+| `e2_relation`, `e2_extension` | parameters of the relational objectives |
+| `e3_controls` | descriptive run of the control strategies with the chosen settings |
 | `e4_traditional`, `e4_extension` | settings of the traditional models |
 
-`tools/choose_settings.py` applies the selection rules to complete campaigns.
+`tools/choose_settings.py` applies the selection rules to complete campaigns, and `tools/build_configs.py` writes `configs/e3_controls.yaml` and `configs/official.yaml` from the selected settings.
 
 ### 4. Control and progress
 
@@ -269,6 +279,7 @@ A deterministic model gives the same fit for every seed. It is trained once, mar
 - In `paradetox`, more than half of the neutral texts and none of the toxic ones contain capital letters. Its texts are lowercased for every model.
 - The author partitions of `puntuguese` share some question openings with different answers.
 - The search for settings is small, and settings chosen on the full training set are reused for the reduced subsets.
+- Fine-tuning can collapse to a single predicted class. Such runs are kept, and the summaries count them in `single_class_runs`.
 - Smaller subsets also receive fewer updates, so the effect of the amount of data is not isolated from the length of training.
 
 ## Further documentation
