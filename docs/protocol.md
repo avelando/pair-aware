@@ -172,6 +172,10 @@ A **condition** is a combination of corpus, model, strategy, loss and fraction. 
 
 The official matrix has 372 conditions (196 with Transformers and 176 with traditional models) and 1,748 fits: 980 on the GPU and 768 on the CPU. The 437 fits on `imdb_cad` are also evaluated on `imdb_contrast`.
 
+## Statistical analysis
+
+Added on 2026-12-30, after the freeze and at the request of the researcher. `docs/analysis-plan.md` defines the comparisons made with the stored predictions, and `docs/refinement.md` the supplementary campaigns. Nothing above this section changed. The next section describes the scope at the time of the freeze.
+
 ## Out of scope
 
 Significance tests, other inferential statistics, causal interpretation and scientific conclusions are left to the researcher. Negative and inconsistent results are kept.

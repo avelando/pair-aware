@@ -25,6 +25,8 @@ A single corpus name is also accepted by preparation, audit and analysis. Prepar
 | `imdb_contrast` | GitHub `allenai/contrast-sets`, `e2b87316ba7b30093bc9ffbc340e6550cab79f67`, `IMDb/data` test files | none stated | en | counterfactual | positive / negative |
 | `paradetox` | HF `s-nlp/paradetox`, `958b799a4c3a7c16463632465aaaa8ad083235a8` | openrail++ (HF card); CC0-1.0 (GitHub `s-nlp/paradetox`, default branch) | en | parallel | toxic / neutral |
 
+Direct links to the exact version of each source are in the README, section Corpora.
+
 ## Processing
 
 Stored text uses Unicode NFC, replaces HTML line breaks with spaces, and collapses whitespace. Each corpus has two text comparisons.

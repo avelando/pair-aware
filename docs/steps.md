@@ -24,6 +24,25 @@ Lead: Claude Opus 5.6 (high). Subagents: Claude Sonnet 5.6 (medium) or Codex GPT
 | STEP-032 | Verification, summaries and versioned results | 031 | Lead | pending |
 | STEP-033 | Final cleanup and reproduction check | 032 | Lead | pending |
 
+### Refinement
+
+Added on 2026-12-30 (`docs/refinement.md`). Technical steps deliver code, runs, tables and figures. Scientific steps decide methods, judge evidence and write conclusions. STEP-033 now closes the whole project and depends on 045.
+
+| Step | Objective | Type | Depends on | Owner | State |
+|---|---|---|---|---|---|
+| STEP-034 | Statistical analysis plan and refinement plan | scientific | – | Lead | done, margins to be confirmed by the researcher |
+| STEP-035 | Statistical module: contrasts, intervals, corrections, equivalence | technical | 034 | Agent, reviewed by the lead | pending |
+| STEP-036 | Pair values, strata, agreement tables and sampling of cases | technical | 034 | Agent, reviewed by the lead | pending |
+| STEP-037 | Surface-only controls | technical | 034 | Agent, reviewed by the lead | pending |
+| STEP-038 | Runner changes for S2 and S4 | technical | 031 | Lead | pending |
+| STEP-039 | Analyses A1 to A9 on the official results | technical | 032, 035, 036, 037 | Lead | pending |
+| STEP-040 | Feasibility of external evaluation sets | scientific | 034 | Lead | pending |
+| STEP-041 | Freeze and run S1 and S2 | technical | 032, 038 | Lead | pending |
+| STEP-042 | Freeze and run S3, with external sets if accepted | technical | 040, 041 | Lead | pending |
+| STEP-043 | Freeze and run S4 | technical | 042 | Lead | pending |
+| STEP-044 | Verification and analysis of the supplementary campaigns | technical | 039, 043 | Lead | pending |
+| STEP-045 | Interpretation, limits and conclusions | scientific | 039, 044 | Researcher | pending |
+
 ## Details
 
 ### STEP-019 – Review and shutdown
@@ -97,6 +116,47 @@ Lead: Claude Opus 5.6 (high). Subagents: Claude Sonnet 5.6 (medium) or Codex GPT
 ### STEP-033 – Final cleanup
 - **Deliverables:** clean working directory, final documentation.
 - **Acceptance:** documented commands reproduce a run; no idle container or CUDA process.
+
+### STEP-034 – Analysis and refinement plans
+- **Deliverables:** `docs/analysis-plan.md`, `docs/refinement.md`.
+- **Acceptance:** committed before the confirmatory results are read; status of each result declared.
+- **Evidence:** the analysis plan was committed in fcb8071, on 2026-12-30 at 15:27, with 173 of 980 GPU runs finished, all of them on `puntuguese` and `fakebr`.
+
+### STEP-035 – Statistical module
+- **Deliverables:** `src/pair_aware/analysis/`, tests.
+- **Acceptance:** recovers known differences and variances in synthetic data; interval coverage between 0.93 and 0.99 in simulation; Holm and equivalence equal hand-computed values; group members are always resampled together.
+- **Cost:** CPU, minutes.
+
+### STEP-036 – Pairs, strata and errors
+- **Deliverables:** tables per pair and per stratum, agreement tables, reproducible sample of cases.
+- **Acceptance:** limits of strata come from training data; counts add up to the test set; no text in versioned files.
+
+### STEP-037 – Surface-only controls
+- **Deliverables:** features, models and tables kept apart from the main conditions.
+- **Acceptance:** features and settings chosen without test data; no lexical content among the features.
+
+### STEP-038 – Runner changes
+- **Deliverables:** fixed number of updates; neutralized variant of `fakebr`.
+- **Acceptance:** a run of the official configuration gives the same predictions as before the change; ids and partitions of the variant equal the original.
+
+### STEP-039 – Analyses of the official results
+- **Deliverables:** `results/official/analysis/`.
+- **Acceptance:** all 40 tests and secondary analyses present; one command regenerates every table.
+
+### STEP-040 – External sets
+- **Deliverables:** source, licence, labels, balance, overlap and decision for each candidate.
+- **Acceptance:** each decision justified without looking at any model result.
+
+### STEP-041 to 043 – Supplementary campaigns
+- **Deliverables:** configuration, lock, manifest and `results/supplementary/`.
+- **Acceptance:** same preflight and verification as the official campaign; started from published `main`; one training at a time on the GPU.
+- **Cost:** 3.7 h, 10.3 h and 5.1 h of GPU.
+
+### STEP-044 – Supplementary analysis
+- **Acceptance:** reported apart from the confirmatory analysis.
+
+### STEP-045 – Interpretation
+- **Acceptance:** each conclusion points to a table and states its status of evidence and its limits.
 
 ## Planning history
 

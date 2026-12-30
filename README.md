@@ -71,6 +71,27 @@ results/official/    official runs and summaries (after the official campaign)
 
 The relations are not equivalent, so results are reported per corpus and never pooled. Related pairs form groups that never cross partitions. Sources, revisions, licences, exclusions and known artefacts are in [docs/corpora.md](docs/corpora.md). Corpora are downloaded from their authors and are not redistributed here. Some contain offensive content.
 
+### Download
+
+The texts are not stored in this repository. The links below open the exact version used here.
+
+| Corpus | Download | Files used | Licence |
+|---|---|---|---|
+| `puntuguese` | [Superar/Puntuguese](https://huggingface.co/datasets/Superar/Puntuguese/tree/8166390b6d86535ad2d6fbe6f0fd59e9ebc82d14/pair_controlled) | `pair_controlled/` | CC-BY-SA-4.0 |
+| `fakebr` | [roneysco/Fake.br-Corpus](https://github.com/roneysco/Fake.br-Corpus/tree/780f5516c4ae070761632d98ac3368f3ded09d35/size_normalized_texts) | `size_normalized_texts/` | none stated |
+| `imdb_cad` | [acmi-lab/counterfactually-augmented-data](https://github.com/acmi-lab/counterfactually-augmented-data/tree/6f232a1d2a11462a30ce08fb4825b734ab30828e/sentiment/combined/paired) | `sentiment/combined/paired/` | Apache-2.0 |
+| `imdb_contrast` | [allenai/contrast-sets](https://github.com/allenai/contrast-sets/tree/e2b87316ba7b30093bc9ffbc340e6550cab79f67/IMDb/data) | `IMDb/data/test_original.tsv`, `test_contrast.tsv` | none stated |
+| `paradetox` | [s-nlp/paradetox](https://huggingface.co/datasets/s-nlp/paradetox/tree/958b799a4c3a7c16463632465aaaa8ad083235a8) | `train.tsv` | openrail++ (Hugging Face); CC0-1.0 ([GitHub](https://github.com/s-nlp/paradetox)) |
+
+`faketruebr` is prepared by the code but not used in the experiments: [jpchav98/FakeTrue.Br](https://github.com/jpchav98/FakeTrue.Br/tree/37cdd5f2ac697a7cd3d678373f29a9d731a13e02) (`FakeTrueBr_corpus.csv`, no licence stated).
+
+Manual download is not needed. This command downloads the files, checks their SHA-256 and recreates the partitions:
+
+```bash
+podman compose run --rm cpu python -m pair_aware.data.prepare --corpus all
+podman compose run --rm cpu python -m pair_aware.data.audit --corpus all
+```
+
 ## Training strategies
 
 | Strategy | Partner of each text | Batch of 16 texts |
@@ -164,7 +185,7 @@ An official campaign starts only if a preflight check confirms: branch `main` eq
 
 Pair metrics always use the original pairs of the evaluated set, also for models trained on single texts. Score margins are in the scale of each model and are not comparable between families. Definitions are in [docs/methods.md](docs/methods.md).
 
-The summaries are descriptive: means and standard deviations over seeds. Significance tests and conclusions are outside the scope of this repository.
+The summaries give means and standard deviations over seeds. Paired comparisons with intervals follow [docs/analysis-plan.md](docs/analysis-plan.md). Interpretation is kept apart from the tables.
 
 ## Hardware and software
 
@@ -287,6 +308,8 @@ A deterministic model gives the same fit for every seed. It is trained once, mar
 | Document | Content |
 |---|---|
 | [docs/protocol.md](docs/protocol.md) | comparisons, selection rules, official matrix |
+| [docs/analysis-plan.md](docs/analysis-plan.md) | statistical comparisons, fixed before most official results |
+| [docs/refinement.md](docs/refinement.md) | review of the method and supplementary campaigns |
 | [docs/methods.md](docs/methods.md) | models, calibration, thresholds, metrics |
 | [docs/corpora.md](docs/corpora.md) | sources, licences, cleaning, partitions, artefacts |
 | [docs/selection/](docs/selection/) | validation results behind each choice |
