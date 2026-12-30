@@ -1,0 +1,32 @@
+name: e2_extension
+seeds: [7, 11]
+corpora:
+  puntuguese: {max_length: 128, learning_rate: 3.0e-5}
+models:
+  bertimbau-large:
+    name: neuralmind/bert-large-portuguese-cased
+    revision: aa302f6ea73b759f7df9cad58bd272127b67ec28
+    corpora: [puntuguese]
+defaults:
+  epochs: 5
+objectives:
+  margin: {objective: margin}
+  logistic: {objective: logistic}
+grids:
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    conditions:
+      - {strategy: random, loss: margin}
+      - {strategy: similarity, loss: margin}
+      - {strategy: real, loss: margin}
+    overrides:
+      w0.25-m1.0: {relation_weight: 0.25, margin: 1.0}
+      w0.25-m2.0: {relation_weight: 0.25, margin: 2.0}
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    conditions:
+      - {strategy: random, loss: logistic}
+      - {strategy: similarity, loss: logistic}
+      - {strategy: real, loss: logistic}
+    overrides:
+      w0.25: {relation_weight: 0.25}

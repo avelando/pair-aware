@@ -1,0 +1,143 @@
+{
+  "loss_means": {
+    "contrastive": 0.9241705796067547,
+    "logistic": 0.9212141964806355,
+    "margin": 0.922539057375842
+  },
+  "models": {},
+  "reduced_data_loss": "contrastive",
+  "settings": [
+    {
+      "corpus": "fakebr",
+      "edge": [],
+      "family": "contrastive",
+      "mean": 0.9931722301012437,
+      "model": "bertimbau-base",
+      "values": {
+        "relation_weight": 1.0,
+        "temperature": 0.1
+      }
+    },
+    {
+      "corpus": "fakebr",
+      "edge": [],
+      "family": "logistic",
+      "mean": 0.993697439155325,
+      "model": "bertimbau-base",
+      "values": {
+        "relation_weight": 1.0
+      }
+    },
+    {
+      "corpus": "fakebr",
+      "edge": [],
+      "family": "margin",
+      "mean": 0.993697462049822,
+      "model": "bertimbau-base",
+      "values": {
+        "margin": 1.0,
+        "relation_weight": 1.0
+      }
+    },
+    {
+      "corpus": "imdb_cad",
+      "edge": [],
+      "family": "contrastive",
+      "mean": 0.9403044606414119,
+      "model": "bert-base",
+      "values": {
+        "relation_weight": 1.0,
+        "temperature": 0.3
+      }
+    },
+    {
+      "corpus": "imdb_cad",
+      "edge": [],
+      "family": "logistic",
+      "mean": 0.9394415529895438,
+      "model": "bert-base",
+      "values": {
+        "relation_weight": 1.0
+      }
+    },
+    {
+      "corpus": "imdb_cad",
+      "edge": [],
+      "family": "margin",
+      "mean": 0.9421751536979633,
+      "model": "bert-base",
+      "values": {
+        "margin": 2.0,
+        "relation_weight": 1.0
+      }
+    },
+    {
+      "corpus": "paradetox",
+      "edge": [],
+      "family": "contrastive",
+      "mean": 0.9823701847775781,
+      "model": "bert-base",
+      "values": {
+        "relation_weight": 1.0,
+        "temperature": 0.1
+      }
+    },
+    {
+      "corpus": "paradetox",
+      "edge": [],
+      "family": "logistic",
+      "mean": 0.9810959188009402,
+      "model": "bert-base",
+      "values": {
+        "relation_weight": 1.0
+      }
+    },
+    {
+      "corpus": "paradetox",
+      "edge": [],
+      "family": "margin",
+      "mean": 0.9808833558000206,
+      "model": "bert-base",
+      "values": {
+        "margin": 1.0,
+        "relation_weight": 1.0
+      }
+    },
+    {
+      "corpus": "puntuguese",
+      "edge": [],
+      "family": "contrastive",
+      "mean": 0.7808354429067851,
+      "model": "bertimbau-large",
+      "values": {
+        "relation_weight": 1.0,
+        "temperature": 0.1
+      }
+    },
+    {
+      "corpus": "puntuguese",
+      "edge": [
+        "relation_weight=0.5"
+      ],
+      "family": "logistic",
+      "mean": 0.770621874976733,
+      "model": "bertimbau-large",
+      "values": {
+        "relation_weight": 0.5
+      }
+    },
+    {
+      "corpus": "puntuguese",
+      "edge": [
+        "relation_weight=0.5"
+      ],
+      "family": "margin",
+      "mean": 0.7734002579555618,
+      "model": "bertimbau-large",
+      "values": {
+        "margin": 2.0,
+        "relation_weight": 0.5
+      }
+    }
+  ]
+}
