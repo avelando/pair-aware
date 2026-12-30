@@ -21,7 +21,6 @@ This repository contains the corpora preparation, the models, the experiment run
 11. [Reproduction](#reproduction)
 12. [Results layout](#results-layout)
 13. [Limitations](#limitations)
-14. [Further documentation](#further-documentation)
 
 ## Design
 
@@ -41,7 +40,7 @@ Within a corpus, all strategies share the architecture, the texts, the number of
 ```text
 configs/             corpora, exploratory campaigns and, after the freeze, the official one
 containers/          container image
-docs/                protocol, methods, corpora, environment, decisions and planning
+docs/selection/      validation results behind the choice of models and settings
 src/pair_aware/
   data/              download, cleaning, grouping, partitions, audits
   pairing/           pair strategies, semantic similarity, nested subsets
@@ -69,7 +68,7 @@ results/official/    official runs and summaries (after the official campaign)
 
 `imdb_contrast` only evaluates models trained on `imdb_cad`. Its original reviews repeat the `imdb_cad` test set, so the edited members are also reported alone.
 
-The relations are not equivalent, so results are reported per corpus and never pooled. Related pairs form groups that never cross partitions. Sources, revisions, licences, exclusions and known artefacts are in [docs/corpora.md](docs/corpora.md). Corpora are downloaded from their authors and are not redistributed here. Some contain offensive content.
+The relations are not equivalent, so results are reported per corpus and never pooled. Related pairs form groups that never cross partitions. `data/manifests/`, written by the preparation, records counts, exclusions and hashes. Corpora are downloaded from their authors and are not redistributed here. Some contain offensive content.
 
 ### Download
 
@@ -163,7 +162,25 @@ SupCon attracts texts of the same class and repels texts of opposite classes. It
 | Pairs in linear models | individual and relational versions of the same model |
 | Amount of training data | the above with 10, 25, 50 and 100% of the training texts |
 
-Subsets are nested for a seed and made of whole groups. Validation and test never shrink. The matrix has 372 conditions and 1,748 trained models: 980 on the GPU and 768 on the CPU. It is described in full, with the reason for each inclusion and exclusion, in [docs/protocol.md](docs/protocol.md).
+Subsets are nested for a seed and made of whole groups. Validation and test never shrink.
+
+### Official matrix
+
+372 conditions and 1,748 trained models: 980 on the GPU and 768 on the CPU. `R` is the objective selected for reduced data, `contrastive`.
+
+Transformers, one architecture per corpus, five seeds:
+
+| Data | Loss | Strategies |
+|---|---|---|
+| 100% | `ce` | `individual`, `balanced`, `random`, `similarity`, `real`, `dissimilarity` |
+| 100% | `margin`, `logistic` | `random`, `similarity`, `real` |
+| 100% | `contrastive` | `individual`, `balanced`, `random`, `similarity`, `real` |
+| 100% | `R` | `dissimilarity` |
+| 100% | `R` if it is a ranking objective, otherwise `margin` | `random_dynamic` |
+| 10, 25, 50% | `ce` | `individual`, `balanced`, `random`, `similarity`, `real` |
+| 10, 25, 50% | `R` | `random`, `similarity`, `real`; also `individual` and `balanced` if `R` is `contrastive` |
+
+Traditional models, at 10, 25, 50 and 100%: the five individual models, and both relational models with `random`, `similarity` and `real`.
 
 ## Phases and access to test data
 
@@ -183,15 +200,19 @@ An official campaign starts only if a preflight check confirms: branch `main` eq
 - **Ranking:** ROC-AUC and Pairwise Accuracy, the share of original pairs in which the positive text has the strictly higher score.
 - **Pairs:** Pair Exact Match, the share of pairs with both texts classified correctly, and the margins between the scores and between the probabilities of partners.
 
-Pair metrics always use the original pairs of the evaluated set, also for models trained on single texts. Score margins are in the scale of each model and are not comparable between families. Definitions are in [docs/methods.md](docs/methods.md).
+Pair metrics always use the original pairs of the evaluated set, also for models trained on single texts. Score margins are in the scale of each model and are not comparable between families.
 
-The summaries give means and standard deviations over seeds. Paired comparisons with intervals follow [docs/analysis-plan.md](docs/analysis-plan.md). Interpretation is kept apart from the tables.
+### Statistical comparisons
+
+The summaries give means and standard deviations over seeds. Paired comparisons use the difference between conditions with the same seed. Their 95% intervals combine the variation between trainings and the variation between evaluation examples, resampled by `group_id`. The Holm correction is applied inside each question, over all corpora. Equivalence is claimed only if the 90% interval lies inside a margin fixed beforehand: 0.010 on `puntuguese`, 0.0056 on `imdb_cad` and 0.0018 on `paradetox`; it is not assessed on `fakebr`.
+
+The comparisons were fixed on 2026-12-30, before the Transformer results on `imdb_cad`, `paradetox`, `imdb_contrast` and on reduced data existed. Those are confirmatory. The results of the traditional models and of the Transformers on the full `puntuguese` and part of `fakebr` had been seen, so their analysis is not.
 
 ## Hardware and software
 
 Runs were made on a server with an Intel Core i9-14900KF and an NVIDIA RTX PRO 4500 Blackwell (32 GB), with rootless Podman 5.7. The image has Python 3.12, PyTorch 2.13 with CUDA 13.0, Transformers 5.15 and scikit-learn 1.9. Every package is pinned in `uv.lock`.
 
-A GPU campaign is limited to 14 GiB of RAM and a CPU campaign to 10 GiB. The most demanding pilot run used 12.6 GiB of GPU memory. Measurements are in [docs/environment.md](docs/environment.md).
+A GPU campaign is limited to 14 GiB of RAM and a CPU campaign to 10 GiB. The most demanding pilot run used 12.6 GiB of GPU memory.
 
 ## Reproduction
 
@@ -302,19 +323,3 @@ A deterministic model gives the same fit for every seed. It is trained once, mar
 - The search for settings is small, and settings chosen on the full training set are reused for the reduced subsets.
 - Fine-tuning can collapse to a single predicted class. Such runs are kept, and the summaries count them in `single_class_runs`.
 - Smaller subsets also receive fewer updates, so the effect of the amount of data is not isolated from the length of training.
-
-## Further documentation
-
-| Document | Content |
-|---|---|
-| [docs/protocol.md](docs/protocol.md) | comparisons, selection rules, official matrix |
-| [docs/analysis-plan.md](docs/analysis-plan.md) | statistical comparisons, fixed before most official results |
-| [docs/refinement.md](docs/refinement.md) | review of the method and supplementary campaigns |
-| [docs/methods.md](docs/methods.md) | models, calibration, thresholds, metrics |
-| [docs/corpora.md](docs/corpora.md) | sources, licences, cleaning, partitions, artefacts |
-| [docs/selection/](docs/selection/) | validation results behind each choice |
-| [docs/incidents.md](docs/incidents.md) | problems found after the protocol was frozen |
-| [docs/environment.md](docs/environment.md) | server, versions, benchmark |
-| [docs/architecture.md](docs/architecture.md) | modules, data layout and file contracts |
-| [docs/review.md](docs/review.md), [docs/code-audit.md](docs/code-audit.md) | defects found and corrected |
-| [docs/steps.md](docs/steps.md) | planning and state of each step |
