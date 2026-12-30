@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pair_aware.baselines import CONVENTIONAL, PAIRWISE
+from pair_aware.data.config import known_corpora
 from pair_aware.experiments.errors import ConfigError
 from pair_aware.experiments.fields import (
     BASELINE_FIELDS,
@@ -180,7 +181,7 @@ def parse_section(document: dict, key: str) -> dict:
 
 
 def load_campaign(path: Path, corpora_config: Path) -> Campaign:
-    known = read_yaml(corpora_config)["corpora"]
+    known = known_corpora(read_yaml(corpora_config))
     document = check_keys(
         read_yaml(path),
         "configuration",
