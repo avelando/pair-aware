@@ -121,7 +121,9 @@ def check_tree(project: Project) -> None:
     changed = changed_paths(project.root)
     if changed is None:
         raise PreflightError("Git status is not available")
-    allowed = relative_to_root(project.root, project.official_dir) + "/"
+    allowed = tuple(
+        relative_to_root(project.root, path) + "/" for path in (project.official_dir, project.supplementary_dir)
+    )
     dirty = [path for path in changed if not path.startswith(allowed)]
     if dirty:
         raise PreflightError(f"Git tree is not clean: {', '.join(dirty[:5])}")

@@ -61,12 +61,12 @@ def read_run(root: Path, path: Path) -> Run:
     )
 
 
-def load_runs(root: Path) -> tuple[list[Run], list[Path]]:
+def load_runs(root: Path, corpus: str | None = None) -> tuple[list[Run], list[Path]]:
     from pair_aware.results.integrity import check_marker, check_semantics
 
     root = Path(root)
     runs, incomplete = [], []
-    for path in run_directories(root):
+    for path in run_directories(root / corpus if corpus else root):
         if not RUN_DIRECTORY.match(path.name) or not (path / COMPLETED_FILE).is_file():
             incomplete.append(path)
             continue

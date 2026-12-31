@@ -202,7 +202,7 @@ def report(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Apply the selection rules of docs/protocol.md")
+    parser = argparse.ArgumentParser(description="Apply the selection rules of docs/selection")
     parser.add_argument("--config", type=Path, action="append", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--title", required=True)

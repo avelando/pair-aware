@@ -1,0 +1,143 @@
+[
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "all",
+    "model": "logistic_regression",
+    "setting": 1.0,
+    "validation_f1_macro": 0.5458106590250748,
+    "importance": {
+      "words": 0.0535,
+      "uppercase_share": 0.0354,
+      "questions": 0.0208,
+      "periods": 0.0205,
+      "capitalized_words": 0.018
+    }
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "all",
+    "model": "decision_tree",
+    "setting": 5,
+    "validation_f1_macro": 0.5304650837455965,
+    "importance": {
+      "uppercase_share": 0.0146,
+      "characters": 0.0125,
+      "other_punctuation": 0.0037,
+      "non_ascii_letter_share": 0.0036,
+      "mean_word_length": 0.0013
+    }
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "all",
+    "model": "random_forest",
+    "setting": 5,
+    "validation_f1_macro": 0.5359232047717424,
+    "importance": {
+      "uppercase_share": 0.0168,
+      "words": 0.0086,
+      "sentences": 0.0085,
+      "periods": 0.0077,
+      "characters": 0.0038
+    }
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "length",
+    "model": "logistic_regression",
+    "setting": 1.0,
+    "validation_f1_macro": 0.5187400318979267
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "length",
+    "model": "decision_tree",
+    "setting": 3,
+    "validation_f1_macro": 0.5347785601504813
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "length",
+    "model": "random_forest",
+    "setting": 5,
+    "validation_f1_macro": 0.5413857064920895
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "punctuation",
+    "model": "logistic_regression",
+    "setting": 0.1,
+    "validation_f1_macro": 0.5288629446689617
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "punctuation",
+    "model": "decision_tree",
+    "setting": 8,
+    "validation_f1_macro": 0.5059714753331774
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "punctuation",
+    "model": "random_forest",
+    "setting": 10,
+    "validation_f1_macro": 0.5371842586271444
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "capitalization",
+    "model": "logistic_regression",
+    "setting": 0.1,
+    "validation_f1_macro": 0.5180047886586393
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "capitalization",
+    "model": "decision_tree",
+    "setting": 3,
+    "validation_f1_macro": 0.525630636923889
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "capitalization",
+    "model": "random_forest",
+    "setting": 20,
+    "validation_f1_macro": 0.5298013245033113
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "characters",
+    "model": "logistic_regression",
+    "setting": 0.1,
+    "validation_f1_macro": 0.4805330546119676
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "characters",
+    "model": "decision_tree",
+    "setting": 8,
+    "validation_f1_macro": 0.5264069827631632
+  },
+  {
+    "corpus": "puntuguese",
+    "view": "read_by_models",
+    "features": "characters",
+    "model": "random_forest",
+    "setting": 20,
+    "validation_f1_macro": 0.5264723082857392
+  }
+]

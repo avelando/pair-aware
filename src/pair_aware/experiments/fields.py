@@ -17,6 +17,7 @@ TRAINING_FIELDS = {
     "relation_weight": float,
     "margin": float,
     "temperature": float,
+    "updates": int,
 }
 OBJECTIVE_FIELDS = {
     "objective": str,

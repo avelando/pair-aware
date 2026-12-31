@@ -1,0 +1,143 @@
+[
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "all",
+    "model": "logistic_regression",
+    "setting": 1.0,
+    "validation_f1_macro": 0.5488875280669524,
+    "importance": {
+      "words": 0.0421,
+      "distinct_words_share": 0.0292,
+      "mean_word_length": 0.024,
+      "quotes": 0.0176,
+      "characters": 0.0138
+    }
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "all",
+    "model": "decision_tree",
+    "setting": 8,
+    "validation_f1_macro": 0.4978838976272994,
+    "importance": {
+      "characters": 0.0052,
+      "uppercase_share": 0.004,
+      "non_ascii_letter_share": 0.0035,
+      "capitalized_words": 0.0032,
+      "repeated_punctuation": 0.0025
+    }
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "all",
+    "model": "random_forest",
+    "setting": 10,
+    "validation_f1_macro": 0.5363001563314227,
+    "importance": {
+      "mean_word_length": 0.0296,
+      "distinct_words_share": 0.0291,
+      "quotes": 0.0256,
+      "words": 0.0194,
+      "capitalized_words": 0.0149
+    }
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "length",
+    "model": "logistic_regression",
+    "setting": 0.1,
+    "validation_f1_macro": 0.5264990586628013
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "length",
+    "model": "decision_tree",
+    "setting": 5,
+    "validation_f1_macro": 0.5182389308270425
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "length",
+    "model": "random_forest",
+    "setting": 5,
+    "validation_f1_macro": 0.5199583116206358
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "punctuation",
+    "model": "logistic_regression",
+    "setting": 1.0,
+    "validation_f1_macro": 0.5140833333333333
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "punctuation",
+    "model": "decision_tree",
+    "setting": 8,
+    "validation_f1_macro": 0.49005053101450724
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "punctuation",
+    "model": "random_forest",
+    "setting": 20,
+    "validation_f1_macro": 0.4999479329376237
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "capitalization",
+    "model": "logistic_regression",
+    "setting": 10.0,
+    "validation_f1_macro": 0.512242866484242
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "capitalization",
+    "model": "decision_tree",
+    "setting": 3,
+    "validation_f1_macro": 0.4957103996652019
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "capitalization",
+    "model": "random_forest",
+    "setting": 5,
+    "validation_f1_macro": 0.49122433916709407
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "characters",
+    "model": "logistic_regression",
+    "setting": 0.1,
+    "validation_f1_macro": 0.5006348569901096
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "characters",
+    "model": "decision_tree",
+    "setting": 3,
+    "validation_f1_macro": 0.35815671369365887
+  },
+  {
+    "corpus": "imdb_cad",
+    "view": "read_by_models",
+    "features": "characters",
+    "model": "random_forest",
+    "setting": 20,
+    "validation_f1_macro": 0.48563716342308716
+  }
+]

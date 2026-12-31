@@ -12,6 +12,18 @@ def load_config(path: Path = CONFIG_PATH) -> dict:
         return yaml.safe_load(handle)
 
 
+def known_corpora(config: dict) -> dict:
+    variants = {
+        name: {**config["corpora"][entry["variant_of"]], **entry}
+        for name, entry in (config.get("variants") or {}).items()
+    }
+    external = config.get("external") or {}
+    known = {**config["corpora"], **variants, **external}
+    if len(known) < len(config["corpora"]) + len(variants) + len(external):
+        raise ValueError("Corpora, variants and external sets need different names")
+    return known
+
+
 def corpus_names(config: dict) -> list[str]:
     return list(config["corpora"])
 

@@ -6,6 +6,8 @@ import pytest
 
 from pair_aware.experiments.config import load_campaign
 from pair_aware.experiments.matrix import expand
+from pair_aware.training import TrainingConfig
+from pair_aware.training.loop import updates_per_epoch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -115,7 +117,80 @@ def test_controls_use_exploratory_seeds_and_no_external_evaluation(tmp_path):
     assert {spec.strategy for spec in specs} == {"balanced", "random_dynamic", "dissimilarity"}
 
 
-def test_committed_official_configuration_matches_the_selection():
-    path = ROOT / "configs" / "official.yaml"
-    if path.exists():
-        assert path.read_text() == build_configs.build("official")
+def test_committed_configurations_match_the_selection():
+    names = {"official": "official.yaml"} | {name: f"supplementary/{name}.yaml" for name in build_configs.SUPPLEMENTARY}
+    for kind, name in names.items():
+        assert (ROOT / "configs" / name).read_text() == build_configs.build(kind)
+
+
+def outline(specs):
+    transformers = [spec for spec in specs if spec.is_transformer]
+    return (
+        len(transformers),
+        {spec.corpus for spec in transformers},
+        {spec.fraction for spec in transformers},
+        {(spec.loss, spec.strategy) for spec in transformers},
+    )
+
+
+def test_supplementary_campaigns_have_the_approved_conditions(tmp_path):
+    corpora, both = set(build_configs.CORPORA), UNPAIRED | PAIRED
+    scarce = {(loss, name) for loss in ("margin", "logistic") for name in ("random", "real")}
+    more = {(loss, name) for loss in ("ce", "contrastive") for name in both}
+    more |= {(loss, name) for loss in ("margin", "logistic") for name in PAIRED}
+    equal = {("ce", "individual"), ("ce", "balanced"), ("ce", "real"), ("margin", "real")}
+    neutral = equal | {("ce", "random")}
+    expected = {
+        "s1_scarce_ranking": (240, corpora, {0.1, 0.25, 0.5}, scarce),
+        "s2_fakebr_neutralized": (50, set(build_configs.VARIANTS), {1.0}, neutral),
+        "s3_more_seeds": (320, corpora, {1.0}, more),
+        "s4_equal_updates": (160, corpora, {0.1, 0.25}, equal),
+    }
+    assert {name: outline(specs_of(tmp_path, name)) for name in build_configs.SUPPLEMENTARY} == expected
+
+
+def test_supplementary_runs_differ_from_the_official_ones_only_where_intended(tmp_path, official):
+    known = {(s.corpus, s.model, s.strategy, s.loss, s.fraction): s.settings for s in official}
+    identities = {spec.fit_id for spec in official}
+    for name in build_configs.SUPPLEMENTARY:
+        specs = specs_of(tmp_path, name)
+        assert not identities & {spec.fit_id for spec in specs}
+        identities |= {spec.fit_id for spec in specs}
+        assert {spec.seed for spec in specs} == ({103, 107, 109, 113, 127} if name == "s3_more_seeds" else set(SEEDS))
+        for spec in specs:
+            corpus = "fakebr" if spec.corpus in build_configs.VARIANTS else spec.corpus
+            fraction = (
+                1.0 if (corpus, spec.model, spec.strategy, spec.loss, spec.fraction) not in known else spec.fraction
+            )
+            changed = {"seed"} | ({"updates"} if name == "s4_equal_updates" else set())
+            reference = known[corpus, spec.model, spec.strategy, spec.loss, fraction]
+            assert {k: v for k, v in spec.settings.items() if k not in changed} == {
+                k: v for k, v in reference.items() if k not in changed
+            }
+
+
+def test_new_external_sets_are_evaluated_only_with_the_new_seeds(tmp_path, official):
+    def external(specs):
+        return {spec.corpus: tuple(name for name, _ in spec.external) for spec in specs if spec.external}
+
+    assert external(specs_of(tmp_path, "s3_more_seeds")) == {
+        "imdb_cad": ("imdb_contrast", "amazon_polarity"),
+        "paradetox": ("civil_comments",),
+    }
+    for specs in (official, specs_of(tmp_path, "s1_scarce_ranking"), specs_of(tmp_path, "s4_equal_updates")):
+        assert external(specs) == {"imdb_cad": ("imdb_contrast",)}
+
+
+def test_fixed_updates_equal_those_of_the_full_training_set(tmp_path):
+    for spec in specs_of(tmp_path, "s4_equal_updates"):
+        config = TrainingConfig(**spec.settings)
+        texts = build_configs.TRAINING_TEXTS[spec.corpus]
+        assert config.updates == config.epochs * updates_per_epoch(texts, config)
+
+
+@pytest.mark.parametrize("corpus", build_configs.CORPORA)
+def test_training_sizes_equal_the_prepared_corpora(corpus):
+    path = ROOT / "data" / "development" / corpus / "train.jsonl"
+    if not path.is_file():
+        pytest.skip("Prepared corpora are not available")
+    assert len(path.read_text(encoding="utf-8").splitlines()) == build_configs.TRAINING_TEXTS[corpus]

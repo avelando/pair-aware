@@ -191,6 +191,17 @@ def test_official_fetch_and_isolation(project, monkeypatch):
     assert options(calls(project, "run")[0], "--tmpfs") == ["/workspace/data/raw:ro,size=1m,notmpcopyup"]
 
 
+def test_supplementary_campaigns_write_only_to_their_own_directory(project, monkeypatch):
+    monkeypatch.setenv("FAKE_REMOTE", "different")
+    assert start(project, mode="supplementary") == 1
+    monkeypatch.setenv("FAKE_REMOTE", "abc")
+    assert start(project, mode="supplementary") == 0
+    mounts = {value.split(":", 1)[1] for value in options(calls(project, "run")[0], "--volume")}
+    assert mounts == {"/workspace:ro", "/workspace/artifacts:rw", "/workspace/results/supplementary/demo:rw"}
+    assert (project / "results/supplementary/demo").is_dir()
+    assert not (project / "results/official").exists()
+
+
 def test_preparation_runs_in_the_foreground_without_test_data(project, monkeypatch):
     assert manager(project, "prepare", "--config", "configs/config.yaml") == 0
     args = calls(project, "run")[0]
@@ -282,12 +293,30 @@ def test_failures_pending_and_follow(project, capsys):
     assert calls(project, "logs") == [["logs", "--follow", "fake-pair-aware-demo-cpu"]]
 
 
-def test_account_memory_uses_only_anonymous_usage(tmp_path):
-    user_slice = tmp_path / f"user.slice/user-{os.getuid()}.slice"
+def memory_files(root, ceiling):
+    user_slice = root / f"user.slice/user-{os.getuid()}.slice"
     user_slice.mkdir(parents=True)
-    (user_slice / "memory.max").write_text(str(32 * campaign.GIB))
+    (user_slice / "memory.max").write_text(f"{ceiling}\n")
     (user_slice / "memory.stat").write_text(f"anon {3 * campaign.GIB}\nfile {11 * campaign.GIB}\n")
-    assert campaign.account_memory(tmp_path) == 29 * campaign.GIB
+    (root / "meminfo").write_text("MemTotal: 1 kB\nMemAvailable: 41943040 kB\n")
+    return root, root / "meminfo"
+
+
+def test_account_memory_uses_only_anonymous_usage(tmp_path):
+    assert campaign.account_memory(*memory_files(tmp_path, 32 * campaign.GIB)) == 29 * campaign.GIB
+
+
+def test_memory_never_exceeds_what_the_machine_has_available(tmp_path):
+    assert campaign.account_memory(*memory_files(tmp_path / "large", 64 * campaign.GIB)) == 40 * campaign.GIB
+    assert campaign.account_memory(*memory_files(tmp_path / "none", "max")) == 40 * campaign.GIB
+    assert campaign.account_memory(tmp_path / "absent", tmp_path / "none" / "meminfo") == 40 * campaign.GIB
+
+
+def test_gpu_name_can_be_changed_and_unsupported_process_queries_are_ignored(project, monkeypatch):
+    monkeypatch.setenv("FAKE_GPU_PIDS", "[N/A]\n")
+    monkeypatch.setenv("PAIR_AWARE_GPU", "nvidia.com/gpu=all")
+    assert start(project, device="gpu") == 0
+    assert options(calls(project, "run")[0], "--device")[0] == "nvidia.com/gpu=all"
 
 
 def test_container_is_retained_when_logs_cannot_be_saved(project, monkeypatch):

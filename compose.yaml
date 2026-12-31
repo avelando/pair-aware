@@ -21,4 +21,4 @@ services:
     <<: *base
     container_name: pair_aware_gpu
     devices:
-      - nvidia.com/gpu=0
+      - ${PAIR_AWARE_GPU:-nvidia.com/gpu=0}

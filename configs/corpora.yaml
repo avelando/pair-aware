@@ -92,3 +92,45 @@ corpora:
       - name: train.tsv
         url: https://huggingface.co/datasets/s-nlp/paradetox/resolve/958b799a4c3a7c16463632465aaaa8ad083235a8/train.tsv
         sha256: 6c305890c135b52b55ccf0587f69724ab118e27886ffcbfce468f6fe89c72ebc
+variants:
+  fakebr_neutralized:
+    variant_of: fakebr
+    neutralize: [capitalization, quotation_marks, repeated_punctuation, final_punctuation]
+  fakebr_unpunctuated:
+    variant_of: fakebr
+    neutralize: [capitalization, all_punctuation]
+
+external:
+  amazon_polarity:
+    source: https://huggingface.co/datasets/fancyzhx/amazon_polarity
+    revision: 9d9c45c18f8c3cf1b23a3c27917b60cbf28f3289
+    licence: Apache-2.0
+    language: en
+    evaluation_for: imdb_cad
+    label_names: [positive, negative]
+    text_column: content
+    label_column: label
+    positive_from: 1
+    negative_up_to: 0
+    texts_per_class: 2000
+    files:
+      - name: test.parquet
+        url: https://huggingface.co/datasets/fancyzhx/amazon_polarity/resolve/9d9c45c18f8c3cf1b23a3c27917b60cbf28f3289/amazon_polarity/test-00000-of-00001.parquet
+        sha256: 65613cc6ec1ab30e19c4dcb8d8fa5612159d77bfa493704b4a9a9c167424992e
+  civil_comments:
+    source: https://huggingface.co/datasets/google/civil_comments
+    revision: f2970eb3a55777454c94069077cc8d9b5866312d
+    licence: CC0-1.0
+    language: en
+    evaluation_for: paradetox
+    label_names: [toxic, neutral]
+    text_column: text
+    label_column: toxicity
+    positive_from: 0.5
+    negative_up_to: 0
+    words: [5, 25]
+    texts_per_class: 2000
+    files:
+      - name: test.parquet
+        url: https://huggingface.co/datasets/google/civil_comments/resolve/f2970eb3a55777454c94069077cc8d9b5866312d/data/test-00000-of-00001.parquet
+        sha256: 410f803ff161e7c4ba005db7de5b444cac413f4861bf056b0fd69d670d75aa08

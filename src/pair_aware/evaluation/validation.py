@@ -36,6 +36,10 @@ def check_values(predictions: pd.DataFrame) -> None:
         raise ValueError("Probabilities must lie in [0, 1]")
 
 
+def unpaired(predictions: pd.DataFrame) -> bool:
+    return bool((predictions["pair_id"] == predictions["example_id"]).all())
+
+
 def check_pairs(predictions: pd.DataFrame) -> None:
     labels = predictions.groupby("pair_id")["label"].agg(["size", "sum"])
     invalid = labels[(labels["size"] != 2) | (labels["sum"] != 1)]

@@ -378,3 +378,29 @@ def test_rankers_require_partners(strategy, objective):
 def test_balanced_rejects_unequal_classes():
     with pytest.raises(ValueError, match="equal numbers"):
         run("balanced", TRAIN.iloc[1:])
+
+
+@pytest.mark.parametrize("strategy", ["individual", "balanced", "real"])
+def test_the_updates_of_the_default_epochs_give_identical_results(strategy):
+    default = run(strategy, epochs=3)
+    fixed = run(strategy, epochs=3, updates=default.optimizer_steps)
+    timed = {"train_seconds", "validation_seconds"}
+    assert [{k: v for k, v in row.items() if k not in timed} for row in default.history] == [
+        {k: v for k, v in row.items() if k not in timed} for row in fixed.history
+    ]
+    texts = TRAIN["text"].tolist()
+    assert np.array_equal(default.predict(texts).scores, fixed.predict(texts).scores)
+
+
+def test_fixed_updates_continue_over_several_passes():
+    per_pass = loop.updates_per_epoch(len(TRAIN), make_config())
+    result = run("real", epochs=2, updates=6 * per_pass)
+    assert [row["optimizer_steps"] for row in result.history] == [3 * per_pass] * 2
+    assert result.examples_processed == 6 * len(TRAIN)
+    assert result.history[-1]["learning_rate"] == 0
+
+
+@pytest.mark.parametrize(("strategy", "updates"), [("real", 3), ("real", 0), ("random_dynamic", 4)])
+def test_invalid_numbers_of_updates_are_rejected(strategy, updates):
+    with pytest.raises(ValueError, match="updates"):
+        make_config(strategy, epochs=2, updates=updates)

@@ -4,7 +4,7 @@ import pandas as pd
 
 from pair_aware.evaluation.instance import instance_metrics
 from pair_aware.evaluation.pairs import exact_match, margin_metrics, pair_table, ranking_metrics
-from pair_aware.evaluation.validation import check_columns, check_identifiers, check_values, validate_predictions
+from pair_aware.evaluation.validation import check_columns, check_identifiers, check_pairs, check_values, unpaired
 
 
 def evaluate_instances(predictions: pd.DataFrame, threshold: float) -> dict:
@@ -20,7 +20,12 @@ def evaluate_instances(predictions: pd.DataFrame, threshold: float) -> dict:
 
 
 def evaluate(predictions: pd.DataFrame, threshold: float = 0.0) -> dict:
-    validate_predictions(predictions)
+    check_columns(predictions)
+    check_identifiers(predictions)
+    check_values(predictions)
+    if unpaired(predictions):
+        return evaluate_instances(predictions, threshold)
+    check_pairs(predictions)
     table = pair_table(predictions)
     return {
         **evaluate_instances(predictions, threshold),
