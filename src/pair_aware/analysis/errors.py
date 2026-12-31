@@ -67,6 +67,16 @@ def describe_condition(prefix: str, condition: Condition) -> dict:
     return {f"{prefix}{name}": value for name, value in condition._asdict().items()}
 
 
+def matched_seeds(first: dict[int, dict], second: dict[int, dict]) -> list[tuple[int, dict, dict]]:
+    if len(first) == 1 and len(second) > 1:
+        first = dict.fromkeys(second, *first.values())
+    if len(second) == 1 and len(first) > 1:
+        second = dict.fromkeys(first, *second.values())
+    if first.keys() != second.keys():
+        raise ValueError("Conditions have different seeds")
+    return [(seed, first[seed], second[seed]) for seed in sorted(first)]
+
+
 def agreement_rows(
     runs: dict[Condition, list[Run]], comparisons: list[tuple[Condition, Condition]], dataset: str
 ) -> list[dict]:
@@ -76,11 +86,9 @@ def agreement_rows(
     }
     rows = []
     for first, second in comparisons:
-        if correct[first].keys() != correct[second].keys():
-            raise ValueError("Conditions have different seeds")
-        for seed in sorted(correct[first]):
+        for seed, one, other in matched_seeds(correct[first], correct[second]):
             for unit in UNITS:
-                counts = agreement_counts(correct[first][seed][unit], correct[second][seed][unit])
+                counts = agreement_counts(one[unit], other[unit])
                 rows.append(
                     {
                         "dataset": dataset,

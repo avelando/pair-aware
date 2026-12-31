@@ -9,6 +9,7 @@ from pair_aware.analysis.contrasts import CURVE, neural, primary, secondary
 from pair_aware.analysis.errors import (
     agreement_counts,
     band_interval,
+    matched_seeds,
     outcome_counts,
     pair_frame,
     sample_cases,
@@ -115,6 +116,14 @@ def test_counts_add_up_to_the_test_set():
     agreement = agreement_counts(first["exact"], second["exact"])
     assert sum(agreement.values()) == 60
     assert agreement["both"] + agreement["only_first"] == counts["exact"]
+
+
+def test_single_run_of_a_deterministic_model_meets_every_seed():
+    one, many = {42: {"text": "a"}}, {13: {"text": "b"}, 21: {"text": "c"}}
+    assert matched_seeds(one, many) == [(13, one[42], many[13]), (21, one[42], many[21])]
+    assert matched_seeds(many, one) == [(13, many[13], one[42]), (21, many[21], one[42])]
+    with pytest.raises(ValueError, match="different seeds"):
+        matched_seeds(many, {13: {}, 42: {}})
 
 
 def test_strata_partition_the_overall_metrics(tmp_path):
