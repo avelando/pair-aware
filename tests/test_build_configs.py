@@ -169,6 +169,18 @@ def test_supplementary_runs_differ_from_the_official_ones_only_where_intended(tm
             }
 
 
+def test_new_external_sets_are_evaluated_only_with_the_new_seeds(tmp_path, official):
+    def external(specs):
+        return {spec.corpus: tuple(name for name, _ in spec.external) for spec in specs if spec.external}
+
+    assert external(specs_of(tmp_path, "s3_more_seeds")) == {
+        "imdb_cad": ("imdb_contrast", "amazon_polarity"),
+        "paradetox": ("civil_comments",),
+    }
+    for specs in (official, specs_of(tmp_path, "s1_scarce_ranking"), specs_of(tmp_path, "s4_equal_updates")):
+        assert external(specs) == {"imdb_cad": ("imdb_contrast",)}
+
+
 def test_fixed_updates_equal_those_of_the_full_training_set(tmp_path):
     for spec in specs_of(tmp_path, "s4_equal_updates"):
         config = TrainingConfig(**spec.settings)

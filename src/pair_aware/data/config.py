@@ -17,9 +17,11 @@ def known_corpora(config: dict) -> dict:
         name: {**config["corpora"][entry["variant_of"]], **entry}
         for name, entry in (config.get("variants") or {}).items()
     }
-    if set(variants) & set(config["corpora"]):
-        raise ValueError("A variant has the name of a corpus")
-    return {**config["corpora"], **variants}
+    external = config.get("external") or {}
+    known = {**config["corpora"], **variants, **external}
+    if len(known) < len(config["corpora"]) + len(variants) + len(external):
+        raise ValueError("Corpora, variants and external sets need different names")
+    return known
 
 
 def corpus_names(config: dict) -> list[str]:

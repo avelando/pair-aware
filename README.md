@@ -71,6 +71,15 @@ results/             official and supplementary runs, summaries and analyses (wh
 
 `imdb_contrast` only evaluates models trained on `imdb_cad`. Its original reviews repeat the `imdb_cad` test set, so the edited members are also reported alone.
 
+Two further sets, approved on 2026-12-30 before any confirmatory result was read, are used only in the supplementary campaign with new seeds. They never take part in the choice of models or settings:
+
+| Set | Evaluates models trained on | Classes | Texts |
+|---|---|---|---:|
+| `amazon_polarity` | `imdb_cad` | positive / negative product review | 2,000 per class |
+| `civil_comments` | `paradetox` | toxicity of at least 0.5 / exactly 0, comments of 5 to 25 words | 2,000 per class |
+
+Texts are drawn once with a fixed seed from the public test files, and those that share content with the training or validation texts are left out. They have no pairs, so only classification metrics and ROC-AUC apply. Classes are balanced by design and do not describe natural frequencies.
+
 The relations are not equivalent, so results are reported per corpus and never pooled. Related pairs form groups that never cross partitions. `data/manifests/`, written by the preparation, records counts, exclusions and hashes. Corpora are downloaded from their authors and are not redistributed here. Some contain offensive content.
 
 ### Download
@@ -84,6 +93,8 @@ The texts are not stored in this repository. The links below open the exact vers
 | `imdb_cad` | [acmi-lab/counterfactually-augmented-data](https://github.com/acmi-lab/counterfactually-augmented-data/tree/6f232a1d2a11462a30ce08fb4825b734ab30828e/sentiment/combined/paired) | `sentiment/combined/paired/` | Apache-2.0 |
 | `imdb_contrast` | [allenai/contrast-sets](https://github.com/allenai/contrast-sets/tree/e2b87316ba7b30093bc9ffbc340e6550cab79f67/IMDb/data) | `IMDb/data/test_original.tsv`, `test_contrast.tsv` | none stated |
 | `paradetox` | [s-nlp/paradetox](https://huggingface.co/datasets/s-nlp/paradetox/tree/958b799a4c3a7c16463632465aaaa8ad083235a8) | `train.tsv` | openrail++ (Hugging Face); CC0-1.0 ([GitHub](https://github.com/s-nlp/paradetox)) |
+| `amazon_polarity` | [fancyzhx/amazon_polarity](https://huggingface.co/datasets/fancyzhx/amazon_polarity/tree/9d9c45c18f8c3cf1b23a3c27917b60cbf28f3289/amazon_polarity) | `test-00000-of-00001.parquet` | Apache-2.0 |
+| `civil_comments` | [google/civil_comments](https://huggingface.co/datasets/google/civil_comments/tree/f2970eb3a55777454c94069077cc8d9b5866312d/data) | `test-00000-of-00001.parquet` | CC0-1.0 |
 
 `faketruebr` is prepared by the code but not used in the experiments: [jpchav98/FakeTrue.Br](https://github.com/jpchav98/FakeTrue.Br/tree/37cdd5f2ac697a7cd3d678373f29a9d731a13e02) (`FakeTrueBr_corpus.csv`, no licence stated).
 
@@ -442,7 +453,7 @@ They answer questions that the official matrix leaves open, use the same setting
 |---|---|---:|
 | `s1_scarce_ranking` | Do objectives that read the partner help with 10, 25 and 50% of the data? | 240 |
 | `s2_fakebr_neutralized` | Does `fakebr` stay near the ceiling without capitals and final, repeated or quotation marks, and without any punctuation? | 50 |
-| `s3_more_seeds` | Are the main comparisons stable with five more seeds? | 320 |
+| `s3_more_seeds` | Are the main comparisons stable with five more seeds, and do they hold on texts from other sources? | 320 |
 | `s4_equal_updates` | How much of the effect of less data comes from fewer updates? | 160 |
 
 They follow the steps of the official campaign with `--mode supplementary` and the files of `configs/supplementary/`. S2 first needs its two variants of the corpus:
@@ -450,6 +461,13 @@ They follow the steps of the official campaign with `--mode supplementary` and t
 ```bash
 podman compose run --rm cpu python -m pair_aware.data.variant fakebr_neutralized
 podman compose run --rm cpu python -m pair_aware.data.variant fakebr_unpunctuated
+```
+
+S3 first needs its two external sets (132 MB to download). Their files are in Parquet, so this step alone uses `pyarrow` 27.0.0, installed in a local folder and not in the image:
+
+```bash
+podman compose run --rm cpu uv pip install --no-deps --target .cache/pyarrow pyarrow==27.0.0
+podman compose run --rm -e PYTHONPATH=/workspace/src:/workspace/.cache/pyarrow cpu python -m pair_aware.data.external all
 ```
 
 ### 9. Verification, summaries and analyses
@@ -508,6 +526,7 @@ A deterministic model gives the same fit for every seed. It is trained once, mar
 - 5 to 15% of the `fakebr` texts exceed 512 tokens and are truncated.
 - In `paradetox`, more than half of the neutral texts and none of the toxic ones contain capital letters. Its texts are lowercased for every model.
 - The author partitions of `puntuguese` share some question openings with different answers.
+- The external sets change domain, length and annotation at the same time, so a drop in performance has no single cause. No suitable Portuguese set was found.
 - The search for settings is small, and settings chosen on the full training set are reused for the reduced subsets.
 - Fine-tuning can collapse to a single predicted class. Such runs are kept, and the summaries count them in `single_class_runs`.
 - Smaller subsets also receive fewer updates, so the effect of the amount of data is not isolated from the length of training.

@@ -34,6 +34,7 @@ TRAINING_TEXTS = {"puntuguese": 3962, "fakebr": 5058, "imdb_cad": 3406, "paradet
 OFFICIAL_SEEDS = "[13, 21, 42, 73, 101]"
 NEW_SEEDS = "[103, 107, 109, 113, 127]"
 VARIANTS = ("fakebr_neutralized", "fakebr_unpunctuated")
+NEW_EXTERNAL = {"imdb_cad": "[imdb_contrast, amazon_polarity]", "paradetox": "[civil_comments]"}
 SUPPLEMENTARY = ("s1_scarce_ranking", "s2_fakebr_neutralized", "s3_more_seeds", "s4_equal_updates")
 
 
@@ -171,7 +172,14 @@ def supplementary(name: str, models: dict, rates: dict, relation: dict, traditio
         position = lines.index(settings)
         lines[position : position + 1] = [settings.replace("fakebr", variant) for variant in VARIANTS]
         return [line.replace("[fakebr]", f"[{', '.join(VARIANTS)}]") for line in lines]
-    lines = header(name, seeds, models, rates, external=True) + training_sections()
+    lines = header(name, seeds, models, rates, external=True)
+    if name == "s3_more_seeds":
+        for corpus, sets in NEW_EXTERNAL.items():
+            position = next(index for index, line in enumerate(lines) if line.startswith(f"  {corpus}: "))
+            entry = {**CORPORA[corpus], "external": sets}
+            rate = rates[corpus, models[corpus], "ce"]["learning_rate"]
+            lines[position] = f"  {corpus}: {flow({**entry, 'learning_rate': f'{rate:.1e}'})}"
+    lines += training_sections()
     if name == "s1_scarce_ranking":
         return lines + transformer_grids(models, relation, dict.fromkeys(RANKING, ["random", "real"]), REDUCED)
     if name == "s3_more_seeds":

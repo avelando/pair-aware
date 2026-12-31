@@ -910,3 +910,34 @@ def test_supplementary_campaign_is_frozen_verified_and_kept_apart(project, capsy
     verified = verify_runs(root, planned, project.artifacts_dir / "validation_predictions")
     assert not verified["incompatible"] and not verified["corrupted"]
     assert run.main([*options, "supplementary"], project) == 0
+
+
+def test_external_sets_without_pairs_have_only_classification_metrics(project):
+    known = yaml.safe_load(project.corpora_config.read_text())
+    known["external"] = {"loose": {"language": "en", "evaluation_for": "toy"}}
+    project.corpora_config.write_text(yaml.safe_dump(known))
+    write_corpus(project, "loose", {"test": 5})
+    path = project.evaluation_dir / "loose" / "test.jsonl"
+    rows = [json.loads(line) | {"pair_type": "none"} for line in path.read_text().splitlines()]
+    rows = [row | {"pair_id": row["example_id"], "group_id": row["example_id"]} for row in rows]
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    manifest = {
+        "partition_sha256": {"test": file_sha256(path)},
+        "rows_sha256": {"test": rows_signature(pd.DataFrame(rows))},
+    }
+    (project.manifest_dir / "loose.json").write_text(json.dumps(manifest))
+    corpora = {"toy": {"max_length": 12, "external": ["imdb_contrast", "loose"]}}
+    document = changed(corpora=corpora, grids=[grid("logreg", "individual", "none")])
+    document["models"] = {"logreg": document["models"]["logreg"]}
+    write_campaign(project, document)
+    frozen(project)
+    assert launch(project, "official") == 0
+    planned = json.loads(manifest_path(config_of(project)).read_text())
+    assert verify_runs(official_root(project), planned, project.artifacts_dir / "validation_predictions")["ok"]
+    found = {item.identity["corpus"]: item for item in load_runs(official_root(project))[0]}
+    assert found["loose"].config["trained_on"] == "toy"
+    assert found["loose"].identity["language"] == "en"
+    assert {"f1_macro", "roc_auc", "fitted"} <= found["loose"].metrics.keys()
+    assert not {"pairwise_accuracy", "pair_exact_match", "n_pairs"} & found["loose"].metrics.keys()
+    assert "pairwise_accuracy" in found["toy"].metrics
+    assert summarize(official_root(project), project.official_dir / "summary")["n_runs"] == 3

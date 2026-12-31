@@ -10,7 +10,8 @@ from pair_aware.paths import DEVELOPMENT_DIR
 NEGATIVE = 0
 POSITIVE = 1
 SPLITS = ("train", "validation", "test")
-PAIR_TYPES = ("counterfactual", "parallel", "topic")
+UNPAIRED = "none"
+PAIR_TYPES = ("counterfactual", "parallel", "topic", UNPAIRED)
 EXAMPLE_COLUMNS = (
     "example_id",
     "corpus",
