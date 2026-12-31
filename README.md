@@ -6,7 +6,7 @@ This repository contains the corpora preparation, the models, the experiment run
 
 **In short:** Transformers and TF-IDF models are trained on four corpora whose texts come in pairs of opposite classes, such as a pun and its edited version without the pun. The same texts are presented alone, in balanced batches, or with random, similar or original partners, under four loss functions and with 10 to 100% of the data. All models are then evaluated on single texts, with five seeds and paired statistical comparisons.
 
-**Status:** the protocol is frozen and the official campaign is running. Its results will be added under `results/official/` when all runs are complete and verified. Four supplementary campaigns follow. Earlier versions of the project are kept as the tags `v1.0.0`, `v2.0.0` and `v3.0.0`, and their results are not used here.
+**Status:** the official campaign is complete. Its 1,748 trained models and 2,185 evaluations were verified and are in `results/official/`, with a summary in [Official results](#official-results). Four supplementary campaigns are frozen and run next. Earlier versions of the project are kept as the tags `v1.0.0`, `v2.0.0` and `v3.0.0`, and their results are not used here.
 
 ## Contents
 
@@ -22,7 +22,8 @@ This repository contains the corpora preparation, the models, the experiment run
 10. [Hardware and software](#hardware-and-software)
 11. [Reproduction](#reproduction)
 12. [Results layout](#results-layout)
-13. [Limitations](#limitations)
+13. [Official results](#official-results)
+14. [Limitations](#limitations)
 
 ## Design
 
@@ -270,7 +271,7 @@ Measured on the machine above, in the selection runs with the full training set 
 | `imdb_cad` | BERT base | 81 s | 4.6 GiB | 4.5 GiB |
 | `paradetox` | BERT base | 131 s | 2.1 GiB | 4.5 GiB |
 
-The most demanding candidate, BERTimbau large on `fakebr`, used 12.6 GiB of GPU memory. The 768 official CPU runs took 49 minutes. GPU memory counts the tensors of PyTorch; the CUDA context and its cache need more, so 12 GB is a cautious minimum for the official campaign and 16 GB for the whole search.
+The most demanding candidate, BERTimbau large on `fakebr`, used 12.6 GiB of GPU memory. The 980 official GPU runs took 18.9 hours, one at a time, and the 768 official CPU runs took 49 minutes. GPU memory counts the tensors of PyTorch; the CUDA context and its cache need more, so 12 GB is a cautious minimum for the official campaign and 16 GB for the whole search.
 
 ### Requirements for another machine
 
@@ -518,6 +519,33 @@ podman compose run --rm cpu python -m pair_aware.analysis.surface_controls evalu
 Lists of example ids and pair tables are stored once in a shared registry and referenced by hash. Results never contain texts. Summaries are written to `results/official/summary/`.
 
 A deterministic model gives the same fit for every seed. It is trained once, marked `deterministic`, and has no standard deviation.
+
+## Official results
+
+Mean macro-F1 of the Transformers on the test sets, with all training data and five seeds. "Paired" is the mean of `random`, `similarity` and `real`:
+
+| Condition | `puntuguese` | `fakebr` | `imdb_cad` | `paradetox` |
+|---|---:|---:|---:|---:|
+| `individual`, `ce` | 0.7505 | 0.9945 | 0.9409 | 0.9786 |
+| `balanced`, `ce` | 0.7488 | 0.9961 | 0.9415 | 0.9785 |
+| paired, `ce` | 0.7552 | 0.9962 | 0.9415 | 0.9776 |
+| paired, `margin` | 0.7464 | 0.9959 | 0.9407 | 0.9777 |
+| paired, `logistic` | 0.7495 | 0.9950 | 0.9424 | 0.9776 |
+| paired, `contrastive` | 0.7362 | 0.9962 | 0.9405 | 0.9781 |
+
+Outcome of the 40 planned tests, after the correction inside each question:
+
+| Outcome | Tests |
+|---|---:|
+| Difference | 0 |
+| Equivalence within the margin fixed beforehand | 7 |
+| Inconclusive | 33, of which 10 on `fakebr`, where equivalence is not assessed |
+
+The seven equivalences are: a partner in the batch against a balanced batch on `imdb_cad`; original against random and against similar partners on `imdb_cad` and `paradetox`; and `margin` and `logistic` against `ce` on `paradetox`. An inconclusive test does not show that two conditions are equal. All values are in `results/official/analysis/primary.csv`.
+
+Two runs on `puntuguese` did not learn: `random_dynamic` with `margin`, seed 42, and `real` with `contrastive`, seed 73. They are kept in every mean above, and the second lowers the value of `contrastive`. `primary.csv` also gives each affected comparison without that seed; none of them becomes a significant difference.
+
+The clock of the training machine ran about 7 h 47 min ahead when it was checked near the end of the campaign, so dates in run files and commits may be ahead of real time. Training times come from a counter that does not depend on that clock.
 
 ## Limitations
 

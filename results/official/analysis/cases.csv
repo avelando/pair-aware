@@ -1,0 +1,345 @@
+dataset,first_model,first_strategy,first_loss,first_fraction,second_model,second_strategy,second_loss,second_fraction,pair_id,pattern,band,available
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.2080,both,high,71
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:4.142,both,high,71
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.2987,both,high,71
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.3668,both,highest,54
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:4.461,both,highest,54
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.2559,both,highest,54
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.2088,both,low,71
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.3091,both,low,71
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.3367,both,low,71
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.2012,both,lowest,83
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.3315,both,lowest,83
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.1905,both,lowest,83
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.2711,neither,high,60
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.2911,neither,high,60
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:4.56,neither,high,60
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.1325,neither,highest,73
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:4.223,neither,highest,73
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.102,neither,highest,73
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.787,neither,low,57
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.4102,neither,low,57
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.438,neither,low,57
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.3703,neither,lowest,51
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.505,neither,lowest,51
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.3955,neither,lowest,51
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.3251,only first,high,7
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:4.696,only first,high,7
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.399,only first,high,7
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.283,only first,highest,5
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.1110,only first,highest,5
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:4.456,only first,highest,5
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.522,only first,low,5
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.1181,only first,low,5
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.143,only first,low,5
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.3237,only first,lowest,5
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.1898,only first,lowest,5
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.3478,only first,lowest,5
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.934,only second,high,9
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.3587,only second,high,9
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.3401,only second,high,9
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.2399,only second,highest,4
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:4.497,only second,highest,4
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.1373,only second,highest,4
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:4.23,only second,low,4
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.1061,only second,low,4
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.4057,only second,low,4
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.393,only second,lowest,11
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.781,only second,lowest,11
+puntuguese,transformer,real,ce,100,transformer,individual,ce,100,puntuguese:5.2634,only second,lowest,11
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.2080,both,high,69
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:4.142,both,high,69
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.2987,both,high,69
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:4.461,both,highest,52
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.2559,both,highest,52
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.938,both,highest,52
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.2088,both,low,63
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.3091,both,low,63
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.3367,both,low,63
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.2012,both,lowest,87
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.393,both,lowest,87
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.3315,both,lowest,87
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.2711,neither,high,68
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.2911,neither,high,68
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:4.56,neither,high,68
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.1325,neither,highest,69
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:4.223,neither,highest,69
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.102,neither,highest,69
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.787,neither,low,60
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.4102,neither,low,60
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.438,neither,low,60
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.3703,neither,lowest,49
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.505,neither,lowest,49
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.3955,neither,lowest,49
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.3251,only first,high,6
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.1455,only first,high,6
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.1160,only first,high,6
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.3668,only first,highest,8
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.778,only first,highest,8
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.283,only first,highest,8
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.2056,only first,low,7
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.3729,only first,low,7
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:4.202,only first,low,7
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.2707,only first,lowest,5
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.240,only first,lowest,5
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:4.102,only first,lowest,5
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.3401,only second,high,4
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.3820,only second,high,4
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.2487,only second,high,4
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.3469,only second,highest,7
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.687,only second,highest,7
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.2443,only second,highest,7
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.2347,only second,low,7
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.2140,only second,low,7
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:4.721,only second,low,7
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.1387,only second,lowest,9
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.3585,only second,lowest,9
+puntuguese,transformer,real,margin,100,transformer,random,margin,100,puntuguese:5.1839,only second,lowest,9
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:3526,both,high,161
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:91,both,high,161
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:87,both,high,161
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:265,both,highest,208
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:2497,both,highest,208
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:2664,both,highest,208
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:2891,both,low,164
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:83,both,low,164
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:519,both,low,164
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:1154,both,lowest,174
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:1984,both,lowest,174
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:3569,both,lowest,174
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:788,neither,high,1
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:173,neither,highest,2
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:1,neither,highest,2
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:73,only first,high,1
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:187,only first,highest,1
+fakebr,transformer,real,ce,100,transformer,individual,ce,100,fakebr:1112,only first,lowest,1
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:3526,both,high,162
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:91,both,high,162
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:87,both,high,162
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:265,both,highest,209
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:2497,both,highest,209
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:2664,both,highest,209
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:2891,both,low,164
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:83,both,low,164
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:519,both,low,164
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:1154,both,lowest,174
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:1984,both,lowest,174
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:3569,both,lowest,174
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:788,neither,high,1
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:1,neither,highest,1
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:1112,neither,lowest,1
+fakebr,transformer,real,margin,100,transformer,random,margin,100,fakebr:187,only first,highest,1
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.17737,both,high,96
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.7329,both,high,96
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.9819,both,high,96
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.15662,both,highest,87
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.4676,both,highest,87
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.17294,both,highest,87
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.17562,both,low,119
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.13190,both,low,119
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.13547,both,low,119
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.2465,both,lowest,129
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.13410,both,lowest,129
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.16310,both,lowest,129
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.1319,neither,high,2
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.4267,neither,high,2
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.22230,neither,highest,35
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.13563,neither,highest,35
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.20947,neither,highest,35
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.9545,neither,low,6
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.919,neither,low,6
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.8648,neither,low,6
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.18338,only first,highest,6
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.22241,only first,highest,6
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.4442,only first,highest,6
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.15965,only second,high,2
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.3647,only second,high,2
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.4473,only second,highest,3
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.9089,only second,highest,3
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.7100,only second,highest,3
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.14083,only second,low,2
+imdb_cad,transformer,real,ce,100,transformer,individual,ce,100,imdb_cad:test.4879,only second,low,2
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.17737,both,high,95
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.7329,both,high,95
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.9819,both,high,95
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.15662,both,highest,84
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.4676,both,highest,84
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.17294,both,highest,84
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.17562,both,low,121
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.13190,both,low,121
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.13547,both,low,121
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.2465,both,lowest,129
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.13410,both,lowest,129
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.16310,both,lowest,129
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.1319,neither,high,2
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.4267,neither,high,2
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.22230,neither,highest,37
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.13563,neither,highest,37
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.20947,neither,highest,37
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.9545,neither,low,6
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.919,neither,low,6
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.8648,neither,low,6
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.3909,only first,high,2
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.2060,only first,high,2
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.9417,only first,highest,3
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.2687,only first,highest,3
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.9089,only first,highest,3
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.19860,only second,high,1
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.17710,only second,highest,7
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.9442,only second,highest,7
+imdb_cad,transformer,real,margin,100,transformer,random,margin,100,imdb_cad:test.20277,only second,highest,7
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:6186,both,high,544
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:12734,both,high,544
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:13745,both,high,544
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:18945,both,highest,577
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:11094,both,highest,577
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:9069,both,highest,577
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:6241,both,low,567
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:6164,both,low,567
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:6170,both,low,567
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:6869,both,lowest,558
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:17022,both,lowest,558
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:4037,both,lowest,558
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:12768,neither,high,16
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:1451,neither,high,16
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:3701,neither,high,16
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:7702,neither,highest,38
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:2576,neither,highest,38
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:10611,neither,highest,38
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:9232,neither,low,15
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:1776,neither,low,15
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:946,neither,low,15
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:224,neither,lowest,16
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:421,neither,lowest,16
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:7490,neither,lowest,16
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:15336,only first,high,1
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:13031,only first,highest,3
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:12225,only first,highest,3
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:13035,only first,highest,3
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:1088,only first,low,4
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:1869,only first,low,4
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:6697,only first,low,4
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:2949,only first,lowest,3
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:2613,only first,lowest,3
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:203,only first,lowest,3
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:17554,only second,high,5
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:16494,only second,high,5
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:1238,only second,high,5
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:18944,only second,highest,5
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:18580,only second,highest,5
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:11110,only second,highest,5
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:140,only second,low,1
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:713,only second,lowest,4
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:3563,only second,lowest,4
+paradetox,transformer,real,ce,100,transformer,individual,ce,100,paradetox:2273,only second,lowest,4
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:6186,both,high,544
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:12734,both,high,544
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:13745,both,high,544
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:18945,both,highest,579
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:11094,both,highest,579
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:9069,both,highest,579
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:6241,both,low,567
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:6164,both,low,567
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:6170,both,low,567
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:6869,both,lowest,558
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:17022,both,lowest,558
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:4037,both,lowest,558
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:12768,neither,high,18
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:17554,neither,high,18
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:6856,neither,high,18
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:7702,neither,highest,35
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:2576,neither,highest,35
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:10611,neither,highest,35
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:9232,neither,low,14
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:1776,neither,low,14
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:946,neither,low,14
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:224,neither,lowest,17
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:421,neither,lowest,17
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:7490,neither,lowest,17
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:1451,only first,high,2
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:759,only first,high,2
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:2635,only first,highest,4
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:7234,only first,highest,4
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:3546,only first,highest,4
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:1088,only first,low,4
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:1869,only first,low,4
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:140,only first,low,4
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:713,only first,lowest,3
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:1197,only first,lowest,3
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:203,only first,lowest,3
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:3701,only second,high,2
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:16945,only second,high,2
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:18944,only second,highest,5
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:12225,only second,highest,5
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:11567,only second,highest,5
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:6697,only second,low,2
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:1673,only second,low,2
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:3563,only second,lowest,3
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:10982,only second,lowest,3
+paradetox,transformer,real,margin,100,transformer,random,margin,100,paradetox:2273,only second,lowest,3
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:313,both,high,94
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:95,both,high,94
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:122,both,high,94
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:92,both,highest,98
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:130,both,highest,98
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:479,both,highest,98
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:55,both,low,107
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:176,both,low,107
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:88,both,low,107
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:425,both,lowest,122
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:29,both,lowest,122
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:304,both,lowest,122
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:198,neither,high,17
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:245,neither,high,17
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:350,neither,high,17
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:297,neither,highest,29
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:191,neither,highest,29
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:318,neither,highest,29
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:12,neither,low,6
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:192,neither,low,6
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:290,neither,low,6
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:152,neither,lowest,1
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:394,only first,high,1
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:68,only first,highest,6
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:168,only first,highest,6
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:210,only first,highest,6
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:171,only first,low,1
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:451,only first,lowest,1
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:216,only second,high,1
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:113,only second,highest,4
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:132,only second,highest,4
+imdb_contrast,transformer,real,ce,100,transformer,individual,ce,100,imdb_contrast:314,only second,highest,4
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:313,both,high,95
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:95,both,high,95
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:122,both,high,95
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:92,both,highest,96
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:130,both,highest,96
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:131,both,highest,96
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:55,both,low,106
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:176,both,low,106
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:88,both,low,106
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:425,both,lowest,119
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:29,both,lowest,119
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:304,both,lowest,119
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:198,neither,high,16
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:245,neither,high,16
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:350,neither,high,16
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:113,neither,highest,30
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:318,neither,highest,30
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:165,neither,highest,30
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:12,neither,low,7
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:192,neither,low,7
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:290,neither,low,7
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:152,neither,lowest,1
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:297,only first,highest,6
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:191,only first,highest,6
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:314,only first,highest,6
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:38,only first,low,1
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:320,only first,lowest,4
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:239,only first,lowest,4
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:388,only first,lowest,4
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:123,only second,high,2
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:409,only second,high,2
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:479,only second,highest,5
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:408,only second,highest,5
+imdb_contrast,transformer,real,margin,100,transformer,random,margin,100,imdb_contrast:214,only second,highest,5
