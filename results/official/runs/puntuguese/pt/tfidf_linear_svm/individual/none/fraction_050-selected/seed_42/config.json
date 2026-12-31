@@ -1,0 +1,119 @@
+{
+  "config": {
+    "baseline": "tfidf_linear_svm",
+    "baseline_record": {
+      "calibration": {
+        "converged": true,
+        "fallback": null,
+        "fitted_intercept": 0.020871360897034567,
+        "fitted_slope": 14.76920503017045,
+        "folds": 5,
+        "intercept": 0.020871360897034567,
+        "offset": -0.0014131675235328283,
+        "slope": 14.76920503017045
+      },
+      "converged": true,
+      "final_converged": true,
+      "fold_converged": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "commit": "233ce4ceb5f62cb327481c23f5ce765ffd6aad00",
+    "corpus_sha256": {
+      "puntuguese": {
+        "manifest_sha256": "c2eee26ec8ceee62d65d8f41cdc602be34007c9085c0ea2e28fba219dc7019a1",
+        "partition_sha256": {
+          "test": "152c7a422f4b864dfd49368bf9d02ec3e3e2bb92f00fb071da1caf798fe65687",
+          "train": "790fcb53313e9befccf1f76bd31d0a0b9580d21b3d1b9d935849372599e3a4ec",
+          "validation": "e764b0453cb12f37c31553bd88622c3f0efa65c2d6f8327791a5793b3cd74800"
+        },
+        "rows_sha256": {
+          "test": "c8c6573be3694ac5887b57d1c4dc16904590b7fd3ca29b43f98207ed7e25d92d",
+          "train": "8aa1b0cdd739a48069742307d6299203c61f10ef4956fe56edce560af4fe8249",
+          "validation": "f5a6b8a73d2279033c77ea9de1904a03ef68b11bb4e7aead148ba2bf2abf6bb1"
+        }
+      }
+    },
+    "deterministic": false,
+    "effective_example_fraction": 0.5002523977788995,
+    "effective_fraction": 0.5012658227848101,
+    "evaluation_examples": 1140,
+    "evaluation_ids_sha256": "c8c6573be3694ac5887b57d1c4dc16904590b7fd3ca29b43f98207ed7e25d92d",
+    "evaluation_split": "test",
+    "evaluation_subsets": {},
+    "fingerprint": "b6d2b0f0869d42b468d01e53e42dbabc987e9078556a726215cef8903ab11f7b",
+    "fit_id": "3a9bb2c5a0126fa484b9c9134efb6f05c8bbef975772e107d848b30f2844d032",
+    "fraction": 0.5,
+    "identity": {
+      "configuration": "fraction_050-selected",
+      "corpus": "puntuguese",
+      "language": "pt",
+      "loss": "none",
+      "model": "tfidf_linear_svm",
+      "seed": 42,
+      "strategy": "individual"
+    },
+    "lowercase_input": false,
+    "mode": "official",
+    "nominal_fraction": 0.5,
+    "pair_artifacts": [],
+    "pair_parameters": null,
+    "pair_tables": [],
+    "pairs_per_epoch": [],
+    "pairs_sha256": null,
+    "seed_dependent": true,
+    "settings": {
+      "C": 1.0,
+      "calibration_folds": 5,
+      "lowercase": true,
+      "lr_C": 1.0,
+      "lr_max_iter": 1000,
+      "min_df": 1,
+      "n_jobs": 8,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "rbf_max_iter": -1,
+      "rf_criterion": "entropy",
+      "rf_max_depth": 15,
+      "rf_n_estimators": 100,
+      "stop_words": "corpus",
+      "sublinear_tf": false,
+      "svm_C": 0.01,
+      "svm_gamma": "scale",
+      "svm_max_iter": 10000
+    },
+    "settings_sha256": "3447e8912ce085797055a452ed8eae518484fc348159d4c2ea39bbfe6f89252d",
+    "source_sha256": "b2a6d444cf42dba4701870c6918734898ea402a92179c1db068e2a1a4d44c637",
+    "threshold": {
+      "procedure": "validation_macro_f1_maximum_then_nearest_zero_then_lower",
+      "value": 0.0004216502191158819
+    },
+    "train_examples": 1982,
+    "train_groups": 990,
+    "train_ids": {
+      "path": "registry/ids/700e9b29264909273e25c1426b7ec4845b0b7a7760469b5e28787e200f6a67be.json",
+      "sha256": "700e9b29264909273e25c1426b7ec4845b0b7a7760469b5e28787e200f6a67be"
+    },
+    "validation_examples": 568,
+    "validation_ids": {
+      "path": "registry/ids/e5ed73f37cd607e043482d88dd79baa3941b43bc67548e03e559170672ad2a0a.json",
+      "sha256": "e5ed73f37cd607e043482d88dd79baa3941b43bc67548e03e559170672ad2a0a"
+    },
+    "validation_predictions_sha256": "40875ed0c383f72ebc0fd34c17a14bbe9ef9e815031eb926b754f28c72ab52c1"
+  },
+  "identity": {
+    "configuration": "fraction_050-selected",
+    "corpus": "puntuguese",
+    "language": "pt",
+    "loss": "none",
+    "model": "tfidf_linear_svm",
+    "seed": 42,
+    "strategy": "individual"
+  }
+}

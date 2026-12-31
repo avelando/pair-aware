@@ -1,0 +1,145 @@
+{
+  "config": {
+    "baseline": "tfidf_ensemble",
+    "baseline_record": {
+      "converged": true,
+      "members": {
+        "tfidf_logreg": {
+          "calibration": {
+            "converged": true,
+            "fallback": null,
+            "fitted_intercept": -0.3255547981560732,
+            "fitted_slope": 12.054777173048596,
+            "folds": 5,
+            "intercept": -0.32555479815607313,
+            "offset": 0.02700628916508972,
+            "slope": 12.054777173048596
+          },
+          "converged": true,
+          "final_converged": true,
+          "fold_converged": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "tfidf_rbf_svm": {
+          "calibration": {
+            "converged": true,
+            "fallback": null,
+            "fitted_intercept": -0.34349724311384394,
+            "fitted_slope": 7.44139504176361,
+            "folds": 5,
+            "intercept": -0.3434972431138439,
+            "offset": 0.04616032896869766,
+            "slope": 7.44139504176361
+          },
+          "converged": true,
+          "final_converged": true,
+          "fold_converged": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    "commit": "233ce4ceb5f62cb327481c23f5ce765ffd6aad00",
+    "corpus_sha256": {
+      "imdb_cad": {
+        "manifest_sha256": "7de78a4a414eea555e537c7fc0924a3ccbae3914cedba2205dd9c645ed7ba63b",
+        "partition_sha256": {
+          "test": "af686338574a57d455ac6e350e45cc86fb2ede6c3fe32dfdf285c2c7087f108d",
+          "train": "0cc1e79ec9df360ee590399869a92167bd2e0b7935b08f0c4b297a6d5182c20a",
+          "validation": "90c6b16838d46802a1be42407d01d9819121a176eda20556640a051d407c1687"
+        },
+        "rows_sha256": {
+          "test": "5849010aa9d5fedc6606b76296b2bdceeb9dc614faee44e70efa77ff0b5a7a98",
+          "train": "cbff2c523e6c3108a9e5d2465862a08c1806a377790bd2d5f146c4f889eb78e3",
+          "validation": "d0fe03564fed0ee6f7632bd946959ae3f7323a8a5af1f10dbec5e35532c54b81"
+        }
+      }
+    },
+    "deterministic": false,
+    "effective_example_fraction": 0.2501467997651204,
+    "effective_fraction": 0.2502937720329025,
+    "evaluation_examples": 974,
+    "evaluation_ids_sha256": "5849010aa9d5fedc6606b76296b2bdceeb9dc614faee44e70efa77ff0b5a7a98",
+    "evaluation_split": "test",
+    "evaluation_subsets": {},
+    "fingerprint": "c5d02a086bcb6036e44680d141b301263020f8b71388e4182589c3d9f8d42f6f",
+    "fit_id": "3c0786449d99bc32af2b54fb2a44a91586fa96d5f9688e90c887b7198dba0151",
+    "fraction": 0.25,
+    "identity": {
+      "configuration": "fraction_025-selected",
+      "corpus": "imdb_cad",
+      "language": "en",
+      "loss": "none",
+      "model": "tfidf_ensemble",
+      "seed": 13,
+      "strategy": "individual"
+    },
+    "lowercase_input": false,
+    "mode": "official",
+    "nominal_fraction": 0.25,
+    "pair_artifacts": [],
+    "pair_parameters": null,
+    "pair_tables": [],
+    "pairs_per_epoch": [],
+    "pairs_sha256": null,
+    "seed_dependent": true,
+    "settings": {
+      "C": 1.0,
+      "calibration_folds": 5,
+      "lowercase": true,
+      "lr_C": 1.0,
+      "lr_max_iter": 1000,
+      "min_df": 1,
+      "n_jobs": 8,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "rbf_max_iter": -1,
+      "rf_criterion": "entropy",
+      "rf_max_depth": 50,
+      "rf_n_estimators": 100,
+      "stop_words": "corpus",
+      "sublinear_tf": false,
+      "svm_C": 10.0,
+      "svm_gamma": "scale",
+      "svm_max_iter": 10000
+    },
+    "settings_sha256": "00e1f6662b2a7fdcfdeec75052c9211818f2f9400434dae8ed53077569598821",
+    "source_sha256": "b2a6d444cf42dba4701870c6918734898ea402a92179c1db068e2a1a4d44c637",
+    "threshold": {
+      "procedure": "validation_macro_f1_maximum_then_nearest_zero_then_lower",
+      "value": -0.16510648398809097
+    },
+    "train_examples": 852,
+    "train_groups": 426,
+    "train_ids": {
+      "path": "registry/ids/5a1e96ff2a7165281ed1b848c54984b6477758e3bb4ce05e9d544067c52c840d.json",
+      "sha256": "5a1e96ff2a7165281ed1b848c54984b6477758e3bb4ce05e9d544067c52c840d"
+    },
+    "validation_examples": 490,
+    "validation_ids": {
+      "path": "registry/ids/f2b683f9e3a49908d0e0eef9d979e0ad2a29b349e31e17a3656f39f2bdde0028.json",
+      "sha256": "f2b683f9e3a49908d0e0eef9d979e0ad2a29b349e31e17a3656f39f2bdde0028"
+    },
+    "validation_predictions_sha256": "acf1845eae7846a1952bd81f910c69f2ca8d7a798c7ccceae55e42284b75ad1b"
+  },
+  "identity": {
+    "configuration": "fraction_025-selected",
+    "corpus": "imdb_cad",
+    "language": "en",
+    "loss": "none",
+    "model": "tfidf_ensemble",
+    "seed": 13,
+    "strategy": "individual"
+  }
+}

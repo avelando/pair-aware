@@ -1,0 +1,119 @@
+{
+  "config": {
+    "baseline": "tfidf_logreg",
+    "baseline_record": {
+      "calibration": {
+        "converged": true,
+        "fallback": null,
+        "fitted_intercept": -0.4411202952559913,
+        "fitted_slope": 2.4942442691264586,
+        "folds": 5,
+        "intercept": -0.44112029525599133,
+        "offset": 0.17685529068509467,
+        "slope": 2.4942442691264586
+      },
+      "converged": true,
+      "final_converged": true,
+      "fold_converged": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "commit": "233ce4ceb5f62cb327481c23f5ce765ffd6aad00",
+    "corpus_sha256": {
+      "imdb_cad": {
+        "manifest_sha256": "7de78a4a414eea555e537c7fc0924a3ccbae3914cedba2205dd9c645ed7ba63b",
+        "partition_sha256": {
+          "test": "af686338574a57d455ac6e350e45cc86fb2ede6c3fe32dfdf285c2c7087f108d",
+          "train": "0cc1e79ec9df360ee590399869a92167bd2e0b7935b08f0c4b297a6d5182c20a",
+          "validation": "90c6b16838d46802a1be42407d01d9819121a176eda20556640a051d407c1687"
+        },
+        "rows_sha256": {
+          "test": "5849010aa9d5fedc6606b76296b2bdceeb9dc614faee44e70efa77ff0b5a7a98",
+          "train": "cbff2c523e6c3108a9e5d2465862a08c1806a377790bd2d5f146c4f889eb78e3",
+          "validation": "d0fe03564fed0ee6f7632bd946959ae3f7323a8a5af1f10dbec5e35532c54b81"
+        }
+      }
+    },
+    "deterministic": false,
+    "effective_example_fraction": 0.2501467997651204,
+    "effective_fraction": 0.24970622796709754,
+    "evaluation_examples": 974,
+    "evaluation_ids_sha256": "5849010aa9d5fedc6606b76296b2bdceeb9dc614faee44e70efa77ff0b5a7a98",
+    "evaluation_split": "test",
+    "evaluation_subsets": {},
+    "fingerprint": "3edebc3c599c43387d07aec67ba5c2001073c2ecfb1b83502465448ee13ad19f",
+    "fit_id": "d1c8866d81a9941cd73d15bddd96687abcc1b396e86ad65f2172eec014a74172",
+    "fraction": 0.25,
+    "identity": {
+      "configuration": "fraction_025-selected",
+      "corpus": "imdb_cad",
+      "language": "en",
+      "loss": "none",
+      "model": "tfidf_logreg",
+      "seed": 101,
+      "strategy": "individual"
+    },
+    "lowercase_input": false,
+    "mode": "official",
+    "nominal_fraction": 0.25,
+    "pair_artifacts": [],
+    "pair_parameters": null,
+    "pair_tables": [],
+    "pairs_per_epoch": [],
+    "pairs_sha256": null,
+    "seed_dependent": true,
+    "settings": {
+      "C": 1.0,
+      "calibration_folds": 5,
+      "lowercase": true,
+      "lr_C": 10.0,
+      "lr_max_iter": 1000,
+      "min_df": 1,
+      "n_jobs": 8,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "rbf_max_iter": -1,
+      "rf_criterion": "entropy",
+      "rf_max_depth": 15,
+      "rf_n_estimators": 100,
+      "stop_words": "corpus",
+      "sublinear_tf": false,
+      "svm_C": 1.0,
+      "svm_gamma": "scale",
+      "svm_max_iter": 10000
+    },
+    "settings_sha256": "833f8e3aafe3b19a32daa43599f290e3ecf9d66b0bda2abaeaad1fc12a6a5d40",
+    "source_sha256": "b2a6d444cf42dba4701870c6918734898ea402a92179c1db068e2a1a4d44c637",
+    "threshold": {
+      "procedure": "validation_macro_f1_maximum_then_nearest_zero_then_lower",
+      "value": -0.2659316608219758
+    },
+    "train_examples": 852,
+    "train_groups": 425,
+    "train_ids": {
+      "path": "registry/ids/112c8919a301229f125082ea3a1117edbf0c017d520708347d93444b3972f9ec.json",
+      "sha256": "112c8919a301229f125082ea3a1117edbf0c017d520708347d93444b3972f9ec"
+    },
+    "validation_examples": 490,
+    "validation_ids": {
+      "path": "registry/ids/f2b683f9e3a49908d0e0eef9d979e0ad2a29b349e31e17a3656f39f2bdde0028.json",
+      "sha256": "f2b683f9e3a49908d0e0eef9d979e0ad2a29b349e31e17a3656f39f2bdde0028"
+    },
+    "validation_predictions_sha256": "295640a1db73ca3b24e49b786a26a7b7272666f451e85898c7d21ebd824ffb19"
+  },
+  "identity": {
+    "configuration": "fraction_025-selected",
+    "corpus": "imdb_cad",
+    "language": "en",
+    "loss": "none",
+    "model": "tfidf_logreg",
+    "seed": 101,
+    "strategy": "individual"
+  }
+}
