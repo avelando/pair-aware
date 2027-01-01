@@ -30,7 +30,9 @@ from pair_aware.results.atomic import write_atomic
 from pair_aware.results.loader import Run, load_runs
 
 DATASETS = ("puntuguese", "fakebr", "imdb_cad", "paradetox", "imdb_contrast")
-MORE_SEEDS = "s3_more_seeds"
+MORE_SEEDS, PORTUGUESE = "s3_more_seeds", "p1_portuguese_pairs"
+PORTUGUESE_DATASETS = ("multiblimp_pt", "porsimplessent", "museum_pt")
+PORTUGUESE_LOSSES = ("ce", "margin", "contrastive")
 MEASURES = ("cosine", "edited_share", "length_difference")
 REFERENCE = neural("balanced", "ce")
 SLOPE_STEP = 0.1
@@ -51,10 +53,10 @@ CHANGES = (
 )
 
 
-def band_contrasts() -> list[Contrast]:
+def band_contrasts(losses: tuple[str, ...]) -> list[Contrast]:
     chosen = {
         "paired - individual, ce": [(neural(name, "ce"), neural("individual", "ce")) for name in PAIRED],
-        "real - random, all losses": [(neural("real", loss), neural("random", loss)) for loss in LOSSES],
+        "real - random, all losses": [(neural("real", loss), neural("random", loss)) for loss in losses],
         "margin - ce, paired": [(neural(name, "margin"), neural(name, "ce")) for name in PAIRED],
         "contrastive - ce, paired": [(neural(name, "contrastive"), neural(name, "ce")) for name in PAIRED],
     }
@@ -104,7 +106,15 @@ def partner_rows(runs: dict[Condition, list[Run]], groups: pd.Series, similarity
     return rows
 
 
-def analyse(dataset: str, roots: list[Path], described: Path, stored: Path, evaluation: Path, draws: int) -> dict:
+def analyse(
+    dataset: str,
+    roots: list[Path],
+    described: Path,
+    stored: Path,
+    evaluation: Path,
+    draws: int,
+    losses: tuple[str, ...] = LOSSES,
+) -> dict:
     runs = complete(roots, dataset)
     pairs = read_pairs(described / f"{dataset}.csv").sort_index()
     groups = read_groups(dataset, evaluation, stored)
@@ -115,7 +125,7 @@ def analyse(dataset: str, roots: list[Path], described: Path, stored: Path, eval
     measured = measure(repeated, pairs.index)
     contrasts = [
         item
-        for item in primary()
+        for item in primary(losses)
         if item.family != "H5" and all(condition in measured for condition in item.conditions)
     ]
     bands: Bands = {name: (pairs[f"{name}_band"].to_numpy(), BANDS) for name in MEASURES}
@@ -123,7 +133,7 @@ def analyse(dataset: str, roots: list[Path], described: Path, stored: Path, eval
     found = {
         "outcomes": level_rows(measured, codes, design),
         "consistency": contrast_rows(measured, contrasts, codes, design),
-        "bands": band_rows(measured, band_contrasts(), bands, codes, design),
+        "bands": band_rows(measured, band_contrasts(losses), bands, codes, design),
         "changes": [
             {
                 **describe_condition("first_", first),
@@ -143,26 +153,37 @@ def analyse(dataset: str, roots: list[Path], described: Path, stored: Path, eval
 
 def main(arguments: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="python -m pair_aware.analysis.describe_behaviour")
+    parser.add_argument("--study", choices=("official", PORTUGUESE), default="official")
     parser.add_argument("--official", type=Path, default=OFFICIAL_DIR)
     parser.add_argument("--supplementary", type=Path, default=SUPPLEMENTARY_DIR)
     parser.add_argument("--evaluation", type=Path, default=EVALUATION_DIR)
     parser.add_argument("--draws", type=int, default=DRAWS)
     parser.add_argument("--workers", type=int, default=4)
     options = parser.parse_args(arguments)
+    analysis = options.supplementary / "analysis"
+    datasets: tuple[str, ...] = DATASETS
+    losses: tuple[str, ...] = LOSSES
+    if options.study == PORTUGUESE:
+        datasets, losses = PORTUGUESE_DATASETS, PORTUGUESE_LOSSES
+        roots, described = [options.supplementary / PORTUGUESE / "runs"], analysis / "portuguese" / "pairs"
+        output = analysis / "portuguese" / "behaviour"
+    else:
+        roots = [options.official / "runs", options.supplementary / MORE_SEEDS / "runs"]
+        described, output = options.official / "analysis" / "pairs", analysis / "behaviour"
     work = partial(
         analyse,
-        roots=[options.official / "runs", options.supplementary / MORE_SEEDS / "runs"],
-        described=options.official / "analysis" / "pairs",
-        stored=options.supplementary / "analysis",
+        roots=roots,
+        described=described,
+        stored=analysis,
         evaluation=options.evaluation,
         draws=options.draws,
+        losses=losses,
     )
     with ProcessPoolExecutor(options.workers) as pool:
-        parts = list(pool.map(work, DATASETS))
+        parts = list(pool.map(work, datasets))
     for name in TABLES:
         frame = pd.DataFrame([row for part in parts for row in part[name]])
-        path = options.supplementary / "analysis" / "behaviour" / f"{name}.csv"
-        write_atomic(path, frame.to_csv(index=False, na_rep="n/a").encode())
+        write_atomic(output / f"{name}.csv", frame.to_csv(index=False, na_rep="n/a").encode())
         print(f"{name}: {len(frame)} rows", flush=True)
 
 

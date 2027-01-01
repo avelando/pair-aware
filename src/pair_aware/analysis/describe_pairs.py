@@ -30,6 +30,8 @@ from pair_aware.results.atomic import write_atomic
 from pair_aware.schema import load_development, require_split
 
 DATASETS = {name: name for name in ("puntuguese", "fakebr", "imdb_cad", "paradetox")} | {"imdb_contrast": "imdb_cad"}
+THIRD_STAGE = {"multiblimp_pt": "multiblimp_pt", "porsimplessent": "porsimplessent", "museum_pt": "porsimplessent"}
+LINKED = ("imdb_contrast",)
 STRATEGIES = ("random", "similarity", "dissimilarity", "real")
 PAIR_SEED = 13
 COLLISION_MODEL = "linear_svm"
@@ -109,7 +111,7 @@ def correlation_rows(values: pd.DataFrame, dataset: str, split: str) -> list[dic
 
 
 def describe(dataset: str, options: argparse.Namespace, embed: Embed) -> dict[str, list[dict]]:
-    corpus, output = DATASETS[dataset], options.output / "pairs"
+    corpus, output = (DATASETS | THIRD_STAGE)[dataset], options.output / "pairs"
     lowercase = bool(read_yaml(CONFIG_DIR / "corpora.yaml")["corpora"][dataset].get("lowercase_input", False))
     training = model_frame(load_development(corpus, options.development)[0], lowercase)
     test = read_examples(options.evaluation / dataset / "test.jsonl")
@@ -118,7 +120,7 @@ def describe(dataset: str, options: argparse.Namespace, embed: Embed) -> dict[st
     original, strategies = describe_training(training, options.store, embed)
     limits = band_limits(original)
     values = describe_test(test, training, limits, collision_settings(options.traditional, corpus), embed)
-    if dataset != corpus:
+    if dataset in LINKED:
         links = linked_groups(test, read_examples(options.evaluation / corpus / "test.jsonl"))
         values = values.assign(reference_group=values["group_id"].map(links).fillna(""))
     write_atomic(output / f"{dataset}.csv", values.reset_index().to_csv(index=False).encode())
@@ -140,7 +142,7 @@ def describe(dataset: str, options: argparse.Namespace, embed: Embed) -> dict[st
 
 def main(arguments: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="python -m pair_aware.analysis.describe_pairs")
-    parser.add_argument("--dataset", choices=DATASETS, action="append")
+    parser.add_argument("--dataset", choices=DATASETS | THIRD_STAGE, action="append")
     parser.add_argument("--development", type=Path, default=DEVELOPMENT_DIR)
     parser.add_argument("--evaluation", type=Path, default=EVALUATION_DIR)
     parser.add_argument("--store", type=Path, default=ARTIFACTS_DIR / "cache" / "pairs")

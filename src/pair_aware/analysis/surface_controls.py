@@ -26,6 +26,7 @@ from pair_aware.results.atomic import write_atomic
 from pair_aware.schema import load_development, require_split
 
 CORPORA = ("puntuguese", "fakebr", "imdb_cad", "paradetox")
+THIRD_STAGE = ("multiblimp_pt", "porsimplessent")
 SEEDS = (13, 21, 42, 73, 101)
 SELECTION_SEED = 7
 LIMIT = 1e-6
@@ -135,13 +136,13 @@ def lowercased(corpora_config: Path) -> dict[str, bool]:
     from pair_aware.experiments.yamlfile import read_yaml
 
     known = read_yaml(corpora_config)["corpora"]
-    return {corpus: bool(known[corpus].get("lowercase_input", False)) for corpus in CORPORA}
+    return {corpus: bool(known[corpus].get("lowercase_input", False)) for corpus in (*CORPORA, *THIRD_STAGE)}
 
 
 def main(arguments: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="python -m pair_aware.analysis.surface_controls")
     parser.add_argument("stage", choices=("select", "evaluate"))
-    parser.add_argument("--corpus", choices=CORPORA, action="append")
+    parser.add_argument("--corpus", choices=(*CORPORA, *THIRD_STAGE), action="append")
     parser.add_argument("--development", type=Path, default=DEVELOPMENT_DIR)
     parser.add_argument("--evaluation", type=Path, default=EVALUATION_DIR)
     parser.add_argument("--selection", type=Path, default=PROJECT_ROOT / "docs" / "selection" / "surface_controls")

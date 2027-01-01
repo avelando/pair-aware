@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pair_aware.analysis import describe_errors, describe_pairs
-from pair_aware.analysis.contrasts import CURVE, neural, primary, secondary
+from pair_aware.analysis import describe_behaviour, describe_errors, describe_pairs
+from pair_aware.analysis.contrasts import CURVE, PAIRED, neural, primary, secondary
 from pair_aware.analysis.errors import (
     agreement_counts,
     band_interval,
@@ -236,3 +236,35 @@ def test_descriptions_have_no_text_and_can_be_repeated_without_the_corpora(publi
     total = agreement[["both", "only_first", "only_second", "neither"]].sum(axis=1)
     assert set(total[agreement["unit"] == "text"]) == {40}
     assert set(total[agreement["unit"] != "text"]) == {20}
+
+
+def test_portuguese_study_is_described_apart_from_the_official_one(tmp_path, monkeypatch):
+    monkeypatch.setattr(describe_pairs, "embed_texts", fake_vectors)
+    monkeypatch.setattr(describe_pairs, "resolve_pairs", prepared_pairs([]))
+    monkeypatch.setattr(describe_behaviour, "PORTUGUESE_DATASETS", ("porsimplessent", "museum_pt"))
+    development, evaluation, supplementary = (tmp_path / name for name in ("dev", "eval", "supplementary"))
+    name = "porsimplessent"
+    for split, pairs in (("train", 40), ("validation", 5)):
+        write_examples(corpus(split, pairs, name, split), development / name / f"{split}.jsonl")
+    for dataset in (name, "museum_pt"):
+        write_examples(corpus("test", 20, dataset), evaluation / dataset / "test.jsonl")
+    settings = {"corpus": name, "model": "linear_svm", "values": {"ngram_range": [1, 1], "stop_words": "none"}}
+    (tmp_path / "traditional.json").write_text(json.dumps({"settings": [settings]}))
+    output = supplementary / "analysis" / "portuguese"
+    options = ["--dataset", name, "--dataset", "museum_pt", "--output", str(output)]
+    options += ["--development", str(development), "--evaluation", str(evaluation)]
+    describe_pairs.main([*options, "--traditional", str(tmp_path / "traditional.json")])
+    frame = table_of(corpus("test", 20))[["example_id", "pair_id", "label"]]
+    both = ("individual", "balanced", *PAIRED)
+    conditions = {neural(strategy, loss) for loss in ("ce", "contrastive") for strategy in both}
+    conditions |= {neural(strategy, "margin") for strategy in PAIRED} | {neural("dissimilarity", "ce")}
+    for dataset in (name, "museum_pt"):
+        for condition in conditions:
+            store(supplementary / "p1_portuguese_pairs" / "runs", dataset, condition, frame, 1.0, SEEDS[:3])
+    options = ["--study", "p1_portuguese_pairs", "--supplementary", str(supplementary), "--draws", "20"]
+    describe_behaviour.main([*options, "--evaluation", str(evaluation), "--workers", "1"])
+    assert not (supplementary / "analysis" / "behaviour").exists()
+    consistency = pd.read_csv(output / "behaviour" / "consistency.csv")
+    assert set(consistency["dataset"]) == {name, "museum_pt"}
+    assert not consistency["contrast"].str.contains("logistic").any()
+    assert set(pd.read_csv(output / "behaviour" / "partners.csv")["dataset"]) == {name}
