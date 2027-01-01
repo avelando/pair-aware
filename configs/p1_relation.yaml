@@ -1,25 +1,20 @@
 name: p1_relation
 seeds: [7, 11]
 corpora:
-  multiblimp_pt: {max_length: 128, learning_rate: 3.0e-05}
   porsimplessent: {max_length: 128, learning_rate: 5.0e-05}
 models:
   bertimbau-base:
     name: neuralmind/bert-base-portuguese-cased
     revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
     corpora: [porsimplessent]
-  bertimbau-large:
-    name: neuralmind/bert-large-portuguese-cased
-    revision: aa302f6ea73b759f7df9cad58bd272127b67ec28
-    corpora: [multiblimp_pt]
 defaults:
   epochs: 5
 objectives:
   margin: {objective: margin}
   contrastive: {objective: contrastive}
 grids:
-  - corpora: [multiblimp_pt, porsimplessent]
-    models: [bertimbau-large, bertimbau-base]
+  - corpora: [porsimplessent]
+    models: [bertimbau-base]
     conditions:
       - {strategy: random, loss: margin}
       - {strategy: similarity, loss: margin}
@@ -31,8 +26,8 @@ grids:
       w1.0-m2.0: {relation_weight: 1.0, margin: 2.0}
       w2.0-m1.0: {relation_weight: 2.0, margin: 1.0}
       w2.0-m2.0: {relation_weight: 2.0, margin: 2.0}
-  - corpora: [multiblimp_pt, porsimplessent]
-    models: [bertimbau-large, bertimbau-base]
+  - corpora: [porsimplessent]
+    models: [bertimbau-base]
     conditions:
       - {strategy: random, loss: contrastive}
       - {strategy: similarity, loss: contrastive}
