@@ -421,7 +421,7 @@ python3 tools/campaign.py resume pilot
 tools/watch.sh
 ```
 
-`pause` stops after the current run and `stop` interrupts it. `resume` skips finished runs and is also the command to use after a reboot. `logs`, `failures` and `pending` give details. `tools/watch.sh` shows all campaigns live, with the current run and the estimated end. It only reads files and can be closed at any time.
+`pause` stops after the current run and `stop` interrupts it. `resume` skips finished runs and is also the command to use after a reboot. `logs`, `failures` and `pending` give details. Each campaign starts as a service of your own systemd session, so it keeps running when the terminal or the SSH connection closes. `tools/watch.sh` shows all campaigns live, with the current run and the estimated end. It only reads files and can be closed at any time.
 
 ### 7. Official campaign
 
@@ -490,6 +490,15 @@ podman compose run --rm cpu python -m pair_aware.analysis.surface_controls evalu
 | `describe_pairs` | similarity, overlap and edits of each pair, in numbers and ids only |
 | `describe_errors` | performance by band of similarity, agreement between conditions, change from `imdb_cad` to `imdb_contrast` |
 | `surface_controls` | models that read only length, punctuation, capitals and characters |
+
+The supplementary campaigns have their own comparisons, written to `results/supplementary/analysis/<campaign>/`. They also read the official runs and are labelled `supplementary`:
+
+```bash
+podman compose run --rm cpu python -m pair_aware.results.verify --root results/supplementary/s1_scarce_ranking/runs --manifest configs/supplementary/s1_scarce_ranking.manifest.json --skip-thresholds
+podman compose run --rm cpu python -m pair_aware.analysis.supplementary --campaign s1_scarce_ranking
+```
+
+S4 also reads S1. Without `--campaign`, all four are analysed. For S3, `primary.csv` repeats the main comparisons with all ten seeds and with the five new seeds alone.
 
 ### Common problems
 
