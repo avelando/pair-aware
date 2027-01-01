@@ -1,0 +1,50 @@
+{
+  "models": {
+    "multiblimp_pt": "bertimbau-large",
+    "porsimplessent": "bertimbau-base"
+  },
+  "settings": [
+    {
+      "corpus": "multiblimp_pt",
+      "edge": [
+        "learning_rate=7e-05"
+      ],
+      "family": "ce",
+      "mean": 0.9738198365745009,
+      "model": "bertimbau-base",
+      "values": {
+        "learning_rate": 7e-05
+      }
+    },
+    {
+      "corpus": "multiblimp_pt",
+      "edge": [],
+      "family": "ce",
+      "mean": 0.9790557256532374,
+      "model": "bertimbau-large",
+      "values": {
+        "learning_rate": 3e-05
+      }
+    },
+    {
+      "corpus": "porsimplessent",
+      "edge": [],
+      "family": "ce",
+      "mean": 0.7439441785997519,
+      "model": "bertimbau-base",
+      "values": {
+        "learning_rate": 5e-05
+      }
+    },
+    {
+      "corpus": "porsimplessent",
+      "edge": [],
+      "family": "ce",
+      "mean": 0.7140374499969643,
+      "model": "bertimbau-large",
+      "values": {
+        "learning_rate": 2e-05
+      }
+    }
+  ]
+}
