@@ -7,7 +7,7 @@
         "svm_C=100.0"
       ],
       "family": "ensemble",
-      "mean": 0.6005492750741374,
+      "mean": 0.5858518397324192,
       "model": "ensemble",
       "values": {
         "ngram_range": [
@@ -23,7 +23,7 @@
       "corpus": "multiblimp_pt",
       "edge": [],
       "family": "linear_svm",
-      "mean": 0.600538600640584,
+      "mean": 0.5834210032360085,
       "model": "linear_svm",
       "values": {
         "ngram_range": [
@@ -40,7 +40,7 @@
         "lr_C=100.0"
       ],
       "family": "logreg",
-      "mean": 0.6000363894566295,
+      "mean": 0.579179663013323,
       "model": "logreg",
       "values": {
         "lr_C": 100.0,
@@ -55,15 +55,15 @@
       "corpus": "multiblimp_pt",
       "edge": [],
       "family": "random_forest",
-      "mean": 0.5536283184907624,
+      "mean": 0.550672877377023,
       "model": "random_forest",
       "values": {
         "ngram_range": [
           1,
           1
         ],
-        "rf_max_depth": 15,
-        "stop_words": "none"
+        "rf_max_depth": 50,
+        "stop_words": "corpus"
       }
     },
     {
@@ -72,7 +72,7 @@
         "svm_C=100.0"
       ],
       "family": "rbf_svm",
-      "mean": 0.595750529122344,
+      "mean": 0.5847446670976082,
       "model": "rbf_svm",
       "values": {
         "ngram_range": [
