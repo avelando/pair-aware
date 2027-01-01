@@ -213,7 +213,7 @@ def report(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Apply the selection rules of docs/selection")
-    parser.add_argument("--config", type=Path, action="append", required=True)
+    parser.add_argument("--config", action="append", required=True, help="FILE or FILE:CORPUS")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--title", required=True)
     parser.add_argument("--failed", action="store_true", help="Accept missing runs and discard their settings")
@@ -221,14 +221,16 @@ def main() -> None:
     options = parser.parse_args()
     project = default_project()
     specs, runs = [], []
-    for path in options.config:
-        campaign = load_campaign(path, project.corpora_config)
+    for item in options.config:
+        path, _, corpus = item.partition(":")
+        campaign = load_campaign(Path(path), project.corpora_config)
         root = project.artifacts_dir / "exploratory" / campaign.name
         found, incomplete = load_runs(root)
         if incomplete:
             raise SystemExit(f"Invalid runs under {root}: {incomplete[:5]}")
-        specs += expand(campaign)
-        runs += found
+        wanted = {corpus} if corpus else set(campaign.corpora)
+        specs += [spec for spec in expand(campaign) if spec.corpus in wanted]
+        runs += [run for run in found if run.identity["corpus"] in wanted]
     settings, axes, discarded = collect(specs, runs, options.failed, options.shared_rate)
     text, selection = report(settings, axes, discarded, options.title)
     options.output.parent.mkdir(parents=True, exist_ok=True)
