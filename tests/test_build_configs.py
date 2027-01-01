@@ -246,7 +246,7 @@ def test_portuguese_pairs_use_their_own_selection_and_evaluation(tmp_path):
         assert spec.model == model and expected.items() <= spec.settings.items()
     assert {(spec.corpus, tuple(spec.external)) for spec in transformers} == {
         ("multiblimp_pt", ()),
-        ("porsimplessent", ("museum_pt",)),
+        ("porsimplessent", (("museum_pt", "pt"),)),
     }
 
 
