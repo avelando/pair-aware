@@ -115,3 +115,22 @@ def test_model_rule_prefers_cheaper_ties_and_requires_a_gain_for_the_large_model
     text, selection = tool.report(*collect(cells), "E1")
     assert selection["models"] == {"a": expected}
     assert f"`{expected}`" in text
+
+
+def test_one_learning_rate_is_chosen_for_all_conditions_of_a_model():
+    def at(rate, scores):
+        names = (("individual", "ce"), ("real", "ce"), ("real", "margin"), ("real", "contrastive"))
+        return [
+            cell(rate, f1, strategy=strategy, loss=loss, settings={"objective": loss, "learning_rate": rate})
+            for (strategy, loss), f1 in zip(names, scores)
+        ]
+
+    cells = at(2e-5, (0.90, 0.60, 0.60, 0.60)) + at(3e-5, (0.80, 0.80, 0.80, 0.80)) + at(5e-5, (0.70, 0.7, 0.7, 0.7))
+    found, axes, _ = tool.collect([spec for spec, _ in cells], [run for _, run in cells], shared=True)
+    ((group, items),) = found.items()
+    setting = tool.choose(items, axes[group])
+    assert group.family == tool.SHARED_RATE and setting.values == (3e-5,)
+    assert items[0].mean == pytest.approx(0.75) and setting.by_strategy["real margin"] == 0.80
+    _, selection = tool.report(found, axes, [], "P1")
+    assert selection["models"] == {"a": "base"}
+    assert selection["settings"][0]["conditions"]["individual ce"] == 0.80
