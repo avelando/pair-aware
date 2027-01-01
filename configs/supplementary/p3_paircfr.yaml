@@ -1,0 +1,35 @@
+name: p3_paircfr
+seeds: [13, 21, 42, 73, 101, 103, 107, 109, 113, 127]
+corpora:
+  imdb_cad: {max_length: 350, external: [imdb_contrast, amazon_reviews, yelp_reviews, twitter_sentiment, movie_sentences]}
+models:
+  bert-base:
+    name: google-bert/bert-base-uncased
+    revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+    corpora: [imdb_cad]
+defaults:
+  epochs: 20
+  learning_rate: 3.0e-5
+  weight_decay: 0.1
+  warmup_ratio: 0.05
+  max_grad_norm: 1.0e+9
+  texts_per_batch: 16
+  selection: loss
+  patience: 5
+objectives:
+  ce: {objective: ce}
+  contrastive: {objective: contrastive, ce_weight: 0.3, relation_weight: 0.7, temperature: 0.3, contrast_set: opposite}
+grids:
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: balanced, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: real, loss: ce}
+      - {strategy: individual, loss: contrastive}
+      - {strategy: balanced, loss: contrastive}
+      - {strategy: random, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+    overrides:
+      paircfr: {}

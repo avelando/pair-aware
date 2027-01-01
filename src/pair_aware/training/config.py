@@ -6,6 +6,7 @@ from pair_aware.pairing import PAIR_STRATEGIES
 
 STRATEGIES = ("individual", "balanced", *PAIR_STRATEGIES)
 PRECISIONS = ("bf16", "fp32")
+OPTIONAL_SETTINGS = ("updates", "contrast_set", "selection", "patience")
 
 
 @dataclass(frozen=True)
@@ -30,6 +31,9 @@ class TrainingConfig:
     margin: float = 1.0
     temperature: float = 0.1
     updates: int | None = None
+    contrast_set: str | None = None
+    selection: str | None = None
+    patience: int | None = None
 
     def __post_init__(self) -> None:
         if self.strategy not in STRATEGIES:
@@ -47,6 +51,14 @@ class TrainingConfig:
                 raise ValueError("updates must be a positive multiple of epochs")
             if self.strategy == "random_dynamic":
                 raise ValueError("Random dynamic pairing needs a number of epochs, not of updates")
+        if self.selection not in (None, "loss"):
+            raise ValueError(f"Unknown selection: {self.selection}")
+        if self.selection == "loss" and self.objective in RANKING_OBJECTIVES:
+            raise ValueError("Ranking objectives have no validation loss for single texts")
+        if self.patience is not None and self.patience < 1:
+            raise ValueError("patience must be positive")
+        if self.contrast_set is not None and self.objective != "contrastive":
+            raise ValueError("contrast_set belongs to the contrastive objective")
         self.build_objective()
 
     def build_objective(self) -> RelationalObjective:
@@ -56,4 +68,5 @@ class TrainingConfig:
             self.relation_weight,
             self.margin,
             self.temperature,
+            self.contrast_set or "all",
         )

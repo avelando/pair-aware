@@ -199,7 +199,7 @@ def audit(corpus: str, specification: dict) -> dict:
             overlap_ids == manifest["reference_test_overlap_example_ids"] and test == manifest["reference_test_overlap"]
         )
         report["checks"]["edited_members_match_manifest"] = sorted(edited) == sorted(
-            frame.loc[frame["example_id"].str.endswith(".contrast"), "example_id"]
+            frame.loc[frame["example_id"].str.endswith((".contrast", ".simplified")), "example_id"]
         )
     report["failures"] = failures(report)
     write_report(AUDIT_DIR / f"{corpus}.json", report)

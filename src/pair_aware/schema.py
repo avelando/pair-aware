@@ -11,7 +11,7 @@ NEGATIVE = 0
 POSITIVE = 1
 SPLITS = ("train", "validation", "test")
 UNPAIRED = "none"
-PAIR_TYPES = ("counterfactual", "parallel", "topic", UNPAIRED)
+PAIR_TYPES = ("counterfactual", "minimal", "parallel", "topic", UNPAIRED)
 EXAMPLE_COLUMNS = (
     "example_id",
     "corpus",

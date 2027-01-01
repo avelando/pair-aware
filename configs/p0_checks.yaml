@@ -1,0 +1,56 @@
+name: p0_checks
+seeds: [7]
+corpora:
+  puntuguese: {max_length: 128, learning_rate: 3.0e-5}
+  imdb_cad: {max_length: 350, learning_rate: 3.0e-5}
+  imdb_cad_closest: {max_length: 512, learning_rate: 5.0e-5}
+models:
+  bertimbau-large:
+    name: neuralmind/bert-large-portuguese-cased
+    revision: aa302f6ea73b759f7df9cad58bd272127b67ec28
+    corpora: [puntuguese]
+  bert-base:
+    name: google-bert/bert-base-uncased
+    revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+    corpora: [imdb_cad, imdb_cad_closest]
+defaults:
+  epochs: 5
+objectives:
+  ce: {objective: ce}
+  margin: {objective: margin}
+  contrastive: {objective: contrastive}
+grids:
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    seeds: [13]
+    conditions:
+      - {strategy: individual, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    seeds: [13]
+    conditions:
+      - {strategy: real, loss: contrastive}
+    overrides:
+      selected: {relation_weight: 1.0, temperature: 0.1}
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: real, loss: ce}
+    overrides:
+      paircfr: {epochs: 20, weight_decay: 0.1, warmup_ratio: 0.05, max_grad_norm: 1.0e+9, selection: loss, patience: 5}
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    conditions:
+      - {strategy: individual, loss: contrastive}
+      - {strategy: real, loss: contrastive}
+    overrides:
+      paircfr: {epochs: 20, weight_decay: 0.1, warmup_ratio: 0.05, max_grad_norm: 1.0e+9, selection: loss, patience: 5, ce_weight: 0.3, relation_weight: 0.7, temperature: 0.3, contrast_set: opposite}
+  - corpora: [imdb_cad_closest]
+    models: [bert-base]
+    conditions:
+      - {strategy: real, loss: margin}
+    overrides:
+      selected: {margin: 2.0, relation_weight: 1.0}

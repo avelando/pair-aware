@@ -15,3 +15,4 @@ class RawPair:
     positive: Member
     negative: Member
     source_label: int
+    family: str = ""

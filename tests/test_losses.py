@@ -194,3 +194,34 @@ def test_supervised_contrastive_is_invariant_to_partner_reassignment():
     second = supervised_contrastive_loss(embeddings[permutation], LABELS, temperature)
     torch.testing.assert_close(first, second)
     torch.testing.assert_close(torch.autograd.grad(first, embeddings)[0], torch.autograd.grad(second, embeddings)[0])
+
+
+@pytest.mark.parametrize("temperature", [0.3, 1.0])
+def test_opposite_contrast_set_compares_each_positive_only_with_the_other_class(temperature):
+    generator = torch.Generator().manual_seed(3)
+    embeddings = torch.randn(8, 5, generator=generator, dtype=torch.float64)
+    labels = torch.tensor([1, 0, 1, 1, 0, 0, 1, 0])
+    unit = embeddings / embeddings.norm(dim=1, keepdim=True)
+    similarity = (unit @ unit.T / temperature).tolist()
+    anchors = []
+    for i, label in enumerate(labels.tolist()):
+        others = [j for j in range(8) if j != i]
+        negatives = sum(math.exp(similarity[i][j]) for j in others if labels[j] != label)
+        terms = [
+            math.log(math.exp(similarity[i][j]) + negatives) - similarity[i][j] for j in others if labels[j] == label
+        ]
+        anchors.append(sum(terms) / len(terms))
+    loss = supervised_contrastive_loss(embeddings, labels, temperature, "opposite")
+    assert loss.item() == pytest.approx(sum(anchors) / 8, abs=1e-10)
+    assert loss < supervised_contrastive_loss(embeddings, labels, temperature)
+
+
+def test_opposite_contrast_set_has_finite_gradients_with_a_single_class():
+    embeddings = torch.randn(4, 3, requires_grad=True)
+    supervised_contrastive_loss(embeddings, torch.ones(4, dtype=torch.long), 0.3, "opposite").backward()
+    assert torch.isfinite(embeddings.grad).all()
+
+
+def test_unknown_contrast_set_is_rejected():
+    with pytest.raises(ValueError, match="contrast set"):
+        RelationalObjective("contrastive", contrast_set="none")

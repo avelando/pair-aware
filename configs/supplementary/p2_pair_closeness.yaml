@@ -1,0 +1,77 @@
+name: p2_pair_closeness
+seeds: [13, 21, 42, 73, 101, 103, 107, 109, 113, 127]
+corpora:
+  puntuguese_closest: {max_length: 128, learning_rate: 3.0e-05}
+  puntuguese_farthest: {max_length: 128, learning_rate: 3.0e-05}
+  imdb_cad_closest: {max_length: 512, learning_rate: 5.0e-05}
+  imdb_cad_farthest: {max_length: 512, learning_rate: 5.0e-05}
+  paradetox_closest: {max_length: 128, learning_rate: 3.0e-05}
+  paradetox_farthest: {max_length: 128, learning_rate: 3.0e-05}
+models:
+  bertimbau-large:
+    name: neuralmind/bert-large-portuguese-cased
+    revision: aa302f6ea73b759f7df9cad58bd272127b67ec28
+    corpora: [puntuguese_closest, puntuguese_farthest]
+  bert-base:
+    name: google-bert/bert-base-uncased
+    revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+    corpora: [imdb_cad_closest, imdb_cad_farthest, paradetox_closest, paradetox_farthest]
+defaults:
+  epochs: 5
+objectives:
+  ce: {objective: ce}
+  margin: {objective: margin}
+  logistic: {objective: logistic}
+  contrastive: {objective: contrastive}
+grids:
+  - corpora: [puntuguese_closest, puntuguese_farthest]
+    models: [bertimbau-large]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: real, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [puntuguese_closest, puntuguese_farthest]
+    models: [bertimbau-large]
+    fractions: [1.0]
+    conditions:
+      - {strategy: random, loss: margin}
+      - {strategy: real, loss: margin}
+    overrides:
+      selected: {margin: 2.0, relation_weight: 0.5}
+  - corpora: [imdb_cad_closest, imdb_cad_farthest]
+    models: [bert-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: real, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [imdb_cad_closest, imdb_cad_farthest]
+    models: [bert-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: random, loss: margin}
+      - {strategy: real, loss: margin}
+    overrides:
+      selected: {margin: 2.0, relation_weight: 1.0}
+  - corpora: [paradetox_closest, paradetox_farthest]
+    models: [bert-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: random, loss: ce}
+      - {strategy: real, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [paradetox_closest, paradetox_farthest]
+    models: [bert-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: random, loss: margin}
+      - {strategy: real, loss: margin}
+    overrides:
+      selected: {margin: 1.0, relation_weight: 1.0}

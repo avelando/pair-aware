@@ -92,6 +92,47 @@ corpora:
       - name: train.tsv
         url: https://huggingface.co/datasets/s-nlp/paradetox/resolve/958b799a4c3a7c16463632465aaaa8ad083235a8/train.tsv
         sha256: 6c305890c135b52b55ccf0587f69724ab118e27886ffcbfce468f6fe89c72ebc
+  multiblimp_pt:
+    source: https://huggingface.co/datasets/jumelet/multiblimp
+    revision: de923efa8d2483d6b13364ee68e65308e990a991
+    licence: CC-BY-4.0
+    language: pt
+    pair_type: minimal
+    label_names: [grammatical, ungrammatical]
+    author_splits: false
+    files:
+      - name: data.tsv
+        url: https://huggingface.co/datasets/jumelet/multiblimp/resolve/de923efa8d2483d6b13364ee68e65308e990a991/por/data.tsv
+        sha256: b6ba89941d29ce1bf832ba6dbcc7c6a2fffc85de8591bb0fd451ff35e2d4bb87
+  porsimplessent:
+    source: https://github.com/sidleal/porsimplessent
+    revision: c0b7bb6ccda6b40ebd7f5524b08a5699b2266ffe
+    licence: CC-BY-4.0
+    language: pt
+    variety: pt-BR
+    pair_type: parallel
+    label_names: [original, simplified]
+    author_splits: false
+    files:
+      - name: pss3_align_no_splits_ori_nat.tsv
+        url: https://raw.githubusercontent.com/sidleal/porsimplessent/c0b7bb6ccda6b40ebd7f5524b08a5699b2266ffe/pss/pss3_align_no_splits_ori_nat.tsv
+        sha256: eefe437715ec39f39f9113d317e6dd4a0f7c9d9c03211a16a3562f179e3ac323
+  museum_pt:
+    source: https://github.com/scalercio/eval-llms-simplification-pt
+    revision: 93ec9fd8adc280b74457e2f18528e70ebc41ff75
+    licence: Apache-2.0
+    language: pt
+    pair_type: parallel
+    label_names: [original, simplified]
+    author_splits: true
+    evaluation_for: porsimplessent
+    files:
+      - name: test.complex
+        url: https://raw.githubusercontent.com/scalercio/eval-llms-simplification-pt/93ec9fd8adc280b74457e2f18528e70ebc41ff75/data/museu/test.complex
+        sha256: f76a01fb8076175e5b67b6191c83714e3144fb02d63d6162a45378f7288ef2cb
+      - name: test.simple
+        url: https://raw.githubusercontent.com/scalercio/eval-llms-simplification-pt/93ec9fd8adc280b74457e2f18528e70ebc41ff75/data/museu/test.simple
+        sha256: de838b37c2514ae97e6940884408b76614bbc110cba6a97bb67e024446ec6fe2
 variants:
   fakebr_neutralized:
     variant_of: fakebr
@@ -99,6 +140,24 @@ variants:
   fakebr_unpunctuated:
     variant_of: fakebr
     neutralize: [capitalization, all_punctuation]
+  puntuguese_closest:
+    variant_of: puntuguese
+    training_half: closest
+  puntuguese_farthest:
+    variant_of: puntuguese
+    training_half: farthest
+  imdb_cad_closest:
+    variant_of: imdb_cad
+    training_half: closest
+  imdb_cad_farthest:
+    variant_of: imdb_cad
+    training_half: farthest
+  paradetox_closest:
+    variant_of: paradetox
+    training_half: closest
+  paradetox_farthest:
+    variant_of: paradetox
+    training_half: farthest
 
 external:
   amazon_polarity:
@@ -134,3 +193,67 @@ external:
       - name: test.parquet
         url: https://huggingface.co/datasets/google/civil_comments/resolve/f2970eb3a55777454c94069077cc8d9b5866312d/data/test-00000-of-00001.parquet
         sha256: 410f803ff161e7c4ba005db7de5b444cac413f4861bf056b0fd69d670d75aa08
+  amazon_reviews:
+    source: https://huggingface.co/datasets/Siki-77/amazon6_5core_polarity
+    revision: 6aa92253d2f7c7519d628a55544cec59231c1302
+    licence: Apache-2.0
+    language: en
+    evaluation_for: imdb_cad
+    label_names: [positive, negative]
+    text_column: context
+    label_column: label
+    positive_from: 1
+    negative_up_to: 0
+    texts_per_class: 2000
+    files:
+      - name: test.csv
+        url: https://huggingface.co/datasets/Siki-77/amazon6_5core_polarity/resolve/6aa92253d2f7c7519d628a55544cec59231c1302/test.csv
+        sha256: 4037a5b45ddf3a66ffc218f84d1544ead32a108f3ebe0599c20978780f3c1fcb
+  yelp_reviews:
+    source: https://huggingface.co/datasets/fancyzhx/yelp_polarity
+    revision: bbf1c97a1f0cf005e5aded43839fd814654a1557
+    licence: none stated
+    language: en
+    evaluation_for: imdb_cad
+    label_names: [positive, negative]
+    text_column: text
+    label_column: label
+    positive_from: 1
+    negative_up_to: 0
+    texts_per_class: 2000
+    files:
+      - name: test.parquet
+        url: https://huggingface.co/datasets/fancyzhx/yelp_polarity/resolve/bbf1c97a1f0cf005e5aded43839fd814654a1557/plain_text/test-00000-of-00001.parquet
+        sha256: 43f89639c05b9a91634c8c972979e074942f59df15f6369ccb81a7f402af1a25
+  twitter_sentiment:
+    source: https://huggingface.co/datasets/Siki-77/twitter2017
+    revision: eb407d5702e518776bd3cad5959c610b139e16dc
+    licence: Apache-2.0
+    language: en
+    evaluation_for: imdb_cad
+    label_names: [positive, negative]
+    text_column: text
+    label_column: feeling
+    positive_from: 1
+    negative_up_to: 0
+    texts_per_class: 2000
+    files:
+      - name: test.csv
+        url: https://huggingface.co/datasets/Siki-77/twitter2017/resolve/eb407d5702e518776bd3cad5959c610b139e16dc/test.csv
+        sha256: 06ef10a81041f5541034ce9e7d350f674ee0e8cf1ff26fc039608ca667f1f86e
+  movie_sentences:
+    source: https://huggingface.co/datasets/Siki-77/sst2
+    revision: 21ae0249decd4efa4a36e47b29b56817183ad284
+    licence: Apache-2.0
+    language: en
+    evaluation_for: imdb_cad
+    label_names: [positive, negative]
+    text_column: text
+    label_column: label
+    positive_from: 1
+    negative_up_to: 0
+    texts_per_class: 850
+    files:
+      - name: test.csv
+        url: https://huggingface.co/datasets/Siki-77/sst2/resolve/21ae0249decd4efa4a36e47b29b56817183ad284/test.csv
+        sha256: 8dc8d5347fb7707aeab3bd13188a4d64fc93f62b5d142934dbf22ab5b8653270
