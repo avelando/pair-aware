@@ -26,6 +26,8 @@ PROFILES = {
     "fakebr": (512, PORTUGUESE + MULTILINGUAL),
     "imdb_cad": (512, ENGLISH + MULTILINGUAL),
     "paradetox": (128, ENGLISH + MULTILINGUAL),
+    "multiblimp_pt": (128, PORTUGUESE + ("neuralmind/bert-large-portuguese-cased",)),
+    "porsimplessent": (128, PORTUGUESE + ("neuralmind/bert-large-portuguese-cased",)),
 }
 TOKENIZER_BATCH_SIZE = 128
 

@@ -6,7 +6,9 @@ import pytest
 
 from pair_aware.data.config import load_config, selected_corpora
 from pair_aware.data.download import ensure_file, extract_members, tree_sha256
+from pair_aware.data.prepare import assign_groups
 from pair_aware.data.readers import READERS
+from pair_aware.data.records import Member, RawPair
 from pair_aware.data.text import clean_text, loose_key, model_input
 from pair_aware.schema import NEGATIVE, POSITIVE
 
@@ -89,6 +91,47 @@ def test_contrast_rows_are_aligned_and_must_flip(tmp_path):
     write(tmp_path / "test_contrast.tsv", "Sentiment\tText\nPositive\tbad\n")
     with pytest.raises(ValueError):
         READERS["imdb_contrast"](tmp_path, {})
+
+
+def test_multiblimp_uses_the_grammatical_sentence_as_source(tmp_path):
+    write(tmp_path / "data.tsv", 'sen\tverb\twrong_sen\nEle "canta"\tcanta\tEle cantam\n')
+    [pair] = READERS["multiblimp_pt"](tmp_path, {})
+    assert (pair.positive.text, pair.negative.text, pair.split) == ('Ele "canta"', "Ele cantam", None)
+    assert pair.source_label == POSITIVE
+
+
+def test_porsimplessent_keeps_changed_sentences_and_their_production(tmp_path):
+    header = "production_id\tlevel\tchanged\tsplit\tsentence_text_from\tsentence_text_to\n"
+    rows = '7\tORI->NAT\tN\tN\tigual\tigual\n7\tORI->NAT\tS\tN\t"difícil\tfácil\n'
+    write(tmp_path / "pss3_align_no_splits_ori_nat.tsv", header + rows)
+    [pair] = READERS["porsimplessent"](tmp_path, {"variety": "pt-BR"})
+    assert (pair.key, pair.family) == ("2", "7")
+    assert (pair.positive.text, pair.negative.text) == ('"difícil', "fácil")
+
+
+def test_museum_files_must_be_aligned(tmp_path):
+    write(tmp_path / "test.complex", "a\nb\n")
+    write(tmp_path / "test.simple", "c\nd\n")
+    pairs = READERS["museum_pt"](tmp_path, {})
+    assert [(pair.positive.text, pair.negative.text, pair.split) for pair in pairs] == [
+        ("a", "c", "test"),
+        ("b", "d", "test"),
+    ]
+    write(tmp_path / "test.simple", "c\n")
+    with pytest.raises(ValueError):
+        READERS["museum_pt"](tmp_path, {})
+
+
+def test_pairs_of_one_family_share_a_group():
+    pairs = [
+        RawPair(str(n), None, Member(f"{n}p", f"{word} um"), Member(f"{n}n", f"{word} dois"), POSITIVE, family)
+        for n, (word, family) in enumerate(
+            [("casa", "x"), ("livro", "y"), ("navio", "x"), ("pedra", ""), ("vento", "")]
+        )
+    ]
+    digests, splits, _ = assign_groups(pairs)
+    assert digests[0] == digests[2] and splits[0] == splits[2]
+    assert len(set(digests)) == 4
 
 
 def test_modified_raw_file_is_rejected(tmp_path):

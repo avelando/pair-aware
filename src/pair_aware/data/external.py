@@ -16,6 +16,10 @@ SAMPLE_SEED = 20261230
 RESERVE = 1.3
 
 
+def read_raw(path: Path) -> pd.DataFrame:
+    return pd.read_parquet(path) if path.suffix == ".parquet" else pd.read_csv(path, keep_default_na=False)
+
+
 def labelled(raw: pd.DataFrame, entry: dict) -> pd.DataFrame:
     values = raw[entry["label_column"]].astype(float)
     frame = pd.DataFrame({"row": range(len(raw)), "text": raw[entry["text_column"]].fillna("").map(clean_text)})
@@ -70,7 +74,7 @@ def to_examples(name: str, entry: dict, chosen: pd.DataFrame) -> list[Example]:
 
 def build(name: str, entry: dict, raw_dir: Path = RAW_DIR, manifests: Path = MANIFEST_DIR) -> dict:
     checksums = ensure_raw(entry, raw_dir / name)
-    raw = pd.read_parquet(raw_dir / name / entry["files"][0]["name"])
+    raw = read_raw(raw_dir / name / entry["files"][0]["name"])
     frame, removed = candidates(raw, entry)
     known = pd.concat(load_development(entry["evaluation_for"]))["text"].tolist()
     chosen, overlap = draw(frame, entry["texts_per_class"], known)

@@ -11,9 +11,13 @@ csv.field_size_limit(10**8)
 SPLIT_FILES = {"train": "train", "validation": "dev", "test": "test"}
 
 
-def read_table(path: Path, delimiter: str, header: list[str]) -> list[dict[str, str]]:
+def read_table(path: Path, delimiter: str, header: list[str], quoted: bool = True) -> list[dict[str, str]]:
     with path.open(encoding="utf-8-sig", newline="") as handle:
-        rows = list(csv.reader(handle, delimiter=delimiter, strict=True))
+        rows = list(
+            csv.reader(
+                handle, delimiter=delimiter, strict=True, quoting=csv.QUOTE_MINIMAL if quoted else csv.QUOTE_NONE
+            )
+        )
     if not rows or rows[0] != header:
         raise ValueError(f"Unexpected header in {path}")
     for number, row in enumerate(rows[1:], start=1):
@@ -152,6 +156,52 @@ def read_paradetox(directory: Path, specification: dict) -> list[RawPair]:
     return [paradetox_pair(number, row) for number, row in enumerate(rows, start=1)]
 
 
+def read_multiblimp(directory: Path, specification: dict) -> list[RawPair]:
+    with (directory / "data.tsv").open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle, delimiter="\t", strict=True))
+    return [
+        RawPair(
+            str(number),
+            None,
+            Member(f"{number}.grammatical", row["sen"]),
+            Member(f"{number}.ungrammatical", row["wrong_sen"]),
+            POSITIVE,
+        )
+        for number, row in enumerate(rows, start=1)
+    ]
+
+
+def read_porsimplessent(directory: Path, specification: dict) -> list[RawPair]:
+    header = ["production_id", "level", "changed", "split", "sentence_text_from", "sentence_text_to"]
+    rows = read_table(directory / "pss3_align_no_splits_ori_nat.tsv", "\t", header, quoted=False)
+    return [
+        RawPair(
+            str(number),
+            None,
+            Member(f"{number}.original", row["sentence_text_from"], specification["variety"]),
+            Member(f"{number}.simplified", row["sentence_text_to"], specification["variety"]),
+            POSITIVE,
+            row["production_id"],
+        )
+        for number, row in enumerate(rows, start=1)
+        if row["changed"] == "S"
+    ]
+
+
+def read_museum(directory: Path, specification: dict) -> list[RawPair]:
+    original, simplified = (
+        (directory / f"test.{name}").read_text(encoding="utf-8").splitlines() for name in ("complex", "simple")
+    )
+    if len(original) != len(simplified):
+        raise ValueError("Original and simplified files have different lengths")
+    return [
+        RawPair(
+            str(number), "test", Member(f"{number}.original", left), Member(f"{number}.simplified", right), POSITIVE
+        )
+        for number, (left, right) in enumerate(zip(original, simplified), start=1)
+    ]
+
+
 READERS: dict[str, Callable[[Path, dict], list[RawPair]]] = {
     "puntuguese": read_puntuguese,
     "fakebr": read_fakebr,
@@ -159,4 +209,7 @@ READERS: dict[str, Callable[[Path, dict], list[RawPair]]] = {
     "imdb_cad": read_imdb_cad,
     "imdb_contrast": read_imdb_contrast,
     "paradetox": read_paradetox,
+    "multiblimp_pt": read_multiblimp,
+    "porsimplessent": read_porsimplessent,
+    "museum_pt": read_museum,
 }

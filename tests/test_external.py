@@ -95,7 +95,17 @@ def test_approved_sets_are_registered_for_their_corpora():
     assert {name: entry["evaluation_for"] for name, entry in config["external"].items()} == {
         "amazon_polarity": "imdb_cad",
         "civil_comments": "paradetox",
+        "amazon_reviews": "imdb_cad",
+        "yelp_reviews": "imdb_cad",
+        "twitter_sentiment": "imdb_cad",
+        "movie_sentences": "imdb_cad",
     }
     assert set(config["external"]) <= set(known)
     with pytest.raises(ValueError, match="different names"):
         known_corpora({**config, "external": {"fakebr": {}}})
+
+
+def test_text_tables_keep_literal_missing_markers(tmp_path):
+    (tmp_path / "test.csv").write_text('text,label\nNA,1\n"a, b",0\n')
+    frame = external.read_raw(tmp_path / "test.csv")
+    assert frame["text"].tolist() == ["NA", "a, b"] and frame["label"].tolist() == [1, 0]

@@ -62,12 +62,18 @@ def drop_near_overlap(pairs: list[RawPair], excluded: Counter) -> list[RawPair]:
     return pairs
 
 
+def family_links(pairs: list[RawPair]) -> list[tuple[int, int]]:
+    first: dict[str, int] = {}
+    links = [(first.setdefault(pair.family, index), index) for index, pair in enumerate(pairs) if pair.family]
+    return [(left, right) for left, right in links if left != right]
+
+
 def assign_groups(pairs: list[RawPair]) -> tuple[list[str], list[str], dict]:
     pair_keys = [loose_keys(pair) for pair in pairs]
     authored = all(pair.split is not None for pair in pairs)
     near = [(left, right) for left, right in near_links(pairs) if pairs[left].split == pairs[right].split]
     passages = [(left, right) for left, right in passage_links(pairs) if pairs[left].split == pairs[right].split]
-    groups = build_groups(pair_keys, near + passages)
+    groups = build_groups(pair_keys, near + passages + family_links(pairs))
     digests = [""] * len(pairs)
     for group in groups:
         digest = group_digest(pair_keys, group)
