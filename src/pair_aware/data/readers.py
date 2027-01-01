@@ -1,5 +1,7 @@
+import ast
 import csv
 import json
+import re
 from collections.abc import Callable
 from pathlib import Path
 
@@ -9,6 +11,13 @@ from pair_aware.schema import NEGATIVE, POSITIVE, SPLITS
 csv.field_size_limit(10**8)
 
 SPLIT_FILES = {"train": "train", "validation": "dev", "test": "test"}
+SOURCE_DOCUMENTS = {
+    "UD_Portuguese-Bosque": r"(.+)-\d+[A-Za-z]?$",
+    "UD_Portuguese-PetroGold": r"(\d+)-",
+    "UD_Portuguese-Porttinari": r"(.+_DOC\d+)_",
+    "UD_Portuguese-PUD": r"([nw]\d{5})",
+}
+NUMBERED_TREEBANKS = ("UD_Portuguese-CINTIL",)
 
 
 def read_table(path: Path, delimiter: str, header: list[str], quoted: bool = True) -> list[dict[str, str]]:
@@ -156,9 +165,35 @@ def read_paradetox(directory: Path, specification: dict) -> list[RawPair]:
     return [paradetox_pair(number, row) for number, row in enumerate(rows, start=1)]
 
 
+def source_document(treebank: str, sentence: str) -> str:
+    pattern = SOURCE_DOCUMENTS.get(treebank)
+    found = re.match(pattern, sentence) if pattern else None
+    return f"{treebank}:{found.group(1)}" if found else ""
+
+
+def neighbouring_sentences(numbers: list[int], gap: int) -> dict[int, int]:
+    ordered = sorted(set(numbers))
+    first: dict[int, int] = {}
+    for previous, number in zip([None, *ordered], ordered):
+        first[number] = number if previous is None or number - previous > gap else first[previous]
+    return first
+
+
+def source_documents(sources: list[tuple[str, str]], gap: int) -> list[str]:
+    numbered = [int(sentence) for treebank, sentence in sources if treebank in NUMBERED_TREEBANKS]
+    first = neighbouring_sentences(numbered, gap)
+    return [
+        f"{treebank}:{first[int(sentence)]}" if treebank in NUMBERED_TREEBANKS else source_document(treebank, sentence)
+        for treebank, sentence in sources
+    ]
+
+
 def read_multiblimp(directory: Path, specification: dict) -> list[RawPair]:
     with (directory / "data.tsv").open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle, delimiter="\t", strict=True))
+    metadata = [ast.literal_eval(row["metadata"]) for row in rows]
+    sources = [(item["treebank"].split("/")[0], item["sent_id"]) for item in metadata]
+    documents = source_documents(sources, specification["sentence_gap"])
     return [
         RawPair(
             str(number),
@@ -166,8 +201,9 @@ def read_multiblimp(directory: Path, specification: dict) -> list[RawPair]:
             Member(f"{number}.grammatical", row["sen"]),
             Member(f"{number}.ungrammatical", row["wrong_sen"]),
             POSITIVE,
+            document,
         )
-        for number, row in enumerate(rows, start=1)
+        for number, (row, document) in enumerate(zip(rows, documents), start=1)
     ]
 
 

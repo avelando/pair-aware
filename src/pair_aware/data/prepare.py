@@ -196,7 +196,7 @@ def prepare(corpus: str, specification: dict) -> dict:
         "lowercase_input": specification.get("lowercase_input", False),
         "split_rule": "author partitions"
         if authored
-        else f"70/10/20 over groups, seed {SPLIT_SEED}, near-duplicate and shared-passage links",
+        else f"70/10/20 over groups, seed {SPLIT_SEED}, near-duplicate, shared-passage and source-document links",
         "raw_sha256": checksums,
         **report,
         "partition_sha256": partition_sha256,
