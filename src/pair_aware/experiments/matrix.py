@@ -8,7 +8,7 @@ from pair_aware.experiments.config import Campaign, Corpus, Grid, Model
 from pair_aware.experiments.errors import ConfigError
 from pair_aware.experiments.fields import BASELINE_FIELDS, TRAINING_FIELDS, typed
 from pair_aware.experiments.hashing import value_sha256
-from pair_aware.pairing import DEFAULT_ENCODER, DEFAULT_ENCODER_REVISION, PAIR_STRATEGIES
+from pair_aware.pairing import ASSIGNMENT_STRATEGIES, DEFAULT_ENCODER, DEFAULT_ENCODER_REVISION, PAIR_STRATEGIES
 from pair_aware.results.layout import CONDITION_FIELDS
 from pair_aware.training import TrainingConfig
 from pair_aware.training.config import OPTIONAL_SETTINGS
@@ -62,7 +62,7 @@ class RunSpec:
             "baseline": self.baseline,
             "settings": self.settings,
         }
-        if self.strategy in ("similarity", "dissimilarity"):
+        if self.strategy in ASSIGNMENT_STRATEGIES:
             values["encoder"] = {"name": DEFAULT_ENCODER, "revision": DEFAULT_ENCODER_REVISION}
         return values
 
