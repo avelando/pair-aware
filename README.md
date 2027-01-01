@@ -6,7 +6,7 @@ This repository contains the corpora preparation, the models, the experiment run
 
 **In short:** Transformers and TF-IDF models are trained on four corpora whose texts come in pairs of opposite classes, such as a pun and its edited version without the pun. The same texts are presented alone, in balanced batches, or with random, similar or original partners, under four loss functions and with 10 to 100% of the data. All models are then evaluated on single texts, with five seeds and paired statistical comparisons.
 
-**Status:** the official campaign is complete. Its 1,748 trained models and 2,185 evaluations were verified and are in `results/official/`, with a summary in [Official results](#official-results). The four supplementary campaigns, with 824 more models, are also complete and verified, in `results/supplementary/`; see [Supplementary results](#supplementary-results). Earlier versions of the project are kept as the tags `v1.0.0`, `v2.0.0` and `v3.0.0`, and their results are not used here.
+**Status:** the official campaign is complete. Its 1,748 trained models and 2,185 evaluations were verified and are in `results/official/`, with a summary in [Official results](#official-results). The four supplementary campaigns, with 824 more models, are also complete and verified, in `results/supplementary/`; see [Supplementary results](#supplementary-results). The [third stage](#third-stage-pair-properties) studies properties of the pairs. Earlier versions of the project are kept as the tags `v1.0.0`, `v2.0.0` and `v3.0.0`, and their results are not used here.
 
 ## Contents
 
@@ -75,15 +75,21 @@ results/             official and supplementary runs, summaries, analyses, table
 
 `imdb_contrast` only evaluates models trained on `imdb_cad`. Its original reviews repeat the `imdb_cad` test set, so the edited members are also reported alone.
 
-Three corpora were added on 2027-01-01 for the [third stage](#third-stage-pair-properties):
+Three corpora were added for the [third stage](#third-stage-pair-properties):
 
 | Corpus | Language | Classes (positive / negative) | Relation between partners | Pairs: train / validation / test |
 |---|---|---|---|---|
-| `multiblimp_pt` | Portuguese | grammatical / ungrammatical sentence | one word changed by rule, which breaks agreement | 1,340 / 191 / 383 |
+| `multiblimp_pt` | Portuguese | grammatical / ungrammatical sentence | one word changed by rule, which breaks agreement | 1,403 / 176 / 335 |
 | `porsimplessent` | Portuguese | original / simplified sentence | simplification by a linguist, without splitting the sentence | 1,092 / 156 / 264 |
 | `museum_pt` | Portuguese | original / simplified sentence | simplification of museum texts by linguists | – / – / 328 |
 
-`museum_pt` only evaluates models trained on `porsimplessent`. One pair per source sentence is kept in `multiblimp_pt`, and all sentences of one article form one group in `porsimplessent`. `fakebr` pairs articles on the same subject, which are less similar than the partners chosen by similarity (mean cosine 0.874 against 0.895); in the other corpora of the first stages the original partner is the closest. It is therefore read as a control for thematic pairs, not as another case of edited pairs.
+`museum_pt` only evaluates models trained on `porsimplessent`. All sentences of one article form one group in `porsimplessent`.
+
+`multiblimp_pt` keeps one pair per source sentence, and sentences of the same source document stay in one partition. The document comes from the sentence identifiers of the treebanks. For CINTIL, whose identifiers are only numbers, sentences at most 20 positions apart are treated as one document. 351 of the 1,914 sentences, from GSD and DANTEStocks, have no information on their document, so neighbours among them cannot be excluded. It covers only subject agreement: verb number (93 test pairs), person (132) and gender (13), and participle number (66) and gender (31). In 144 test pairs the wrong form is also a wrong form in the training data. Results on it describe these controlled phenomena, not grammatical acceptability in general.
+
+The labels of `porsimplessent` and `museum_pt` say that a sentence is an original or its simplification. They are not an absolute scale of complexity: a simplified sentence may be harder than another original. The two sets also differ in genre, news against museum texts, and in the criteria of simplification.
+
+`fakebr` pairs articles on the same subject, which are less similar than the partners chosen by similarity (mean cosine 0.874 against 0.895); in the other corpora of the first stages the original partner is the closest. It is therefore read as a control for thematic pairs, not as another case of edited pairs.
 
 Two further sets, approved on 2026-12-30 before any confirmatory result was read, are used only in the supplementary campaign with new seeds. They never take part in the choice of models or settings:
 
@@ -92,7 +98,7 @@ Two further sets, approved on 2026-12-30 before any confirmatory result was read
 | `amazon_polarity` | `imdb_cad` | positive / negative product review | 2,000 per class |
 | `civil_comments` | `paradetox` | toxicity of at least 0.5 / exactly 0, comments of 5 to 25 words | 2,000 per class |
 
-The third stage adds four sets for models trained on `imdb_cad`, used by the authors of PairCFR: `amazon_reviews`, `yelp_reviews` and `twitter_sentiment`, with 2,000 texts per class, and `movie_sentences` (SST-2), with 850.
+The third stage adds four sets for models trained on `imdb_cad`, used by the authors of PairCFR: `amazon_reviews`, `yelp_reviews` and `twitter_sentiment`, with 3,000 texts per class, and `movie_sentences` (SST-2), with 900.
 
 Texts are drawn once with a fixed seed from the public test files, and those that share content with the training or validation texts are left out. They have no pairs, so only classification metrics and ROC-AUC apply. Classes are balanced by design and do not describe natural frequencies.
 
@@ -121,6 +127,24 @@ The texts are not stored in this repository. The links below open the exact vers
 
 `faketruebr` is prepared by the code but not used in the experiments: [jpchav98/FakeTrue.Br](https://github.com/jpchav98/FakeTrue.Br/tree/37cdd5f2ac697a7cd3d678373f29a9d731a13e02) (`FakeTrueBr_corpus.csv`, no licence stated).
 
+References of the corpora:
+
+| Corpus | Reference |
+|---|---|
+| `puntuguese` | Inácio et al. [Puntuguese: A Corpus of Puns in Portuguese with Micro-edits](https://aclanthology.org/2024.lrec-main.1167). LREC-COLING 2024 |
+| `fakebr` | Monteiro et al. [Contributions to the Study of Fake News in Portuguese: New Corpus and Automatic Detection Results](https://doi.org/10.1007/978-3-319-99722-3_33). PROPOR 2018 |
+| `imdb_cad` | Kaushik, Hovy and Lipton. [Learning the Difference that Makes a Difference with Counterfactually-Augmented Data](https://arxiv.org/abs/1909.12434). ICLR 2020 |
+| `imdb_contrast` | Gardner et al. [Evaluating Models' Local Decision Boundaries via Contrast Sets](https://aclanthology.org/2020.findings-emnlp.117). Findings of EMNLP 2020 |
+| `paradetox` | Logacheva et al. [ParaDetox: Detoxification with Parallel Data](https://aclanthology.org/2022.acl-long.469). ACL 2022 |
+| `multiblimp_pt` | Jumelet, Weissweiler, Nivre and Bisazza. [MultiBLiMP 1.0: A Massively Multilingual Benchmark of Linguistic Minimal Pairs](https://aclanthology.org/2026.tacl-1.10). TACL 14, 2026 |
+| `porsimplessent` | Leal, Duran and Aluísio. [A Nontrivial Sentence Corpus for the Task of Sentence Readability Assessment in Portuguese](https://aclanthology.org/C18-1034/). COLING 2018 |
+| `museum_pt` | Scalercio, Finatto and Paes. [Enhancing Sentence Simplification in Portuguese: Leveraging Paraphrases, Context, and Linguistic Features](https://aclanthology.org/2024.findings-acl.895). Findings of ACL 2024. They curated simplifications by linguists proposed earlier by Finatto and Tcacenco |
+| `amazon_polarity`, `yelp_reviews` | Zhang, Zhao and LeCun. [Character-level Convolutional Networks for Text Classification](https://arxiv.org/abs/1509.01626). NIPS 2015 |
+| `civil_comments` | Borkan et al. [Nuanced Metrics for Measuring Unintended Bias with Real Data for Text Classification](https://arxiv.org/abs/1903.04561). WWW 2019 Companion |
+| `amazon_reviews` | Ni, Li and McAuley. [Justifying Recommendations using Distantly-Labeled Reviews and Fine-Grained Aspects](https://aclanthology.org/D19-1018/). EMNLP 2019; copy by the authors of PairCFR |
+| `twitter_sentiment` | Rosenthal, Farra and Nakov. [SemEval-2017 Task 4: Sentiment Analysis in Twitter](https://aclanthology.org/S17-2088/). SemEval 2017; same copy |
+| `movie_sentences` | Socher et al. [Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank](https://aclanthology.org/D13-1170/). EMNLP 2013; same copy |
+
 Manual download is not needed. `pair_aware.data.prepare` downloads the files, checks their SHA-256 and recreates the partitions; see [Reproduction](#reproduction).
 
 ## Training strategies
@@ -134,8 +158,11 @@ Manual download is not needed. `pair_aware.data.prepare` downloads the files, ch
 | `real` | original partner in the corpus | 8 pairs |
 | `random_dynamic` | random text, drawn again in each epoch | 8 pairs |
 | `dissimilarity` | one-to-one assignment with minimum total semantic similarity | 8 pairs |
+| `matched` | one-to-one assignment to texts of other groups that are about as close as the original partner | 8 pairs |
 
-Every strategy uses each training text once per epoch. `random`, `similarity` and `dissimilarity` never join two texts of the same group, so they never recreate an original pair. Similarity is the cosine between embeddings of `intfloat/multilingual-e5-base`, computed on training texts only.
+Every strategy uses each training text once per epoch. `random`, `similarity` and `dissimilarity` never join two texts of the same group, so they never recreate an original pair. The same holds for `matched`. Similarity is the cosine between embeddings of `intfloat/multilingual-e5-base`, computed on training texts only.
+
+`matched` exists to separate the correspondence of the original pair from its proximity. For each text it looks for a partner whose cosine, word overlap (Jaccard) and relative length difference are the closest to those of the original pair, with weights 4, 2 and 1 on differences in standard deviations. It is only possible where such partners exist. The share of training pairs with another partner at a comparable distance (cosine within 0.01, overlap and length difference within 0.1) is 88.1% on `fakebr`, 5.2% on `puntuguese`, 4.2% on `paradetox`, 0.7% on `porsimplessent` and 0.1% on `imdb_cad`. In `multiblimp_pt` the partners differ in one word, so none exists. The strategy is therefore used on `fakebr` alone.
 
 ## Models
 
@@ -221,7 +248,7 @@ Traditional models, at 10, 25, 50 and 100%: the five individual models, and both
 | Development | synthetic data and pilot runs | 7 | `artifacts/` |
 | Exploratory | training and validation | 7, 11, 19 | `artifacts/`, with the choices in `docs/selection/` |
 | Official | training, validation and test | 13, 21, 42, 73, 101 | `results/official/` |
-| Supplementary | training, validation and test | the official ones; 103, 107, 109, 113, 127 in S3 | `results/supplementary/` |
+| Supplementary | training, validation and test | the official ones; 103, 107, 109, 113, 127 in S3; the third stage has [its own](#third-stage-pair-properties) | `results/supplementary/` |
 
 Test partitions are stored in a separate directory that exploratory campaigns do not mount. Rules of selection are committed before the results they govern are read.
 
@@ -495,7 +522,7 @@ podman compose run --rm cpu uv pip install --no-deps --target .cache/pyarrow pya
 podman compose run --rm -e PYTHONPATH=/workspace/src:/workspace/.cache/pyarrow cpu python -m pair_aware.data.external all
 ```
 
-The three campaigns of the [third stage](#third-stage-pair-properties) follow the same steps, with the files `p1_portuguese_pairs`, `p2_pair_closeness` and `p3_paircfr`. P1 is written by `tools/build_configs.py` from `docs/selection/p1_*.json`, chosen by the exploratory campaigns `p1_models`, `p1_relation` and `p1_traditional`. P2 needs six variants of the corpora, and P3 the four new external sets:
+The four campaigns of the [third stage](#third-stage-pair-properties) follow the same steps, with the files `p1_portuguese_pairs`, `p2_pair_closeness`, `p2_matched_partner` and `p3_paircfr`. P1 is written by `tools/build_configs.py` from `docs/selection/p1_*.json`; the searches behind it are listed in [docs/selection/](docs/selection/). P2 needs six variants of the corpora, and P3 the four new external sets:
 
 ```bash
 for corpus in puntuguese imdb_cad paradetox; do
@@ -541,8 +568,13 @@ The third stage has its own comparisons, and `describe_behaviour` reads the offi
 
 ```bash
 podman compose run --rm cpu python -m pair_aware.analysis.third_stage
+podman compose run --rm cpu python -m pair_aware.analysis.strata
+podman compose run --rm gpu python -m pair_aware.analysis.describe_halves
+podman compose run --rm cpu python -m pair_aware.analysis.linear_review
 podman compose run --rm cpu python -m pair_aware.analysis.describe_behaviour
 ```
+
+`third_stage` makes the planned and secondary comparisons. `strata` repeats them by length cue, and by phenomenon on `multiblimp_pt`. `describe_halves` compares the two halves of P2, and `linear_review` reviews the official relational linear models.
 
 The corpora of P1 get the same descriptions, in `results/supplementary/analysis/portuguese/`:
 
@@ -616,6 +648,21 @@ Outcome of the 40 planned tests, after the correction inside each question:
 
 The seven equivalences are: a partner in the batch against a balanced batch on `imdb_cad`; original against random and against similar partners on `imdb_cad` and `paradetox`; and `margin` and `logistic` against `ce` on `paradetox`. An inconclusive test does not show that two conditions are equal. All values are in `results/official/analysis/primary.csv`.
 
+**Relational linear models lose performance.** Against the conventional version of the same model, training on differences between original partners is worse on `fakebr` and `paradetox` with both models, and on `imdb_cad` with the linear SVM in macro-F1 and with both in ROC-AUC. It is never better on these four. The only interval in favour of a relational model is on `imdb_contrast`, for the SVM with similar partners: 1.95 points (0.53 to 3.37, not corrected). Differences in percentage points, all training data; bold where p < 0.05 after the Holm correction over corpora, models and partners:
+
+| Corpus | Model | `real` − conventional, macro-F1 | ROC-AUC | Brier score | `real` − `random`, macro-F1 |
+|---|---|---:|---:|---:|---:|
+| `puntuguese` | linear SVM | 0.54 | −0.01 | 0.01 | 0.09 |
+| `puntuguese` | logistic regression | −0.08 | 0.07 | −0.00 | −0.02 |
+| `fakebr` | linear SVM | **−3.30** | **−1.92** | **2.13** | **−2.19** |
+| `fakebr` | logistic regression | **−3.58** | **−2.26** | **2.43** | **−2.20** |
+| `imdb_cad` | linear SVM | **−2.77** | **−1.12** | **1.07** | **−2.17** |
+| `imdb_cad` | logistic regression | −0.20 | **−0.39** | 0.27 | 0.18 |
+| `paradetox` | linear SVM | **−2.18** | **−1.33** | **1.87** | **−0.98** |
+| `paradetox` | logistic regression | **−2.00** | **−1.26** | **1.70** | **−1.06** |
+
+A higher Brier score is worse. On `fakebr` and `paradetox`, random and similar partners also lose, but less than the original ones. The loss also appears in ROC-AUC, so it does not come from the threshold alone. This analysis is retrospective, made after the results were seen, and compares complete methods: the relational and the conventional model differ in training examples and in their number, not only in the use of pairs. It says nothing about the Transformer objectives. All metrics are in `results/official/analysis/linear_review.csv`; the same comparisons are planned in advance for the new corpora of the [third stage](#third-stage-pair-properties).
+
 Two runs on `puntuguese` did not learn: `random_dynamic` with `margin`, seed 42, and `real` with `contrastive`, seed 73. They are kept in every mean above, and the second lowers the value of `contrastive`. `primary.csv` also gives each affected comparison without that seed; none of them becomes a significant difference.
 
 The clock of the training machine ran about 7 h 47 min ahead when it was checked near the end of the campaign, so dates in run files and commits may be ahead of real time. Training times come from a counter that does not depend on that clock.
@@ -657,33 +704,92 @@ All comparisons are in `results/supplementary/analysis/`.
 
 ## Third stage: pair properties
 
-The first stages compared strategies on whole corpora. This stage asks when pairs could matter: with other relations in Portuguese, with closer or more distant partners, and under the conditions of a published method that reports a gain. Everything in this section up to "Results" was committed before any model of the campaigns was trained. Portuguese and English are never mixed in training, evaluation or in one number.
+The first stages compared strategies on whole corpora. This stage asks when pairs could matter: with other relations in Portuguese, with closer or more distant partners, with the original partner against an equally close one, and under the conditions of a published method that reports a gain. This section up to "Results" was committed before any confirmatory model was trained. Searches on validation data had already run; the first of them started a few minutes before the first version of the plan was saved. Portuguese and English are never mixed in training, evaluation or in one number.
 
-| Campaign | Question | Data | GPU runs |
-|---|---|---|---:|
-| `p1_portuguese_pairs` | Do the main comparisons hold on two more Portuguese relations? | `multiblimp_pt`, `porsimplessent`; also `museum_pt` for evaluation | 280 |
-| `p2_pair_closeness` | Do close original pairs help more than distant ones? | halves of the training pairs of `puntuguese`, `imdb_cad` and `paradetox` with the smallest and the largest edits | 300 |
-| `p3_paircfr` | Is the gain reported by PairCFR reproduced, and does it need the original partner? | `imdb_cad`; four external sets | 80 |
+| Campaign | Question | Data | Seeds | Transformers |
+|---|---|---|---:|---:|
+| `p1_portuguese_pairs` | What do balance, organisation in pairs, the original partner and an objective that reads it each contribute on two more Portuguese relations? | `multiblimp_pt`, `porsimplessent`; also `museum_pt` for evaluation | 10 | 280 |
+| `p2_pair_closeness` | Does the original partner matter when pairs are close, and when they are distant? | halves of the training pairs of `puntuguese`, `imdb_cad` and `paradetox` | 10 | 300 |
+| `p2_matched_partner` | Is the original partner better than another text at a similar distance? | `fakebr` | 10 | 20 |
+| `p3_paircfr` | Is the gain reported by PairCFR reproduced, and which step produces it? | `imdb_cad`; four external sets | 30 with `contrastive`, 10 with `ce` | 160 |
 
-All use ten seeds, those of the official campaign and of S3.
+### Four mechanisms, kept apart
 
-**P1** trains `ce` with every fixed strategy, `margin` with the pair strategies and `contrastive` with all but `dissimilarity`. `logistic` is left out because it asks the same question as `margin` and gave the same outcomes in the ten-seed tests. Traditional models run as a reference.
+| Mechanism | Comparison | Reads which text is the partner |
+|---|---|---|
+| Class balance of the batch | `balanced` − `individual`, `ce` | no |
+| Organisation in pairs | `random` − `balanced`, `ce` | no |
+| Original partner | `real` − `random`, `margin` | yes |
+| Objective that reads the partner | `margin` − `ce`, `real` | yes |
 
-**P2** splits the training pairs by the share of words edited between partners, inside quarters of text length, keeping whole groups together. Validation and test do not change. Median share of edited words, closest and farthest half: `puntuguese` 0.09 and 0.22, `imdb_cad` 0.08 and 0.19, `paradetox` 0.14 and 0.50. `fakebr` is out because of its ceiling, and `multiblimp_pt` because every pair differs in one word.
+`margin` and `logistic` compare the scores of two partners. `ce` and `contrastive` see pairs only through the composition of the batch, so the original partner changes little in them. The main tests of correspondence therefore use `margin` alone, and no main test averages loss functions. The comparisons of the official campaign stay as they were planned; the new ones apply only to this stage.
 
-**P3** follows [PairCFR](https://aclanthology.org/2024.acl-long.646/) (Qiu et al., ACL 2024) for BERT base: learning rate 3e-5, 16 texts per batch, 350 tokens, up to 20 epochs with patience 5, lowest validation loss, trade-off 0.7, temperature 0.3, and a contrastive loss whose denominator has the positive and the texts of the other class. Its ShuffCAD is `individual` here and its PairCAD is `real`. `balanced` and `random` do not exist in the paper and separate pairing from batch composition. Known differences: seeds, BF16, no weight decay on biases and normalization, pairs mixed into new batches every epoch, balanced samples of the external sets, and no IMDb test of 67,000 reviews, because it includes the source of the corpus.
+### Campaigns
 
-Planned tests, two-sided, with the Holm correction inside each family:
+**P1** trains `ce` with every strategy except `matched` and `random_dynamic`, `margin` with the pair strategies and `contrastive` with all but `dissimilarity`. `logistic` is left out because it asks the same question as `margin` and gave the same outcomes in the ten-seed tests. The traditional models run as references, and their relational versions have confirmatory tests, motivated by the losses seen in the [official campaign](#official-results).
+
+**P2** splits the training pairs by the share of words edited between partners, inside quarters of text length, keeping whole groups together. Validation, test, classes and number of updates are the same in both halves. Inside a half, strategies use the same texts, so their difference is an experimental effect of the partner. The difference between halves is an association: the halves also differ in other properties, described below, and proximity was not assigned at random.
+
+| Property, closest / farthest half | `puntuguese` | `imdb_cad` | `paradetox` |
+|---|---:|---:|---:|
+| Pairs | 991 / 990 | 853 / 850 | 4,125 / 4,123 |
+| Share of edited words, median | 0.09 / 0.22 | 0.08 / 0.19 | 0.14 / 0.50 |
+| Cosine between partners, mean | 0.971 / 0.943 | 0.973 / 0.954 | 0.960 / 0.917 |
+| Word overlap (Jaccard), mean | 0.83 / 0.64 | 0.87 / 0.73 | 0.79 / 0.45 |
+| Words per text, positive class, mean | 12.5 / 12.2 | 166.9 / 161.5 | 10.5 / 10.8 |
+| Words per text, negative class, mean | 12.4 / 11.6 | 168.3 / 165.8 | 9.7 / 8.9 |
+| ROC-AUC of length alone for the class | 0.51 / 0.54 | 0.49 / 0.48 | 0.57 / 0.64 |
+| Edited words that replace a word | 84% / 57% | 61% / 48% | 37% / 38% |
+| European Portuguese | 29% / 24% | – | – |
+
+In `paradetox`, toxic texts are longer, more so in the farthest half, so length is a stronger cue there. Every comparison is repeated by the sign of the length difference of the test pairs. `fakebr` is out because of its ceiling, and `multiblimp_pt` because every pair differs in one word.
+
+**P2, matched partners.** On `fakebr`, `matched` partners are not as close as the original ones in every respect: in standard deviations, −0.21 in cosine, −0.35 in word overlap, +0.23 in length difference and +0.20 in the share of edited words. What remains between `real` and `matched` mixes correspondence with these small differences. The relation is thematic, so the answer does not extend to minimal edits.
+
+**P3** is an adapted reproduction of [PairCFR](https://aclanthology.org/2024.acl-long.646/) (Qiu et al., ACL 2024) for BERT base: learning rate 3e-5, 16 texts per batch, 350 tokens, up to 20 epochs with patience 5, lowest validation loss, trade-off 0.7, temperature 0.3, and a contrastive loss whose denominator has the positive and the texts of the other class. Its ShuffCAD is `individual` here and its PairCAD is `real`. `balanced` and `random` do not exist in the paper; they split its comparison into steps of balance, organisation in pairs and original partner.
+
+| Point | Paper or its code | Here |
+|---|---|---|
+| Evaluation sets | whole sets: 207,000, 38,000, 10,300 and 1,820 texts | balanced samples of 6,000, 6,000, 6,000 and 1,800 texts, none repeated from the training corpus |
+| In-domain test | IMDb, 67,000 reviews | not used, because it includes the source of the corpus; `imdb_cad` and `imdb_contrast` are reported |
+| Training texts | 3,414 | 3,406, after the exclusions of this project |
+| Seeds | 10 | 30 with `contrastive`, 10 with `ce`, other values |
+| Learning rate, temperature, trade-off | searched by its authors | their selected values, no search |
+| Batches of pairs | the same batches every epoch in a new order; the last incomplete one is dropped | pairs mixed into new batches every epoch; all are used |
+| Weight decay of 0.1 | every parameter | not on biases and normalization |
+| Text without a positive in the batch | counts as zero in the contrastive loss | left out of its mean |
+| Precision | 32 bits | BF16 |
+| Significance | paired t test over seeds | also counts the sampling of evaluation texts |
+
+The points about batches, weight decay and missing positives follow the training code used in the whole project, are equal in all conditions, and were kept on purpose. In paired and balanced batches every text has a positive, so the last of them only concerns rare `individual` batches. The early stopping is that of the paper; each run records its updates and the selected epoch, because the validation loss includes the contrastive term and may select differently from `ce`.
+
+The paper reports 0.51 points of accuracy between PairCAD and ShuffCAD on average. With the variation between seeds seen in S3, ten seeds would detect it with a probability of 0.37 and 30 seeds with 0.80 ([p3_power.md](docs/selection/p3_power.md)). The number of seeds and the size of the external sets were raised once, before any run, and will not be raised again. A result that is not significant does not refute the paper.
+
+### Planned tests
+
+Two-sided, with the Holm correction inside each family over its corpora. `primary.csv` also gives the correction over all tests of a campaign.
 
 | Family | Comparison | Metric | Tests |
 |---|---|---|---:|
-| P1: H0, H1, H2, H3a, H3b, H4 | those of the [official campaign](#statistical-comparisons), without `logistic` | macro-F1 | 14 |
-| P1: C | original against random partners, and pairs against `individual`/`ce` | Pair Exact Match | 4 |
-| P2: Q1 | (`real` − `random`, `ce` and `margin`) on the closest half − on the farthest half | macro-F1 | 3 |
-| P2: Q2 | (`real` − `individual`, `ce`) on the closest half − on the farthest half | macro-F1 | 3 |
-| P3: R | `real` − `individual` and `real` − `random`, contrastive; contrastive − `ce`, `real` | mean accuracy on the four external sets | 3 |
+| P1: B | `balanced` − `individual`, `ce` | macro-F1 | 2 |
+| P1: O | `random` − `balanced`, `ce` | macro-F1 | 2 |
+| P1: K | `real` − `random`, `margin` | macro-F1 | 2 |
+| P1: U | `margin` − `ce`, `real` | macro-F1 | 2 |
+| P1: T | `real` with `margin` − `individual` with `ce` | macro-F1 | 2 |
+| P1: C | `real` − `random`, `margin` | Pair Exact Match | 2 |
+| P1: LM | relational linear models with `real` − conventional versions | macro-F1 | 4 |
+| P1: LP | relational linear models, `real` − `random` | macro-F1 | 4 |
+| P2: Q1 | `real` − `random`, `margin`, inside each half | macro-F1 | 6 |
+| P2: Q2 | `real` − `random`, `margin`, closest half − farthest half | macro-F1 | 3 |
+| P2: M | `real` − `matched`, `margin` | macro-F1 | 1 |
+| P2: ML | relational linear models, `real` − `matched` | macro-F1 | 2 |
+| P3: R | `real` − `individual`, `contrastive`; `contrastive` − `ce`, `real` | mean accuracy on the four external sets | 2 |
+| P3: D | `balanced` − `individual`, `random` − `balanced`, `real` − `random`, `contrastive` | same | 3 |
 
-P1 is confirmatory: no result existed on its corpora. P2 and P3 were specified before their results, on corpora whose other results were known. The equivalence margin of P1 is the smaller of 0.010 and 10% of the validation error of `individual`/`ce` in the selection. All other comparisons are secondary.
+- **Status.** P1 is confirmatory: no test result of its corpora existed. P2 and P3 were specified before their results, on corpora whose other results were known, and are not independent confirmations of the official campaign.
+- **Equivalence** in P1 uses the smaller of 0.010 and 10% of the validation error of `individual`/`ce` as margin. It is tested only if the interval expected from validation data fits inside the margin; otherwise the result is an estimate with its interval. In both corpora the expected 90% half-width (0.51 and 1.70 points) is larger than the margin (0.24 and 1.00), so P1 makes no equivalence test ([details](docs/selection/README.md#third-stage)).
+- **Reading.** A difference, an equivalence and insufficient evidence are three outcomes. The last one does not show that two conditions are equal.
+- **Everything else** is secondary: `ce` and `contrastive` versions of each comparison, similar and dissimilar partners, the comparisons of the official campaign, other metrics, external sets and strata.
 
 Resources examined and not used: Gov-Lang-BR, Fake.Br-LLM and FakeTrue.BR-LLM, PolyTruth, and the sentence splits and joint levels of PorSimplesSent. In them, the same text appears with both labels, the class can be read from length or from the style of the generator, or too few pairs are in Portuguese.
 
@@ -707,6 +813,9 @@ All tables are CSV files in `results/report/tables/`. Means and standard deviati
 | `main_comparisons.csv` | the 40 planned tests, beside their repetition with ten seeds |
 | `linear_comparisons.csv` | relational against conventional linear models |
 | `external_comparisons.csv` | main comparisons on other corpora, macro-F1 and ROC AUC |
+| `third_stage_tests.csv` | the planned tests of P1, P2 and P3 |
+| `portuguese_pairs_levels.csv`, `pair_closeness_levels.csv` | macro-F1 of every condition of P1 and P2 |
+| `paircfr_accuracy.csv` | accuracy of every condition of P3, by set |
 
 The figures are in `results/report/figures/`, as PDF and PNG, and the values drawn in each one are in `data/<figure>.csv`. Bars are 95% intervals.
 
@@ -719,6 +828,9 @@ The figures are in `results/report/figures/`, as PDF and PNG, and the values dra
 | `surface_readers` | models that read only surface features against models that read the text |
 | `fakebr_variants` | `fakebr` as published, with reduced cues and without punctuation |
 | `external_comparisons` | main comparisons on other corpora: ten seeds on `imdb_contrast`, five new seeds on the others |
+| `portuguese_pairs` | planned comparisons of P1 |
+| `pair_closeness` | original partners against random partners in each half of P2 |
+| `paircfr` | planned comparisons of P3, by set and on average |
 
 The Markdown files in `results/official/summary/` show the same tables as the CSV files beside them.
 
@@ -728,8 +840,13 @@ The Markdown files in `results/official/summary/` show the same tables as the CS
 - Validation macro-F1 on `fakebr` is above 0.99 for conventional training, which leaves little room for differences between strategies. Its classes also differ in surface features such as final punctuation.
 - 5 to 15% of the `fakebr` texts exceed 512 tokens and are truncated.
 - In `paradetox`, more than half of the neutral texts and none of the toxic ones contain capital letters. Its texts are lowercased for every model.
+- `imdb_contrast` is not independent of `imdb_cad`: its original reviews are in that test set, by design of its authors. Only its edited members are new texts.
+- `fakebr` is a thematic control, not a case of edited pairs, and its results say nothing about minimal edits. It was part of the 40 planned tests and of their Holm families, which are not recomputed, but it is not a replication of an effect on edited pairs.
+- The Holm families of the official campaign and of P2 join corpora of both languages. This corrects for the number of tests and mixes no effect.
+- One learning rate per corpus serves every strategy. If a strategy works best at another rate, its comparison reflects that choice; see the check in [docs/selection/](docs/selection/).
+- The 31 test articles of `porsimplessent` limit its precision, whatever the number of seeds.
 - The author partitions of `puntuguese` share some question openings with different answers.
-- The external sets change domain, length and annotation at the same time, so a drop in performance has no single cause. No suitable Portuguese set was found.
+- The external sets change domain, length and annotation at the same time, so a drop in performance has no single cause. No suitable Portuguese set was found for `puntuguese` and `fakebr`.
 - The search for settings is small, and settings chosen on the full training set are reused for the reduced subsets.
 - Fine-tuning can collapse to a single predicted class. Such runs are kept, and the summaries count them in `single_class_runs`.
 - Smaller subsets also receive fewer updates, so the effect of the amount of data is not isolated from the length of training.
