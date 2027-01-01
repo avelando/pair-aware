@@ -1,0 +1,41 @@
+family,contrast,dataset,difference,low_95,high_95,margin,p_value,p_holm,p_equivalence_holm,outcome,evidence,difference_ten_seeds,low_95_ten_seeds,high_95_ten_seeds,p_holm_ten_seeds,p_equivalence_holm_ten_seeds,outcome_ten_seeds
+H0,"paired, all losses - individual ce",fakebr,0.1286,-0.1813,0.4384,n/a,0.3695582100165869,1.0,n/a,inconclusive,specified after observation,0.0386,-0.1609,0.238,1.0,n/a,inconclusive
+H0,"paired, all losses - individual ce",imdb_cad,0.0392,-0.7031,0.7814,0.56,0.9078596426528914,1.0,0.2212489933774976,inconclusive,confirmatory,0.0965,-0.3124,0.5055,1.0,0.0419549619776908,equivalent
+H0,"paired, all losses - individual ce",paradetox,-0.0835,-0.2544,0.0875,0.18,0.3073719823250197,1.0,0.2412706406663391,inconclusive,confirmatory,-0.0907,-0.2111,0.0297,0.5372420056950269,0.1076471234448101,inconclusive
+H0,"paired, all losses - individual ce",puntuguese,-0.3723,-2.7383,1.9937,1.0,0.7023261088770218,1.0,0.2626036283180233,inconclusive,specified after observation,-0.1594,-1.2075,0.8887,1.0,0.1076471234448101,inconclusive
+H1,"balanced - individual, ce",fakebr,0.1543,-0.3091,0.6176,n/a,0.4506375117193357,1.0,n/a,inconclusive,specified after observation,-0.007,-0.331,0.317,1.0,n/a,inconclusive
+H1,"balanced - individual, ce",imdb_cad,0.0605,-0.6675,0.7885,0.56,0.8636064255616673,1.0,0.16702419493089,inconclusive,confirmatory,-0.021,-0.4572,0.4153,1.0,0.0246099612207271,equivalent
+H1,"balanced - individual, ce",paradetox,-0.0085,-0.193,0.176,0.18,0.9240175759593816,1.0,0.0999226851903157,inconclusive,confirmatory,-0.121,-0.3496,0.1076,1.0,0.296500975703687,inconclusive
+H1,"balanced - individual, ce",puntuguese,-0.1675,-2.0891,1.7541,1.0,0.8422538072013359,1.0,0.1695094461405438,inconclusive,specified after observation,0.0662,-1.0775,1.21,1.0,0.1032128623757792,inconclusive
+H2,"paired - balanced, ce",fakebr,0.014,-0.1721,0.2001,n/a,0.8719384839326261,1.0,n/a,inconclusive,specified after observation,0.0771,-0.1189,0.2732,1.0,n/a,inconclusive
+H2,"paired - balanced, ce",imdb_cad,0.0008,-0.4938,0.4954,0.56,0.9974380607018026,1.0,0.0429103891271862,equivalent,confirmatory,0.1508,-0.2424,0.5441,1.0,0.0627727705986206,inconclusive
+H2,"paired - balanced, ce",paradetox,-0.0919,-0.2061,0.0222,0.18,0.1126000356348713,0.4504001425394852,0.1282339104005164,inconclusive,confirmatory,0.0057,-0.1678,0.1792,1.0,0.0627727705986206,inconclusive
+H2,"paired - balanced, ce",puntuguese,0.6315,-0.2569,1.5199,1.0,0.1537133043174055,0.4611399129522166,0.1985880704049555,inconclusive,specified after observation,0.1977,-0.6479,1.0434,1.0,0.0627727705986206,inconclusive
+H3a,"real - random, all losses",fakebr,-0.0281,-0.1467,0.0906,n/a,0.6232047834573559,1.0,n/a,inconclusive,specified after observation,0.0105,-0.0744,0.0954,1.0,n/a,inconclusive
+H3a,"real - random, all losses",imdb_cad,-0.2106,-0.5221,0.1009,0.56,0.1814394573912354,0.7257578295649418,0.0304695106044682,equivalent,confirmatory,-0.1567,-0.3771,0.0637,0.6426562763222161,0.0004972815528016,equivalent
+H3a,"real - random, all losses",paradetox,-0.0074,-0.1476,0.1328,0.18,0.9093227547171604,1.0,0.0304695106044682,equivalent,confirmatory,0.009,-0.0686,0.0866,1.0,0.0001043277856662,equivalent
+H3a,"real - random, all losses",puntuguese,-1.797,-5.21,1.616,1.0,0.2238867034202205,0.7257578295649418,0.7194682920611957,inconclusive,specified after observation,-0.8864,-2.4189,0.6461,0.685163639344534,0.4364957925898295,inconclusive
+H3b,"real - similarity, all losses",fakebr,-0.0842,-0.2093,0.041,n/a,0.1692056469932779,0.6768225879731119,n/a,inconclusive,specified after observation,-0.0263,-0.1297,0.0771,1.0,n/a,inconclusive
+H3b,"real - similarity, all losses",imdb_cad,-0.0305,-0.4364,0.3754,0.56,0.8760660962643038,0.8760660962643038,0.013521709563853,equivalent,confirmatory,-0.0409,-0.2711,0.1892,1.0,4.718566578340023e-05,equivalent
+H3b,"real - similarity, all losses",paradetox,-0.0509,-0.1428,0.041,0.18,0.2752287352708342,0.6768225879731119,0.0093704693513796,equivalent,confirmatory,-0.0154,-0.0927,0.0619,1.0,8.490715855769893e-05,equivalent
+H3b,"real - similarity, all losses",puntuguese,-1.7299,-4.8888,1.429,1.0,0.2100848409034286,0.6768225879731119,0.7166063659523376,inconclusive,specified after observation,-0.7617,-2.2404,0.7169,1.0,0.3644780806205334,inconclusive
+H4,"contrastive - ce, paired",fakebr,-0.0047,-0.1483,0.1389,n/a,0.9473100582203192,1.0,n/a,inconclusive,specified after observation,-0.0257,-0.1342,0.0828,1.0,n/a,inconclusive
+H4,"contrastive - ce, paired",imdb_cad,-0.0956,-0.5286,0.3373,0.56,0.6368738839480028,1.0,0.1093258937784205,inconclusive,confirmatory,-0.1198,-0.4043,0.1648,1.0,0.0074480722351313,equivalent
+H4,"contrastive - ce, paired",paradetox,0.0566,-0.0514,0.1645,0.18,0.2950396689299575,1.0,0.0916347317190058,inconclusive,confirmatory,0.0432,-0.0388,0.1251,1.0,0.0040373190109947,equivalent
+H4,"contrastive - ce, paired",puntuguese,-1.9001,-6.223,2.4227,1.0,0.2939705073465548,1.0,0.7168097014695428,inconclusive,specified after observation,-0.9909,-2.8347,0.8529,1.0,0.4957160377491766,inconclusive
+H4,"logistic - ce, paired",fakebr,-0.1262,-0.3246,0.0721,n/a,0.1782812429693982,1.0,n/a,inconclusive,specified after observation,-0.0608,-0.2081,0.0866,1.0,n/a,inconclusive
+H4,"logistic - ce, paired",imdb_cad,0.0893,-0.3484,0.527,0.56,0.6740206049177148,1.0,0.1093258937784205,inconclusive,confirmatory,0.0583,-0.2371,0.3538,1.0,0.0040373190109947,equivalent
+H4,"logistic - ce, paired",paradetox,0.0028,-0.1068,0.1125,0.18,0.956962049459472,1.0,0.0151299678435998,equivalent,confirmatory,0.0276,-0.0411,0.0963,1.0,0.0002943883657655,equivalent
+H4,"logistic - ce, paired",puntuguese,-0.5711,-1.086,-0.0562,1.0,0.0304024684836317,0.3344271533199494,0.1509966302811199,inconclusive,specified after observation,-0.1974,-0.7634,0.3687,1.0,0.0119536628083748,equivalent
+H4,"margin - ce, paired",fakebr,-0.0281,-0.1966,0.1405,n/a,0.7048747595000411,1.0,n/a,inconclusive,specified after observation,-0.0397,-0.2067,0.1272,1.0,n/a,inconclusive
+H4,"margin - ce, paired",imdb_cad,-0.0819,-0.5587,0.3949,0.56,0.7214770157124517,1.0,0.1093258937784205,inconclusive,confirmatory,-0.0718,-0.3322,0.1886,1.0,0.0014380976994937,equivalent
+H4,"margin - ce, paired",paradetox,0.0085,-0.1081,0.1251,0.18,0.8747163423296379,1.0,0.032472685632923,equivalent,confirmatory,0.0276,-0.0479,0.1031,1.0,0.0010482927913409,equivalent
+H4,"margin - ce, paired",puntuguese,-0.874,-1.6116,-0.1363,1.0,0.023933557633366,0.2872026916003922,0.7168097014695428,inconclusive,specified after observation,-0.5053,-1.1657,0.1552,1.0,0.1316248435306038,inconclusive
+H5,"(paired - individual, ce) at 10% - at 100%",fakebr,-0.1546,-0.6438,0.3347,n/a,0.5157502059059567,1.0,n/a,inconclusive,confirmatory,n/a,n/a,n/a,n/a,n/a,n/a
+H5,"(paired - individual, ce) at 10% - at 100%",imdb_cad,0.0546,-0.844,0.9533,0.56,0.8990611161140452,1.0,0.7520390078442235,inconclusive,confirmatory,n/a,n/a,n/a,n/a,n/a,n/a
+H5,"(paired - individual, ce) at 10% - at 100%",paradetox,0.2136,-0.0488,0.476,0.18,0.1044307986988369,0.8354463895906955,1.0,inconclusive,confirmatory,n/a,n/a,n/a,n/a,n/a,n/a
+H5,"(paired - individual, ce) at 10% - at 100%",puntuguese,-0.4409,-1.9628,1.081,1.0,0.5396624386125638,1.0,0.8779137516605284,inconclusive,confirmatory,n/a,n/a,n/a,n/a,n/a,n/a
+H5,"(paired - individual, contrastive) at 10% - at 100%",fakebr,-0.0234,-0.5816,0.5348,n/a,0.9251417204175,1.0,n/a,inconclusive,confirmatory,n/a,n/a,n/a,n/a,n/a,n/a
+H5,"(paired - individual, contrastive) at 10% - at 100%",imdb_cad,0.1033,-0.7811,0.9876,0.56,0.8068249047537632,1.0,0.7520390078442235,inconclusive,confirmatory,n/a,n/a,n/a,n/a,n/a,n/a
+H5,"(paired - individual, contrastive) at 10% - at 100%",paradetox,0.0992,-0.1752,0.3736,0.18,0.4473490334529644,1.0,0.8779137516605284,inconclusive,confirmatory,n/a,n/a,n/a,n/a,n/a,n/a
+H5,"(paired - individual, contrastive) at 10% - at 100%",puntuguese,1.7992,-2.7753,6.3737,1.0,0.3517230793025357,1.0,1.0,inconclusive,confirmatory,n/a,n/a,n/a,n/a,n/a,n/a

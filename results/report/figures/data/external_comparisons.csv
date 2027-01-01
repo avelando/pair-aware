@@ -1,0 +1,25 @@
+metric,family,contrast,dataset,difference,low_95,high_95,seeds
+f1_macro,H0,"paired, all losses - individual ce",imdb_contrast_edited,-0.3257,-0.949,0.2977,10
+f1_macro,H1,"balanced - individual, ce",imdb_contrast_edited,-0.4299,-1.2398,0.3799,10
+f1_macro,H2,"paired - balanced, ce",imdb_contrast_edited,0.1295,-0.6435,0.9025,10
+f1_macro,H3a,"real - random, all losses",imdb_contrast_edited,-0.0462,-0.4982,0.4058,10
+f1_macro,H3b,"real - similarity, all losses",imdb_contrast_edited,-0.0662,-0.5161,0.3838,10
+f1_macro,H4,"margin - ce, paired",imdb_contrast_edited,0.1711,-0.5164,0.8586,10
+f1_macro,H4,"logistic - ce, paired",imdb_contrast_edited,-0.0128,-0.6163,0.5907,10
+f1_macro,H4,"contrastive - ce, paired",imdb_contrast_edited,-0.2591,-0.8709,0.3527,10
+f1_macro,H0,"paired, all losses - individual ce",amazon_polarity,-0.7096,-1.6287,0.2094,5
+f1_macro,H1,"balanced - individual, ce",amazon_polarity,-0.8234,-1.622,-0.0248,5
+f1_macro,H2,"paired - balanced, ce",amazon_polarity,0.0818,-0.2657,0.4292,5
+f1_macro,H3a,"real - random, all losses",amazon_polarity,-0.1384,-0.8324,0.5556,5
+f1_macro,H3b,"real - similarity, all losses",amazon_polarity,-0.1117,-0.8472,0.6237,5
+f1_macro,H4,"margin - ce, paired",amazon_polarity,0.0596,-0.7304,0.8495,5
+f1_macro,H4,"logistic - ce, paired",amazon_polarity,0.0998,-0.9259,1.1255,5
+f1_macro,H4,"contrastive - ce, paired",amazon_polarity,-0.0314,-0.8562,0.7935,5
+f1_macro,H0,"paired, all losses - individual ce",civil_comments,1.0969,-1.9939,4.1877,5
+f1_macro,H1,"balanced - individual, ce",civil_comments,2.0238,-0.899,4.9467,5
+f1_macro,H2,"paired - balanced, ce",civil_comments,-0.8645,-3.126,1.3969,5
+f1_macro,H3a,"real - random, all losses",civil_comments,0.5665,-0.7196,1.8526,5
+f1_macro,H3b,"real - similarity, all losses",civil_comments,0.3441,-0.2938,0.982,5
+f1_macro,H4,"margin - ce, paired",civil_comments,0.068,-0.6481,0.7842,5
+f1_macro,H4,"logistic - ce, paired",civil_comments,-0.463,-1.7799,0.8538,5
+f1_macro,H4,"contrastive - ce, paired",civil_comments,0.1453,-0.9814,1.272,5
