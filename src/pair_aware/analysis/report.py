@@ -5,6 +5,8 @@ import pandas as pd
 
 from pair_aware.analysis.contrasts import TRANSFORMER
 from pair_aware.analysis.supplementary import EXTERNAL, FULL_UPDATES, INTERNAL, SCARCE, SEEDS, UPDATES, VARIANTS
+from pair_aware.analysis.third_stage import CLOSENESS, HALVES, MATCHED, PAIRCFR, POOLED, PORTUGUESE
+from pair_aware.analysis.third_stage import SHIFTED as DOMAINS
 from pair_aware.paths import OFFICIAL_DIR, REPORT_DIR, SUPPLEMENTARY_DIR
 from pair_aware.results.atomic import write_atomic
 
@@ -20,6 +22,8 @@ READERS = {
     "Transformer": (TRANSFORMER, "individual"),
 }
 DECIMALS = 4
+THIRD = (PORTUGUESE, CLOSENESS, MATCHED, PAIRCFR)
+DECISIONS = ["margin", "seeds", "p_value", "p_holm", "p_holm_campaign", "p_equivalence_holm", "outcome", "evidence"]
 
 
 def points(frame: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
@@ -131,9 +135,46 @@ def figure_data(official: Path, supplementary: Path, made: dict[str, pd.DataFram
     }
 
 
+def read_third(supplementary: Path, campaign: str, kind: str) -> pd.DataFrame:
+    frame = pd.read_csv(supplementary / campaign / f"{kind}.csv", dtype={"fraction": str})
+    return frame.assign(campaign=campaign)
+
+
+def third_tables(supplementary: Path) -> dict[str, pd.DataFrame]:
+    planned = pd.concat([read_third(supplementary, name, "primary") for name in THIRD])
+    tests = points(planned, [*POINTS, "margin"])
+    domains = read_third(supplementary, PAIRCFR, "levels").query("metric == 'accuracy'")
+    found = {"third_stage_tests": tests[["campaign", *KEY, "metric", *POINTS, *DECISIONS]]}
+    found["paircfr_accuracy"] = wide(domains, ["loss", "strategy"])
+    for name in (PORTUGUESE, CLOSENESS):
+        levels = read_third(supplementary, name, "levels").query("metric == @METRIC")
+        found[f"{name.split('_', 1)[1]}_levels"] = wide(levels, ["model", "strategy", "loss"])
+    return found
+
+
+def third_figures(supplementary: Path) -> dict[str, pd.DataFrame]:
+    columns = ["dataset", "contrast", *POINTS]
+    first = pd.concat([read_third(supplementary, PORTUGUESE, kind) for kind in ("primary", "contrasts")])
+    first = first[(first["metric"] == METRIC) & first["family"].ne("C")]
+    second = pd.concat([read_third(supplementary, CLOSENESS, kind) for kind in ("primary", "contrasts")])
+    second = second[second["metric"] == METRIC]
+    parts = second["contrast"].str.extract(rf"^(.*), ({'|'.join(HALVES)})$")
+    second = second.assign(contrast=parts[0], half=parts[1]).dropna(subset="half")
+    third = pd.concat([read_third(supplementary, PAIRCFR, kind) for kind in ("primary", "contrasts")])
+    third = third[(third["metric"] == "accuracy") & third["dataset"].isin((POOLED, *DOMAINS))]
+    return {
+        "portuguese_pairs": points(first, [*POINTS, "margin"])[[*columns, "margin"]],
+        "pair_closeness": points(second, POINTS)[[*columns, "half"]],
+        "paircfr": points(third, POINTS)[columns],
+    }
+
+
 def build(official: Path, supplementary: Path, output: Path) -> None:
     made = tables(official, supplementary)
-    for folder, frames in (("tables", made), ("figures/data", figure_data(official, supplementary, made))):
+    drawn = figure_data(official, supplementary, made)
+    if all((supplementary / name / "primary.csv").is_file() for name in THIRD):
+        made, drawn = made | third_tables(supplementary), drawn | third_figures(supplementary)
+    for folder, frames in (("tables", made), ("figures/data", drawn)):
         for name, frame in frames.items():
             content = frame.to_csv(index=False, na_rep="n/a", lineterminator="\n").encode()
             write_atomic(output / folder / f"{name}.csv", content)

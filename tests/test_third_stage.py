@@ -6,6 +6,7 @@ import pytest
 from test_analysis import SEEDS, examples, store
 from test_supplementary_analysis import write_groups
 
+from pair_aware.analysis import report
 from pair_aware.analysis import third_stage as tool
 from pair_aware.analysis.contrasts import LOSSES, primary
 
@@ -65,8 +66,9 @@ def test_equivalence_is_tested_only_when_precision_allows(tmp_path):
     assert tool.equivalence_margins(path) == {"multiblimp_pt": None, "porsimplessent": 0.01}
 
 
-@pytest.fixture
-def results(tmp_path):
+@pytest.fixture(scope="module")
+def analysed(tmp_path_factory):
+    tmp_path = tmp_path_factory.mktemp("third")
     frame, groups = examples(20)
     alone = frame.assign(pair_id=frame["example_id"])
     evaluation = tmp_path / "evaluation"
@@ -111,8 +113,13 @@ def results(tmp_path):
         ["--supplementary", str(tmp_path), "--evaluation", str(evaluation), "--precision", str(precision)]
         + ["--official", str(tmp_path / "official"), "--draws", "50", "--workers", "1"]
     )
+    return tmp_path / "analysis"
+
+
+@pytest.fixture(scope="module")
+def results(analysed):
     return {
-        (campaign, kind): pd.read_csv(tmp_path / "analysis" / campaign / f"{kind}.csv")
+        (campaign, kind): pd.read_csv(analysed / campaign / f"{kind}.csv")
         for campaign in tool.DATASETS
         for kind in ("primary", "contrasts", "levels")
     }
@@ -162,3 +169,20 @@ def test_families_evidence_and_pooling(results):
     for name, row in third.iterrows():
         each = single[(single["contrast"] == name) & single["dataset"].isin(tool.SHIFTED)]["difference"]
         assert len(each) == 4 and row["difference"] == pytest.approx(np.mean(each))
+
+
+def test_tables_and_figures_come_from_the_analyses(analysed, results, tmp_path):
+    made = report.third_tables(analysed)
+    tests = made["third_stage_tests"]
+    assert len(tests) == sum(len(results[name, "primary"]) for name in tool.DATASETS)
+    assert set(made) == {"third_stage_tests", "paircfr_accuracy", "portuguese_pairs_levels", "pair_closeness_levels"}
+    drawn = report.third_figures(analysed)
+    source = results[tool.PAIRCFR, "primary"].set_index("contrast")["difference"]
+    shown = drawn["paircfr"].query("dataset == @tool.POOLED").set_index("contrast")["difference"]
+    assert shown.loc[source.index].tolist() == pytest.approx((100 * source).tolist(), abs=1e-4)
+    figures = pytest.importorskip("pair_aware.analysis.figures")
+    (tmp_path / "data").mkdir()
+    for name, frame in drawn.items():
+        frame.to_csv(tmp_path / "data" / f"{name}.csv", index=False)
+    written = {path.name for path in figures.draw(tmp_path)}
+    assert written == {f"{name}.{kind}" for name in drawn for kind in figures.FORMATS}
