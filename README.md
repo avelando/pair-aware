@@ -544,6 +544,14 @@ podman compose run --rm cpu python -m pair_aware.analysis.third_stage
 podman compose run --rm cpu python -m pair_aware.analysis.describe_behaviour
 ```
 
+The corpora of P1 get the same descriptions, in `results/supplementary/analysis/portuguese/`:
+
+```bash
+podman compose run --rm gpu python -m pair_aware.analysis.describe_pairs --dataset multiblimp_pt --dataset porsimplessent --dataset museum_pt --traditional docs/selection/p1_traditional.json --output results/supplementary/analysis/portuguese
+podman compose run --rm cpu python -m pair_aware.analysis.describe_behaviour --study p1_portuguese_pairs
+podman compose run --rm cpu python -m pair_aware.analysis.surface_controls evaluate --corpus multiblimp_pt --corpus porsimplessent --output results/supplementary/analysis/portuguese
+```
+
 ### 10. Tables and figures
 
 Both are made from the analyses in `results/`, without the corpora or a GPU:
@@ -634,6 +642,16 @@ Of the 32 main comparisons with all the data, none shows a difference, 13 show e
 **S2, `fakebr` without surface cues.** Transformers lose about 0.8 points without capitals and final, repeated or quotation marks, and about 2 points without any punctuation. The intervals of the pair effect include zero in both variants.
 
 **S4, equal updates.** With the number of updates of the full training set, 10 and 25% of the data are still worse than 100%: 31 of 32 intervals exclude zero. More updates give no consistent gain.
+
+**Behaviour behind the means.** An exploratory analysis of the ten-seed runs, with no new training, asks whether equal means hide different errors. Values are not corrected for multiple tests.
+
+- **Corrected and introduced errors.** Between two conditions, the share of texts that become right is close to the share that become wrong. The exception is `real` with `contrastive` on `puntuguese` (6% against 9%), which includes the run that did not learn. On `puntuguese`, 10 to 15% of the decisions change between conditions, and 10 to 19% change between two seeds of the same condition.
+- **Excess of changes.** Changes beyond those between seeds are at most 0.54 points, on `puntuguese`. Of 40 comparisons, 7 have p below 0.05 and none would remain after the Holm correction.
+- **Consistency of pairs.** Of 200 contrasts, 1 interval excludes zero: on `puntuguese`, original partners give 1.87 points more pairs that are ordered correctly but lie on the same side of the threshold (0.52 to 3.21) than random partners.
+- **Properties of the evaluated pair.** Of 728 intervals by band of similarity, edits, length difference and difficulty, 4 exclude zero, fewer than the 5% expected by chance.
+- **Similarity of the training partners.** Performance has no slope over the similarity between partners: all 32 intervals include zero.
+
+The tables are in `results/supplementary/analysis/behaviour/`.
 
 All comparisons are in `results/supplementary/analysis/`.
 
