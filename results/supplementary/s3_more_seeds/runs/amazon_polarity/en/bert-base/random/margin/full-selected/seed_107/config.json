@@ -1,0 +1,158 @@
+{
+  "config": {
+    "baseline": null,
+    "best_epoch": 5,
+    "commit": "00dd73c01c74617bac22771c5d4d5495eb7a1d31",
+    "corpus_sha256": {
+      "amazon_polarity": {
+        "manifest_sha256": "87442e4ecbed110c0a90c08c7777d6be68b77dc2367d3c1fd018e3c2322559fb",
+        "partition_sha256": {
+          "test": "538d5e972fa6207fc34e13d311aecdbb80e256dafd9b013809385be43596b77d"
+        },
+        "rows_sha256": {
+          "test": "889891bc720ed91630f8fdd5ddbc4697af06df962889d4f66a53235291c3d6b2"
+        }
+      },
+      "imdb_cad": {
+        "manifest_sha256": "7de78a4a414eea555e537c7fc0924a3ccbae3914cedba2205dd9c645ed7ba63b",
+        "partition_sha256": {
+          "test": "af686338574a57d455ac6e350e45cc86fb2ede6c3fe32dfdf285c2c7087f108d",
+          "train": "0cc1e79ec9df360ee590399869a92167bd2e0b7935b08f0c4b297a6d5182c20a",
+          "validation": "90c6b16838d46802a1be42407d01d9819121a176eda20556640a051d407c1687"
+        },
+        "rows_sha256": {
+          "test": "5849010aa9d5fedc6606b76296b2bdceeb9dc614faee44e70efa77ff0b5a7a98",
+          "train": "cbff2c523e6c3108a9e5d2465862a08c1806a377790bd2d5f146c4f889eb78e3",
+          "validation": "d0fe03564fed0ee6f7632bd946959ae3f7323a8a5af1f10dbec5e35532c54b81"
+        }
+      }
+    },
+    "deterministic": false,
+    "effective_example_fraction": 1.0,
+    "effective_fraction": 1.0,
+    "evaluation_examples": 4000,
+    "evaluation_ids_sha256": "889891bc720ed91630f8fdd5ddbc4697af06df962889d4f66a53235291c3d6b2",
+    "evaluation_split": "test",
+    "evaluation_subsets": {},
+    "fingerprint": "c78a9e80af5555635baad4fd7b416c9a2785e578eb797e73b6f36f08b4c9e9af",
+    "fit_id": "1f3ad1fa871fab858a6c6ed8153e50930ecfeb8c0f5f3d018e393fc1a89b86ba",
+    "fraction": 1.0,
+    "identity": {
+      "configuration": "full-selected",
+      "corpus": "imdb_cad",
+      "language": "en",
+      "loss": "margin",
+      "model": "bert-base",
+      "seed": 107,
+      "strategy": "random"
+    },
+    "lowercase_input": false,
+    "mode": "supplementary",
+    "nominal_fraction": 1.0,
+    "pair_artifacts": [
+      {
+        "key": "2a8dd572dbb6902caf296d5a67e0478acb2a8234bbb1cfb8fcf7e4c91ca14d21",
+        "record_sha256": "7f500dd18e8cea5a5e63dd3ead1aa166c2a75f2b2309278551a976f666d8092e",
+        "sha256": "6dc9284a3cdd2bb30a81c6f92549ae3a8ab122962dd4d4274737590b32c40a29"
+      }
+    ],
+    "pair_parameters": {
+      "diagnostics": [
+        {
+          "absolute_length_difference": 421.70933646506165,
+          "char_ngram_similarity": 0.2062638773622951,
+          "cosine_similarity": {
+            "max": 0.8822730779647827,
+            "mean": 0.8165223084333288,
+            "median": 0.8168061971664429,
+            "min": 0.7415680885314941,
+            "p25": 0.8020927906036377,
+            "p75": 0.8315978944301605,
+            "sd": 0.022269236755237364
+          },
+          "nearest_negative_share": 0.0,
+          "real_pair_overlap": 0.0,
+          "relative_length_difference": 0.355572768851976,
+          "word_jaccard": 0.1137274426689818
+        }
+      ],
+      "embeddings_sha256": "8173bc0e8e6d047f0989194b016fc23a9aeef55d97dba2e31d6f3f8f5568c8a3",
+      "encoder": {
+        "max_length": 512,
+        "name": "intfloat/multilingual-e5-base",
+        "normalization": "l2",
+        "pooling": "attention_mask_mean",
+        "prefix": "query: ",
+        "provided": false,
+        "revision": "d128750597153bb5987e10b1c3493a34e5a4502a"
+      },
+      "key": "2a8dd572dbb6902caf296d5a67e0478acb2a8234bbb1cfb8fcf7e4c91ca14d21",
+      "record_sha256": "45a40ac1b2077c6da2c0a05383accaf05956d37cc0174340551da0b345a8a5b3",
+      "seed": 107,
+      "sha256": "6dc9284a3cdd2bb30a81c6f92549ae3a8ab122962dd4d4274737590b32c40a29",
+      "source_sha256": "682f7f93badc5bbebbca81af62d61115dd11fbaddd6727ec3a9a69e1c3f22b33",
+      "strategy": "random",
+      "train_sha256": "ea726eba485cb2b63387197965ff3a6e05efe14ba177207855b98634d11d405d"
+    },
+    "pair_tables": [
+      {
+        "path": "registry/pairs/6dc9284a3cdd2bb30a81c6f92549ae3a8ab122962dd4d4274737590b32c40a29.csv",
+        "sha256": "6dc9284a3cdd2bb30a81c6f92549ae3a8ab122962dd4d4274737590b32c40a29"
+      }
+    ],
+    "pairs_per_epoch": [
+      1703
+    ],
+    "pairs_sha256": "6dc9284a3cdd2bb30a81c6f92549ae3a8ab122962dd4d4274737590b32c40a29",
+    "seed_dependent": true,
+    "settings": {
+      "ce_weight": 1.0,
+      "epochs": 5,
+      "eval_texts_per_batch": 64,
+      "gradient_accumulation": 1,
+      "learning_rate": 5e-05,
+      "margin": 2.0,
+      "max_grad_norm": 1.0,
+      "max_length": 512,
+      "model": "google-bert/bert-base-uncased",
+      "objective": "margin",
+      "precision": "bf16",
+      "relation_weight": 1.0,
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "seed": 107,
+      "strategy": "random",
+      "temperature": 0.1,
+      "texts_per_batch": 16,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01
+    },
+    "settings_sha256": "ee3cabbd19b98ca60f83ff5791a5aa17123fe27c427b010a5c84f2e544e04f92",
+    "source_sha256": "9ed0f0526b2a48eac8867f55f5310e550ce1cd59459001cba276dd92125cca7e",
+    "threshold": {
+      "procedure": "validation_macro_f1_maximum_then_nearest_zero_then_lower",
+      "value": 2.1683622300624847
+    },
+    "train_examples": 3406,
+    "train_groups": 1702,
+    "train_ids": {
+      "path": "registry/ids/dcd04497e6b4b38d51aa3dd2819e1f8a23f3eff5d8a88b694d3641ccce118a60.json",
+      "sha256": "dcd04497e6b4b38d51aa3dd2819e1f8a23f3eff5d8a88b694d3641ccce118a60"
+    },
+    "trained_on": "imdb_cad",
+    "validation_examples": 490,
+    "validation_ids": {
+      "path": "registry/ids/f2b683f9e3a49908d0e0eef9d979e0ad2a29b349e31e17a3656f39f2bdde0028.json",
+      "sha256": "f2b683f9e3a49908d0e0eef9d979e0ad2a29b349e31e17a3656f39f2bdde0028"
+    },
+    "validation_predictions_sha256": "8db4c33e2141dff552afe948af9be4380c0bda9e1c1b351fca739164421afeac"
+  },
+  "identity": {
+    "configuration": "full-selected",
+    "corpus": "amazon_polarity",
+    "language": "en",
+    "loss": "margin",
+    "model": "bert-base",
+    "seed": 107,
+    "strategy": "random"
+  }
+}

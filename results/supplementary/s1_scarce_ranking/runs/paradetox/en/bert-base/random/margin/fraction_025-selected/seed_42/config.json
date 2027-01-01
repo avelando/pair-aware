@@ -1,0 +1,148 @@
+{
+  "config": {
+    "baseline": null,
+    "best_epoch": 2,
+    "commit": "00dd73c01c74617bac22771c5d4d5495eb7a1d31",
+    "corpus_sha256": {
+      "paradetox": {
+        "manifest_sha256": "63a266ecfd8912dcacbad5c3b5c4b56bef169354b15a34759664666fed6ca202",
+        "partition_sha256": {
+          "test": "66afdd4443ece7fe1fb5cca08b76f92a45cfe781016680696c907aa7a5de2e19",
+          "train": "276a8ae761a0c81ba9c08c3ec397810e701bb442ceeef027de66a244aa13c815",
+          "validation": "8435bb8626764dfb8afa3d735f848c965cbc3740590294bbccccf02821ba9a08"
+        },
+        "rows_sha256": {
+          "test": "ffddf3c39da3b247432b7c4fcc83a4837921aadce8a106aa1598b380cd2745a1",
+          "train": "ae8343ecaae1ea23ec4a2f9681716c43d07782ea37ae09dfe59fa993a049ad73",
+          "validation": "96aefb7b1da0890a2675bc2977979edcb6b70d85aea8a8a79a37c42d31d30293"
+        }
+      }
+    },
+    "deterministic": false,
+    "effective_example_fraction": 0.25,
+    "effective_fraction": 0.2501520126474523,
+    "evaluation_examples": 4714,
+    "evaluation_ids_sha256": "ffddf3c39da3b247432b7c4fcc83a4837921aadce8a106aa1598b380cd2745a1",
+    "evaluation_split": "test",
+    "evaluation_subsets": {},
+    "fingerprint": "96febef4adbc9dd4d1474fa5255bbf0424fd0860065a4c84bea97f66d667864d",
+    "fit_id": "2400c8918149d9af9efc7eef5e80a87e5eaddfb3e7ba0126ddd9c2344defa8be",
+    "fraction": 0.25,
+    "identity": {
+      "configuration": "fraction_025-selected",
+      "corpus": "paradetox",
+      "language": "en",
+      "loss": "margin",
+      "model": "bert-base",
+      "seed": 42,
+      "strategy": "random"
+    },
+    "lowercase_input": true,
+    "mode": "supplementary",
+    "nominal_fraction": 0.25,
+    "pair_artifacts": [
+      {
+        "key": "994c253c65decf4357ccd5b05f210b58cc35af2896875dca97a7c476b7baca57",
+        "record_sha256": "af83fc69c5c67fbf5de79dcabc2d94f65d0a84a2d41fba4dd64d840f50fd9206",
+        "sha256": "cb8081e1192b67ec41bc8900177e850e7e341642a5619942b36ee54cea7e92dd"
+      }
+    ],
+    "pair_parameters": {
+      "diagnostics": [
+        {
+          "absolute_length_difference": 25.184772065955382,
+          "char_ngram_similarity": 0.034446958216607676,
+          "cosine_similarity": {
+            "max": 0.90020751953125,
+            "mean": 0.7646114326413689,
+            "median": 0.7653392851352692,
+            "min": 0.675906777381897,
+            "p25": 0.7465195208787918,
+            "p75": 0.7832724899053574,
+            "sd": 0.028425410416050758
+          },
+          "nearest_negative_share": 0.0,
+          "real_pair_overlap": 0.0,
+          "relative_length_difference": 0.3702132737965233,
+          "word_jaccard": 0.026824111236247124
+        }
+      ],
+      "embeddings_sha256": "75205abb5d342a5c6b36dafa76b9d674b622069ce96cda6d4accdb23c2fc5aea",
+      "encoder": {
+        "max_length": 512,
+        "name": "intfloat/multilingual-e5-base",
+        "normalization": "l2",
+        "pooling": "attention_mask_mean",
+        "prefix": "query: ",
+        "provided": false,
+        "revision": "d128750597153bb5987e10b1c3493a34e5a4502a"
+      },
+      "key": "994c253c65decf4357ccd5b05f210b58cc35af2896875dca97a7c476b7baca57",
+      "record_sha256": "fe9160020da5db914a4b06475b70673be46493ae3d81ab0df1a427a7402e71ef",
+      "seed": 42,
+      "sha256": "cb8081e1192b67ec41bc8900177e850e7e341642a5619942b36ee54cea7e92dd",
+      "source_sha256": "682f7f93badc5bbebbca81af62d61115dd11fbaddd6727ec3a9a69e1c3f22b33",
+      "strategy": "random",
+      "train_sha256": "f656eac3772eff5309aa524ab11da4e408c55346ac38875750167ee497a2dab9"
+    },
+    "pair_tables": [
+      {
+        "path": "registry/pairs/cb8081e1192b67ec41bc8900177e850e7e341642a5619942b36ee54cea7e92dd.csv",
+        "sha256": "cb8081e1192b67ec41bc8900177e850e7e341642a5619942b36ee54cea7e92dd"
+      }
+    ],
+    "pairs_per_epoch": [
+      2062
+    ],
+    "pairs_sha256": "cb8081e1192b67ec41bc8900177e850e7e341642a5619942b36ee54cea7e92dd",
+    "seed_dependent": true,
+    "settings": {
+      "ce_weight": 1.0,
+      "epochs": 5,
+      "eval_texts_per_batch": 64,
+      "gradient_accumulation": 1,
+      "learning_rate": 3e-05,
+      "margin": 1.0,
+      "max_grad_norm": 1.0,
+      "max_length": 128,
+      "model": "google-bert/bert-base-uncased",
+      "objective": "margin",
+      "precision": "bf16",
+      "relation_weight": 1.0,
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "seed": 42,
+      "strategy": "random",
+      "temperature": 0.1,
+      "texts_per_batch": 16,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01
+    },
+    "settings_sha256": "9efd9206d53be31432c6007f861c73d11ee99a0c2f6bf2051183298e379779d5",
+    "source_sha256": "9ed0f0526b2a48eac8867f55f5310e550ce1cd59459001cba276dd92125cca7e",
+    "threshold": {
+      "procedure": "validation_macro_f1_maximum_then_nearest_zero_then_lower",
+      "value": 0.21410336205735803
+    },
+    "train_examples": 4124,
+    "train_groups": 2057,
+    "train_ids": {
+      "path": "registry/ids/a7694e28cc6cb3d7861fed2ad774ffa2d837f76ae391c67e78c2c4f24c79e372.json",
+      "sha256": "a7694e28cc6cb3d7861fed2ad774ffa2d837f76ae391c67e78c2c4f24c79e372"
+    },
+    "validation_examples": 2354,
+    "validation_ids": {
+      "path": "registry/ids/4388312a4ba80f1ce0a9ad11ca21e807798ce277acdec13b8a4d1152fa02e7ec.json",
+      "sha256": "4388312a4ba80f1ce0a9ad11ca21e807798ce277acdec13b8a4d1152fa02e7ec"
+    },
+    "validation_predictions_sha256": "557d4e80ebbca60a5320298b10251e805e975d44171b393678d01d1d64b58516"
+  },
+  "identity": {
+    "configuration": "fraction_025-selected",
+    "corpus": "paradetox",
+    "language": "en",
+    "loss": "margin",
+    "model": "bert-base",
+    "seed": 42,
+    "strategy": "random"
+  }
+}

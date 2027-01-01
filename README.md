@@ -6,7 +6,7 @@ This repository contains the corpora preparation, the models, the experiment run
 
 **In short:** Transformers and TF-IDF models are trained on four corpora whose texts come in pairs of opposite classes, such as a pun and its edited version without the pun. The same texts are presented alone, in balanced batches, or with random, similar or original partners, under four loss functions and with 10 to 100% of the data. All models are then evaluated on single texts, with five seeds and paired statistical comparisons.
 
-**Status:** the official campaign is complete. Its 1,748 trained models and 2,185 evaluations were verified and are in `results/official/`, with a summary in [Official results](#official-results). Four supplementary campaigns are frozen and run next. Earlier versions of the project are kept as the tags `v1.0.0`, `v2.0.0` and `v3.0.0`, and their results are not used here.
+**Status:** the official campaign is complete. Its 1,748 trained models and 2,185 evaluations were verified and are in `results/official/`, with a summary in [Official results](#official-results). The four supplementary campaigns, with 824 more models, are also complete and verified, in `results/supplementary/`; see [Supplementary results](#supplementary-results). Earlier versions of the project are kept as the tags `v1.0.0`, `v2.0.0` and `v3.0.0`, and their results are not used here.
 
 ## Contents
 
@@ -23,7 +23,8 @@ This repository contains the corpora preparation, the models, the experiment run
 11. [Reproduction](#reproduction)
 12. [Results layout](#results-layout)
 13. [Official results](#official-results)
-14. [Limitations](#limitations)
+14. [Supplementary results](#supplementary-results)
+15. [Limitations](#limitations)
 
 ## Design
 
@@ -555,6 +556,31 @@ The seven equivalences are: a partner in the batch against a balanced batch on `
 Two runs on `puntuguese` did not learn: `random_dynamic` with `margin`, seed 42, and `real` with `contrastive`, seed 73. They are kept in every mean above, and the second lowers the value of `contrastive`. `primary.csv` also gives each affected comparison without that seed; none of them becomes a significant difference.
 
 The clock of the training machine ran about 7 h 47 min ahead when it was checked near the end of the campaign, so dates in run files and commits may be ahead of real time. Training times come from a counter that does not depend on that clock.
+
+## Supplementary results
+
+These answer the questions of [step 8](#8-supplementary-campaigns). They do not replace the 40 planned tests. Differences are in percentage points of macro-F1, with 95% intervals. Only the ten-seed table is corrected for multiple tests.
+
+**S3, ten seeds.** Models trained with pairs (mean of the pair strategies and losses) minus `individual` with `ce`:
+
+| Corpus | Difference | 95% interval |
+|---|---:|---|
+| `puntuguese` | −0.16 | −1.21 to 0.89 |
+| `fakebr` | 0.04 | −0.16 to 0.24 |
+| `imdb_cad` | 0.10 | −0.31 to 0.51 |
+| `paradetox` | −0.09 | −0.21 to 0.03 |
+
+Of the 32 main comparisons with all the data, none shows a difference, 13 show equivalence and 19 are inconclusive, 8 of them on `fakebr`, where equivalence is not assessed. Six of the seven official equivalences hold; the one between a partner in the batch and a balanced batch on `imdb_cad` becomes inconclusive. The new seeds repeat the training, not the evaluation set.
+
+**S3, external sets.** Pairs minus `individual` with `ce`, five new seeds: −0.71 (−1.63 to 0.21) on `amazon_polarity` and 1.10 (−1.99 to 4.19) on `civil_comments`.
+
+**S1, scarce data.** `margin` and `logistic` give no consistent gain with 10, 25 or 50% of the data: 4 of 96 intervals exclude zero, in both directions.
+
+**S2, `fakebr` without surface cues.** Transformers lose about 0.8 points without capitals and final, repeated or quotation marks, and about 2 points without any punctuation. The intervals of the pair effect include zero in both variants.
+
+**S4, equal updates.** With the number of updates of the full training set, 10 and 25% of the data are still worse than 100%: 31 of 32 intervals exclude zero. More updates give no consistent gain.
+
+All comparisons are in `results/supplementary/analysis/`.
 
 ## Limitations
 
