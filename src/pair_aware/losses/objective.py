@@ -8,6 +8,7 @@ from pair_aware.schema import NEGATIVE, POSITIVE
 
 OBJECTIVES = ("ce", "margin", "logistic", "contrastive")
 RANKING_OBJECTIVES = ("margin", "logistic")
+CONTRAST_SETS = ("all", "opposite")
 
 
 class ObjectiveOutput(NamedTuple):
@@ -23,10 +24,13 @@ class RelationalObjective:
     relation_weight: float = 1.0
     margin: float = 1.0
     temperature: float = 0.1
+    contrast_set: str = "all"
 
     def __post_init__(self) -> None:
         if self.name not in OBJECTIVES:
             raise ValueError(f"Unknown objective: {self.name}")
+        if self.contrast_set not in CONTRAST_SETS:
+            raise ValueError(f"Unknown contrast set: {self.contrast_set}")
         if self.ce_weight < 0 or self.relation_weight < 0:
             raise ValueError("Loss weights must not be negative")
         if self.temperature <= 0:
@@ -48,7 +52,7 @@ class RelationalObjective:
         if self.name == "ce":
             return logits.new_zeros(())
         if self.name == "contrastive":
-            return supervised_contrastive_loss(embeddings, labels, self.temperature)
+            return supervised_contrastive_loss(embeddings, labels, self.temperature, self.contrast_set)
         differences = _pair_differences(logits, labels)
         if self.name == "margin":
             return F.relu(self.margin - differences).mean()
@@ -74,7 +78,9 @@ def _validate_pair_layout(labels: torch.Tensor) -> None:
         raise ValueError("Pair losses require the layout [p1..pk, n1..nk]")
 
 
-def supervised_contrastive_loss(embeddings: torch.Tensor, labels: torch.Tensor, temperature: float) -> torch.Tensor:
+def supervised_contrastive_loss(
+    embeddings: torch.Tensor, labels: torch.Tensor, temperature: float, contrast_set: str = "all"
+) -> torch.Tensor:
     with torch.autocast(device_type=embeddings.device.type, enabled=False):
         if embeddings.dtype != torch.float64:
             embeddings = embeddings.float()
@@ -87,5 +93,10 @@ def supervised_contrastive_loss(embeddings: torch.Tensor, labels: torch.Tensor, 
         if not anchors.any():
             return normalized.sum() * 0.0
         valid = similarity[anchors].masked_fill(itself[anchors], float("-inf"))
-        log_probability = F.log_softmax(valid, dim=1).masked_fill(~positives[anchors], 0.0)
+        if contrast_set == "all":
+            log_probability = F.log_softmax(valid, dim=1)
+        else:
+            opposite = valid.masked_fill(positives[anchors], float("-inf")).logsumexp(dim=1, keepdim=True)
+            log_probability = valid - torch.logaddexp(valid, opposite)
+        log_probability = log_probability.masked_fill(~positives[anchors], 0.0)
         return -(log_probability.sum(dim=1) / counts[anchors]).mean()
