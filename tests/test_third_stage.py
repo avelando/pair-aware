@@ -17,26 +17,52 @@ def test_default_main_comparisons_are_unchanged():
     assert sum(item.family == "H4" for item in primary()) == 3
 
 
-def test_portuguese_families_have_the_planned_tests():
+def mechanisms(contrast):
+    return {condition.loss for condition in contrast.conditions}
+
+
+def test_main_contrasts_never_average_loss_functions():
+    groups = [tool.portuguese(), *(build() for build in tool.BUILDERS.values())]
+    for main, _ in groups:
+        assert all(len(item.plus) == 1 and len(item.minus) <= 1 for item in main)
+    correspondence = [item for main, _ in groups for item in main if item.family in ("K", "Q1", "Q2", "M", "D")]
+    assert all(len(mechanisms(item)) == 1 for item in correspondence)
+
+
+def test_families_have_the_planned_tests():
     main, consistency = tool.portuguese()
-    assert [item.family for item in main] == ["H0", "H1", "H2", "H3a", "H3b", "H4", "H4"]
-    assert [item.name for item in consistency] == [
-        "paired, ce, margin, contrastive - individual ce",
-        "real - random, ce, margin, contrastive",
+    assert [item.family for item in main] == ["B", "O", "K", "U", "T", "LM", "LM", "LP", "LP"]
+    assert [item.name for item in main][:5] == [
+        "balanced - individual, ce",
+        "random - balanced, ce",
+        "real - random, margin",
+        "margin - ce, real",
+        "real margin - individual ce",
     ]
-    assert not any(condition.loss == "logistic" for condition in tool.needed_by(main))
+    assert [(item.family, item.name) for item in consistency] == [("C", "real - random, margin")]
+    assert [item.family for item in tool.matched_partner()[0]] == ["M", "ML", "ML"]
+    assert [item.family for item in tool.paircfr()[0]] == ["R", "R", "D", "D", "D"]
+    for main, others in (tool.portuguese()[:1] + (tool.portuguese_secondary(),), tool.closeness(), tool.paircfr()):
+        names = [item.name for item in [*main, *others]]
+        assert len(names) == len(set(names))
 
 
-def test_margins_follow_the_rule_fixed_before_the_selection(tmp_path):
-    settings = [
-        {"corpus": name, "model": model, "family": "ce", "mean": mean}
-        for name, values in (("multiblimp_pt", (0.80, 0.95)), ("porsimplessent", (0.60, 0.55)))
-        for model, mean in zip(("large", "base"), values)
-    ]
-    path = tmp_path / "p1.json"
-    models = {"multiblimp_pt": "base", "porsimplessent": "large"}
-    path.write_text(json.dumps({"settings": settings, "models": models}))
-    assert tool.equivalence_margins(path) == {"multiblimp_pt": 0.005, "porsimplessent": 0.01}
+def test_steps_add_up_to_the_reproduction_contrast():
+    main = tool.paircfr()[0]
+    steps = [item.plus[0] for item in main if item.family == "D"]
+    first, last = main[0].plus[0]
+    assert steps[0][1] == last and steps[-1][0] == first
+    assert all(low[0] == high[1] for low, high in zip(steps, steps[1:]))
+
+
+def test_equivalence_is_tested_only_when_precision_allows(tmp_path):
+    path = tmp_path / "precision.json"
+    values = {
+        "multiblimp_pt": {"margin": 0.003, "equivalence_tested": False},
+        "porsimplessent": {"margin": 0.01, "equivalence_tested": True},
+    }
+    path.write_text(json.dumps(values))
+    assert tool.equivalence_margins(path) == {"multiblimp_pt": None, "porsimplessent": 0.01}
 
 
 @pytest.fixture
@@ -52,11 +78,15 @@ def results(tmp_path):
         return tmp_path / campaign / "runs", dataset
 
     main, others = tool.portuguese()[0], tool.portuguese_secondary()
+    fewer, more = SEEDS[:2], SEEDS[:3]
     for dataset in tool.DATASETS[tool.PORTUGUESE]:
         for condition in tool.needed_by([*main, *others]):
             seeds = SEEDS[:2] if condition.loss in tool.LOSSES else SEEDS[:1]
             store(*stored(tool.PORTUGUESE, dataset), condition, frame, 1.0, seeds)
-    for condition in {item._replace(model="transformer") for item in tool.needed_by(tool.closeness()[0])}:
+    for condition in {
+        item._replace(model="transformer")
+        for item in tool.needed_by([item for part in tool.closeness() for item in part])
+    }:
         for corpus in tool.SOURCES:
             for half in tool.HALVES:
                 quality = 3.0 if (condition.strategy, half) == ("real", "closest") else 0.3
@@ -64,13 +94,22 @@ def results(tmp_path):
     for condition in tool.needed_by([item for part in tool.paircfr() for item in part]):
         for dataset in tool.DATASETS[tool.PAIRCFR]:
             chosen = alone if dataset in tool.SHIFTED else frame
-            store(*stored(tool.PAIRCFR, dataset), condition, chosen, 1.0, SEEDS[:2])
-    selection = tmp_path / "p1.json"
-    settings = [{"corpus": name, "model": "m", "family": "ce", "mean": 0.7} for name in tool.CONFIRMATORY]
-    selection.write_text(json.dumps({"settings": settings, "models": dict.fromkeys(tool.CONFIRMATORY, "m")}))
+            seeds = more if condition.loss == "contrastive" else fewer
+            store(*stored(tool.PAIRCFR, dataset), condition, chosen, 1.0, seeds)
+    for condition in tool.needed_by([item for part in tool.matched_partner() for item in part]):
+        seeds = fewer if condition.model == "transformer" else fewer[:1]
+        if condition.strategy == "matched":
+            store(*stored(tool.MATCHED, "fakebr"), condition, frame, 0.5, seeds)
+        else:
+            store(tmp_path / "official", "fakebr", condition, frame, 2.0, seeds[:1])
+            if len(seeds) > 1:
+                store(*stored(tool.MORE_SEEDS, "fakebr"), condition, frame, 2.0, seeds[1:])
+    precision = tmp_path / "precision.json"
+    tested = {name: {"margin": 0.01, "equivalence_tested": name == "porsimplessent"} for name in tool.CONFIRMATORY}
+    precision.write_text(json.dumps(tested))
     tool.main(
-        ["--supplementary", str(tmp_path), "--evaluation", str(evaluation), "--selection", str(selection)]
-        + ["--draws", "50", "--workers", "1"]
+        ["--supplementary", str(tmp_path), "--evaluation", str(evaluation), "--precision", str(precision)]
+        + ["--official", str(tmp_path / "official"), "--draws", "50", "--workers", "1"]
     )
     return {
         (campaign, kind): pd.read_csv(tmp_path / "analysis" / campaign / f"{kind}.csv")
@@ -81,25 +120,45 @@ def results(tmp_path):
 
 def test_families_evidence_and_pooling(results):
     first = results[tool.PORTUGUESE, "primary"]
-    assert first.groupby("family").size().to_dict() == {"C": 4, "H0": 2, "H1": 2, "H2": 2, "H3a": 2, "H3b": 2, "H4": 4}
+    assert first.groupby("family").size().to_dict() == {
+        "B": 2,
+        "C": 2,
+        "K": 2,
+        "LM": 4,
+        "LP": 4,
+        "O": 2,
+        "T": 2,
+        "U": 2,
+    }
     assert set(first["evidence"]) == {"confirmatory"} and set(first["dataset"]) == set(tool.CONFIRMATORY)
-    assert (
-        first[first["family"] != "C"]["margin"].eq(0.01).all() and first[first["family"] == "C"]["margin"].isna().all()
-    )
-    assert set(results[tool.PORTUGUESE, "contrasts"]["evidence"]) == {"secondary"}
+    tested = first[first["margin"].notna()]
+    assert set(tested["dataset"]) == {"porsimplessent"} and "C" not in set(tested["family"])
+    assert (first["p_holm_campaign"] >= first["p_holm"] - 1e-12).all()
+    others = results[tool.PORTUGUESE, "contrasts"]
+    assert set(others["evidence"]) == {"secondary"}
+    assert not others.duplicated(["dataset", "contrast", "metric"]).any()
+    shared = others.merge(first, on=["dataset", "contrast", "metric"])
+    assert shared.empty
 
     second = results[tool.CLOSENESS, "primary"]
-    assert second.groupby("family").size().to_dict() == {"Q1": 3, "Q2": 3}
-    assert (second["difference"] > 0).all()
-    parts = results[tool.CLOSENESS, "contrasts"].query("metric == 'f1_macro' and dataset == 'imdb_cad'")
-    parts = parts.set_index("contrast")["difference"]
-    name = "real - random, ce and margin"
-    change = second[(second["family"] == "Q1") & (second["dataset"] == "imdb_cad")]["difference"].item()
-    assert change == pytest.approx(parts[f"{name}, closest"] - parts[f"{name}, farthest"])
+    assert second.groupby("family").size().to_dict() == {"Q1": 6, "Q2": 3}
+    chosen = second[second["dataset"] == "imdb_cad"].set_index("contrast")["difference"]
+    name = "real - random, margin"
+    assert chosen[f"({name}) on closest - on farthest"] == pytest.approx(
+        chosen[f"{name}, closest"] - chosen[f"{name}, farthest"]
+    )
+    assert (second[second["family"] == "Q2"]["difference"] > 0).all()
 
-    third = results[tool.PAIRCFR, "primary"]
-    assert len(third) == 3 and set(third["dataset"]) == {tool.POOLED} and set(third["metric"]) == {"accuracy"}
+    matched = results[tool.MATCHED, "primary"]
+    assert matched.groupby("family").size().to_dict() == {"M": 1, "ML": 2} and (matched["difference"] > 0).all()
+
+    third = results[tool.PAIRCFR, "primary"].set_index("contrast")
+    assert len(third) == 5 and set(third["dataset"]) == {tool.POOLED} and set(third["metric"]) == {"accuracy"}
+    assert third["seeds"].to_dict()["contrastive - ce, real"] == 2
+    assert third["seeds"].drop("contrastive - ce, real").eq(3).all()
+    total = third.loc["real - individual, contrastive", "difference"]
+    assert total == pytest.approx(third.loc[third["family"] == "D", "difference"].sum())
     single = results[tool.PAIRCFR, "contrasts"].query("metric == 'accuracy'")
-    for row in third.itertuples():
-        each = single[(single["contrast"] == row.contrast) & single["dataset"].isin(tool.SHIFTED)]["difference"]
-        assert len(each) == 4 and row.difference == pytest.approx(np.mean(each))
+    for name, row in third.iterrows():
+        each = single[(single["contrast"] == name) & single["dataset"].isin(tool.SHIFTED)]["difference"]
+        assert len(each) == 4 and row["difference"] == pytest.approx(np.mean(each))
