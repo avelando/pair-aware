@@ -182,6 +182,7 @@ def store(root, corpus, condition, frame, quality, seeds, external=False, collap
                 "nominal_fraction": fraction / 100,
                 "effective_fraction": fraction / 100 + 0.001 * (fraction < 100),
                 "deterministic": len(seeds) == 1,
+                "settings": {},
             },
             metrics_for(predictions, 0.1, {}),
             predictions,

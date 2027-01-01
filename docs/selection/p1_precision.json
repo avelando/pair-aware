@@ -1,0 +1,26 @@
+{
+  "multiblimp_pt": {
+    "compared_pairs_of_conditions": 918,
+    "detectable_difference": 0.008622544384413407,
+    "equivalence_tested": false,
+    "half_width_90": 0.005060953683872898,
+    "half_width_95": 0.006040627932023122,
+    "half_width_95_upper_quartile": 0.007404296746552464,
+    "margin": 0.0024,
+    "test_groups": 267,
+    "validation_f1_individual_ce": 0.9763203519658138,
+    "validation_groups": 133
+  },
+  "porsimplessent": {
+    "compared_pairs_of_conditions": 918,
+    "detectable_difference": 0.029018989894194713,
+    "equivalence_tested": false,
+    "half_width_90": 0.017014261970232248,
+    "half_width_95": 0.020427252146205638,
+    "half_width_95_upper_quartile": 0.025580762932880207,
+    "margin": 0.01,
+    "test_groups": 31,
+    "validation_f1_individual_ce": 0.7439441785997519,
+    "validation_groups": 15
+  }
+}

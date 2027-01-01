@@ -1,0 +1,72 @@
+{
+  "models": {
+    "multiblimp_pt": "bertimbau-base",
+    "porsimplessent": "bertimbau-base"
+  },
+  "settings": [
+    {
+      "conditions": {
+        "individual ce": 0.9763203519658138,
+        "real ce": 0.9753728555240487,
+        "real contrastive": 0.9782186650690562,
+        "real margin": 0.9782164024134915
+      },
+      "corpus": "multiblimp_pt",
+      "edge": [],
+      "family": "shared_rate",
+      "mean": 0.9767948298173397,
+      "model": "bertimbau-base",
+      "values": {
+        "learning_rate": 5e-05
+      }
+    },
+    {
+      "conditions": {
+        "individual ce": 0.9763231816648209,
+        "real ce": 0.9734820660427365,
+        "real contrastive": 0.978217319693876,
+        "real margin": 0.9772674677907259
+      },
+      "corpus": "multiblimp_pt",
+      "edge": [],
+      "family": "shared_rate",
+      "mean": 0.9763227330869668,
+      "model": "bertimbau-large",
+      "values": {
+        "learning_rate": 3e-05
+      }
+    },
+    {
+      "conditions": {
+        "individual ce": 0.7439441785997519,
+        "real ce": 0.7302304229439843,
+        "real contrastive": 0.736924630167235,
+        "real margin": 0.7272732941652373
+      },
+      "corpus": "porsimplessent",
+      "edge": [],
+      "family": "shared_rate",
+      "mean": 0.7377101471792854,
+      "model": "bertimbau-base",
+      "values": {
+        "learning_rate": 5e-05
+      }
+    },
+    {
+      "conditions": {
+        "individual ce": 0.7140374499969643,
+        "real ce": 0.7134757018278913,
+        "real contrastive": 0.7180002567320457,
+        "real margin": 0.7077268810307379
+      },
+      "corpus": "porsimplessent",
+      "edge": [],
+      "family": "shared_rate",
+      "mean": 0.713552531596928,
+      "model": "bertimbau-large",
+      "values": {
+        "learning_rate": 2e-05
+      }
+    }
+  ]
+}

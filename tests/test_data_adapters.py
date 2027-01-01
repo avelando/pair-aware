@@ -7,7 +7,7 @@ import pytest
 from pair_aware.data.config import load_config, selected_corpora
 from pair_aware.data.download import ensure_file, extract_members, tree_sha256
 from pair_aware.data.prepare import assign_groups
-from pair_aware.data.readers import READERS
+from pair_aware.data.readers import READERS, source_documents
 from pair_aware.data.records import Member, RawPair
 from pair_aware.data.text import clean_text, loose_key, model_input
 from pair_aware.schema import NEGATIVE, POSITIVE
@@ -93,11 +93,39 @@ def test_contrast_rows_are_aligned_and_must_flip(tmp_path):
         READERS["imdb_contrast"](tmp_path, {})
 
 
+def multiblimp_row(sentence, wrong, treebank, identifier):
+    metadata = str({"sent_id": identifier, "text": sentence, "treebank": f"UD_Portuguese-{treebank}/x.conllu"})
+    return f'{sentence}\t{wrong}\t"{metadata}"\n'
+
+
 def test_multiblimp_uses_the_grammatical_sentence_as_source(tmp_path):
-    write(tmp_path / "data.tsv", 'sen\tverb\twrong_sen\nEle "canta"\tcanta\tEle cantam\n')
-    [pair] = READERS["multiblimp_pt"](tmp_path, {})
-    assert (pair.positive.text, pair.negative.text, pair.split) == ('Ele "canta"', "Ele cantam", None)
+    write(tmp_path / "data.tsv", "sen\twrong_sen\tmetadata\n" + multiblimp_row("Ele canta", "Ele cantam", "GSD", "s1"))
+    [pair] = READERS["multiblimp_pt"](tmp_path, {"sentence_gap": 20})
+    assert (pair.positive.text, pair.negative.text, pair.split, pair.family) == ("Ele canta", "Ele cantam", None, "")
     assert pair.source_label == POSITIVE
+
+
+def test_multiblimp_sentences_of_one_document_form_a_family():
+    sources = [
+        ("UD_Portuguese-Bosque", "CF12-3"),
+        ("UD_Portuguese-Bosque", "CF12-10"),
+        ("UD_Portuguese-Bosque", "CF1-2"),
+        ("UD_Portuguese-PetroGold", "20-20140904-TESEDSC_0-1094"),
+        ("UD_Portuguese-PetroGold", "20-20140904-TESEDSC_0-7"),
+        ("UD_Portuguese-Porttinari", "FOLHA_DOC002049_SENT020"),
+        ("UD_Portuguese-Porttinari", "FOLHA_DOC002049_SENT001"),
+        ("UD_Portuguese-PUD", "n01060069"),
+        ("UD_Portuguese-PUD", "n01060070"),
+        ("UD_Portuguese-GSD", "train-s2226"),
+        ("UD_Portuguese-CINTIL", "140"),
+        ("UD_Portuguese-CINTIL", "100"),
+        ("UD_Portuguese-CINTIL", "120"),
+        ("UD_Portuguese-CINTIL", "161"),
+    ]
+    found = source_documents(sources, 20)
+    assert found[0] == found[1] != found[2]
+    assert found[3] == found[4] and found[5] == found[6] and found[7] == found[8] and found[9] == ""
+    assert found[10] == found[11] == found[12] != found[13]
 
 
 def test_porsimplessent_keeps_changed_sentences_and_their_production(tmp_path):

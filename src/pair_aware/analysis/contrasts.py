@@ -41,12 +41,13 @@ def against_individual(loss: str, fraction: int) -> tuple[Pair, ...]:
     return tuple((neural(name, loss, fraction), neural("individual", loss, fraction)) for name in PAIRED)
 
 
-def primary() -> list[Contrast]:
+def primary(losses: tuple[str, ...] = LOSSES) -> list[Contrast]:
+    label = "all losses" if losses == LOSSES else ", ".join(losses)
     contrasts = [
         Contrast(
             "H0",
-            "paired, all losses - individual ce",
-            tuple((neural(name, loss), neural("individual", "ce")) for loss in LOSSES for name in PAIRED),
+            f"paired, {label} - individual ce",
+            tuple((neural(name, loss), neural("individual", "ce")) for loss in losses for name in PAIRED),
         ),
         Contrast("H1", "balanced - individual, ce", ((neural("balanced", "ce"), neural("individual", "ce")),)),
         Contrast(
@@ -54,9 +55,9 @@ def primary() -> list[Contrast]:
         ),
     ]
     for family, other in (("H3a", "random"), ("H3b", "similarity")):
-        pairs = tuple((neural("real", loss), neural(other, loss)) for loss in LOSSES)
-        contrasts.append(Contrast(family, f"real - {other}, all losses", pairs))
-    for loss in RELATIONAL:
+        pairs = tuple((neural("real", loss), neural(other, loss)) for loss in losses)
+        contrasts.append(Contrast(family, f"real - {other}, {label}", pairs))
+    for loss in (name for name in RELATIONAL if name in losses):
         pairs = tuple((neural(name, loss), neural(name, "ce")) for name in PAIRED)
         contrasts.append(Contrast("H4", f"{loss} - ce, paired", pairs))
     for loss in ("ce", "contrastive"):

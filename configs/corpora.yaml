@@ -100,6 +100,7 @@ corpora:
     pair_type: minimal
     label_names: [grammatical, ungrammatical]
     author_splits: false
+    sentence_gap: 20
     files:
       - name: data.tsv
         url: https://huggingface.co/datasets/jumelet/multiblimp/resolve/de923efa8d2483d6b13364ee68e65308e990a991/por/data.tsv
@@ -204,7 +205,7 @@ external:
     label_column: label
     positive_from: 1
     negative_up_to: 0
-    texts_per_class: 2000
+    texts_per_class: 3000
     files:
       - name: test.csv
         url: https://huggingface.co/datasets/Siki-77/amazon6_5core_polarity/resolve/6aa92253d2f7c7519d628a55544cec59231c1302/test.csv
@@ -220,7 +221,7 @@ external:
     label_column: label
     positive_from: 1
     negative_up_to: 0
-    texts_per_class: 2000
+    texts_per_class: 3000
     files:
       - name: test.parquet
         url: https://huggingface.co/datasets/fancyzhx/yelp_polarity/resolve/bbf1c97a1f0cf005e5aded43839fd814654a1557/plain_text/test-00000-of-00001.parquet
@@ -236,7 +237,7 @@ external:
     label_column: feeling
     positive_from: 1
     negative_up_to: 0
-    texts_per_class: 2000
+    texts_per_class: 3000
     files:
       - name: test.csv
         url: https://huggingface.co/datasets/Siki-77/twitter2017/resolve/eb407d5702e518776bd3cad5959c610b139e16dc/test.csv
@@ -252,7 +253,7 @@ external:
     label_column: label
     positive_from: 1
     negative_up_to: 0
-    texts_per_class: 850
+    texts_per_class: 900
     files:
       - name: test.csv
         url: https://huggingface.co/datasets/Siki-77/sst2/resolve/21ae0249decd4efa4a36e47b29b56817183ad284/test.csv

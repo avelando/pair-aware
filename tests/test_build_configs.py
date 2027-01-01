@@ -1,3 +1,4 @@
+import json
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -118,7 +119,7 @@ def test_controls_use_exploratory_seeds_and_no_external_evaluation(tmp_path):
 
 
 def test_committed_configurations_match_the_selection():
-    frozen = (*build_configs.SUPPLEMENTARY, build_configs.CLOSENESS)
+    frozen = (*build_configs.SUPPLEMENTARY, build_configs.PORTUGUESE, build_configs.CLOSENESS)
     names = {"official": "official.yaml"} | {name: f"supplementary/{name}.yaml" for name in frozen}
     for kind, name in names.items():
         assert (ROOT / "configs" / name).read_text() == build_configs.build(kind)
@@ -214,10 +215,53 @@ def test_close_and_distant_halves_use_the_official_settings(tmp_path, official):
         assert spec.settings | {"seed": 0} == known[corpus, spec.strategy, spec.loss] | {"seed": 0}
 
 
+def test_matched_partners_use_the_official_settings(tmp_path, official):
+    known = {(s.corpus, s.model, s.loss): s.settings for s in official if s.strategy == "real" and s.fraction == 1}
+    specs = specs_of(tmp_path, build_configs.MATCHED)
+    assert len(specs) == 22 and {(spec.corpus, spec.strategy) for spec in specs} == {("fakebr", "matched")}
+    for spec in specs:
+        expected = known["fakebr", spec.model, spec.loss]
+        changed = {name for name in expected if spec.settings[name] != expected[name]}
+        assert spec.settings.keys() == expected.keys() and changed <= {"strategy", "seed"}
+
+
+def test_portuguese_pairs_use_their_own_selection_and_evaluation(tmp_path):
+    specs = specs_of(tmp_path, build_configs.PORTUGUESE)
+    transformers = [spec for spec in specs if spec.is_transformer]
+    assert len(transformers) == 280 and {spec.corpus for spec in specs} == set(build_configs.PORTUGUESE_PAIRS)
+    strategies = {
+        loss: {spec.strategy for spec in transformers if spec.loss == loss}
+        for loss in {spec.loss for spec in transformers}
+    }
+    both = UNPAIRED | PAIRED
+    assert strategies == {"ce": both | {"dissimilarity"}, "margin": PAIRED, "contrastive": both}
+    models = build_configs.selection("p1_models")
+    rates = build_configs.shared_rates(models)
+    relation = build_configs.chosen(build_configs.selection("p1_relation"))
+    for spec in transformers:
+        model = models["models"][spec.corpus]
+        expected = dict(rates[spec.corpus, model, "ce"])
+        if spec.loss != "ce":
+            expected |= relation[spec.corpus, model, spec.loss]
+        assert spec.model == model and expected.items() <= spec.settings.items()
+    assert {(spec.corpus, tuple(spec.external)) for spec in transformers} == {
+        ("multiblimp_pt", ()),
+        ("porsimplessent", (("museum_pt", "pt"),)),
+    }
+
+
 def test_reproduction_differs_between_conditions_only_in_strategy_and_loss():
     path = ROOT / "configs" / "supplementary" / "p3_paircfr.yaml"
     specs = expand(load_campaign(path, ROOT / "configs" / "corpora.yaml"))
-    assert len(specs) == 80 and {spec.corpus for spec in specs} == {"imdb_cad"}
+    seeds = {
+        (spec.loss, spec.strategy): {other.seed for other in specs if (other.loss, other.strategy) == key}
+        for spec in specs
+        for key in [(spec.loss, spec.strategy)]
+    }
+    original = set(json.loads(build_configs.ALL_SEEDS))
+    assert len(specs) == 160 and {spec.corpus for spec in specs} == {"imdb_cad"}
+    assert all(len(found) == (30 if loss == "contrastive" else 10) for (loss, _), found in seeds.items())
+    assert all(original <= found for found in seeds.values())
     varying = {"strategy", "seed", "objective", "ce_weight", "relation_weight", "temperature", "contrast_set"}
     assert len({str({k: v for k, v in spec.settings.items() if k not in varying}) for spec in specs}) == 1
     settings = next(spec.settings for spec in specs if spec.loss == "contrastive")

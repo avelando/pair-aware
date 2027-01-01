@@ -42,7 +42,7 @@ ALL_SEEDS = "[13, 21, 42, 73, 101, 103, 107, 109, 113, 127]"
 VARIANTS = ("fakebr_neutralized", "fakebr_unpunctuated")
 NEW_EXTERNAL = {"imdb_cad": "[imdb_contrast, amazon_polarity]", "paradetox": "[civil_comments]"}
 SUPPLEMENTARY = ("s1_scarce_ranking", "s2_fakebr_neutralized", "s3_more_seeds", "s4_equal_updates")
-PORTUGUESE, CLOSENESS = "p1_portuguese_pairs", "p2_pair_closeness"
+PORTUGUESE, CLOSENESS, MATCHED = "p1_portuguese_pairs", "p2_pair_closeness", "p2_matched_partner"
 HALVED = ("puntuguese", "imdb_cad", "paradetox")
 HALVES = ("closest", "farthest")
 
@@ -191,10 +191,27 @@ def pair_closeness(models: dict, rates: dict, relation: dict) -> list[str]:
     return with_variants(lines, {name: tuple(f"{name}_{half}" for half in HALVES) for name in HALVED})
 
 
+def matched_partner(models: dict, rates: dict, relation: dict, traditional: dict) -> list[str]:
+    corpora = ("fakebr",)
+    lines = header(MATCHED, ALL_SEEDS, models, rates, False, corpora)
+    lines += [f"  {name}: {{baseline: {name}, corpora: [fakebr]}}" for name in RELATIONAL.values()]
+    lines += training_sections() + transformer_grids(
+        models, relation, dict.fromkeys(("ce", "margin"), ["matched"]), "[1.0]", corpora
+    )
+    for family, model in RELATIONAL.items():
+        values = traditional["fakebr", family, family]
+        lines += grid("fakebr", [model], [("matched", "pairwise")], values, "[1.0]")
+    return lines
+
+
+def shared_rates(document: dict) -> dict[tuple[str, str, str], dict]:
+    return {(corpus, model, "ce"): values for (corpus, model, _), values in chosen(document).items()}
+
+
 def portuguese_pairs() -> list[str]:
     corpora = tuple(PORTUGUESE_PAIRS)
-    e1 = selection("p1_models")
-    models, rates, relation = e1["models"], chosen(e1), chosen(selection("p1_relation"))
+    first = selection("p1_models")
+    models, rates, relation = first["models"], shared_rates(first), chosen(selection("p1_relation"))
     lines = header(PORTUGUESE, ALL_SEEDS, models, rates, True, corpora) + baseline_models(corpora) + training_sections()
     both = [*UNPAIRED, *PAIRED]
     conditions = {"ce": [*both, "dissimilarity"], "margin": [*PAIRED], "contrastive": both}
@@ -239,6 +256,8 @@ def build(kind: str) -> str:
         lines = supplementary(kind, models, rates, relation, chosen(e4))
     elif kind == CLOSENESS:
         lines = pair_closeness(models, rates, relation)
+    elif kind == MATCHED:
+        lines = matched_partner(models, rates, relation, chosen(e4))
     elif kind == "controls":
         lines = header("e3_controls", "[7, 11]", models, rates, external=False) + training_sections()
         lines += transformer_grids(models, relation, control_conditions(reduced_loss), "[1.0]")
@@ -254,7 +273,7 @@ def build(kind: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Write a campaign from docs/selection and the matrix of the protocol")
-    parser.add_argument("kind", choices=("controls", "official", *SUPPLEMENTARY, PORTUGUESE, CLOSENESS))
+    parser.add_argument("kind", choices=("controls", "official", *SUPPLEMENTARY, PORTUGUESE, CLOSENESS, MATCHED))
     parser.add_argument("--output", type=Path, required=True)
     options = parser.parse_args()
     options.output.parent.mkdir(parents=True, exist_ok=True)

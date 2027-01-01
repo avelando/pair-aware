@@ -9,6 +9,9 @@ from pair_aware.analysis.resampling import macro_f1
 
 TOLERANCE = 1e-12
 PERMUTATION_BLOCK = 500
+EXACT_SEEDS = 12
+SIGN_DRAWS = 20_000
+SIGN_SEED = 20261230
 
 
 @dataclass(frozen=True)
@@ -43,9 +46,13 @@ def satterthwaite(training: float, evaluation: float, seeds: int, groups: int) -
 def sign_flip(differences: np.ndarray) -> float:
     if len(differences) < 2:
         return float("nan")
-    signs = np.array(list(product((1, -1), repeat=len(differences))))
-    values = np.abs(signs @ differences)
-    return float(np.mean(values >= abs(differences.sum()) - TOLERANCE))
+    exact = len(differences) <= EXACT_SEEDS
+    if exact:
+        signs = np.array(list(product((1, -1), repeat=len(differences))))
+    else:
+        signs = np.random.default_rng(SIGN_SEED).choice((1, -1), size=(SIGN_DRAWS, len(differences)))
+    reached = int((np.abs(signs @ differences) >= abs(differences.sum()) - TOLERANCE).sum())
+    return reached / len(signs) if exact else (reached + 1) / (len(signs) + 1)
 
 
 def standardized_difference(differences: np.ndarray) -> float:

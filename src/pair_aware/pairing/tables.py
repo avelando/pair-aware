@@ -1,12 +1,16 @@
 import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
+from scipy.sparse import csr_matrix
 
+from pair_aware.analysis.pair_values import words
 from pair_aware.schema import NEGATIVE, POSITIVE, require_split
 
-PAIR_STRATEGIES = ("random", "random_dynamic", "similarity", "dissimilarity", "real")
+PAIR_STRATEGIES = ("random", "random_dynamic", "similarity", "dissimilarity", "matched", "real")
 PAIR_COLUMNS = ("positive_id", "negative_id")
 DYNAMIC_PAIRING_STREAM = 2
+MATCHING_WEIGHTS = (4.0, 2.0, 1.0)
+SMALLEST_SCALE = 1e-3
 
 
 def build_pairs(
@@ -25,7 +29,10 @@ def build_pairs(
         order = _random_matching(*groups, np.random.default_rng(seed))
         return _pair_table(positives, negatives, order)
     similarity = _validate_similarity(similarity, len(positives))
-    cost = _assignment_cost(positives, negatives, similarity, strategy == "similarity")
+    if strategy == "matched":
+        cost = _assignment_cost(positives, negatives, _distance_to_originals(positives, negatives, similarity), False)
+    else:
+        cost = _assignment_cost(positives, negatives, similarity, strategy == "similarity")
     _, order = linear_sum_assignment(cost)
     return _pair_table(positives, negatives, order)
 
@@ -147,3 +154,34 @@ def _assignment_cost(
     for row, group in enumerate(positive_groups):
         cost[row, negative_groups == group] = np.inf
     return cost
+
+
+def word_overlap(left: list[list[str]], right: list[list[str]]) -> np.ndarray:
+    vocabulary: dict[str, int] = {}
+
+    def presence(texts: list[list[str]]) -> csr_matrix:
+        entries = [
+            (row, vocabulary.setdefault(word, len(vocabulary))) for row, text in enumerate(texts) for word in set(text)
+        ]
+        rows, columns = zip(*entries)
+        return csr_matrix((np.ones(len(entries), np.float32), (rows, columns)), (len(texts), len(vocabulary) + 1))
+
+    first, second = presence(left), presence(right)
+    size = max(first.shape[1], second.shape[1])
+    for matrix in (first, second):
+        matrix.resize(matrix.shape[0], size)
+    common = (first @ second.T).toarray()
+    sizes = (np.asarray(matrix.sum(axis=1)).ravel() for matrix in (first, second))
+    return common / np.maximum(np.add.outer(*sizes) - common, 1)
+
+
+def _distance_to_originals(positives: pd.DataFrame, negatives: pd.DataFrame, similarity: np.ndarray) -> np.ndarray:
+    left, right = ([words(text) for text in side["text"]] for side in (positives, negatives))
+    sizes = [np.array([max(len(text), 1) for text in side], dtype=np.float32) for side in (left, right)]
+    lengths = np.abs(np.subtract.outer(*sizes)) / np.maximum.outer(*sizes)
+    partners = _partner_columns(positives, negatives)
+    distance = np.zeros(similarity.shape, dtype=np.float32)
+    for weight, values in zip(MATCHING_WEIGHTS, (similarity, word_overlap(left, right), lengths)):
+        original = values[np.arange(len(values)), partners]
+        distance += weight * np.abs(values - original[:, None]) / max(float(original.std()), SMALLEST_SCALE)
+    return distance

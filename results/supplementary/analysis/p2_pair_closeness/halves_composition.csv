@@ -1,0 +1,45 @@
+dataset,measure,closest,farthest
+puntuguese,pairs,991.0,990.0
+puntuguese,groups,988.0,987.0
+puntuguese,positive share of texts,0.5,0.5
+puntuguese,positive words per text,12.50050454086781,12.18989898989899
+puntuguese,negative words per text,12.36226034308779,11.642424242424243
+puntuguese,share of pairs with a longer positive text,0.1503531786074672,0.5414141414141415
+puntuguese,share of pairs with a shorter positive text,0.024217961654894045,0.21818181818181817
+puntuguese,ROC-AUC of length for the class,0.5101458026374607,0.5444520967248241
+puntuguese,words,24639.0,23594.0
+puntuguese,distinct words,4369.0,4892.0
+puntuguese,distinct words in 23594 sampled words,4311.0,4892.0
+puntuguese,share of edits: replace,0.8357949609035621,0.5674494811578372
+puntuguese,share of edits: insert,0.1416159860990443,0.2902785363189514
+puntuguese,share of edits: delete,0.022589052997393572,0.14227198252321135
+puntuguese,variety pt-BR,0.7134207870837538,0.7595959595959596
+puntuguese,variety pt-PT,0.2865792129162462,0.2404040404040404
+imdb_cad,pairs,853.0,850.0
+imdb_cad,groups,853.0,849.0
+imdb_cad,positive share of texts,0.5,0.5
+imdb_cad,positive words per text,166.8546307151231,161.47176470588235
+imdb_cad,negative words per text,168.2567409144197,165.83176470588236
+imdb_cad,share of pairs with a longer positive text,0.24150058616647127,0.3023529411764706
+imdb_cad,share of pairs with a shorter positive text,0.6014067995310668,0.6694117647058824
+imdb_cad,ROC-AUC of length for the class,0.4938291032683763,0.48107474048442905
+imdb_cad,words,285850.0,278208.0
+imdb_cad,distinct words,14231.0,13197.0
+imdb_cad,distinct words in 278208 sampled words,14206.0,13197.0
+imdb_cad,share of edits: replace,0.6053581607448223,0.48281817220597045
+imdb_cad,share of edits: insert,0.1405092152764583,0.19328234589222149
+imdb_cad,share of edits: delete,0.2541326239787194,0.32389948190180806
+paradetox,pairs,4125.0,4123.0
+paradetox,groups,4118.0,4105.0
+paradetox,positive share of texts,0.5,0.5
+paradetox,positive words per text,10.53260606060606,10.824884792626728
+paradetox,negative words per text,9.678545454545455,8.864904195973805
+paradetox,share of pairs with a longer positive text,0.6596363636363637,0.737084647101625
+paradetox,share of pairs with a shorter positive text,0.05163636363636363,0.1472228959495513
+paradetox,ROC-AUC of length for the class,0.5660229935720845,0.6403455435863802
+paradetox,words,83371.0,81181.0
+paradetox,distinct words,6452.0,7174.0
+paradetox,distinct words in 81181 sampled words,6434.0,7174.0
+paradetox,share of edits: replace,0.3730769230769231,0.37750175561797755
+paradetox,share of edits: insert,0.5844615384615385,0.4885884831460674
+paradetox,share of edits: delete,0.04246153846153846,0.13390976123595505

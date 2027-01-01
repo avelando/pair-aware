@@ -45,6 +45,40 @@ TEXTS = {
     "fakebr_neutralized": "Reduced cues",
     "fakebr_unpunctuated": "No punctuation",
 }
+PORTUGUESE = {"multiblimp_pt": "MultiBLiMP (agreement)", "porsimplessent": "PorSimplesSent", "museum_pt": "Museum-PT"}
+MECHANISMS = {
+    "balanced - individual, ce": "Balanced batch − individual",
+    "random - balanced, ce": "Random partner − balanced batch",
+    "real - random, margin": "Original − random partner, margin",
+    "margin - ce, real": "Margin − cross-entropy, original",
+    "real margin - individual ce": "Original with margin − individual",
+    "pairwise_linear_svm real - tfidf_linear_svm": "Relational − conventional, SVM",
+    "pairwise_logreg real - tfidf_logreg": "Relational − conventional, logistic",
+    "real - random, pairwise_linear_svm": "Original − random, relational SVM",
+    "real - random, pairwise_logreg": "Original − random, relational logistic",
+}
+HALVES = {"closest": "Closest half of the pairs", "farthest": "Farthest half of the pairs"}
+PARTNERS = {
+    "real - random, margin": "Original − random, margin",
+    "real - random, ce": "Original − random, cross-entropy",
+    "real - individual, ce": "Original − individual, cross-entropy",
+    "margin - ce, real": "Margin − cross-entropy, original",
+}
+DOMAINS = {
+    "mean of the external sets": "Mean of the four",
+    "amazon_reviews": "Amazon",
+    "yelp_reviews": "Yelp",
+    "twitter_sentiment": "Twitter",
+    "movie_sentences": "SST-2",
+}
+STEPS = {
+    "real - individual, contrastive": "Original − individual",
+    "balanced - individual, contrastive": "  Balanced − individual",
+    "random - balanced, contrastive": "  Random − balanced",
+    "real - random, contrastive": "  Original − random",
+    "contrastive - ce, real": "Contrastive − cross-entropy",
+}
+ACCURACY = "Difference in accuracy (percentage points)"
 DIFFERENCE = "Difference in macro-F1 (percentage points)"
 FORMATS = ("pdf", "png")
 
@@ -100,7 +134,12 @@ def legend(figure: Figure, axes: Axes, columns: int) -> None:
 
 
 def forest(
-    data: pd.DataFrame, rows: dict[str, str], columns: dict[str, str], groups: dict[str, str], height: float
+    data: pd.DataFrame,
+    rows: dict[str, str],
+    columns: dict[str, str],
+    groups: dict[str, str],
+    height: float,
+    unit: str = DIFFERENCE,
 ) -> Figure:
     figure, all_axes = panels(len(columns), height, share_y=True)
     looks = series(groups)
@@ -124,7 +163,7 @@ def forest(
     all_axes[0].set_yticks(range(len(rows)), list(rows.values()))
     all_axes[0].tick_params(axis="y", labelcolor=INK)
     all_axes[0].set_ylim(len(rows) - 0.5, -0.5)
-    figure.supxlabel(DIFFERENCE, fontsize=8, color=MUTED)
+    figure.supxlabel(unit, fontsize=8, color=MUTED)
     if len(groups) > 1:
         legend(figure, all_axes[0], len(groups) + 1)
     return figure
@@ -210,6 +249,19 @@ def fakebr_variants(data: pd.DataFrame) -> Figure:
     return levels(data, "strategy", names, ("text", TEXTS))
 
 
+def portuguese_pairs(data: pd.DataFrame) -> Figure:
+    return forest(data.assign(group="all"), MECHANISMS, PORTUGUESE, {"all": "Difference"}, 3.0)
+
+
+def pair_closeness(data: pd.DataFrame) -> Figure:
+    chosen = {name: CORPORA[name] for name in ("puntuguese", "imdb_cad", "paradetox")}
+    return forest(data.assign(group=data["half"]), PARTNERS, chosen, HALVES, 2.5)
+
+
+def paircfr(data: pd.DataFrame) -> Figure:
+    return forest(data.assign(group="all"), STEPS, DOMAINS, {"all": "Difference"}, 2.3, ACCURACY)
+
+
 FIGURES: dict[str, Callable[[pd.DataFrame], Figure]] = {
     "main_comparisons": main_comparisons,
     "learning_curves": learning_curves,
@@ -218,6 +270,9 @@ FIGURES: dict[str, Callable[[pd.DataFrame], Figure]] = {
     "fakebr_variants": fakebr_variants,
     "external_comparisons": external_comparisons,
     "equal_updates": equal_updates,
+    "portuguese_pairs": portuguese_pairs,
+    "pair_closeness": pair_closeness,
+    "paircfr": paircfr,
 }
 
 
@@ -225,6 +280,8 @@ def draw(folder: Path) -> list[Path]:
     written = []
     with mpl.rc_context(STYLE):
         for name, function in FIGURES.items():
+            if not (folder / "data" / f"{name}.csv").is_file():
+                continue
             data = pd.read_csv(folder / "data" / f"{name}.csv")
             figure = function(data.rename(columns={"mean": "value", "difference": "value"}))
             for kind in FORMATS:

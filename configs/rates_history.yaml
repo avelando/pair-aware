@@ -1,0 +1,53 @@
+name: rates_history
+seeds: [7, 11, 19]
+corpora:
+  puntuguese: {max_length: 128}
+  imdb_cad: {max_length: 512}
+  paradetox: {max_length: 128}
+models:
+  bertimbau-large:
+    name: neuralmind/bert-large-portuguese-cased
+    revision: aa302f6ea73b759f7df9cad58bd272127b67ec28
+    corpora: [puntuguese]
+  bert-base:
+    name: google-bert/bert-base-uncased
+    revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+    corpora: [imdb_cad, paradetox]
+defaults:
+  epochs: 5
+objectives:
+  ce: {objective: ce}
+  margin: {objective: margin}
+grids:
+  - corpora: [puntuguese, imdb_cad, paradetox]
+    models: [bertimbau-large, bert-base]
+    conditions:
+      - {strategy: real, loss: ce}
+    overrides:
+      lr2e-5: {learning_rate: 2.0e-5}
+      lr3e-5: {learning_rate: 3.0e-5}
+      lr5e-5: {learning_rate: 5.0e-5}
+  - corpora: [puntuguese]
+    models: [bertimbau-large]
+    conditions:
+      - {strategy: real, loss: margin}
+    overrides:
+      lr2e-5: {learning_rate: 2.0e-5, relation_weight: 0.5, margin: 2.0}
+      lr3e-5: {learning_rate: 3.0e-5, relation_weight: 0.5, margin: 2.0}
+      lr5e-5: {learning_rate: 5.0e-5, relation_weight: 0.5, margin: 2.0}
+  - corpora: [imdb_cad]
+    models: [bert-base]
+    conditions:
+      - {strategy: real, loss: margin}
+    overrides:
+      lr2e-5: {learning_rate: 2.0e-5, relation_weight: 1.0, margin: 2.0}
+      lr3e-5: {learning_rate: 3.0e-5, relation_weight: 1.0, margin: 2.0}
+      lr5e-5: {learning_rate: 5.0e-5, relation_weight: 1.0, margin: 2.0}
+  - corpora: [paradetox]
+    models: [bert-base]
+    conditions:
+      - {strategy: real, loss: margin}
+    overrides:
+      lr2e-5: {learning_rate: 2.0e-5, relation_weight: 1.0, margin: 1.0}
+      lr3e-5: {learning_rate: 3.0e-5, relation_weight: 1.0, margin: 1.0}
+      lr5e-5: {learning_rate: 5.0e-5, relation_weight: 1.0, margin: 1.0}

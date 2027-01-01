@@ -16,7 +16,9 @@ from pair_aware.results.loader import Run, load_runs
 TIE = 0.002
 LARGER_MODEL_GAIN = 0.005
 LARGER_MODELS = {"bertimbau-large"}
+SHARED_RATE = "shared_rate"
 PARAMETERS = {
+    SHARED_RATE: ("learning_rate",),
     "ce": ("learning_rate",),
     "margin": ("relation_weight", "margin"),
     "logistic": ("relation_weight",),
@@ -27,6 +29,7 @@ PARAMETERS = {
     "random_forest": ("ngram_range", "stop_words", "rf_max_depth"),
     "ensemble": ("ngram_range", "stop_words", "svm_C", "rf_max_depth"),
 }
+RATES = ("ce", SHARED_RATE)
 type Values = tuple[Any, ...]
 
 
@@ -53,17 +56,19 @@ def family_of(baseline: str | None, settings: dict) -> str:
     return settings["objective"]
 
 
-def cell_of(corpus: str, model: str, baseline: str | None, settings: dict) -> tuple[Group, Values]:
-    family = family_of(baseline, settings)
+def cell_of(
+    corpus: str, model: str, baseline: str | None, settings: dict, shared: bool = False
+) -> tuple[Group, Values]:
+    family = SHARED_RATE if shared else family_of(baseline, settings)
     values = (settings[name] for name in PARAMETERS[family])
     group = Group(corpus, family if baseline else model, family)
     return group, tuple(tuple(value) if isinstance(value, list) else value for value in values)
 
 
-def planned_cells(specs: list[RunSpec]) -> dict[Group, dict[Values, set[Path]]]:
+def planned_cells(specs: list[RunSpec], shared: bool = False) -> dict[Group, dict[Values, set[Path]]]:
     cells: dict[Group, dict[Values, set[Path]]] = defaultdict(lambda: defaultdict(set))
     for spec in specs:
-        group, values = cell_of(spec.corpus, spec.model, spec.baseline, spec.settings)
+        group, values = cell_of(spec.corpus, spec.model, spec.baseline, spec.settings, shared)
         cells[group][values].add(relative_run_path(spec.identity()))
     return cells
 
@@ -72,14 +77,16 @@ def single_class(run: Run) -> bool:
     return not all(run.metrics[a] + run.metrics[b] for a, b in (("tp", "fp"), ("tn", "fn")))
 
 
-def summarize(values: Values, runs: list[Run]) -> Setting:
+def summarize(values: Values, runs: list[Run], shared: bool = False) -> Setting:
     by_strategy = defaultdict(list)
     for run in runs:
-        by_strategy[run.identity["strategy"]].append(run.metrics["f1_macro"])
+        name = f"{run.identity['strategy']} {run.identity['loss']}" if shared else run.identity["strategy"]
+        by_strategy[name].append(run.metrics["f1_macro"])
     means = {name: fmean(scores) for name, scores in sorted(by_strategy.items())}
-    relational = [value for name, value in means.items() if name != "individual"]
-    if runs[0].config["baseline"] and relational and "individual" in means:
-        mean = fmean([means["individual"], fmean(relational)])
+    alone = "individual ce" if shared else "individual"
+    relational = [value for name, value in means.items() if name != alone]
+    if (shared or runs[0].config["baseline"]) and relational and alone in means:
+        mean = fmean([means[alone], fmean(relational)])
     else:
         mean = fmean(means.values())
     spreads = [stdev(scores) for scores in by_strategy.values() if len(scores) > 1]
@@ -122,10 +129,10 @@ def choose_model(chosen: dict[str, Setting]) -> str:
 
 
 def collect(
-    specs: list[RunSpec], runs: list[Run], failed: bool = False
+    specs: list[RunSpec], runs: list[Run], failed: bool = False, shared: bool = False
 ) -> tuple[dict[Group, list[Setting]], dict[Group, list[list]], list[str]]:
     found = {relative_run_path(run.identity): run for run in runs}
-    cells = planned_cells(specs)
+    cells = planned_cells(specs, shared)
     planned = {path for by_values in cells.values() for paths in by_values.values() for path in paths}
     if extra := sorted(map(str, found.keys() - planned)):
         raise SystemExit(f"{len(extra)} runs are not part of the plan: {extra[:5]}")
@@ -138,7 +145,7 @@ def collect(
             if not paths <= found.keys() or any(single_class(found[path]) for path in paths):
                 discarded.append(f"{group.corpus} {group.model} {group.family} {values}")
             else:
-                kept.append(summarize(values, [found[path] for path in sorted(paths)]))
+                kept.append(summarize(values, [found[path] for path in sorted(paths)], shared))
         if not kept:
             raise SystemExit(f"No stable setting for {group}")
         axes[group] = axes_of(by_values)
@@ -184,10 +191,13 @@ def report(
                 "values": dict(zip(PARAMETERS[group.family], chosen[group].values)),
                 "mean": chosen[group].mean,
                 "edge": edges,
+                **({"conditions": chosen[group].by_strategy} if group.family == SHARED_RATE else {}),
             }
         )
-    for corpus in sorted({group.corpus for group in settings if group.family == "ce"}):
-        by_model = {group.model: chosen[group] for group in settings if group.corpus == corpus and group.family == "ce"}
+    for corpus in sorted({group.corpus for group in settings if group.family in RATES}):
+        by_model = {
+            group.model: chosen[group] for group in settings if group.corpus == corpus and group.family in RATES
+        }
         selection["models"][corpus] = choose_model(by_model)
         lines += [f"Model for `{corpus}`: `{selection['models'][corpus]}`.", ""]
     relational = {group.family for group in settings} & {"margin", "logistic", "contrastive"}
@@ -203,22 +213,25 @@ def report(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Apply the selection rules of docs/selection")
-    parser.add_argument("--config", type=Path, action="append", required=True)
+    parser.add_argument("--config", action="append", required=True, help="FILE or FILE:CORPUS")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--title", required=True)
     parser.add_argument("--failed", action="store_true", help="Accept missing runs and discard their settings")
+    parser.add_argument("--shared-rate", action="store_true", help="One learning rate for all conditions of a model")
     options = parser.parse_args()
     project = default_project()
     specs, runs = [], []
-    for path in options.config:
-        campaign = load_campaign(path, project.corpora_config)
+    for item in options.config:
+        path, _, corpus = item.partition(":")
+        campaign = load_campaign(Path(path), project.corpora_config)
         root = project.artifacts_dir / "exploratory" / campaign.name
         found, incomplete = load_runs(root)
         if incomplete:
             raise SystemExit(f"Invalid runs under {root}: {incomplete[:5]}")
-        specs += expand(campaign)
-        runs += found
-    settings, axes, discarded = collect(specs, runs, options.failed)
+        wanted = {corpus} if corpus else set(campaign.corpora)
+        specs += [spec for spec in expand(campaign) if spec.corpus in wanted]
+        runs += [run for run in found if run.identity["corpus"] in wanted]
+    settings, axes, discarded = collect(specs, runs, options.failed, options.shared_rate)
     text, selection = report(settings, axes, discarded, options.title)
     options.output.parent.mkdir(parents=True, exist_ok=True)
     options.output.with_suffix(".md").write_text(text)

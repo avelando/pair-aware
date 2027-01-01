@@ -22,7 +22,7 @@ from pair_aware.pairing.tables import (
 
 CONTENT_COLUMNS = ["example_id", "label", "pair_id", "group_id", "text"]
 SEEDED_STRATEGIES = ("random", "random_dynamic")
-ASSIGNMENT_STRATEGIES = ("similarity", "dissimilarity")
+ASSIGNMENT_STRATEGIES = ("similarity", "dissimilarity", "matched")
 
 
 class PairsNotPreparedError(LookupError):

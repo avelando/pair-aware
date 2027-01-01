@@ -1,0 +1,47 @@
+name: p2_matched_partner
+seeds: [13, 21, 42, 73, 101, 103, 107, 109, 113, 127]
+corpora:
+  fakebr: {max_length: 512, learning_rate: 5.0e-05}
+models:
+  bertimbau-base:
+    name: neuralmind/bert-base-portuguese-cased
+    revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+    corpora: [fakebr]
+  pairwise_logreg: {baseline: pairwise_logreg, corpora: [fakebr]}
+  pairwise_linear_svm: {baseline: pairwise_linear_svm, corpora: [fakebr]}
+defaults:
+  epochs: 5
+objectives:
+  ce: {objective: ce}
+  margin: {objective: margin}
+  logistic: {objective: logistic}
+  contrastive: {objective: contrastive}
+grids:
+  - corpora: [fakebr]
+    models: [bertimbau-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: matched, loss: ce}
+    overrides:
+      selected: {}
+  - corpora: [fakebr]
+    models: [bertimbau-base]
+    fractions: [1.0]
+    conditions:
+      - {strategy: matched, loss: margin}
+    overrides:
+      selected: {margin: 1.0, relation_weight: 1.0}
+  - corpora: [fakebr]
+    models: [pairwise_logreg]
+    fractions: [1.0]
+    conditions:
+      - {strategy: matched, loss: pairwise}
+    overrides:
+      selected: {lr_C: 10.0, ngram_range: [1, 2], stop_words: none}
+  - corpora: [fakebr]
+    models: [pairwise_linear_svm]
+    fractions: [1.0]
+    conditions:
+      - {strategy: matched, loss: pairwise}
+    overrides:
+      selected: {ngram_range: [1, 2], stop_words: none, svm_C: 1.0}

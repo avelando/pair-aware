@@ -1,0 +1,74 @@
+name: p1_traditional_multiblimp_extension
+seeds: [7, 11, 19]
+corpora:
+  multiblimp_pt: {max_length: 128}
+models:
+  tfidf_logreg: {baseline: tfidf_logreg, corpora: [multiblimp_pt]}
+  pairwise_logreg: {baseline: pairwise_logreg, corpora: [multiblimp_pt]}
+  tfidf_linear_svm: {baseline: tfidf_linear_svm, corpora: [multiblimp_pt]}
+  pairwise_linear_svm: {baseline: pairwise_linear_svm, corpora: [multiblimp_pt]}
+  tfidf_rbf_svm: {baseline: tfidf_rbf_svm, corpora: [multiblimp_pt]}
+  tfidf_ensemble: {baseline: tfidf_ensemble, corpora: [multiblimp_pt]}
+grids:
+  - corpora: [multiblimp_pt]
+    models: [tfidf_logreg]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      n1-stop-c100.0: {ngram_range: [1, 1], stop_words: corpus, C: 100.0}
+      n1-all-c100.0: {ngram_range: [1, 1], stop_words: none, C: 100.0}
+      n2-stop-c100.0: {ngram_range: [1, 2], stop_words: corpus, C: 100.0}
+      n2-all-c100.0: {ngram_range: [1, 2], stop_words: none, C: 100.0}
+  - corpora: [multiblimp_pt]
+    models: [pairwise_logreg]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+    overrides:
+      n1-stop-c100.0: {ngram_range: [1, 1], stop_words: corpus, C: 100.0}
+      n1-all-c100.0: {ngram_range: [1, 1], stop_words: none, C: 100.0}
+      n2-stop-c100.0: {ngram_range: [1, 2], stop_words: corpus, C: 100.0}
+      n2-all-c100.0: {ngram_range: [1, 2], stop_words: none, C: 100.0}
+  - corpora: [multiblimp_pt]
+    models: [tfidf_linear_svm]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      n1-stop-c100.0: {ngram_range: [1, 1], stop_words: corpus, C: 100.0}
+      n1-all-c100.0: {ngram_range: [1, 1], stop_words: none, C: 100.0}
+      n2-stop-c100.0: {ngram_range: [1, 2], stop_words: corpus, C: 100.0}
+      n2-all-c100.0: {ngram_range: [1, 2], stop_words: none, C: 100.0}
+  - corpora: [multiblimp_pt]
+    models: [pairwise_linear_svm]
+    conditions:
+      - {strategy: random, loss: pairwise}
+      - {strategy: similarity, loss: pairwise}
+      - {strategy: real, loss: pairwise}
+    overrides:
+      n1-stop-c100.0: {ngram_range: [1, 1], stop_words: corpus, C: 100.0}
+      n1-all-c100.0: {ngram_range: [1, 1], stop_words: none, C: 100.0}
+      n2-stop-c100.0: {ngram_range: [1, 2], stop_words: corpus, C: 100.0}
+      n2-all-c100.0: {ngram_range: [1, 2], stop_words: none, C: 100.0}
+  - corpora: [multiblimp_pt]
+    models: [tfidf_rbf_svm]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      n1-stop-c100.0: {ngram_range: [1, 1], stop_words: corpus, C: 100.0}
+      n1-all-c100.0: {ngram_range: [1, 1], stop_words: none, C: 100.0}
+      n2-stop-c100.0: {ngram_range: [1, 2], stop_words: corpus, C: 100.0}
+      n2-all-c100.0: {ngram_range: [1, 2], stop_words: none, C: 100.0}
+  - corpora: [multiblimp_pt]
+    models: [tfidf_ensemble]
+    conditions:
+      - {strategy: individual, loss: none}
+    overrides:
+      n1-stop-c100.0-d15: {ngram_range: [1, 1], stop_words: corpus, C: 100.0, rf_max_depth: 15}
+      n1-stop-c100.0-d50: {ngram_range: [1, 1], stop_words: corpus, C: 100.0, rf_max_depth: 50}
+      n1-all-c100.0-d15: {ngram_range: [1, 1], stop_words: none, C: 100.0, rf_max_depth: 15}
+      n1-all-c100.0-d50: {ngram_range: [1, 1], stop_words: none, C: 100.0, rf_max_depth: 50}
+      n2-stop-c100.0-d15: {ngram_range: [1, 2], stop_words: corpus, C: 100.0, rf_max_depth: 15}
+      n2-stop-c100.0-d50: {ngram_range: [1, 2], stop_words: corpus, C: 100.0, rf_max_depth: 50}
+      n2-all-c100.0-d15: {ngram_range: [1, 2], stop_words: none, C: 100.0, rf_max_depth: 15}
+      n2-all-c100.0-d50: {ngram_range: [1, 2], stop_words: none, C: 100.0, rf_max_depth: 50}

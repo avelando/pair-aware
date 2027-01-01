@@ -21,6 +21,7 @@ from pair_aware.pairing import (
     select_fraction,
     split_by_label,
 )
+from pair_aware.pairing.tables import word_overlap
 
 
 def make_frame(group_sizes, split="train"):
@@ -115,6 +116,27 @@ def test_similarity_preserves_float64_ordering():
     similarity[range(3), [2, 0, 1]] += 1e-10
     pairs = build_pairs(frame, "similarity", 0, similarity)
     assert pairs["negative_id"].tolist() == ["e002n", "e000n", "e001n"]
+
+
+def test_word_overlap_equals_the_jaccard_index_of_each_pair():
+    left, right = [["a", "b"], ["c"], []], [["b", "a", "a"], ["b", "d"], ["e"]]
+    expected = [[1, 1 / 3, 0], [0, 0, 0], [0, 0, 0]]
+    assert np.allclose(word_overlap(left, right), expected)
+
+
+def test_matched_partners_are_as_close_as_the_originals_without_being_them():
+    frame = make_frame([1] * 6).assign(text="um dois três")
+    similarity = np.full((6, 6), 0.2)
+    similarity[range(6), range(6)] = 0.9
+    near = [1, 0, 3, 2, 5, 4]
+    similarity[range(6), near] = 0.88
+    similarity[range(6), [2, 3, 4, 5, 0, 1]] = 0.99
+    pairs = build_pairs(frame, "matched", 0, similarity)
+    assert_one_to_one(frame, pairs)
+    assert_no_shared_group(frame, pairs)
+    assert pairs["negative_id"].tolist() == [f"e{index:03d}n" for index in near]
+    closest = build_pairs(frame, "similarity", 0, similarity)
+    assert closest["negative_id"].tolist() != pairs["negative_id"].tolist()
 
 
 def test_diagnostics_hand_computed():
