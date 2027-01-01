@@ -24,7 +24,8 @@ This repository contains the corpora preparation, the models, the experiment run
 12. [Results layout](#results-layout)
 13. [Official results](#official-results)
 14. [Supplementary results](#supplementary-results)
-15. [Limitations](#limitations)
+15. [Tables and figures](#tables-and-figures)
+16. [Limitations](#limitations)
 
 ## Design
 
@@ -43,7 +44,7 @@ Within a corpus, all strategies share the architecture, the texts, the number of
 
 ```text
 configs/             corpora and campaigns: exploratory, official and supplementary
-containers/          container image
+containers/          container image and the pinned packages for the figures
 docs/selection/      validation results behind the choice of models and settings
 src/pair_aware/
   data/              download, cleaning, grouping, partitions, audits
@@ -53,10 +54,10 @@ src/pair_aware/
   evaluation/        metrics and thresholds
   experiments/       configuration, matrix, freeze, preflight and runner
   results/           integrity checks and summaries
-  analysis/          paired comparisons, pairs, errors and surface-only controls
+  analysis/          paired comparisons, pairs, errors, surface-only controls, tables and figures
 tests/               automated tests
 tools/               campaign manager, live progress and selection of settings
-results/             official and supplementary runs, summaries and analyses (when complete)
+results/             official and supplementary runs, summaries, analyses, tables and figures
 ```
 
 `data/`, `artifacts/` and `.cache/` are created locally and are not versioned.
@@ -250,6 +251,8 @@ The container image has everything below. All packages, including indirect depen
 | pandas | 2.3.2 | tqdm | 4.70.2 |
 
 Development tools: pytest 9.2.0, ruff 0.17.8, mypy 2.5.0. Every run also records its own versions in `runtime.json`.
+
+The figures use Matplotlib 3.11.2, which is not in the image. It is pinned with hashes in `containers/figures.txt` and installed in `.cache/figures` ([step 10](#10-tables-and-figures)), so the image that ran the experiments does not change.
 
 ### Pretrained models
 
@@ -501,6 +504,18 @@ podman compose run --rm cpu python -m pair_aware.analysis.supplementary --campai
 
 S4 also reads S1. Without `--campaign`, all four are analysed. For S3, `primary.csv` repeats the main comparisons with all ten seeds and with the five new seeds alone.
 
+### 10. Tables and figures
+
+Both are made from the analyses in `results/`, without the corpora or a GPU:
+
+```bash
+podman compose run --rm cpu python -m pair_aware.analysis.report
+podman compose run --rm cpu uv pip install --no-deps --require-hashes --target .cache/figures -r containers/figures.txt
+podman compose run --rm -e PYTHONPATH=src:.cache/figures cpu python -m pair_aware.analysis.figures
+```
+
+The first command writes the CSV tables and the data of each figure. The second needs the network and runs only once. The third reads only `results/report/figures/data/` and writes each figure as PDF and PNG.
+
 ### Common problems
 
 | Message or symptom | What to do |
@@ -581,6 +596,41 @@ Of the 32 main comparisons with all the data, none shows a difference, 13 show e
 **S4, equal updates.** With the number of updates of the full training set, 10 and 25% of the data are still worse than 100%: 31 of 32 intervals exclude zero. More updates give no consistent gain.
 
 All comparisons are in `results/supplementary/analysis/`.
+
+## Tables and figures
+
+![Differences in macro-F1 for the main comparisons, by corpus](results/report/figures/main_comparisons.png)
+
+Differences in macro-F1 with 95% intervals, not corrected for multiple tests; the corrected p-values are in `main_comparisons.csv`. The grey band is the equivalence margin, which `fakebr` does not have. Each corpus has its own horizontal scale.
+
+All tables are CSV files in `results/report/tables/`. Means and standard deviations over seeds are macro-F1 from 0 to 1; differences, their intervals and margins are in percentage points.
+
+| Table | Content |
+|---|---|
+| `transformers_full_data.csv` | Transformers with all the data, five official seeds |
+| `transformers_ten_seeds.csv` | the same with ten seeds (S3) |
+| `transformers_reduced_data.csv` | 10, 25 and 50% of the data; `source` tells the official campaign from S1 |
+| `transformers_equal_updates.csv` | 10 and 25% of the data with the updates of 100% (S4) |
+| `traditional_models.csv` | TF-IDF models, conventional and relational |
+| `fakebr_variants.csv` | `fakebr` with reduced cues and without punctuation (S2) |
+| `external_sets.csv` | evaluation on other corpora (S3) |
+| `main_comparisons.csv` | the 40 planned tests, beside their repetition with ten seeds |
+| `linear_comparisons.csv` | relational against conventional linear models |
+| `external_comparisons.csv` | main comparisons on other corpora, macro-F1 and ROC AUC |
+
+The figures are in `results/report/figures/`, as PDF and PNG, and the values drawn in each one are in `data/<figure>.csv`. Bars are 95% intervals.
+
+| Figure | Content |
+|---|---|
+| `main_comparisons` | main comparisons with five and ten seeds |
+| `learning_curves` | macro-F1 by share of training data, cross-entropy |
+| `equal_updates` | the same share of data with fewer or equal updates; at 100% both are the same runs |
+| `linear_comparisons` | relational minus conventional linear models, by type of partner |
+| `surface_readers` | models that read only surface features against models that read the text |
+| `fakebr_variants` | `fakebr` as published, with reduced cues and without punctuation |
+| `external_comparisons` | main comparisons on other corpora: ten seeds on `imdb_contrast`, five new seeds on the others |
+
+The Markdown files in `results/official/summary/` show the same tables as the CSV files beside them.
 
 ## Limitations
 

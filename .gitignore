@@ -24,6 +24,7 @@ __pycache__/
 *.patch
 *.zip
 *.pdf
+!/results/report/figures/*.pdf
 
 .env
 .env.*

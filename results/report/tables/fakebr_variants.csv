@@ -1,0 +1,14 @@
+model,strategy,loss,fakebr_mean,fakebr_sd,fakebr_neutralized_mean,fakebr_neutralized_sd,fakebr_unpunctuated_mean,fakebr_unpunctuated_sd
+pairwise_linear_svm,random,pairwise,0.9195,0.0052,0.9195,0.0052,0.9195,0.0052
+pairwise_linear_svm,real,pairwise,0.8976,n/a,0.8976,n/a,0.8976,n/a
+pairwise_linear_svm,similarity,pairwise,0.9116,n/a,0.9018,n/a,0.9053,n/a
+pairwise_logreg,random,pairwise,0.9133,0.0043,0.9133,0.0043,0.9133,0.0043
+pairwise_logreg,real,pairwise,0.8913,n/a,0.8913,n/a,0.8913,n/a
+pairwise_logreg,similarity,pairwise,0.9011,n/a,0.8934,n/a,0.8934,n/a
+tfidf_linear_svm,individual,none,0.9306,n/a,0.9306,n/a,0.9306,n/a
+tfidf_logreg,individual,none,0.9271,n/a,0.9271,n/a,0.9271,n/a
+transformer,balanced,ce,0.9961,0.0015,0.9879,0.0036,0.976,0.0038
+transformer,individual,ce,0.9945,0.0029,0.9864,0.0021,0.9763,0.0021
+transformer,random,ce,0.9965,0.0011,0.9884,0.0016,0.9757,0.0025
+transformer,real,ce,0.9958,0.0017,0.9879,0.0014,0.9735,0.0084
+transformer,real,margin,0.9962,0.0019,0.9889,0.0025,0.9753,0.005

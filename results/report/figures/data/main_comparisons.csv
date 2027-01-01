@@ -1,0 +1,65 @@
+family,contrast,dataset,margin,difference,low_95,high_95,outcome,seeds
+H0,"paired, all losses - individual ce",fakebr,n/a,0.1286,-0.1813,0.4384,inconclusive,five
+H0,"paired, all losses - individual ce",imdb_cad,0.56,0.0392,-0.7031,0.7814,inconclusive,five
+H0,"paired, all losses - individual ce",paradetox,0.18,-0.0835,-0.2544,0.0875,inconclusive,five
+H0,"paired, all losses - individual ce",puntuguese,1.0,-0.3723,-2.7383,1.9937,inconclusive,five
+H1,"balanced - individual, ce",fakebr,n/a,0.1543,-0.3091,0.6176,inconclusive,five
+H1,"balanced - individual, ce",imdb_cad,0.56,0.0605,-0.6675,0.7885,inconclusive,five
+H1,"balanced - individual, ce",paradetox,0.18,-0.0085,-0.193,0.176,inconclusive,five
+H1,"balanced - individual, ce",puntuguese,1.0,-0.1675,-2.0891,1.7541,inconclusive,five
+H2,"paired - balanced, ce",fakebr,n/a,0.014,-0.1721,0.2001,inconclusive,five
+H2,"paired - balanced, ce",imdb_cad,0.56,0.0008,-0.4938,0.4954,equivalent,five
+H2,"paired - balanced, ce",paradetox,0.18,-0.0919,-0.2061,0.0222,inconclusive,five
+H2,"paired - balanced, ce",puntuguese,1.0,0.6315,-0.2569,1.5199,inconclusive,five
+H3a,"real - random, all losses",fakebr,n/a,-0.0281,-0.1467,0.0906,inconclusive,five
+H3a,"real - random, all losses",imdb_cad,0.56,-0.2106,-0.5221,0.1009,equivalent,five
+H3a,"real - random, all losses",paradetox,0.18,-0.0074,-0.1476,0.1328,equivalent,five
+H3a,"real - random, all losses",puntuguese,1.0,-1.797,-5.21,1.616,inconclusive,five
+H3b,"real - similarity, all losses",fakebr,n/a,-0.0842,-0.2093,0.041,inconclusive,five
+H3b,"real - similarity, all losses",imdb_cad,0.56,-0.0305,-0.4364,0.3754,equivalent,five
+H3b,"real - similarity, all losses",paradetox,0.18,-0.0509,-0.1428,0.041,equivalent,five
+H3b,"real - similarity, all losses",puntuguese,1.0,-1.7299,-4.8888,1.429,inconclusive,five
+H4,"contrastive - ce, paired",fakebr,n/a,-0.0047,-0.1483,0.1389,inconclusive,five
+H4,"contrastive - ce, paired",imdb_cad,0.56,-0.0956,-0.5286,0.3373,inconclusive,five
+H4,"contrastive - ce, paired",paradetox,0.18,0.0566,-0.0514,0.1645,inconclusive,five
+H4,"contrastive - ce, paired",puntuguese,1.0,-1.9001,-6.223,2.4227,inconclusive,five
+H4,"logistic - ce, paired",fakebr,n/a,-0.1262,-0.3246,0.0721,inconclusive,five
+H4,"logistic - ce, paired",imdb_cad,0.56,0.0893,-0.3484,0.527,inconclusive,five
+H4,"logistic - ce, paired",paradetox,0.18,0.0028,-0.1068,0.1125,equivalent,five
+H4,"logistic - ce, paired",puntuguese,1.0,-0.5711,-1.086,-0.0562,inconclusive,five
+H4,"margin - ce, paired",fakebr,n/a,-0.0281,-0.1966,0.1405,inconclusive,five
+H4,"margin - ce, paired",imdb_cad,0.56,-0.0819,-0.5587,0.3949,inconclusive,five
+H4,"margin - ce, paired",paradetox,0.18,0.0085,-0.1081,0.1251,equivalent,five
+H4,"margin - ce, paired",puntuguese,1.0,-0.874,-1.6116,-0.1363,inconclusive,five
+H0,"paired, all losses - individual ce",fakebr,n/a,0.0386,-0.1609,0.238,inconclusive,ten
+H0,"paired, all losses - individual ce",imdb_cad,0.56,0.0965,-0.3124,0.5055,equivalent,ten
+H0,"paired, all losses - individual ce",paradetox,0.18,-0.0907,-0.2111,0.0297,inconclusive,ten
+H0,"paired, all losses - individual ce",puntuguese,1.0,-0.1594,-1.2075,0.8887,inconclusive,ten
+H1,"balanced - individual, ce",fakebr,n/a,-0.007,-0.331,0.317,inconclusive,ten
+H1,"balanced - individual, ce",imdb_cad,0.56,-0.021,-0.4572,0.4153,equivalent,ten
+H1,"balanced - individual, ce",paradetox,0.18,-0.121,-0.3496,0.1076,inconclusive,ten
+H1,"balanced - individual, ce",puntuguese,1.0,0.0662,-1.0775,1.21,inconclusive,ten
+H2,"paired - balanced, ce",fakebr,n/a,0.0771,-0.1189,0.2732,inconclusive,ten
+H2,"paired - balanced, ce",imdb_cad,0.56,0.1508,-0.2424,0.5441,inconclusive,ten
+H2,"paired - balanced, ce",paradetox,0.18,0.0057,-0.1678,0.1792,inconclusive,ten
+H2,"paired - balanced, ce",puntuguese,1.0,0.1977,-0.6479,1.0434,inconclusive,ten
+H3a,"real - random, all losses",fakebr,n/a,0.0105,-0.0744,0.0954,inconclusive,ten
+H3a,"real - random, all losses",imdb_cad,0.56,-0.1567,-0.3771,0.0637,equivalent,ten
+H3a,"real - random, all losses",paradetox,0.18,0.009,-0.0686,0.0866,equivalent,ten
+H3a,"real - random, all losses",puntuguese,1.0,-0.8864,-2.4189,0.6461,inconclusive,ten
+H3b,"real - similarity, all losses",fakebr,n/a,-0.0263,-0.1297,0.0771,inconclusive,ten
+H3b,"real - similarity, all losses",imdb_cad,0.56,-0.0409,-0.2711,0.1892,equivalent,ten
+H3b,"real - similarity, all losses",paradetox,0.18,-0.0154,-0.0927,0.0619,equivalent,ten
+H3b,"real - similarity, all losses",puntuguese,1.0,-0.7617,-2.2404,0.7169,inconclusive,ten
+H4,"contrastive - ce, paired",fakebr,n/a,-0.0257,-0.1342,0.0828,inconclusive,ten
+H4,"contrastive - ce, paired",imdb_cad,0.56,-0.1198,-0.4043,0.1648,equivalent,ten
+H4,"contrastive - ce, paired",paradetox,0.18,0.0432,-0.0388,0.1251,equivalent,ten
+H4,"contrastive - ce, paired",puntuguese,1.0,-0.9909,-2.8347,0.8529,inconclusive,ten
+H4,"logistic - ce, paired",fakebr,n/a,-0.0608,-0.2081,0.0866,inconclusive,ten
+H4,"logistic - ce, paired",imdb_cad,0.56,0.0583,-0.2371,0.3538,equivalent,ten
+H4,"logistic - ce, paired",paradetox,0.18,0.0276,-0.0411,0.0963,equivalent,ten
+H4,"logistic - ce, paired",puntuguese,1.0,-0.1974,-0.7634,0.3687,equivalent,ten
+H4,"margin - ce, paired",fakebr,n/a,-0.0397,-0.2067,0.1272,inconclusive,ten
+H4,"margin - ce, paired",imdb_cad,0.56,-0.0718,-0.3322,0.1886,equivalent,ten
+H4,"margin - ce, paired",paradetox,0.18,0.0276,-0.0479,0.1031,equivalent,ten
+H4,"margin - ce, paired",puntuguese,1.0,-0.5053,-1.1657,0.1552,inconclusive,ten
