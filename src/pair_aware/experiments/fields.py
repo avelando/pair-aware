@@ -18,10 +18,16 @@ TRAINING_FIELDS = {
     "margin": float,
     "temperature": float,
     "updates": int,
+    "contrast_set": str,
+    "selection": str,
+    "patience": int,
 }
 OBJECTIVE_FIELDS = {
     "objective": str,
-    **{name: TRAINING_FIELDS[name] for name in ("ce_weight", "relation_weight", "margin", "temperature")},
+    **{
+        name: TRAINING_FIELDS[name]
+        for name in ("ce_weight", "relation_weight", "margin", "temperature", "contrast_set")
+    },
 }
 BASELINE_FIELDS = {
     "ngram_range": list,

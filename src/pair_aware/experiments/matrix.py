@@ -11,6 +11,7 @@ from pair_aware.experiments.hashing import value_sha256
 from pair_aware.pairing import DEFAULT_ENCODER, DEFAULT_ENCODER_REVISION, PAIR_STRATEGIES
 from pair_aware.results.layout import CONDITION_FIELDS
 from pair_aware.training import TrainingConfig
+from pair_aware.training.config import OPTIONAL_SETTINGS
 
 
 @dataclass(frozen=True)
@@ -108,10 +109,7 @@ def transformer_settings(
         config = TrainingConfig(model=model.name, revision=model.revision, strategy=strategy, seed=seed, **values)
     except ValueError as error:
         raise ConfigError(f"{model.alias} {strategy}/{loss}: {error}") from error
-    settings = asdict(config)
-    if settings["updates"] is None:
-        del settings["updates"]
-    return settings
+    return {name: value for name, value in asdict(config).items() if value is not None or name not in OPTIONAL_SETTINGS}
 
 
 def build_spec(

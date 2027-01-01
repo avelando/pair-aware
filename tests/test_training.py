@@ -202,6 +202,55 @@ def test_best_epoch_tie_rule():
     assert not loop.is_better(row(0.4, 0.1), row(0.5, 1.0))
 
 
+def test_selection_by_loss_ignores_macro_f1():
+    def row(f1, loss):
+        return {"validation_macro_f1": f1, "validation_ce": 1.0, "validation_loss": loss}
+
+    assert loop.is_better(row(0.4, 0.5), row(0.9, 0.6))
+    assert not loop.is_better(row(0.9, 0.6), row(0.4, 0.6))
+
+
+@pytest.mark.parametrize("objective", ["ce", "contrastive"])
+def test_validation_loss_is_the_mean_objective_over_batches(objective):
+    config = make_config("individual", objective=objective, selection="loss", ce_weight=0.3, epochs=2)
+    result = train_classifier(config, TRAIN, VALIDATION, None)
+    data = loop._prepare_data(config, result.tokenizer, TRAIN, VALIDATION, None)
+    recorded = result.history[result.best_epoch - 1]["validation_loss"]
+    assert recorded == min(row["validation_loss"] for row in result.history)
+    assert loop._validation_loss(config, result.model, data, 0) == pytest.approx(recorded, abs=1e-6)
+    if objective == "ce" and len(VALIDATION) % config.texts_per_batch == 0:
+        assert recorded == pytest.approx(0.3 * result.history[result.best_epoch - 1]["validation_ce"], abs=1e-6)
+
+
+def test_patience_stops_early_without_changing_the_schedule(monkeypatch):
+    rows = iter([0.5, 0.4, 0.6, 0.45, 0.3, 0.2])
+    original = loop._validate
+    monkeypatch.setattr(loop, "_validate", lambda *a: {**original(*a), "validation_loss": next(rows)})
+    config = make_config("individual", epochs=6, selection="loss", patience=2)
+    stopped = train_classifier(config, TRAIN, VALIDATION, None)
+    assert len(stopped.history) == 4 and stopped.best_epoch == 2
+    monkeypatch.setattr(loop, "_validate", original)
+    complete = train_classifier(make_config("individual", epochs=6), TRAIN, VALIDATION, None)
+    for short, long in zip(stopped.history, complete.history):
+        assert short["learning_rate"] == long["learning_rate"]
+        assert short["train_loss"] == long["train_loss"]
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"selection": "accuracy"},
+        {"patience": 0},
+        {"contrast_set": "opposite"},
+        {"strategy": "real", "objective": "margin", "selection": "loss"},
+        {"objective": "contrastive", "contrast_set": "unknown"},
+    ],
+)
+def test_invalid_selection_settings_are_rejected(changes):
+    with pytest.raises(ValueError):
+        make_config(**{"strategy": "individual", **changes})
+
+
 def test_non_finite_loss_raises(monkeypatch):
     def broken(name, revision):
         model = tiny_classifier(name, revision)

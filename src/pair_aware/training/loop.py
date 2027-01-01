@@ -183,6 +183,8 @@ def updates_per_round(texts: int, config: TrainingConfig) -> int:
 def is_better(candidate: dict, best: dict | None) -> bool:
     if best is None:
         return True
+    if "validation_loss" in candidate:
+        return candidate["validation_loss"] < best["validation_loss"]
     return (candidate["validation_macro_f1"], -candidate["validation_ce"]) > (
         best["validation_macro_f1"],
         -best["validation_ce"],
@@ -283,7 +285,8 @@ def _fit(
     updates = _update_batches(config, data, torch.Generator().manual_seed(config.seed))
     progress = _Progress(on_progress, config.epochs, total_updates, next(model.parameters()).device)
     history: list[dict] = []
-    best_row, best_state = None, None
+    best_row: dict | None = None
+    best_state: dict | None = None
     for epoch in range(1, config.epochs + 1):
         progress.epoch = epoch
         row = {"epoch": epoch}
@@ -295,6 +298,8 @@ def _fit(
         _log_epoch(config, row)
         if is_better(row, best_row):
             best_row, best_state = row, _cpu_state(model)
+        elif config.patience is not None and best_row is not None and epoch - best_row["epoch"] >= config.patience:
+            break
     assert best_row is not None and best_state is not None
     return history, best_row["epoch"], best_state
 
@@ -397,11 +402,27 @@ def _validate(config: TrainingConfig, model: Classifier, data: _Data, pad_token_
         average="macro",
         zero_division=0,
     )
-    return {
+    measured = {
         "validation_macro_f1": float(macro_f1),
         "validation_ce": F.cross_entropy(logits, data.validation_labels).item(),
-        "validation_seconds": time.perf_counter() - started,
     }
+    if config.selection == "loss":
+        measured["validation_loss"] = _validation_loss(config, model, data, pad_token_id)
+    return {**measured, "validation_seconds": time.perf_counter() - started}
+
+
+@torch.inference_mode()
+def _validation_loss(config: TrainingConfig, model: Classifier, data: _Data, pad_token_id: int) -> float:
+    device = next(model.parameters()).device
+    objective = config.build_objective()
+    totals = []
+    for batch in chunk(list(range(len(data.validation_encodings))), config.texts_per_batch):
+        output = model(**collate([data.validation_encodings[i] for i in batch], pad_token_id, device))
+        totals.append(objective(output.logits, data.validation_labels[batch].to(device), output.embedding).total.item())
+    average = math.fsum(totals) / len(totals)
+    if not math.isfinite(average):
+        raise FloatingPointError("Non-finite validation loss")
+    return average
 
 
 def _log_epoch(config: TrainingConfig, row: dict) -> None:
