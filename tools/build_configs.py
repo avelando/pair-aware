@@ -10,6 +10,11 @@ CORPORA: dict[str, dict] = {
     "imdb_cad": {"max_length": 512, "external": "[imdb_contrast]"},
     "paradetox": {"max_length": 128},
 }
+PORTUGUESE_PAIRS: dict[str, dict] = {
+    "multiblimp_pt": {"max_length": 128},
+    "porsimplessent": {"max_length": 128, "external": "[museum_pt]"},
+}
+KNOWN = CORPORA | PORTUGUESE_PAIRS
 ENCODERS = {
     "bertimbau-base": ("neuralmind/bert-base-portuguese-cased", "94d69c95f98f7d5b2a8700c420230ae10def0baa"),
     "bertimbau-large": ("neuralmind/bert-large-portuguese-cased", "aa302f6ea73b759f7df9cad58bd272127b67ec28"),
@@ -33,9 +38,13 @@ EPOCHS, TEXTS_PER_BATCH = 5, 16
 TRAINING_TEXTS = {"puntuguese": 3962, "fakebr": 5058, "imdb_cad": 3406, "paradetox": 16496}
 OFFICIAL_SEEDS = "[13, 21, 42, 73, 101]"
 NEW_SEEDS = "[103, 107, 109, 113, 127]"
+ALL_SEEDS = "[13, 21, 42, 73, 101, 103, 107, 109, 113, 127]"
 VARIANTS = ("fakebr_neutralized", "fakebr_unpunctuated")
 NEW_EXTERNAL = {"imdb_cad": "[imdb_contrast, amazon_polarity]", "paradetox": "[civil_comments]"}
 SUPPLEMENTARY = ("s1_scarce_ranking", "s2_fakebr_neutralized", "s3_more_seeds", "s4_equal_updates")
+PORTUGUESE, CLOSENESS = "p1_portuguese_pairs", "p2_pair_closeness"
+HALVED = ("puntuguese", "imdb_cad", "paradetox")
+HALVES = ("closest", "farthest")
 
 
 def selection(name: str) -> dict:
@@ -138,7 +147,7 @@ def header(
 ) -> list[str]:
     lines = [f"name: {name}", f"seeds: {seeds}", "corpora:"]
     for corpus in corpora:
-        values = {key: value for key, value in CORPORA[corpus].items() if external or key != "external"}
+        values = {key: value for key, value in KNOWN[corpus].items() if external or key != "external"}
         rate = rates[corpus, models[corpus], "ce"]["learning_rate"]
         lines.append(f"  {corpus}: {flow({**values, 'learning_rate': f'{rate:.1e}'})}")
     lines.append("models:")
@@ -160,6 +169,39 @@ def training_sections() -> list[str]:
     return ["defaults:", f"  epochs: {EPOCHS}", "objectives:", *objectives, "grids:"]
 
 
+def with_variants(lines: list[str], variants: dict[str, tuple[str, ...]]) -> list[str]:
+    found = []
+    for line in lines:
+        corpus = line.strip().split(":")[0]
+        if corpus in variants and line.startswith("  "):
+            found += [line.replace(corpus, variant, 1) for variant in variants[corpus]]
+        elif "corpora: [" in line:
+            start, names = line.rstrip("}]").split("[")
+            listed = [item for name in names.split(", ") for item in variants.get(name, (name,))]
+            found.append(f"{start}[{', '.join(listed)}]" + "}" * line.endswith("}"))
+        else:
+            found.append(line)
+    return found
+
+
+def pair_closeness(models: dict, rates: dict, relation: dict) -> list[str]:
+    lines = header(CLOSENESS, ALL_SEEDS, models, rates, False, HALVED) + training_sections()
+    conditions = {"ce": ["individual", "random", "real"], "margin": ["random", "real"]}
+    lines += transformer_grids(models, relation, conditions, "[1.0]", HALVED)
+    return with_variants(lines, {name: tuple(f"{name}_{half}" for half in HALVES) for name in HALVED})
+
+
+def portuguese_pairs() -> list[str]:
+    corpora = tuple(PORTUGUESE_PAIRS)
+    e1 = selection("p1_models")
+    models, rates, relation = e1["models"], chosen(e1), chosen(selection("p1_relation"))
+    lines = header(PORTUGUESE, ALL_SEEDS, models, rates, True, corpora) + baseline_models(corpora) + training_sections()
+    both = [*UNPAIRED, *PAIRED]
+    conditions = {"ce": [*both, "dissimilarity"], "margin": [*PAIRED], "contrastive": both}
+    lines += transformer_grids(models, relation, conditions, "[1.0]", corpora)
+    return lines + traditional_grids(chosen(selection("p1_traditional")), corpora, "[1.0]")
+
+
 def supplementary(name: str, models: dict, rates: dict, relation: dict, traditional: dict) -> list[str]:
     seeds = NEW_SEEDS if name == "s3_more_seeds" else OFFICIAL_SEEDS
     if name == "s2_fakebr_neutralized":
@@ -168,10 +210,7 @@ def supplementary(name: str, models: dict, rates: dict, relation: dict, traditio
         conditions = {"ce": [*UNPAIRED, "random", "real"], "margin": ["real"]}
         lines += transformer_grids(models, relation, conditions, "[1.0]", corpora)
         lines += traditional_grids(traditional, corpora, "[1.0]")
-        settings = next(line for line in lines if line.startswith("  fakebr: "))
-        position = lines.index(settings)
-        lines[position : position + 1] = [settings.replace("fakebr", variant) for variant in VARIANTS]
-        return [line.replace("[fakebr]", f"[{', '.join(VARIANTS)}]") for line in lines]
+        return with_variants(lines, {"fakebr": VARIANTS})
     lines = header(name, seeds, models, rates, external=True)
     if name == "s3_more_seeds":
         for corpus, sets in NEW_EXTERNAL.items():
@@ -191,11 +230,15 @@ def supplementary(name: str, models: dict, rates: dict, relation: dict, traditio
 
 
 def build(kind: str) -> str:
+    if kind == PORTUGUESE:
+        return "\n".join(portuguese_pairs()) + "\n"
     e1, e2, e4 = selection("e1_models"), selection("e2_relation"), selection("e4_traditional")
     models, rates, relation = e1["models"], chosen(e1), chosen(e2)
     reduced_loss = e2["reduced_data_loss"]
     if kind in SUPPLEMENTARY:
         lines = supplementary(kind, models, rates, relation, chosen(e4))
+    elif kind == CLOSENESS:
+        lines = pair_closeness(models, rates, relation)
     elif kind == "controls":
         lines = header("e3_controls", "[7, 11]", models, rates, external=False) + training_sections()
         lines += transformer_grids(models, relation, control_conditions(reduced_loss), "[1.0]")
@@ -211,7 +254,7 @@ def build(kind: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Write a campaign from docs/selection and the matrix of the protocol")
-    parser.add_argument("kind", choices=("controls", "official", *SUPPLEMENTARY))
+    parser.add_argument("kind", choices=("controls", "official", *SUPPLEMENTARY, PORTUGUESE, CLOSENESS))
     parser.add_argument("--output", type=Path, required=True)
     options = parser.parse_args()
     options.output.parent.mkdir(parents=True, exist_ok=True)

@@ -118,7 +118,8 @@ def test_controls_use_exploratory_seeds_and_no_external_evaluation(tmp_path):
 
 
 def test_committed_configurations_match_the_selection():
-    names = {"official": "official.yaml"} | {name: f"supplementary/{name}.yaml" for name in build_configs.SUPPLEMENTARY}
+    frozen = (*build_configs.SUPPLEMENTARY, build_configs.CLOSENESS)
+    names = {"official": "official.yaml"} | {name: f"supplementary/{name}.yaml" for name in frozen}
     for kind, name in names.items():
         assert (ROOT / "configs" / name).read_text() == build_configs.build(kind)
 
@@ -194,3 +195,37 @@ def test_training_sizes_equal_the_prepared_corpora(corpus):
     if not path.is_file():
         pytest.skip("Prepared corpora are not available")
     assert len(path.read_text(encoding="utf-8").splitlines()) == build_configs.TRAINING_TEXTS[corpus]
+
+
+def test_close_and_distant_halves_use_the_official_settings(tmp_path, official):
+    known = {(s.corpus, s.strategy, s.loss): s.settings for s in official if s.is_transformer and s.fraction == 1}
+    specs = specs_of(tmp_path, build_configs.CLOSENESS)
+    assert len(specs) == 300 and not any(spec.external for spec in specs)
+    assert {(spec.loss, spec.strategy) for spec in specs} == {
+        ("ce", "individual"),
+        ("ce", "random"),
+        ("ce", "real"),
+        ("margin", "random"),
+        ("margin", "real"),
+    }
+    for spec in specs:
+        corpus, half = spec.corpus.rsplit("_", 1)
+        assert half in build_configs.HALVES
+        assert spec.settings | {"seed": 0} == known[corpus, spec.strategy, spec.loss] | {"seed": 0}
+
+
+def test_reproduction_differs_between_conditions_only_in_strategy_and_loss():
+    path = ROOT / "configs" / "supplementary" / "p3_paircfr.yaml"
+    specs = expand(load_campaign(path, ROOT / "configs" / "corpora.yaml"))
+    assert len(specs) == 80 and {spec.corpus for spec in specs} == {"imdb_cad"}
+    varying = {"strategy", "seed", "objective", "ce_weight", "relation_weight", "temperature", "contrast_set"}
+    assert len({str({k: v for k, v in spec.settings.items() if k not in varying}) for spec in specs}) == 1
+    settings = next(spec.settings for spec in specs if spec.loss == "contrastive")
+    assert settings["ce_weight"] + settings["relation_weight"] == 1
+    assert (settings["selection"], settings["patience"], settings["contrast_set"]) == ("loss", 5, "opposite")
+    assert "contrast_set" not in next(spec.settings for spec in specs if spec.loss == "ce")
+
+
+def test_optional_settings_do_not_change_earlier_runs(official):
+    absent = {"updates", "contrast_set", "selection", "patience"}
+    assert all(not absent & set(spec.settings) for spec in official if spec.is_transformer)
