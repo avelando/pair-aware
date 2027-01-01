@@ -1,0 +1,38 @@
+name: p1_rates_porsimplessent_extension
+seeds: [7, 11, 19]
+corpora:
+  porsimplessent: {max_length: 128}
+models:
+  bertimbau-base:
+    name: neuralmind/bert-base-portuguese-cased
+    revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+    corpora: [porsimplessent]
+  bertimbau-large:
+    name: neuralmind/bert-large-portuguese-cased
+    revision: aa302f6ea73b759f7df9cad58bd272127b67ec28
+    corpora: [porsimplessent]
+defaults:
+  epochs: 5
+objectives:
+  ce: {objective: ce}
+  margin: {objective: margin}
+  contrastive: {objective: contrastive}
+grids:
+  - corpora: [porsimplessent]
+    models: [bertimbau-base]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: real, loss: ce}
+      - {strategy: real, loss: margin}
+      - {strategy: real, loss: contrastive}
+    overrides:
+      lr7e-5: {learning_rate: 7.0e-5}
+  - corpora: [porsimplessent]
+    models: [bertimbau-large]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: real, loss: ce}
+      - {strategy: real, loss: margin}
+      - {strategy: real, loss: contrastive}
+    overrides:
+      lr1e-5: {learning_rate: 1.0e-5}

@@ -1,0 +1,25 @@
+name: p1_rates_multiblimp_extension
+seeds: [7, 11, 19]
+corpora:
+  multiblimp_pt: {max_length: 128}
+models:
+  bertimbau-base:
+    name: neuralmind/bert-base-portuguese-cased
+    revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+    corpora: [multiblimp_pt]
+defaults:
+  epochs: 5
+objectives:
+  ce: {objective: ce}
+  margin: {objective: margin}
+  contrastive: {objective: contrastive}
+grids:
+  - corpora: [multiblimp_pt]
+    models: [bertimbau-base]
+    conditions:
+      - {strategy: individual, loss: ce}
+      - {strategy: real, loss: ce}
+      - {strategy: real, loss: margin}
+      - {strategy: real, loss: contrastive}
+    overrides:
+      lr7e-5: {learning_rate: 7.0e-5}
