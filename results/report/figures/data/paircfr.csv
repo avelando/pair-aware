@@ -1,0 +1,71 @@
+dataset,contrast,difference,low_95,high_95
+mean of the external sets,"balanced - individual, contrastive",-0.1916,-1.1094,0.7262
+mean of the external sets,"random - balanced, contrastive",0.2756,-0.6132,1.1645
+mean of the external sets,"real - random, contrastive",-0.3076,-0.9871,0.3718
+mean of the external sets,"contrastive - ce, real",-0.2703,-1.3347,0.7941
+mean of the external sets,"real - individual, contrastive",-0.2236,-1.0826,0.6353
+amazon_reviews,"real - individual, contrastive",-0.5317,-1.252,0.1887
+amazon_reviews,"contrastive - ce, real",0.2,-0.8238,1.2238
+amazon_reviews,"balanced - individual, contrastive",-0.3706,-1.2351,0.494
+amazon_reviews,"random - balanced, contrastive",0.2867,-0.5218,1.0952
+amazon_reviews,"real - random, contrastive",-0.4478,-0.9566,0.061
+amazon_reviews,"balanced - individual, ce",-0.1283,-1.9057,1.649
+amazon_reviews,"random - balanced, ce",1.25,-0.0716,2.5716
+amazon_reviews,"real - random, ce",-0.6583,-1.8846,0.5679
+amazon_reviews,"real - individual, ce",0.4633,-1.0437,1.9703
+amazon_reviews,"contrastive - ce, individual",0.1533,-1.4733,1.78
+amazon_reviews,"contrastive - ce, balanced",0.6133,-0.6113,1.838
+amazon_reviews,"contrastive - ce, random",0.0383,-1.0972,1.1738
+amazon_reviews,"(real - random, contrastive) - (real - random, ce)",0.1617,-1.0523,1.3756
+amazon_reviews,"(contrastive - ce, real) - (contrastive - ce, individual)",0.0467,-2.3865,2.4798
+yelp_reviews,"real - individual, contrastive",-0.6811,-1.4816,0.1193
+yelp_reviews,"contrastive - ce, real",-0.0317,-1.1436,1.0803
+yelp_reviews,"balanced - individual, contrastive",-0.6283,-1.4573,0.2006
+yelp_reviews,"random - balanced, contrastive",0.4739,-0.2939,1.2417
+yelp_reviews,"real - random, contrastive",-0.5267,-1.1707,0.1173
+yelp_reviews,"balanced - individual, ce",-0.1583,-2.1554,1.8388
+yelp_reviews,"random - balanced, ce",0.3367,-1.1859,1.8593
+yelp_reviews,"real - random, ce",0.0133,-1.2193,1.246
+yelp_reviews,"real - individual, ce",0.1917,-1.2845,1.6679
+yelp_reviews,"contrastive - ce, individual",-0.0867,-2.2058,2.0325
+yelp_reviews,"contrastive - ce, balanced",0.345,-0.967,1.657
+yelp_reviews,"contrastive - ce, random",0.5283,-0.7491,1.8057
+yelp_reviews,"(real - random, contrastive) - (real - random, ce)",-0.56,-2.1872,1.0672
+yelp_reviews,"(contrastive - ce, real) - (contrastive - ce, individual)",0.055,-2.8712,2.9812
+twitter_sentiment,"real - individual, contrastive",0.7239,-0.9027,2.3504
+twitter_sentiment,"contrastive - ce, real",-1.055,-3.1238,1.0138
+twitter_sentiment,"balanced - individual, contrastive",0.625,-1.1239,2.3739
+twitter_sentiment,"random - balanced, contrastive",0.1439,-1.5434,1.8312
+twitter_sentiment,"real - random, contrastive",-0.045,-1.4851,1.3951
+twitter_sentiment,"balanced - individual, ce",-1.325,-5.7727,3.1227
+twitter_sentiment,"random - balanced, ce",3.2867,-0.9411,7.5144
+twitter_sentiment,"real - random, ce",-1.8717,-4.7619,1.0185
+twitter_sentiment,"real - individual, ce",0.09,-1.8263,2.0063
+twitter_sentiment,"contrastive - ce, individual",-3.0833,-6.4828,0.3161
+twitter_sentiment,"contrastive - ce, balanced",0.8167,-3.7958,5.4292
+twitter_sentiment,"contrastive - ce, random",-1.2467,-3.3786,0.8853
+twitter_sentiment,"(real - random, contrastive) - (real - random, ce)",0.1917,-2.9829,3.3663
+twitter_sentiment,"(contrastive - ce, real) - (contrastive - ce, individual)",2.0283,-2.058,6.1147
+movie_sentences,"real - individual, contrastive",-0.4056,-1.3132,0.5021
+movie_sentences,"contrastive - ce, real",-0.1944,-1.7677,1.3788
+movie_sentences,"balanced - individual, contrastive",-0.3926,-1.3111,0.5259
+movie_sentences,"random - balanced, contrastive",0.1981,-0.7582,1.1545
+movie_sentences,"real - random, contrastive",-0.2111,-1.0098,0.5875
+movie_sentences,"balanced - individual, ce",-0.5722,-2.7248,1.5803
+movie_sentences,"random - balanced, ce",0.6722,-1.5947,2.9392
+movie_sentences,"real - random, ce",0.0889,-1.1896,1.3674
+movie_sentences,"real - individual, ce",0.1889,-1.6848,2.0626
+movie_sentences,"contrastive - ce, individual",-0.3667,-2.2674,1.534
+movie_sentences,"contrastive - ce, balanced",0.4111,-1.941,2.7632
+movie_sentences,"contrastive - ce, random",0.4389,-0.6699,1.5477
+movie_sentences,"(real - random, contrastive) - (real - random, ce)",-0.6333,-2.376,1.1094
+movie_sentences,"(contrastive - ce, real) - (contrastive - ce, individual)",0.1722,-2.9315,3.2759
+mean of the external sets,"balanced - individual, ce",-0.546,-2.9468,1.8548
+mean of the external sets,"random - balanced, ce",1.3864,-0.706,3.4788
+mean of the external sets,"real - random, ce",-0.6069,-1.9856,0.7717
+mean of the external sets,"real - individual, ce",0.2335,-1.2272,1.6942
+mean of the external sets,"contrastive - ce, individual",-0.8458,-2.9638,1.2721
+mean of the external sets,"contrastive - ce, balanced",0.5465,-1.6299,2.723
+mean of the external sets,"contrastive - ce, random",-0.0603,-1.0366,0.916
+mean of the external sets,"(real - random, contrastive) - (real - random, ce)",-0.21,-1.695,1.275
+mean of the external sets,"(contrastive - ce, real) - (contrastive - ce, individual)",0.5756,-2.3174,3.4685
