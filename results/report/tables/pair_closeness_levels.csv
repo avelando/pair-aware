@@ -1,0 +1,11 @@
+model,strategy,loss,puntuguese_mean,puntuguese_sd,imdb_cad_mean,imdb_cad_sd,paradetox_mean,paradetox_sd
+transformer@closest,individual,ce,0.7286,0.0063,0.933,0.0065,0.9725,0.0013
+transformer@closest,random,ce,0.7287,0.0093,0.9334,0.0048,0.9718,0.0011
+transformer@closest,random,margin,0.7331,0.0065,0.9335,0.0049,0.972,0.0016
+transformer@closest,real,ce,0.6896,0.1074,0.9351,0.004,0.9726,0.0013
+transformer@closest,real,margin,0.7218,0.0102,0.9331,0.009,0.9716,0.0018
+transformer@farthest,individual,ce,0.7355,0.0092,0.9308,0.0045,0.9755,0.0013
+transformer@farthest,random,ce,0.7309,0.0068,0.9291,0.0054,0.9758,0.0012
+transformer@farthest,random,margin,0.7303,0.0096,0.9306,0.004,0.9758,0.0013
+transformer@farthest,real,ce,0.7372,0.0092,0.9314,0.0049,0.9761,0.0014
+transformer@farthest,real,margin,0.7287,0.0085,0.9303,0.0042,0.9755,0.0008

@@ -1,0 +1,673 @@
+dataset,contrast,outcome,measure,band,pairs,difference,low_95,high_95,evidence
+multiblimp_pt,"balanced - individual, ce",accuracy,length_cue,same length,335,0.004328358208955224,-0.0010661120747355018,0.00972282849264595,sensitivity
+multiblimp_pt,"balanced - individual, ce",accuracy,phenomenon,SV-#,93,0.0,-0.011115909813969151,0.011115909813969151,sensitivity
+multiblimp_pt,"balanced - individual, ce",accuracy,phenomenon,SV-P,132,0.0030303030303030303,-0.004864092922273683,0.010924698982879745,sensitivity
+multiblimp_pt,"balanced - individual, ce",accuracy,phenomenon,SV-G,13,0.019230769230769232,-0.01182208936948756,0.05028362783102602,sensitivity
+multiblimp_pt,"balanced - individual, ce",accuracy,phenomenon,SP-#,66,0.0030303030303030303,-0.0016007949882492199,0.007661401048855281,sensitivity
+multiblimp_pt,"balanced - individual, ce",accuracy,phenomenon,SP-G,31,0.01935483870967742,-0.011835467610667023,0.05054514503002186,sensitivity
+multiblimp_pt,"balanced - individual, ce",accuracy,phenomenon,SP-G - SV-#,124,0.01935483870967742,-0.009439527235497267,0.048149204654852104,sensitivity
+multiblimp_pt,"balanced - individual, ce",accuracy,wrong_form,new,191,0.006544502617801047,0.0003043310480529311,0.012784674187549163,sensitivity
+multiblimp_pt,"balanced - individual, ce",accuracy,wrong_form,seen in training,144,0.001388888888888889,-0.006798601779126955,0.009576379556904734,sensitivity
+multiblimp_pt,"balanced - individual, ce",accuracy,wrong_form,seen in training - new,335,-0.005155613728912158,-0.0144415220717872,0.004130294613962884,sensitivity
+multiblimp_pt,"balanced - individual, ce",exact,length_cue,same length,335,0.007164179104477611,-0.002476104699165171,0.016804462908120394,sensitivity
+multiblimp_pt,"balanced - individual, ce",exact,phenomenon,SV-#,93,-0.002150537634408602,-0.022859664076623966,0.01855858880780676,sensitivity
+multiblimp_pt,"balanced - individual, ce",exact,phenomenon,SV-P,132,0.005303030303030303,-0.009259857426764505,0.01986591803282511,sensitivity
+multiblimp_pt,"balanced - individual, ce",exact,phenomenon,SV-G,13,0.038461538461538464,-0.02364417873897512,0.10056725566205205,sensitivity
+multiblimp_pt,"balanced - individual, ce",exact,phenomenon,SP-#,66,0.006060606060606061,-0.0032015899764984397,0.015322802097710562,sensitivity
+multiblimp_pt,"balanced - individual, ce",exact,phenomenon,SP-G,31,0.03225806451612903,-0.02038011642484125,0.08489624545709931,sensitivity
+multiblimp_pt,"balanced - individual, ce",exact,phenomenon,SP-G - SV-#,124,0.034408602150537634,-0.014974722336040885,0.08379192663711615,sensitivity
+multiblimp_pt,"balanced - individual, ce",exact,wrong_form,new,191,0.011518324607329844,9.321724063631603e-06,0.023027327490596057,sensitivity
+multiblimp_pt,"balanced - individual, ce",exact,wrong_form,seen in training,144,0.0013888888888888892,-0.013750260032722,0.01652803781049978,sensitivity
+multiblimp_pt,"balanced - individual, ce",exact,wrong_form,seen in training - new,335,-0.010129435718440953,-0.028101859652785173,0.007842988215903268,sensitivity
+multiblimp_pt,"random - balanced, ce",accuracy,length_cue,same length,335,-0.002835820895522388,-0.009820931845898367,0.004149290054853591,sensitivity
+multiblimp_pt,"random - balanced, ce",accuracy,phenomenon,SV-#,93,0.0026881720430107525,-0.010911386585967976,0.01628773067198948,sensitivity
+multiblimp_pt,"random - balanced, ce",accuracy,phenomenon,SV-P,132,-0.0026515151515151517,-0.010638364990809527,0.005335334687779225,sensitivity
+multiblimp_pt,"random - balanced, ce",accuracy,phenomenon,SV-G,13,-0.015384615384615385,-0.04815937764451138,0.017390146875280607,sensitivity
+multiblimp_pt,"random - balanced, ce",accuracy,phenomenon,SP-#,66,-0.0015151515151515152,-0.005371966509528849,0.0023416634792258187,sensitivity
+multiblimp_pt,"random - balanced, ce",accuracy,phenomenon,SP-G,31,-0.017741935483870968,-0.050276250371645265,0.014792379403903332,sensitivity
+multiblimp_pt,"random - balanced, ce",accuracy,phenomenon,SP-G - SV-#,124,-0.020430107526881718,-0.05625340144060384,0.0153931863868404,sensitivity
+multiblimp_pt,"random - balanced, ce",accuracy,wrong_form,new,191,-0.005235602094240838,-0.012300999507171388,0.0018297953186897113,sensitivity
+multiblimp_pt,"random - balanced, ce",accuracy,wrong_form,seen in training,144,0.0003472222222222224,-0.009926694935317327,0.010621139379761772,sensitivity
+multiblimp_pt,"random - balanced, ce",accuracy,wrong_form,seen in training - new,335,0.00558282431646306,-0.004429709235812628,0.015595357868738748,sensitivity
+multiblimp_pt,"random - balanced, ce",exact,length_cue,same length,335,-0.004776119402985074,-0.01856903803338781,0.009016799227417664,sensitivity
+multiblimp_pt,"random - balanced, ce",exact,phenomenon,SV-#,93,0.0064516129032258064,-0.020014671503981313,0.032917897310432924,sensitivity
+multiblimp_pt,"random - balanced, ce",exact,phenomenon,SV-P,132,-0.004545454545454545,-0.020694666381099285,0.011603757290190192,sensitivity
+multiblimp_pt,"random - balanced, ce",exact,phenomenon,SV-G,13,-0.03076923076923077,-0.09631875528902276,0.034780293750561214,sensitivity
+multiblimp_pt,"random - balanced, ce",exact,phenomenon,SP-#,66,-0.0030303030303030303,-0.010743933019057699,0.004683326958451637,sensitivity
+multiblimp_pt,"random - balanced, ce",exact,phenomenon,SP-G,31,-0.03225806451612904,-0.09092657044308988,0.0264104414108318,sensitivity
+multiblimp_pt,"random - balanced, ce",exact,phenomenon,SP-G - SV-#,124,-0.03870967741935484,-0.10259546654231186,0.025176111703602178,sensitivity
+multiblimp_pt,"random - balanced, ce",exact,wrong_form,new,191,-0.009424083769633506,-0.02339423905284517,0.004546071513578158,sensitivity
+multiblimp_pt,"random - balanced, ce",exact,wrong_form,seen in training,144,0.0013888888888888892,-0.01892095544570461,0.02169873322348239,sensitivity
+multiblimp_pt,"random - balanced, ce",exact,wrong_form,seen in training - new,335,0.010812972658522399,-0.009127750285135345,0.030753695602180144,sensitivity
+multiblimp_pt,"real - random, margin",accuracy,length_cue,same length,335,-1.7347234759768072e-19,-0.005203290968590509,0.005203290968590509,sensitivity
+multiblimp_pt,"real - random, margin",accuracy,phenomenon,SV-#,93,-0.006989247311827958,-0.016474496348326546,0.002496001724670632,sensitivity
+multiblimp_pt,"real - random, margin",accuracy,phenomenon,SV-P,132,0.004545454545454545,-0.004997107446767542,0.014088016537676632,sensitivity
+multiblimp_pt,"real - random, margin",accuracy,phenomenon,SV-G,13,0.0038461538461538464,-0.007481383794801573,0.015173691487109266,sensitivity
+multiblimp_pt,"real - random, margin",accuracy,phenomenon,SP-#,66,0.0007575757575757576,-0.0025513289268019406,0.0040664804419534555,sensitivity
+multiblimp_pt,"real - random, margin",accuracy,phenomenon,SP-G,31,-0.0016129032258064516,-0.026629983097927593,0.023404176646314688,sensitivity
+multiblimp_pt,"real - random, margin",accuracy,phenomenon,SP-G - SV-#,124,0.005376344086021505,-0.02069459591714628,0.03144728408918929,sensitivity
+multiblimp_pt,"real - random, margin",accuracy,wrong_form,new,191,0.0023560209424083765,-0.004020049061137608,0.008732090945954361,sensitivity
+multiblimp_pt,"real - random, margin",accuracy,wrong_form,seen in training,144,-0.003125,-0.010249848731883837,0.003999848731883837,sensitivity
+multiblimp_pt,"real - random, margin",accuracy,wrong_form,seen in training - new,335,-0.005481020942408377,-0.014096441318393261,0.0031343994335765075,sensitivity
+multiblimp_pt,"real - random, margin",exact,length_cue,same length,335,-0.0008955223880597011,-0.010434354805094942,0.008643310028975539,sensitivity
+multiblimp_pt,"real - random, margin",exact,phenomenon,SV-#,93,-0.013978494623655916,-0.03294899269665309,0.004992003449341264,sensitivity
+multiblimp_pt,"real - random, margin",exact,phenomenon,SV-P,132,0.007575757575757578,-0.01072780716480472,0.025879322316319876,sensitivity
+multiblimp_pt,"real - random, margin",exact,phenomenon,SV-G,13,0.0,0.0,0.0,sensitivity
+multiblimp_pt,"real - random, margin",exact,phenomenon,SP-#,66,0.0015151515151515152,-0.005102657853603881,0.008132960883906911,sensitivity
+multiblimp_pt,"real - random, margin",exact,phenomenon,SP-G,31,-0.0032258064516129032,-0.053259966195855185,0.046808353292629376,sensitivity
+multiblimp_pt,"real - random, margin",exact,phenomenon,SP-G - SV-#,124,0.01075268817204301,-0.04138919183429256,0.06289456817837857,sensitivity
+multiblimp_pt,"real - random, margin",exact,wrong_form,new,191,0.004188481675392671,-0.008113006327219601,0.016489969678004944,sensitivity
+multiblimp_pt,"real - random, margin",exact,wrong_form,seen in training,144,-0.0076388888888888895,-0.020549833661312113,0.005272055883534335,sensitivity
+multiblimp_pt,"real - random, margin",exact,wrong_form,seen in training - new,335,-0.01182737056428156,-0.02845005325045206,0.004795312121888943,sensitivity
+multiblimp_pt,"margin - ce, real",accuracy,length_cue,same length,335,0.001492537313432836,-0.0035536975871424737,0.006538772214008146,sensitivity
+multiblimp_pt,"margin - ce, real",accuracy,phenomenon,SV-#,93,-5.204170427930421e-19,-0.011260227185615057,0.011260227185615057,sensitivity
+multiblimp_pt,"margin - ce, real",accuracy,phenomenon,SV-P,132,0.0030303030303030303,-0.004417967198299854,0.010478573258905914,sensitivity
+multiblimp_pt,"margin - ce, real",accuracy,phenomenon,SV-G,13,0.0,-0.012970095363602167,0.012970095363602167,sensitivity
+multiblimp_pt,"margin - ce, real",accuracy,phenomenon,SP-#,66,0.0007575757575757576,-0.0013939359256625113,0.0029090874408140266,sensitivity
+multiblimp_pt,"margin - ce, real",accuracy,phenomenon,SP-G,31,0.0016129032258064516,-0.015641042042622472,0.018866848494235377,sensitivity
+multiblimp_pt,"margin - ce, real",accuracy,phenomenon,SP-G - SV-#,124,0.001612903225806453,-0.01763504489674916,0.020860851348362065,sensitivity
+multiblimp_pt,"margin - ce, real",accuracy,wrong_form,new,191,0.0023560209424083765,-0.003604379704517783,0.008316421589334537,sensitivity
+multiblimp_pt,"margin - ce, real",accuracy,wrong_form,seen in training,144,0.000347222222222222,-0.006807080586689626,0.0075015250311340695,sensitivity
+multiblimp_pt,"margin - ce, real",accuracy,wrong_form,seen in training - new,335,-0.0020087987201861546,-0.010121466736296143,0.006103869295923834,sensitivity
+multiblimp_pt,"margin - ce, real",exact,length_cue,same length,335,0.0026865671641791043,-0.007302938174052164,0.012676072502410374,sensitivity
+multiblimp_pt,"margin - ce, real",exact,phenomenon,SV-#,93,-1.0408340855860842e-18,-0.022520454371230115,0.022520454371230115,sensitivity
+multiblimp_pt,"margin - ce, real",exact,phenomenon,SV-P,132,0.006060606060606061,-0.008835934396599708,0.020957146517811828,sensitivity
+multiblimp_pt,"margin - ce, real",exact,phenomenon,SV-G,13,-0.007692307692307693,-0.03034738297421853,0.014962767589603146,sensitivity
+multiblimp_pt,"margin - ce, real",exact,phenomenon,SP-#,66,0.0015151515151515152,-0.0027878718513250226,0.005818174881628053,sensitivity
+multiblimp_pt,"margin - ce, real",exact,phenomenon,SP-G,31,0.0032258064516129032,-0.031282084085244945,0.037733696988470754,sensitivity
+multiblimp_pt,"margin - ce, real",exact,phenomenon,SP-G - SV-#,124,0.003225806451612906,-0.03527008979349832,0.04172170269672413,sensitivity
+multiblimp_pt,"margin - ce, real",exact,wrong_form,new,191,0.00418848167539267,-0.0078119890888491625,0.016188952439634502,sensitivity
+multiblimp_pt,"margin - ce, real",exact,wrong_form,seen in training,144,0.000694444444444444,-0.013614161173379252,0.015003050062268139,sensitivity
+multiblimp_pt,"margin - ce, real",exact,wrong_form,seen in training - new,335,-0.0034940372309482256,-0.020097697028539037,0.013109622566642587,sensitivity
+multiblimp_pt,real margin - individual ce,accuracy,length_cue,same length,335,0.0026865671641791047,-0.0029572007367947256,0.008330335065152935,sensitivity
+multiblimp_pt,real margin - individual ce,accuracy,phenomenon,SV-#,93,0.0010752688172043013,-0.008664800682672547,0.01081533831708115,sensitivity
+multiblimp_pt,real margin - individual ce,accuracy,phenomenon,SV-P,132,0.0041666666666666675,-0.004003634848970665,0.012336968182304,sensitivity
+multiblimp_pt,real margin - individual ce,accuracy,phenomenon,SV-G,13,0.0038461538461538464,-0.019735886053116797,0.02742819374542449,sensitivity
+multiblimp_pt,real margin - individual ce,accuracy,phenomenon,SP-#,66,0.0022727272727272726,-0.0030917254379322434,0.007637179983386789,sensitivity
+multiblimp_pt,real margin - individual ce,accuracy,phenomenon,SP-G,31,0.0016129032258064516,-0.034886918475249586,0.03811272492686248,sensitivity
+multiblimp_pt,real margin - individual ce,accuracy,phenomenon,SP-G - SV-#,124,0.0005376344086021493,-0.03784428782346113,0.038919556640665424,sensitivity
+multiblimp_pt,real margin - individual ce,accuracy,wrong_form,new,191,0.0031413612565445023,-0.003979694184719924,0.010262416697808929,sensitivity
+multiblimp_pt,real margin - individual ce,accuracy,wrong_form,seen in training,144,0.0020833333333333333,-0.006309309747668863,0.010475976414335529,sensitivity
+multiblimp_pt,real margin - individual ce,accuracy,wrong_form,seen in training - new,335,-0.0010580279232111692,-0.01156649259753208,0.009450436751109743,sensitivity
+multiblimp_pt,real margin - individual ce,exact,length_cue,same length,335,0.003880597014925374,-0.006414883245557146,0.014176077275407893,sensitivity
+multiblimp_pt,real margin - individual ce,exact,phenomenon,SV-#,93,3.4694469519536144e-19,-0.01963958563083629,0.01963958563083629,sensitivity
+multiblimp_pt,real margin - individual ce,exact,phenomenon,SV-P,132,0.007575757575757574,-0.007911728996460818,0.02306324414797597,sensitivity
+multiblimp_pt,real margin - individual ce,exact,phenomenon,SV-G,13,0.007692307692307693,-0.039471772106233594,0.05485638749084898,sensitivity
+multiblimp_pt,real margin - individual ce,exact,phenomenon,SP-#,66,0.004545454545454545,-0.006183450875864487,0.015274359966773577,sensitivity
+multiblimp_pt,real margin - individual ce,exact,phenomenon,SP-G,31,-0.0032258064516129032,-0.06672775880572515,0.06027614590249935,sensitivity
+multiblimp_pt,real margin - individual ce,exact,phenomenon,SP-G - SV-#,124,-0.0032258064516129032,-0.07297568265211515,0.06652406974888936,sensitivity
+multiblimp_pt,real margin - individual ce,exact,wrong_form,new,191,0.004712041884816755,-0.008387058925126558,0.017811142694760067,sensitivity
+multiblimp_pt,real margin - individual ce,exact,wrong_form,seen in training,144,0.0027777777777777775,-0.012885713216376757,0.018441268771932313,sensitivity
+multiblimp_pt,real margin - individual ce,exact,wrong_form,seen in training - new,335,-0.001934264107038976,-0.021771088875024255,0.017902560660946303,sensitivity
+multiblimp_pt,"random - individual, ce",accuracy,length_cue,same length,335,0.001492537313432836,-0.0055480180511495916,0.008533092678015265,sensitivity
+multiblimp_pt,"random - individual, ce",accuracy,phenomenon,SV-#,93,0.0026881720430107533,-0.009997340760463514,0.015373684846485021,sensitivity
+multiblimp_pt,"random - individual, ce",accuracy,phenomenon,SV-P,132,0.0003787878787878788,-0.010135473167218946,0.010893048924794705,sensitivity
+multiblimp_pt,"random - individual, ce",accuracy,phenomenon,SV-G,13,0.0038461538461538464,-0.02413059276117668,0.031822900453484376,sensitivity
+multiblimp_pt,"random - individual, ce",accuracy,phenomenon,SP-#,66,0.0015151515151515152,-0.004624717907274168,0.007655020937577198,sensitivity
+multiblimp_pt,"random - individual, ce",accuracy,phenomenon,SP-G,31,0.0016129032258064516,-0.02711287428428516,0.030338680735898065,sensitivity
+multiblimp_pt,"random - individual, ce",accuracy,phenomenon,SP-G - SV-#,124,-0.0010752688172043015,-0.0319075525386182,0.02975701490420959,sensitivity
+multiblimp_pt,"random - individual, ce",accuracy,wrong_form,new,191,0.0013089005235602095,-0.005266402595009746,0.007884203642130166,sensitivity
+multiblimp_pt,"random - individual, ce",accuracy,wrong_form,seen in training,144,0.0017361111111111112,-0.008927686755313658,0.012399908977535882,sensitivity
+multiblimp_pt,"random - individual, ce",accuracy,wrong_form,seen in training - new,335,0.00042721058755090227,-0.009440350953040775,0.01029477212814258,sensitivity
+multiblimp_pt,"random - individual, ce",exact,length_cue,same length,335,0.0023880597014925373,-0.010579510128102373,0.015355629531087447,sensitivity
+multiblimp_pt,"random - individual, ce",exact,phenomenon,SV-#,93,0.004301075268817204,-0.019288522334721142,0.027890672872355547,sensitivity
+multiblimp_pt,"random - individual, ce",exact,phenomenon,SV-P,132,0.0007575757575757576,-0.0188607554209675,0.02037590693611902,sensitivity
+multiblimp_pt,"random - individual, ce",exact,phenomenon,SV-G,13,0.007692307692307693,-0.04826118552235336,0.06364580090696875,sensitivity
+multiblimp_pt,"random - individual, ce",exact,phenomenon,SP-#,66,0.0030303030303030303,-0.009249435814548335,0.015310041875154397,sensitivity
+multiblimp_pt,"random - individual, ce",exact,phenomenon,SP-G,31,0.0,-0.05018546977951124,0.05018546977951124,sensitivity
+multiblimp_pt,"random - individual, ce",exact,phenomenon,SP-G - SV-#,124,-0.004301075268817204,-0.06014703834457934,0.051544887806944925,sensitivity
+multiblimp_pt,"random - individual, ce",exact,wrong_form,new,191,0.0020942408376963357,-0.010586907192272565,0.014775388867665239,sensitivity
+multiblimp_pt,"random - individual, ce",exact,wrong_form,seen in training,144,0.002777777777777777,-0.017150990986272926,0.022706546541828482,sensitivity
+multiblimp_pt,"random - individual, ce",exact,wrong_form,seen in training - new,335,0.0006835369400814428,-0.018840362796178286,0.02020743667634117,sensitivity
+multiblimp_pt,"similarity - individual, ce",accuracy,length_cue,same length,335,0.002388059701492537,-0.002433449314573752,0.007209568717558826,sensitivity
+multiblimp_pt,"similarity - individual, ce",accuracy,phenomenon,SV-#,93,0.0026881720430107538,-0.011136112241602015,0.01651245632762352,sensitivity
+multiblimp_pt,"similarity - individual, ce",accuracy,phenomenon,SV-P,132,0.0030303030303030303,-0.0033730789064631253,0.009433684967069186,sensitivity
+multiblimp_pt,"similarity - individual, ce",accuracy,phenomenon,SV-G,13,0.0,-0.027614355186996474,0.027614355186996474,sensitivity
+multiblimp_pt,"similarity - individual, ce",accuracy,phenomenon,SP-#,66,0.0030303030303030303,-0.0016007949882492199,0.007661401048855281,sensitivity
+multiblimp_pt,"similarity - individual, ce",accuracy,phenomenon,SP-G,31,-0.0016129032258064516,-0.020130645561445226,0.01690483910983232,sensitivity
+multiblimp_pt,"similarity - individual, ce",accuracy,phenomenon,SP-G - SV-#,124,-0.004301075268817205,-0.026128721206037615,0.017526570668403203,sensitivity
+multiblimp_pt,"similarity - individual, ce",accuracy,wrong_form,new,191,0.0023560209424083774,-0.002693360967435024,0.007405402852251779,sensitivity
+multiblimp_pt,"similarity - individual, ce",accuracy,wrong_form,seen in training,144,0.002430555555555555,-0.0065332880432252775,0.011394399154336389,sensitivity
+multiblimp_pt,"similarity - individual, ce",accuracy,wrong_form,seen in training - new,335,7.453461314717858e-05,-0.010152207144637063,0.010301276370931419,sensitivity
+multiblimp_pt,"similarity - individual, ce",exact,length_cue,same length,335,0.004179104477611941,-0.004360313069685094,0.012718522024908975,sensitivity
+multiblimp_pt,"similarity - individual, ce",exact,phenomenon,SV-#,93,0.0053763440860215075,-0.01962864824600697,0.030381336418049985,sensitivity
+multiblimp_pt,"similarity - individual, ce",exact,phenomenon,SV-P,132,0.006060606060606061,-0.0057756468910128015,0.017896859012224924,sensitivity
+multiblimp_pt,"similarity - individual, ce",exact,phenomenon,SV-G,13,0.0,-0.05522871037399295,0.05522871037399295,sensitivity
+multiblimp_pt,"similarity - individual, ce",exact,phenomenon,SP-#,66,0.006060606060606061,-0.0032015899764984397,0.015322802097710562,sensitivity
+multiblimp_pt,"similarity - individual, ce",exact,phenomenon,SP-G,31,-0.00967741935483871,-0.04423491867069254,0.024880079961015125,sensitivity
+multiblimp_pt,"similarity - individual, ce",exact,phenomenon,SP-G - SV-#,124,-0.015053763440860216,-0.057224037603902794,0.027116510722182366,sensitivity
+multiblimp_pt,"similarity - individual, ce",exact,wrong_form,new,191,0.004188481675392671,-0.005736909918626854,0.014113873269412196,sensitivity
+multiblimp_pt,"similarity - individual, ce",exact,wrong_form,seen in training,144,0.0041666666666666675,-0.011873877197974161,0.020207210531307494,sensitivity
+multiblimp_pt,"similarity - individual, ce",exact,wrong_form,seen in training - new,335,-2.181500872600328e-05,-0.019555467871776994,0.019511837854324986,sensitivity
+multiblimp_pt,"real - individual, ce",accuracy,length_cue,same length,335,0.0011940298507462689,-0.005890984786643826,0.008279044488136364,sensitivity
+multiblimp_pt,"real - individual, ce",accuracy,phenomenon,SV-#,93,0.0010752688172043009,-0.014370738049672174,0.016521275684080777,sensitivity
+multiblimp_pt,"real - individual, ce",accuracy,phenomenon,SV-P,132,0.0011363636363636363,-0.006770271648408944,0.009042998921136218,sensitivity
+multiblimp_pt,"real - individual, ce",accuracy,phenomenon,SV-G,13,0.0038461538461538464,-0.022889058919105358,0.03058136661141305,sensitivity
+multiblimp_pt,"real - individual, ce",accuracy,phenomenon,SP-#,66,0.0015151515151515152,-0.002915374940913291,0.005945677971216322,sensitivity
+multiblimp_pt,"real - individual, ce",accuracy,phenomenon,SP-G,31,0.0,-0.03139307811700489,0.03139307811700489,sensitivity
+multiblimp_pt,"real - individual, ce",accuracy,phenomenon,SP-G - SV-#,124,-0.0010752688172043015,-0.03453622141859583,0.03238568378418723,sensitivity
+multiblimp_pt,"real - individual, ce",accuracy,wrong_form,new,191,0.0007853403141361255,-0.005996799399870357,0.007567480028142609,sensitivity
+multiblimp_pt,"real - individual, ce",accuracy,wrong_form,seen in training,144,0.0017361111111111112,-0.010012131414073332,0.013484353636295555,sensitivity
+multiblimp_pt,"real - individual, ce",accuracy,wrong_form,seen in training - new,335,0.0009507707969749849,-0.010910737088910067,0.012812278682860036,sensitivity
+multiblimp_pt,"real - individual, ce",exact,length_cue,same length,335,0.0011940298507462689,-0.011612278153632468,0.014000337855125007,sensitivity
+multiblimp_pt,"real - individual, ce",exact,phenomenon,SV-#,93,-6.938893903907229e-19,-0.03018924787527455,0.03018924787527455,sensitivity
+multiblimp_pt,"real - individual, ce",exact,phenomenon,SV-P,132,0.0015151515151515152,-0.013378334201731398,0.016408637232034427,sensitivity
+multiblimp_pt,"real - individual, ce",exact,phenomenon,SV-G,13,0.015384615384615385,-0.031300897192583096,0.06207012796181387,sensitivity
+multiblimp_pt,"real - individual, ce",exact,phenomenon,SP-#,66,0.0030303030303030303,-0.005830749881826582,0.011891355942432643,sensitivity
+multiblimp_pt,"real - individual, ce",exact,phenomenon,SP-G,31,-0.0064516129032258064,-0.0575342573492373,0.04463103154278568,sensitivity
+multiblimp_pt,"real - individual, ce",exact,phenomenon,SP-G - SV-#,124,-0.0064516129032258064,-0.065434223019441,0.05253099721298939,sensitivity
+multiblimp_pt,"real - individual, ce",exact,wrong_form,new,191,0.0005235602094240841,-0.011049708591202877,0.012096829010051047,sensitivity
+multiblimp_pt,"real - individual, ce",exact,wrong_form,seen in training,144,0.002083333333333333,-0.02043497013008943,0.024601636796756095,sensitivity
+multiblimp_pt,"real - individual, ce",exact,wrong_form,seen in training - new,335,0.0015597731239092492,-0.02129600500777719,0.024415551255595684,sensitivity
+multiblimp_pt,"real - random, ce",accuracy,length_cue,same length,335,-0.0002985074626865671,-0.006452357423469545,0.005855342498096411,sensitivity
+multiblimp_pt,"real - random, ce",accuracy,phenomenon,SV-#,93,-0.001612903225806451,-0.01722459994921047,0.01399879349759757,sensitivity
+multiblimp_pt,"real - random, ce",accuracy,phenomenon,SV-P,132,0.0007575757575757572,-0.007554004793264802,0.009069156308416317,sensitivity
+multiblimp_pt,"real - random, ce",accuracy,phenomenon,SV-G,13,0.0,-0.02084565498383454,0.02084565498383454,sensitivity
+multiblimp_pt,"real - random, ce",accuracy,phenomenon,SP-#,66,0.0,-0.004754700219458383,0.004754700219458383,sensitivity
+multiblimp_pt,"real - random, ce",accuracy,phenomenon,SP-G,31,-0.0016129032258064516,-0.032576178940199985,0.029350372488587084,sensitivity
+multiblimp_pt,"real - random, ce",accuracy,phenomenon,SP-G - SV-#,124,-1.3877787807814458e-18,-0.03799238260563765,0.03799238260563765,sensitivity
+multiblimp_pt,"real - random, ce",accuracy,wrong_form,new,191,-0.0005235602094240838,-0.007415041704291813,0.006367921285443645,sensitivity
+multiblimp_pt,"real - random, ce",accuracy,wrong_form,seen in training,144,1.7347234759768072e-19,-0.01043449656508449,0.01043449656508449,sensitivity
+multiblimp_pt,"real - random, ce",accuracy,wrong_form,seen in training - new,335,0.0005235602094240841,-0.011460168212753006,0.012507288631601176,sensitivity
+multiblimp_pt,"real - random, ce",exact,length_cue,same length,335,-0.0011940298507462687,-0.013079877530500258,0.01069181782900772,sensitivity
+multiblimp_pt,"real - random, ce",exact,phenomenon,SV-#,93,-0.004301075268817203,-0.034755413804674874,0.02615326326704047,sensitivity
+multiblimp_pt,"real - random, ce",exact,phenomenon,SV-P,132,0.0007575757575757576,-0.015754973476407134,0.017270124991558652,sensitivity
+multiblimp_pt,"real - random, ce",exact,phenomenon,SV-G,13,0.007692307692307693,-0.02619809997117513,0.041582715355790514,sensitivity
+multiblimp_pt,"real - random, ce",exact,phenomenon,SP-#,66,0.0,-0.009509400438916765,0.009509400438916765,sensitivity
+multiblimp_pt,"real - random, ce",exact,phenomenon,SP-G,31,-0.0064516129032258064,-0.06289893787406058,0.049995712067608965,sensitivity
+multiblimp_pt,"real - random, ce",exact,phenomenon,SP-G - SV-#,124,-0.002150537634408603,-0.07134367272983684,0.06704259746101963,sensitivity
+multiblimp_pt,"real - random, ce",exact,wrong_form,new,191,-0.0015706806282722516,-0.01455705233306674,0.011415691076522237,sensitivity
+multiblimp_pt,"real - random, ce",exact,wrong_form,seen in training,144,-0.000694444444444444,-0.021085990813450334,0.019697101924561443,sensitivity
+multiblimp_pt,"real - random, ce",exact,wrong_form,seen in training - new,335,0.0008762361838278065,-0.022282969598248267,0.02403544196590388,sensitivity
+multiblimp_pt,"real - random, contrastive",accuracy,length_cue,same length,335,-0.0029850746268656725,-0.012065490369724983,0.006095341115993637,sensitivity
+multiblimp_pt,"real - random, contrastive",accuracy,phenomenon,SV-#,93,-0.007526881720430106,-0.023244285283299606,0.008190521842439392,sensitivity
+multiblimp_pt,"real - random, contrastive",accuracy,phenomenon,SV-P,132,0.003787878787878787,-0.006072303220735604,0.013648060796493177,sensitivity
+multiblimp_pt,"real - random, contrastive",accuracy,phenomenon,SV-G,13,0.0,-0.046222893233305716,0.046222893233305716,sensitivity
+multiblimp_pt,"real - random, contrastive",accuracy,phenomenon,SP-#,66,0.0015151515151515152,-0.002102581189574932,0.005132884219877963,sensitivity
+multiblimp_pt,"real - random, contrastive",accuracy,phenomenon,SP-G,31,-0.029032258064516127,-0.06949063640268562,0.011426120273653362,sensitivity
+multiblimp_pt,"real - random, contrastive",accuracy,phenomenon,SP-G - SV-#,124,-0.02150537634408602,-0.05470819770470267,0.011697445016530628,sensitivity
+multiblimp_pt,"real - random, contrastive",accuracy,wrong_form,new,191,-0.001570680628272251,-0.011295205487131192,0.008153844230586689,sensitivity
+multiblimp_pt,"real - random, contrastive",accuracy,wrong_form,seen in training,144,-0.004861111111111111,-0.0163713436096159,0.006649121387393677,sensitivity
+multiblimp_pt,"real - random, contrastive",accuracy,wrong_form,seen in training - new,335,-0.0032904304828388596,-0.014347775228398368,0.007766914262720649,sensitivity
+multiblimp_pt,"real - random, contrastive",exact,length_cue,same length,335,-0.005671641791044778,-0.023123638365714426,0.011780354783624871,sensitivity
+multiblimp_pt,"real - random, contrastive",exact,phenomenon,SV-#,93,-0.016129032258064512,-0.04787546577190464,0.015617401255775615,sensitivity
+multiblimp_pt,"real - random, contrastive",exact,phenomenon,SV-P,132,0.006060606060606061,-0.013308561000987446,0.02542977312219957,sensitivity
+multiblimp_pt,"real - random, contrastive",exact,phenomenon,SV-G,13,0.0,-0.09244578646661143,0.09244578646661143,sensitivity
+multiblimp_pt,"real - random, contrastive",exact,phenomenon,SP-#,66,0.0030303030303030303,-0.004205162379149864,0.010265768439755926,sensitivity
+multiblimp_pt,"real - random, contrastive",exact,phenomenon,SP-G,31,-0.045161290322580636,-0.11244925546481656,0.022126674819655287,sensitivity
+multiblimp_pt,"real - random, contrastive",exact,phenomenon,SP-G - SV-#,124,-0.029032258064516127,-0.08037651949236546,0.022312003363333215,sensitivity
+multiblimp_pt,"real - random, contrastive",exact,wrong_form,new,191,-0.0015706806282722505,-0.019840304698172863,0.01669894344162836,sensitivity
+multiblimp_pt,"real - random, contrastive",exact,wrong_form,seen in training,144,-0.01111111111111111,-0.03365107566654976,0.011428853444327546,sensitivity
+multiblimp_pt,"real - random, contrastive",exact,wrong_form,seen in training - new,335,-0.009540430482838858,-0.03073559179465646,0.011654730828978742,sensitivity
+multiblimp_pt,"real - similarity, ce",accuracy,length_cue,same length,335,-0.0011940298507462687,-0.006523162096787644,0.004135102395295106,sensitivity
+multiblimp_pt,"real - similarity, ce",accuracy,phenomenon,SV-#,93,-0.0016129032258064512,-0.016402182082140313,0.013176375630527412,sensitivity
+multiblimp_pt,"real - similarity, ce",accuracy,phenomenon,SV-P,132,-0.001893939393939394,-0.009870832970834782,0.006082954182955994,sensitivity
+multiblimp_pt,"real - similarity, ce",accuracy,phenomenon,SV-G,13,0.0038461538461538464,-0.01958013014210447,0.027272437834412164,sensitivity
+multiblimp_pt,"real - similarity, ce",accuracy,phenomenon,SP-#,66,-0.0015151515151515152,-0.004454513197623353,0.0014242101673203227,sensitivity
+multiblimp_pt,"real - similarity, ce",accuracy,phenomenon,SP-G,31,0.0016129032258064516,-0.02830640680851634,0.03153221326012924,sensitivity
+multiblimp_pt,"real - similarity, ce",accuracy,phenomenon,SP-G - SV-#,124,0.003225806451612902,-0.034135636406578504,0.04058724930980431,sensitivity
+multiblimp_pt,"real - similarity, ce",accuracy,wrong_form,new,191,-0.0015706806282722516,-0.009001256066963163,0.005859894810418659,sensitivity
+multiblimp_pt,"real - similarity, ce",accuracy,wrong_form,seen in training,144,-0.0006944444444444448,-0.008804981353836184,0.007416092464947294,sensitivity
+multiblimp_pt,"real - similarity, ce",accuracy,wrong_form,seen in training - new,335,0.0008762361838278068,-0.010393983766715461,0.012146456134371073,sensitivity
+multiblimp_pt,"real - similarity, ce",exact,length_cue,same length,335,-0.002985074626865672,-0.013385458693412209,0.007415309439680864,sensitivity
+multiblimp_pt,"real - similarity, ce",exact,phenomenon,SV-#,93,-0.005376344086021505,-0.03370239410693293,0.022949705934889923,sensitivity
+multiblimp_pt,"real - similarity, ce",exact,phenomenon,SV-P,132,-0.004545454545454545,-0.02063114063402012,0.011540231543111028,sensitivity
+multiblimp_pt,"real - similarity, ce",exact,phenomenon,SV-G,13,0.015384615384615385,-0.030214062943834337,0.06098329371306511,sensitivity
+multiblimp_pt,"real - similarity, ce",exact,phenomenon,SP-#,66,-0.0030303030303030303,-0.008909026395246706,0.0028484203346406454,sensitivity
+multiblimp_pt,"real - similarity, ce",exact,phenomenon,SP-G,31,0.0032258064516129032,-0.05661281361703268,0.06306442652025848,sensitivity
+multiblimp_pt,"real - similarity, ce",exact,phenomenon,SP-G - SV-#,124,0.008602150537634409,-0.06555418788129153,0.08275848895656035,sensitivity
+multiblimp_pt,"real - similarity, ce",exact,wrong_form,new,191,-0.003664921465968587,-0.01782285915663904,0.010493016224701866,sensitivity
+multiblimp_pt,"real - similarity, ce",exact,wrong_form,seen in training,144,-0.0020833333333333337,-0.01846018555496603,0.014293518888299363,sensitivity
+multiblimp_pt,"real - similarity, ce",exact,wrong_form,seen in training - new,335,0.0015815881326352531,-0.020609787435585395,0.0237729637008559,sensitivity
+multiblimp_pt,"real - similarity, margin",accuracy,length_cue,same length,335,0.004626865671641792,-0.004658367595035191,0.013912098938318775,sensitivity
+multiblimp_pt,"real - similarity, margin",accuracy,phenomenon,SV-#,93,0.01129032258064516,-0.0076887529289065715,0.030269398090196895,sensitivity
+multiblimp_pt,"real - similarity, margin",accuracy,phenomenon,SV-P,132,0.0007575757575757576,-0.006521984124361794,0.00803713563951331,sensitivity
+multiblimp_pt,"real - similarity, margin",accuracy,phenomenon,SV-G,13,0.0038461538461538464,-0.007553515735958586,0.015245823428266279,sensitivity
+multiblimp_pt,"real - similarity, margin",accuracy,phenomenon,SP-#,66,0.0,-0.0031708786844421013,0.0031708786844421013,sensitivity
+multiblimp_pt,"real - similarity, margin",accuracy,phenomenon,SP-G,31,0.011290322580645159,-0.022709433587380815,0.045290078748671136,sensitivity
+multiblimp_pt,"real - similarity, margin",accuracy,phenomenon,SP-G - SV-#,124,0.0,-0.03050166739045255,0.03050166739045255,sensitivity
+multiblimp_pt,"real - similarity, margin",accuracy,wrong_form,new,191,0.005759162303664921,-0.0048580523638962776,0.01637637697122612,sensitivity
+multiblimp_pt,"real - similarity, margin",accuracy,wrong_form,seen in training,144,0.003125,-0.00731519947706647,0.01356519947706647,sensitivity
+multiblimp_pt,"real - similarity, margin",accuracy,wrong_form,seen in training - new,335,-0.002634162303664922,-0.01289364383687113,0.0076253192295412855,sensitivity
+multiblimp_pt,"real - similarity, margin",exact,length_cue,same length,335,0.008656716417910448,-0.009441504131757775,0.02675493696757867,sensitivity
+multiblimp_pt,"real - similarity, margin",exact,phenomenon,SV-#,93,0.021505376344086023,-0.01709068332152451,0.06010143600969656,sensitivity
+multiblimp_pt,"real - similarity, margin",exact,phenomenon,SV-P,132,0.0015151515151515152,-0.013043968248723588,0.01607427127902662,sensitivity
+multiblimp_pt,"real - similarity, margin",exact,phenomenon,SV-G,13,0.007692307692307693,-0.015107031471917172,0.030491646856532557,sensitivity
+multiblimp_pt,"real - similarity, margin",exact,phenomenon,SP-#,66,0.0,-0.006341757368884203,0.006341757368884203,sensitivity
+multiblimp_pt,"real - similarity, margin",exact,phenomenon,SP-G,31,0.01935483870967742,-0.04252546434129758,0.08123514176065241,sensitivity
+multiblimp_pt,"real - similarity, margin",exact,phenomenon,SP-G - SV-#,124,-0.002150537634408603,-0.05927485301025138,0.05497377774143417,sensitivity
+multiblimp_pt,"real - similarity, margin",exact,wrong_form,new,191,0.010471204188481674,-0.00981340315770308,0.03075581153466643,sensitivity
+multiblimp_pt,"real - similarity, margin",exact,wrong_form,seen in training,144,0.00625,-0.01463039895413294,0.02713039895413294,sensitivity
+multiblimp_pt,"real - similarity, margin",exact,wrong_form,seen in training - new,335,-0.004221204188481676,-0.02421680374397959,0.01577439536701624,sensitivity
+multiblimp_pt,"real - similarity, contrastive",accuracy,length_cue,same length,335,-0.006716417910447761,-0.014482558115734626,0.0010497222948391031,sensitivity
+multiblimp_pt,"real - similarity, contrastive",accuracy,phenomenon,SV-#,93,-0.00913978494623656,-0.022905471518551403,0.004625901626078285,sensitivity
+multiblimp_pt,"real - similarity, contrastive",accuracy,phenomenon,SV-P,132,-0.0022727272727272726,-0.011663129214179974,0.007117674668725429,sensitivity
+multiblimp_pt,"real - similarity, contrastive",accuracy,phenomenon,SV-G,13,-0.015384615384615385,-0.050299203814012615,0.019529973044781844,sensitivity
+multiblimp_pt,"real - similarity, contrastive",accuracy,phenomenon,SP-#,66,0.0,-0.003185271919003679,0.003185271919003679,sensitivity
+multiblimp_pt,"real - similarity, contrastive",accuracy,phenomenon,SP-G,31,-0.029032258064516127,-0.06447220777791027,0.006407691648878014,sensitivity
+multiblimp_pt,"real - similarity, contrastive",accuracy,phenomenon,SP-G - SV-#,124,-0.019892473118279567,-0.049204901928547026,0.009419955691987891,sensitivity
+multiblimp_pt,"real - similarity, contrastive",accuracy,wrong_form,new,191,-0.006806282722513088,-0.015575731865262989,0.001963166420236813,sensitivity
+multiblimp_pt,"real - similarity, contrastive",accuracy,wrong_form,seen in training,144,-0.006597222222222222,-0.01531498497765783,0.0021205405332133864,sensitivity
+multiblimp_pt,"real - similarity, contrastive",accuracy,wrong_form,seen in training - new,335,0.00020906050029086625,-0.008338462875031153,0.008756583875612886,sensitivity
+multiblimp_pt,"real - similarity, contrastive",exact,length_cue,same length,335,-0.012835820895522387,-0.026904712537827054,0.0012330707467822812,sensitivity
+multiblimp_pt,"real - similarity, contrastive",exact,phenomenon,SV-#,93,-0.01935483870967742,-0.04581276785183728,0.007103090432482438,sensitivity
+multiblimp_pt,"real - similarity, contrastive",exact,phenomenon,SV-P,132,-0.005303030303030303,-0.023866790850530315,0.01326073024446971,sensitivity
+multiblimp_pt,"real - similarity, contrastive",exact,phenomenon,SV-G,13,-0.03076923076923077,-0.10059840762802523,0.03905994608956369,sensitivity
+multiblimp_pt,"real - similarity, contrastive",exact,phenomenon,SP-#,66,0.0,-0.006370543838007358,0.006370543838007358,sensitivity
+multiblimp_pt,"real - similarity, contrastive",exact,phenomenon,SP-G,31,-0.04516129032258065,-0.10208655032101317,0.011763969675851874,sensitivity
+multiblimp_pt,"real - similarity, contrastive",exact,phenomenon,SP-G - SV-#,124,-0.025806451612903226,-0.07234267100389027,0.020729767778083826,sensitivity
+multiblimp_pt,"real - similarity, contrastive",exact,wrong_form,new,191,-0.011518324607329843,-0.027266998180374487,0.004230348965714802,sensitivity
+multiblimp_pt,"real - similarity, contrastive",exact,wrong_form,seen in training,144,-0.014583333333333332,-0.03137843727931969,0.002211770612653022,sensitivity
+multiblimp_pt,"real - similarity, contrastive",exact,wrong_form,seen in training - new,335,-0.003065008726003491,-0.01994463191368548,0.013814614461678497,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",accuracy,length_cue,same length,335,0.0008955223880597017,-0.007206130121627168,0.008997174897746572,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",accuracy,phenomenon,SV-#,93,3.4694469519536144e-19,-0.014885468979934877,0.014885468979934877,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",accuracy,phenomenon,SV-P,132,-0.0015151515151515152,-0.011876086215375494,0.008845783185072465,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",accuracy,phenomenon,SV-G,13,0.0,-0.03177011555606316,0.03177011555606316,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",accuracy,phenomenon,SP-#,66,0.0,-0.0047541232322346515,0.0047541232322346515,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",accuracy,phenomenon,SP-G,31,0.01612903225806452,-0.014568053377440684,0.04682611789356972,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",accuracy,phenomenon,SP-G - SV-#,124,0.016129032258064512,-0.019959464538542446,0.052217529054671474,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",accuracy,wrong_form,new,191,0.002356020942408378,-0.006828745911289305,0.01154078779610606,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",accuracy,wrong_form,seen in training,144,-0.0010416666666666667,-0.013212137295469144,0.011128803962135812,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",accuracy,wrong_form,seen in training - new,335,-0.0033976876090750447,-0.01710378144295098,0.010308406224800892,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",exact,length_cue,same length,335,0.002985074626865672,-0.012632850051745144,0.01860299930547649,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",exact,phenomenon,SV-#,93,6.938893903907229e-19,-0.02889416142771827,0.02889416142771827,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",exact,phenomenon,SV-P,132,-0.0015151515151515152,-0.021923314605170195,0.018893011574867166,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",exact,phenomenon,SV-G,13,0.015384615384615385,-0.04194191186702447,0.07271114263625525,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",exact,phenomenon,SP-#,66,0.0,-0.009508246464469303,0.009508246464469303,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",exact,phenomenon,SP-G,31,0.03225806451612904,-0.021314201720058185,0.08583033075231626,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",exact,phenomenon,SP-G - SV-#,124,0.032258064516129024,-0.031148961273266905,0.09566509030552495,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",exact,wrong_form,new,191,0.005759162303664923,-0.011614142018585337,0.023132466625915185,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",exact,wrong_form,seen in training,144,-0.0006944444444444437,-0.024395510679708028,0.023006621790819144,sensitivity
+multiblimp_pt,"dissimilarity - random, ce",exact,wrong_form,seen in training - new,335,-0.0064536067481093685,-0.03274785983829976,0.019840646342081027,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",accuracy,length_cue,same length,335,-0.0026865671641791043,-0.01033255200546341,0.0049594176771052,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",accuracy,phenomenon,SV-#,93,-0.0064516129032258064,-0.022610172925886338,0.009706947119434726,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",accuracy,phenomenon,SV-P,132,-0.0003787878787878788,-0.008863646520065811,0.008106070762490052,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",accuracy,phenomenon,SV-G,13,-0.011538461538461539,-0.04348423344827094,0.02040731037134786,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",accuracy,phenomenon,SP-#,66,0.0,-0.006037507594173014,0.006037507594173014,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",accuracy,phenomenon,SP-G,31,-0.0032258064516129032,-0.032147339827836685,0.025695726924610876,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",accuracy,phenomenon,SP-G - SV-#,124,0.0032258064516129045,-0.02386887716686472,0.03032049007009053,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",accuracy,wrong_form,new,191,-0.0023560209424083774,-0.009182863305495054,0.004470821420678299,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",accuracy,wrong_form,seen in training,144,-0.003125,-0.014143418520360714,0.007893418520360716,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",accuracy,wrong_form,seen in training - new,335,-0.0007689790575916231,-0.009974025117827244,0.008436067002643996,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",exact,length_cue,same length,335,-0.005671641791044777,-0.019906975077367453,0.0085636914952779,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",exact,phenomenon,SV-#,93,-0.015053763440860212,-0.04718222379625863,0.017074696914538202,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",exact,phenomenon,SV-P,132,-0.0007575757575757576,-0.017727293040131622,0.016212141524980104,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",exact,phenomenon,SV-G,13,-0.015384615384615385,-0.07196227061078872,0.04119303984155795,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",exact,phenomenon,SP-#,66,0.0,-0.012075015188346028,0.012075015188346028,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",exact,phenomenon,SP-G,31,-0.0064516129032258064,-0.061178661467611965,0.04827543566116035,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",exact,phenomenon,SP-G - SV-#,124,0.008602150537634412,-0.0453045088371887,0.06250880991245752,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",exact,wrong_form,new,191,-0.004712041884816754,-0.016447656056984852,0.0070235722873513455,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",exact,wrong_form,seen in training,144,-0.006944444444444445,-0.029186593543459975,0.015297704654571087,sensitivity
+multiblimp_pt,"balanced - individual, contrastive",exact,wrong_form,seen in training - new,335,-0.002232402559627692,-0.021322850971528088,0.016858045852272702,sensitivity
+multiblimp_pt,"random - balanced, contrastive",accuracy,length_cue,same length,335,0.001044776119402985,-0.007170479438784251,0.00926003167759022,sensitivity
+multiblimp_pt,"random - balanced, contrastive",accuracy,phenomenon,SV-#,93,0.006451612903225807,-0.011076202785633623,0.02397942859208524,sensitivity
+multiblimp_pt,"random - balanced, contrastive",accuracy,phenomenon,SV-P,132,-0.004545454545454545,-0.013435154618148893,0.004344245527239802,sensitivity
+multiblimp_pt,"random - balanced, contrastive",accuracy,phenomenon,SV-G,13,0.0,-0.02084565498383454,0.02084565498383454,sensitivity
+multiblimp_pt,"random - balanced, contrastive",accuracy,phenomenon,SP-#,66,0.0,-0.005147753156190432,0.005147753156190432,sensitivity
+multiblimp_pt,"random - balanced, contrastive",accuracy,phenomenon,SP-G,31,0.01129032258064516,-0.026084087515260604,0.04866473267655093,sensitivity
+multiblimp_pt,"random - balanced, contrastive",accuracy,phenomenon,SP-G - SV-#,124,0.004838709677419352,-0.027448704760053205,0.03712612411489191,sensitivity
+multiblimp_pt,"random - balanced, contrastive",accuracy,wrong_form,new,191,-0.0007853403141361258,-0.008878773083799224,0.0073080924555269725,sensitivity
+multiblimp_pt,"random - balanced, contrastive",accuracy,wrong_form,seen in training,144,0.0034722222222222225,-0.007929527248660495,0.01487397169310494,sensitivity
+multiblimp_pt,"random - balanced, contrastive",accuracy,wrong_form,seen in training - new,335,0.004257562536358347,-0.0061473479759186185,0.014662473048635313,sensitivity
+multiblimp_pt,"random - balanced, contrastive",exact,length_cue,same length,335,0.0023880597014925373,-0.013441199659347152,0.018217319062332225,sensitivity
+multiblimp_pt,"random - balanced, contrastive",exact,phenomenon,SV-#,93,0.013978494623655918,-0.020019760394504024,0.04797674964181586,sensitivity
+multiblimp_pt,"random - balanced, contrastive",exact,phenomenon,SV-P,132,-0.007575757575757576,-0.025190507650534245,0.010038992499019093,sensitivity
+multiblimp_pt,"random - balanced, contrastive",exact,phenomenon,SV-G,13,-0.007692307692307693,-0.05018186231091078,0.03479724692629539,sensitivity
+multiblimp_pt,"random - balanced, contrastive",exact,phenomenon,SP-#,66,0.0,-0.010295506312380864,0.010295506312380864,sensitivity
+multiblimp_pt,"random - balanced, contrastive",exact,phenomenon,SP-G,31,0.01935483870967742,-0.05011452142044422,0.08882419883979906,sensitivity
+multiblimp_pt,"random - balanced, contrastive",exact,phenomenon,SP-G - SV-#,124,0.005376344086021502,-0.05486417685868804,0.06561686503073104,sensitivity
+multiblimp_pt,"random - balanced, contrastive",exact,wrong_form,new,191,-0.0020942408376963344,-0.018001929033238506,0.013813447357845838,sensitivity
+multiblimp_pt,"random - balanced, contrastive",exact,wrong_form,seen in training,144,0.008333333333333335,-0.013718067665528678,0.030384734332195348,sensitivity
+multiblimp_pt,"random - balanced, contrastive",exact,wrong_form,seen in training - new,335,0.010427574171029668,-0.010258677860015619,0.031113826202074955,sensitivity
+multiblimp_pt,"real - individual, contrastive",accuracy,length_cue,same length,335,-0.004626865671641791,-0.015300951429286242,0.00604722008600266,sensitivity
+multiblimp_pt,"real - individual, contrastive",accuracy,phenomenon,SV-#,93,-0.007526881720430108,-0.027972620810915505,0.01291885737005529,sensitivity
+multiblimp_pt,"real - individual, contrastive",accuracy,phenomenon,SV-P,132,-0.001136363636363636,-0.009919934662131816,0.007647207389404544,sensitivity
+multiblimp_pt,"real - individual, contrastive",accuracy,phenomenon,SV-G,13,-0.011538461538461539,-0.04734351520944295,0.024266592132519874,sensitivity
+multiblimp_pt,"real - individual, contrastive",accuracy,phenomenon,SP-#,66,0.0015151515151515152,-0.003493349097071807,0.006523652127374838,sensitivity
+multiblimp_pt,"real - individual, contrastive",accuracy,phenomenon,SP-G,31,-0.020967741935483876,-0.0569659832944932,0.015030499423525447,sensitivity
+multiblimp_pt,"real - individual, contrastive",accuracy,phenomenon,SP-G - SV-#,124,-0.013440860215053762,-0.043315287946580884,0.01643356751647336,sensitivity
+multiblimp_pt,"real - individual, contrastive",accuracy,wrong_form,new,191,-0.004712041884816753,-0.015109339872069527,0.005685256102436021,sensitivity
+multiblimp_pt,"real - individual, contrastive",accuracy,wrong_form,seen in training,144,-0.004513888888888889,-0.01793934039545029,0.008911562617672512,sensitivity
+multiblimp_pt,"real - individual, contrastive",accuracy,wrong_form,seen in training - new,335,0.00019815299592786556,-0.010225925326903964,0.010622231318759697,sensitivity
+multiblimp_pt,"real - individual, contrastive",exact,length_cue,same length,335,-0.008955223880597015,-0.02874261712654603,0.010832169365352,sensitivity
+multiblimp_pt,"real - individual, contrastive",exact,phenomenon,SV-#,93,-0.017204301075268817,-0.05667195373598631,0.022263351585448676,sensitivity
+multiblimp_pt,"real - individual, contrastive",exact,phenomenon,SV-P,132,-0.002272727272727272,-0.019839869324263633,0.015294414778809088,sensitivity
+multiblimp_pt,"real - individual, contrastive",exact,phenomenon,SV-G,13,-0.023076923076923078,-0.0946870304188859,0.04853318426503975,sensitivity
+multiblimp_pt,"real - individual, contrastive",exact,phenomenon,SP-#,66,0.0030303030303030303,-0.006986698194143614,0.013047304254749675,sensitivity
+multiblimp_pt,"real - individual, contrastive",exact,phenomenon,SP-G,31,-0.03225806451612904,-0.09010744055716999,0.02559131152491191,sensitivity
+multiblimp_pt,"real - individual, contrastive",exact,phenomenon,SP-G - SV-#,124,-0.015053763440860218,-0.06526967842681744,0.03516215154509701,sensitivity
+multiblimp_pt,"real - individual, contrastive",exact,wrong_form,new,191,-0.008376963350785343,-0.026643177880542622,0.009889251178971936,sensitivity
+multiblimp_pt,"real - individual, contrastive",exact,wrong_form,seen in training,144,-0.00972222222222222,-0.03669492266752265,0.017250478223078215,sensitivity
+multiblimp_pt,"real - individual, contrastive",exact,wrong_form,seen in training - new,335,-0.0013452588714368801,-0.023051202937486776,0.020360685194613017,sensitivity
+multiblimp_pt,"contrastive - ce, real",accuracy,length_cue,same length,335,-0.004029850746268657,-0.011623574511174208,0.0035638730186368936,sensitivity
+multiblimp_pt,"contrastive - ce, real",accuracy,phenomenon,SV-#,93,-0.008602150537634409,-0.026474066828695228,0.00926976575342641,sensitivity
+multiblimp_pt,"contrastive - ce, real",accuracy,phenomenon,SV-P,132,0.0003787878787878788,-0.006541310854672962,0.007298886612248719,sensitivity
+multiblimp_pt,"contrastive - ce, real",accuracy,phenomenon,SV-G,13,-0.015384615384615385,-0.04564021785698115,0.014870987087750375,sensitivity
+multiblimp_pt,"contrastive - ce, real",accuracy,phenomenon,SP-#,66,0.0007575757575757576,-0.002253099791291882,0.0037682513064433974,sensitivity
+multiblimp_pt,"contrastive - ce, real",accuracy,phenomenon,SP-G,31,-0.014516129032258065,-0.04923451803316973,0.020202259968653595,sensitivity
+multiblimp_pt,"contrastive - ce, real",accuracy,phenomenon,SP-G - SV-#,124,-0.005913978494623653,-0.0383655968907918,0.026537639901544494,sensitivity
+multiblimp_pt,"contrastive - ce, real",accuracy,wrong_form,new,191,-0.0020942408376963353,-0.010356939974741393,0.006168458299348723,sensitivity
+multiblimp_pt,"contrastive - ce, real",accuracy,wrong_form,seen in training,144,-0.006597222222222222,-0.017015622283585004,0.0038211778391405585,sensitivity
+multiblimp_pt,"contrastive - ce, real",accuracy,wrong_form,seen in training - new,335,-0.0045029813845258865,-0.015159196511080254,0.006153233742028481,sensitivity
+multiblimp_pt,"contrastive - ce, real",exact,length_cue,same length,335,-0.007164179104477612,-0.020994555938313418,0.006666197729358196,sensitivity
+multiblimp_pt,"contrastive - ce, real",exact,phenomenon,SV-#,93,-0.017204301075268817,-0.052948133657390456,0.01853953150685282,sensitivity
+multiblimp_pt,"contrastive - ce, real",exact,phenomenon,SV-P,132,0.0007575757575757576,-0.013082621709345923,0.014597773224497438,sensitivity
+multiblimp_pt,"contrastive - ce, real",exact,phenomenon,SV-G,13,-0.038461538461538464,-0.1056477452381512,0.028724668315074267,sensitivity
+multiblimp_pt,"contrastive - ce, real",exact,phenomenon,SP-#,66,0.0015151515151515152,-0.004506199582583764,0.007536502612886795,sensitivity
+multiblimp_pt,"contrastive - ce, real",exact,phenomenon,SP-G,31,-0.016129032258064516,-0.07171920173122201,0.039461137215092985,sensitivity
+multiblimp_pt,"contrastive - ce, real",exact,phenomenon,SP-G - SV-#,124,0.0010752688172043026,-0.054865836246323615,0.05701637388073222,sensitivity
+multiblimp_pt,"contrastive - ce, real",exact,wrong_form,new,191,-0.002617801047120419,-0.016906041336576725,0.011670439242335885,sensitivity
+multiblimp_pt,"contrastive - ce, real",exact,wrong_form,seen in training,144,-0.013194444444444444,-0.03403124456717001,0.007642355678281117,sensitivity
+multiblimp_pt,"contrastive - ce, real",exact,wrong_form,seen in training - new,335,-0.010576643397324026,-0.03178663259595276,0.01063334580130471,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",accuracy,length_cue,same length,335,0.001077943615257048,-0.003691546905642642,0.005847434136156738,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",accuracy,phenomenon,SV-#,93,-5.973715651135091e-05,-0.007946655027229828,0.007827180714207125,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",accuracy,phenomenon,SV-P,132,0.0016414141414141411,-0.005566252488536578,0.008849080771364861,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",accuracy,phenomenon,SV-G,13,-0.0008547008547008537,-0.022107059425588892,0.020397657716187182,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",accuracy,phenomenon,SP-#,66,0.0019360269360269363,-0.002705878544805548,0.00657793241685942,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",accuracy,phenomenon,SP-G,31,0.0010752688172043015,-0.02233938936861089,0.024489927003019493,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",accuracy,phenomenon,SP-G - SV-#,124,0.0011350059737156516,-0.020555473125829764,0.022825485073261067,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",accuracy,wrong_form,new,191,0.0011343804537521814,-0.0038963119182504682,0.0061650728257548314,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",accuracy,wrong_form,seen in training,144,0.0010030864197530854,-0.006607408676258935,0.008613581515765105,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",accuracy,wrong_form,seen in training - new,335,-0.0001312940339990961,-0.008286851354087516,0.008024263286089324,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",exact,length_cue,same length,335,0.001359867330016584,-0.006995653141422602,0.00971538780145577,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",exact,phenomenon,SV-#,93,-0.0015531660692951021,-0.015649257461026717,0.012542925322436513,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",exact,phenomenon,SV-P,132,0.003114478114478114,-0.009866454587624609,0.01609541081658084,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",exact,phenomenon,SV-G,13,-3.4694469519536144e-19,-0.04281985449495509,0.04281985449495509,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",exact,phenomenon,SP-#,66,0.0038720538720538726,-0.005411757089611096,0.01315586483371884,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",exact,phenomenon,SP-G,31,-0.0021505376344086004,-0.04050772576281702,0.03620665049399981,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",exact,phenomenon,SP-G - SV-#,124,-0.0005973715651134984,-0.037580141941253906,0.03638539881102691,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",exact,wrong_form,new,191,0.001454333915066899,-0.007507673860745202,0.010416341690879,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",exact,wrong_form,seen in training,144,0.0012345679012345672,-0.01236311290573329,0.014832248708202423,sensitivity
+multiblimp_pt,"H0: paired, ce, margin, contrastive - individual ce",exact,wrong_form,seen in training - new,335,-0.00021976601383233126,-0.01513449256632621,0.014694960538661548,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",accuracy,length_cue,same length,335,-0.00263681592039801,-0.007437797763677312,0.0021641659228812927,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",accuracy,phenomenon,SV-#,93,0.002150537634408602,-0.006592721468543858,0.010893796737361062,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",accuracy,phenomenon,SV-P,132,-0.001515151515151515,-0.007982538329820401,0.004952235299517372,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",accuracy,phenomenon,SV-G,13,-0.016666666666666666,-0.04818779935540139,0.014854466022068063,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",accuracy,phenomenon,SP-#,66,-0.00101010101010101,-0.002666501877622061,0.0006462998574200405,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",accuracy,phenomenon,SP-G,31,-0.01935483870967742,-0.04354996766017057,0.0048402902408157325,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",accuracy,phenomenon,SP-G - SV-#,124,-0.02150537634408602,-0.04720384390603449,0.00419309121786245,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",accuracy,wrong_form,new,191,-0.00506108202443281,-0.010272432510700952,0.00015026846183533327,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",accuracy,wrong_form,seen in training,144,0.0005787037037037033,-0.006483115892506875,0.007640523299914282,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",accuracy,wrong_form,seen in training - new,335,0.0056397857281365125,-0.0018843538774630198,0.013163925333736046,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",exact,length_cue,same length,335,-0.004577114427860696,-0.014132445284177477,0.0049782164284560846,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",exact,phenomenon,SV-#,93,0.005376344086021506,-0.011796131204150106,0.022548819376193116,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",exact,phenomenon,SV-P,132,-0.0025252525252525246,-0.01556332369339004,0.010512818642884992,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",exact,phenomenon,SV-G,13,-0.03076923076923077,-0.08904857754063558,0.027510116002174047,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",exact,phenomenon,SP-#,66,-0.00202020202020202,-0.005333003755244122,0.001292599714840081,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",exact,phenomenon,SP-G,31,-0.03763440860215054,-0.0842504280772742,0.008981610872973132,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",exact,phenomenon,SP-G - SV-#,124,-0.04301075268817204,-0.09211978327633008,0.006098277899985995,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",exact,wrong_form,new,191,-0.009249563699825481,-0.019720966657163882,0.0012218392575129196,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",exact,wrong_form,seen in training,144,0.0016203703703703699,-0.01248393892256359,0.01572467966330433,sensitivity
+multiblimp_pt,"H2: paired - balanced, ce",exact,wrong_form,seen in training - new,335,0.010869934070195849,-0.004365726208007516,0.026105594348399215,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",accuracy,length_cue,same length,335,-0.0010945273631840797,-0.004600566841272583,0.0024115121149044243,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",accuracy,phenomenon,SV-#,93,-0.005376344086021506,-0.01424422182624182,0.0034915336541988078,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",accuracy,phenomenon,SV-P,132,0.0030303030303030303,-0.004113987951023346,0.010174594011629408,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",accuracy,phenomenon,SV-G,13,0.0012820512820512827,-0.018219489485176238,0.020783592049278807,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",accuracy,phenomenon,SP-#,66,0.0007575757575757575,-0.001684194254578863,0.0031993457697303777,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",accuracy,phenomenon,SP-G,31,-0.010752688172043012,-0.031174858185415304,0.009669481841329281,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",accuracy,phenomenon,SP-G - SV-#,124,-0.005376344086021504,-0.02858612560236686,0.017833437430323854,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",accuracy,wrong_form,new,191,8.726003490401421e-05,-0.004207870505161921,0.004382390574969949,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",accuracy,wrong_form,seen in training,144,-0.0026620370370370365,-0.008454079868519503,0.0031300057944454287,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",accuracy,wrong_form,seen in training - new,335,-0.0027492970719410516,-0.009922089955553716,0.004423495811671613,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",exact,length_cue,same length,335,-0.0025870646766169157,-0.009357033624129983,0.004182904270896152,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",exact,phenomenon,SV-#,93,-0.011469534050179215,-0.028886366032027953,0.0059472979316695235,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",exact,phenomenon,SV-P,132,0.004797979797979797,-0.009008586096883531,0.018604545692843123,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",exact,phenomenon,SV-G,13,0.002564102564102564,-0.0320750202701954,0.03720322539840052,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",exact,phenomenon,SP-#,66,0.001515151515151515,-0.003368388509157726,0.006398691539460755,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",exact,phenomenon,SP-G,31,-0.018279569892473115,-0.05629015882726947,0.01973101904232324,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",exact,phenomenon,SP-G - SV-#,124,-0.006810035842293902,-0.05039644820142912,0.03677637651684132,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",exact,wrong_form,new,191,0.0003490401396160558,-0.00820325771105564,0.008901337990287753,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",exact,wrong_form,seen in training,144,-0.006481481481481482,-0.017692939160931617,0.004729976197968652,sensitivity
+multiblimp_pt,"H3a: real - random, ce, margin, contrastive",exact,wrong_form,seen in training - new,335,-0.006830521621097538,-0.021075323156134224,0.007414279913939147,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",accuracy,length_cue,same length,335,-0.001094527363184079,-0.004481389431901863,0.0022923347055337053,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",accuracy,phenomenon,SV-#,93,0.00017921146953405023,-0.01040725940639026,0.010765682345458362,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",accuracy,phenomenon,SV-P,132,-0.0011363636363636363,-0.005748306474917274,0.0034755792021900016,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",accuracy,phenomenon,SV-G,13,-0.002564102564102564,-0.01618605070931357,0.011057845581108441,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",accuracy,phenomenon,SP-#,66,-0.000505050505050505,-0.0027995308938397424,0.0017894298837387325,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",accuracy,phenomenon,SP-G,31,-0.005376344086021506,-0.022770756707303906,0.012018068535260896,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",accuracy,phenomenon,SP-G - SV-#,124,-0.005555555555555555,-0.025134423791737054,0.014023312680625942,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",accuracy,wrong_form,new,191,-0.0008726003490401396,-0.0051620353442191815,0.003416834646138902,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",accuracy,wrong_form,seen in training,144,-0.0013888888888888885,-0.006712495214939389,0.003934717437161612,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",accuracy,wrong_form,seen in training - new,335,-0.0005162885398487494,-0.007254730533297467,0.006222153453599969,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",exact,length_cue,same length,335,-0.0023880597014925365,-0.009112647533203526,0.004336528130218453,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",exact,phenomenon,SV-#,93,-0.0010752688172043004,-0.02193037651696599,0.019779838882557386,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",exact,phenomenon,SV-P,132,-0.002777777777777778,-0.011855979569936196,0.00630042401438064,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",exact,phenomenon,SV-G,13,-0.0025641025641025645,-0.027555971924199275,0.022427766795994144,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",exact,phenomenon,SP-#,66,-0.00101010101010101,-0.005599061787679485,0.003578859767477465,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",exact,phenomenon,SP-G,31,-0.007526881720430108,-0.04324526446313174,0.028191501022271522,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",exact,phenomenon,SP-G - SV-#,124,-0.0064516129032258064,-0.046682358816140725,0.03377913300968911,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",exact,wrong_form,new,191,-0.0015706806282722516,-0.010040112252882982,0.006898750996338479,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",exact,wrong_form,seen in training,144,-0.0034722222222222216,-0.014152798016612511,0.007208353572168067,sensitivity
+multiblimp_pt,"H3b: real - similarity, ce, margin, contrastive",exact,wrong_form,seen in training - new,335,-0.00190154159394997,-0.015381537238424161,0.01157845405052422,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",accuracy,length_cue,same length,335,-0.0005472636815920395,-0.00442440207913796,0.0033298747159538813,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",accuracy,phenomenon,SV-#,93,-0.0025089605734767025,-0.011229842695745715,0.006211921548792309,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",accuracy,phenomenon,SV-P,132,0.0008838383838383837,-0.0034039032785484168,0.005171580046225184,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",accuracy,phenomenon,SV-G,13,-0.001282051282051282,-0.015451418906737083,0.012887316342634517,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",accuracy,phenomenon,SP-#,66,0.0,-0.0013454448448419825,0.0013454448448419825,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",accuracy,phenomenon,SP-G,31,-0.0016129032258064512,-0.013536800310056636,0.010310993858443735,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",accuracy,phenomenon,SP-G - SV-#,124,0.0008960573476702515,-0.013841939426249918,0.015634054121590423,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",accuracy,wrong_form,new,191,-0.0010471204188481674,-0.004650552732059995,0.0025563118943636594,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",accuracy,wrong_form,seen in training,144,0.00011574074074074126,-0.005424661099316785,0.0056561425807982665,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",accuracy,wrong_form,seen in training - new,335,0.0011628611595889086,-0.003483766569874736,0.005809488889052553,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",exact,length_cue,same length,335,-0.0012935323383084572,-0.008553349068244374,0.00596628439162746,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",exact,phenomenon,SV-#,93,-0.005734767025089606,-0.023246112585298642,0.01177657853511943,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",exact,phenomenon,SV-P,132,0.0017676767676767673,-0.00665557598539869,0.010190929520752224,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",exact,phenomenon,SV-G,13,-0.002564102564102564,-0.027312893811543417,0.022184688683338286,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",exact,phenomenon,SP-#,66,0.0,-0.002690889689683965,0.002690889689683965,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",exact,phenomenon,SP-G,31,-0.0032258064516129024,-0.026043483505243454,0.019591870602017652,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",exact,phenomenon,SP-G - SV-#,124,0.0025089605734767016,-0.02740887277673995,0.03242679392369335,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",exact,wrong_form,new,191,-0.0024432809773123907,-0.009348179319783944,0.004461617365159163,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",exact,wrong_form,seen in training,144,0.00023148148148148217,-0.010459496393741703,0.010922459356704666,sensitivity
+multiblimp_pt,"H4: margin - ce, paired",exact,wrong_form,seen in training - new,335,0.0026747624587938725,-0.006841860920494629,0.012191385838082373,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",accuracy,length_cue,same length,335,-0.0012935323383084574,-0.004063870878435958,0.0014768062018190437,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",accuracy,phenomenon,SV-#,93,-0.0041218637992831535,-0.011806430277590225,0.003562702679023917,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",accuracy,phenomenon,SV-P,132,-0.0005050505050505049,-0.005086340601992946,0.004076239591891936,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",accuracy,phenomenon,SV-G,13,-0.008974358974358974,-0.02070414828763028,0.00275543033891233,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",accuracy,phenomenon,SP-#,66,-0.0002525252525252525,-0.002289770659127156,0.0017847201540766512,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",accuracy,phenomenon,SP-G,31,0.004838709677419354,-0.006553456382438425,0.016230875737277134,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",accuracy,phenomenon,SP-G - SV-#,124,0.008960573476702507,-0.005328231960012357,0.02324937891341737,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",accuracy,wrong_form,new,191,-3.035766082959412e-19,-0.003147674350414632,0.003147674350414631,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",accuracy,wrong_form,seen in training,144,-0.0030092592592592593,-0.0074293976970045625,0.001410879178486044,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",accuracy,wrong_form,seen in training - new,335,-0.0030092592592592593,-0.008113333867504388,0.0020948153489858705,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",exact,length_cue,same length,335,-0.0023880597014925378,-0.007573836400767774,0.0027977169977826976,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",exact,phenomenon,SV-#,93,-0.008602150537634409,-0.0229400154634919,0.005735714388223083,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",exact,phenomenon,SV-P,132,-0.0007575757575757572,-0.010133550522902764,0.00861839900775125,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",exact,phenomenon,SV-G,13,-0.020512820512820513,-0.04615108129191805,0.005125440266277023,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",exact,phenomenon,SP-#,66,-0.000505050505050505,-0.004579541318254312,0.0035694403081533025,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",exact,phenomenon,SP-G,31,0.012903225806451613,-0.009885697889017045,0.03569214950192027,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",exact,phenomenon,SP-G - SV-#,124,0.021505376344086023,-0.007748477904642236,0.050759230592814286,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",exact,wrong_form,new,191,0.0,-0.005850923885421645,0.005850923885421645,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",exact,wrong_form,seen in training,144,-0.005555555555555555,-0.014357224616822279,0.0032461135057111692,sensitivity
+multiblimp_pt,"H4: contrastive - ce, paired",exact,wrong_form,seen in training - new,335,-0.005555555555555555,-0.015818683492438135,0.004707572381327026,sensitivity
+porsimplessent,"balanced - individual, ce",accuracy,length_cue,positive shorter,92,0.013043478260869563,-0.01719615642105656,0.04328311294279569,sensitivity
+porsimplessent,"balanced - individual, ce",accuracy,length_cue,same length,84,-0.002976190476190476,-0.03578865219563385,0.02983627124325289,sensitivity
+porsimplessent,"balanced - individual, ce",accuracy,length_cue,positive longer,88,0.01193181818181818,-0.01140540752956311,0.03526904389319947,sensitivity
+porsimplessent,"balanced - individual, ce",accuracy,length_cue,positive longer - positive shorter,180,-0.0011116600790513846,-0.03436782739953391,0.03214450724143114,sensitivity
+porsimplessent,"balanced - individual, ce",exact,length_cue,positive shorter,92,0.019565217391304346,-0.04020423121738105,0.07933466599998974,sensitivity
+porsimplessent,"balanced - individual, ce",exact,length_cue,same length,84,-0.010714285714285713,-0.07218590251395939,0.050757331085387956,sensitivity
+porsimplessent,"balanced - individual, ce",exact,length_cue,positive longer,88,0.024999999999999998,-0.022272379922779483,0.07227237992277948,sensitivity
+porsimplessent,"balanced - individual, ce",exact,length_cue,positive longer - positive shorter,180,0.00543478260869565,-0.05654267594542823,0.06741224116281953,sensitivity
+porsimplessent,"random - balanced, ce",accuracy,length_cue,positive shorter,92,0.00543478260869565,-0.016418351205125067,0.02728791642251637,sensitivity
+porsimplessent,"random - balanced, ce",accuracy,length_cue,same length,84,0.0125,-0.01167836173783474,0.036678361737834744,sensitivity
+porsimplessent,"random - balanced, ce",accuracy,length_cue,positive longer,88,-0.00625,-0.030297660345660914,0.01779766034566091,sensitivity
+porsimplessent,"random - balanced, ce",accuracy,length_cue,positive longer - positive shorter,180,-0.011684782608695654,-0.045649533048741454,0.022279967831350146,sensitivity
+porsimplessent,"random - balanced, ce",exact,length_cue,positive shorter,92,0.016304347826086956,-0.023256657643260906,0.05586535329543482,sensitivity
+porsimplessent,"random - balanced, ce",exact,length_cue,same length,84,0.023809523809523808,-0.01731730444519332,0.06493635206424093,sensitivity
+porsimplessent,"random - balanced, ce",exact,length_cue,positive longer,88,-0.006818181818181818,-0.05080206131524135,0.03716569767887771,sensitivity
+porsimplessent,"random - balanced, ce",exact,length_cue,positive longer - positive shorter,180,-0.023122529644268773,-0.08213696911530763,0.03589190982677008,sensitivity
+porsimplessent,"real - random, margin",accuracy,length_cue,positive shorter,92,-0.0010869565217391322,-0.031205645492142886,0.029031732448664624,sensitivity
+porsimplessent,"real - random, margin",accuracy,length_cue,same length,84,0.014285714285714285,-0.013996005314739131,0.0425674338861677,sensitivity
+porsimplessent,"real - random, margin",accuracy,length_cue,positive longer,88,0.003409090909090909,-0.020649588026988342,0.027467769845170163,sensitivity
+porsimplessent,"real - random, margin",accuracy,length_cue,positive longer - positive shorter,180,0.00449604743083004,-0.029789177949257582,0.038781272810917665,sensitivity
+porsimplessent,"real - random, margin",exact,length_cue,positive shorter,92,-0.008695652173913042,-0.06942014440175451,0.052028840053928424,sensitivity
+porsimplessent,"real - random, margin",exact,length_cue,same length,84,0.03333333333333333,-0.023968567461240715,0.09063523412790739,sensitivity
+porsimplessent,"real - random, margin",exact,length_cue,positive longer,88,0.005681818181818182,-0.03917278656774063,0.050536422931377,sensitivity
+porsimplessent,"real - random, margin",exact,length_cue,positive longer - positive shorter,180,0.014377470355731229,-0.05513730356393663,0.08389224427539908,sensitivity
+porsimplessent,"margin - ce, real",accuracy,length_cue,positive shorter,92,-0.0038043478260869567,-0.01925968868712261,0.011650993034948697,sensitivity
+porsimplessent,"margin - ce, real",accuracy,length_cue,same length,84,0.005952380952380952,-0.016678813196827087,0.02858357510158899,sensitivity
+porsimplessent,"margin - ce, real",accuracy,length_cue,positive longer,88,0.010795454545454547,-0.00438340559365788,0.025974314684566974,sensitivity
+porsimplessent,"margin - ce, real",accuracy,length_cue,positive longer - positive shorter,180,0.014599802371541504,-0.006728515480112506,0.03592812022319551,sensitivity
+porsimplessent,"margin - ce, real",exact,length_cue,positive shorter,92,-0.010869565217391302,-0.041090349076149,0.0193512186413664,sensitivity
+porsimplessent,"margin - ce, real",exact,length_cue,same length,84,0.015476190476190477,-0.027030516252329433,0.057982897204710386,sensitivity
+porsimplessent,"margin - ce, real",exact,length_cue,positive longer,88,0.01818181818181818,-0.013613340496609498,0.04997697686024586,sensitivity
+porsimplessent,"margin - ce, real",exact,length_cue,positive longer - positive shorter,180,0.029051383399209485,-0.015690718096346173,0.07379348489476514,sensitivity
+porsimplessent,real margin - individual ce,accuracy,length_cue,positive shorter,92,0.017934782608695656,-0.015022524355603705,0.050892089572995014,sensitivity
+porsimplessent,real margin - individual ce,accuracy,length_cue,same length,84,0.019047619047619053,-0.01795376515262406,0.05604900324786216,sensitivity
+porsimplessent,real margin - individual ce,accuracy,length_cue,positive longer,88,0.013636363636363637,-0.01736610888506885,0.044638836157796125,sensitivity
+porsimplessent,real margin - individual ce,accuracy,length_cue,positive longer - positive shorter,180,-0.004298418972332015,-0.047626346928618155,0.03902950898395413,sensitivity
+porsimplessent,real margin - individual ce,exact,length_cue,positive shorter,92,0.025,-0.0374958617632884,0.08749586176328841,sensitivity
+porsimplessent,real margin - individual ce,exact,length_cue,same length,84,0.039285714285714285,-0.031796527557337126,0.1103679561287657,sensitivity
+porsimplessent,real margin - individual ce,exact,length_cue,positive longer,88,0.03409090909090909,-0.02240014830208968,0.09058196648390786,sensitivity
+porsimplessent,real margin - individual ce,exact,length_cue,positive longer - positive shorter,180,0.00909090909090909,-0.06724285539317532,0.0854246735749935,sensitivity
+porsimplessent,"random - individual, ce",accuracy,length_cue,positive shorter,92,0.018478260869565222,-0.009222649462632015,0.04617917120176246,sensitivity
+porsimplessent,"random - individual, ce",accuracy,length_cue,same length,84,0.009523809523809523,-0.01921321584114065,0.0382608348887597,sensitivity
+porsimplessent,"random - individual, ce",accuracy,length_cue,positive longer,88,0.005681818181818182,-0.016391149397740945,0.027754785761377306,sensitivity
+porsimplessent,"random - individual, ce",accuracy,length_cue,positive longer - positive shorter,180,-0.012796442687747035,-0.0424916662111004,0.016898780835606333,sensitivity
+porsimplessent,"random - individual, ce",exact,length_cue,positive shorter,92,0.035869565217391305,-0.022950757338202767,0.09468988777298537,sensitivity
+porsimplessent,"random - individual, ce",exact,length_cue,same length,84,0.013095238095238094,-0.04289470248712654,0.06908517867760273,sensitivity
+porsimplessent,"random - individual, ce",exact,length_cue,positive longer,88,0.01818181818181818,-0.02234046608206975,0.05870410244570611,sensitivity
+porsimplessent,"random - individual, ce",exact,length_cue,positive longer - positive shorter,180,-0.017687747035573124,-0.07067518072833766,0.03529968665719141,sensitivity
+porsimplessent,"similarity - individual, ce",accuracy,length_cue,positive shorter,92,0.0282608695652174,-0.00471036751952271,0.06123210664995751,sensitivity
+porsimplessent,"similarity - individual, ce",accuracy,length_cue,same length,84,0.0023809523809523794,-0.03138257551570675,0.03614448027761151,sensitivity
+porsimplessent,"similarity - individual, ce",accuracy,length_cue,positive longer,88,0.019886363636363636,0.002487896565621147,0.03728483070710613,sensitivity
+porsimplessent,"similarity - individual, ce",accuracy,length_cue,positive longer - positive shorter,180,-0.008374505928853757,-0.03859012993296054,0.021841118075253026,sensitivity
+porsimplessent,"similarity - individual, ce",exact,length_cue,positive shorter,92,0.04891304347826086,-0.01339107063764846,0.11121715759417017,sensitivity
+porsimplessent,"similarity - individual, ce",exact,length_cue,same length,84,0.00833333333333333,-0.055850179387529536,0.0725168460541962,sensitivity
+porsimplessent,"similarity - individual, ce",exact,length_cue,positive longer,88,0.04431818181818182,0.008386033652385577,0.08025032998397806,sensitivity
+porsimplessent,"similarity - individual, ce",exact,length_cue,positive longer - positive shorter,180,-0.004594861660079051,-0.06068635882750777,0.05149663550734967,sensitivity
+porsimplessent,"real - individual, ce",accuracy,length_cue,positive shorter,92,0.02173913043478261,-0.014866913850101571,0.0583451747196668,sensitivity
+porsimplessent,"real - individual, ce",accuracy,length_cue,same length,84,0.013095238095238094,-0.019562280854180037,0.04575275704465623,sensitivity
+porsimplessent,"real - individual, ce",accuracy,length_cue,positive longer,88,0.0028409090909090906,-0.027497409412867956,0.03317922759468614,sensitivity
+porsimplessent,"real - individual, ce",accuracy,length_cue,positive longer - positive shorter,180,-0.018898221343873516,-0.05980807899676266,0.022011636309015623,sensitivity
+porsimplessent,"real - individual, ce",exact,length_cue,positive shorter,92,0.035869565217391305,-0.03254194544592805,0.10428107588071066,sensitivity
+porsimplessent,"real - individual, ce",exact,length_cue,same length,84,0.023809523809523808,-0.03778609621938656,0.08540514383843417,sensitivity
+porsimplessent,"real - individual, ce",exact,length_cue,positive longer,88,0.015909090909090907,-0.03892857115508688,0.0707467529732687,sensitivity
+porsimplessent,"real - individual, ce",exact,length_cue,positive longer - positive shorter,180,-0.019960474308300398,-0.0926525495935317,0.052731600976930894,sensitivity
+porsimplessent,"real - random, ce",accuracy,length_cue,positive shorter,92,0.003260869565217391,-0.01991992111535679,0.02644166024579157,sensitivity
+porsimplessent,"real - random, ce",accuracy,length_cue,same length,84,0.0035714285714285713,-0.024173804628671115,0.03131666177152826,sensitivity
+porsimplessent,"real - random, ce",accuracy,length_cue,positive longer,88,-0.002840909090909091,-0.027411526268097317,0.021729708086279133,sensitivity
+porsimplessent,"real - random, ce",accuracy,length_cue,positive longer - positive shorter,180,-0.0061017786561264825,-0.03878989209249194,0.026586334780238974,sensitivity
+porsimplessent,"real - random, ce",exact,length_cue,positive shorter,92,6.938893903907229e-19,-0.04315979527534526,0.04315979527534526,sensitivity
+porsimplessent,"real - random, ce",exact,length_cue,same length,84,0.010714285714285714,-0.04091010086143679,0.06233867229000821,sensitivity
+porsimplessent,"real - random, ce",exact,length_cue,positive longer,88,-0.0022727272727272726,-0.049245542342768796,0.04470008779731425,sensitivity
+porsimplessent,"real - random, ce",exact,length_cue,positive longer - positive shorter,180,-0.002272727272727275,-0.06131684933811338,0.05677139479265883,sensitivity
+porsimplessent,"real - random, contrastive",accuracy,length_cue,positive shorter,92,-0.008152173913043478,-0.03132905886146468,0.015024711035377723,sensitivity
+porsimplessent,"real - random, contrastive",accuracy,length_cue,same length,84,-0.0011904761904761904,-0.026787298144633303,0.024406345763680923,sensitivity
+porsimplessent,"real - random, contrastive",accuracy,length_cue,positive longer,88,-0.011931818181818182,-0.03756860075033242,0.013704964386696057,sensitivity
+porsimplessent,"real - random, contrastive",accuracy,length_cue,positive longer - positive shorter,180,-0.0037796442687747034,-0.03380716760735031,0.026247879069800903,sensitivity
+porsimplessent,"real - random, contrastive",exact,length_cue,positive shorter,92,-0.02065217391304348,-0.067225985646436,0.025921637820349046,sensitivity
+porsimplessent,"real - random, contrastive",exact,length_cue,same length,84,-0.0011904761904761904,-0.04763873787161008,0.0452577854906577,sensitivity
+porsimplessent,"real - random, contrastive",exact,length_cue,positive longer,88,-0.03636363636363636,-0.0857013455370656,0.012974072809792868,sensitivity
+porsimplessent,"real - random, contrastive",exact,length_cue,positive longer - positive shorter,180,-0.015711462450592885,-0.0755062007431845,0.044083275841998726,sensitivity
+porsimplessent,"real - similarity, ce",accuracy,length_cue,positive shorter,92,-0.006521739130434784,-0.02799544153970519,0.014951963278835623,sensitivity
+porsimplessent,"real - similarity, ce",accuracy,length_cue,same length,84,0.010714285714285714,-0.014275373011957897,0.03570394444052932,sensitivity
+porsimplessent,"real - similarity, ce",accuracy,length_cue,positive longer,88,-0.017045454545454548,-0.039563318927286595,0.0054724098363774995,sensitivity
+porsimplessent,"real - similarity, ce",accuracy,length_cue,positive longer - positive shorter,180,-0.010523715415019763,-0.04306310386759615,0.022015673037556624,sensitivity
+porsimplessent,"real - similarity, ce",exact,length_cue,positive shorter,92,-0.013043478260869565,-0.056725768083905274,0.030638811562166142,sensitivity
+porsimplessent,"real - similarity, ce",exact,length_cue,same length,84,0.015476190476190473,-0.028814242756658896,0.059766623709039846,sensitivity
+porsimplessent,"real - similarity, ce",exact,length_cue,positive longer,88,-0.028409090909090905,-0.0721265186568236,0.015308336838641787,sensitivity
+porsimplessent,"real - similarity, ce",exact,length_cue,positive longer - positive shorter,180,-0.015365612648221344,-0.07589521182383267,0.04516398652738998,sensitivity
+porsimplessent,"real - similarity, margin",accuracy,length_cue,positive shorter,92,-0.001630434782608696,-0.029987453829391424,0.02672658426417403,sensitivity
+porsimplessent,"real - similarity, margin",accuracy,length_cue,same length,84,0.019642857142857142,-0.0076957353186713935,0.046981449604385675,sensitivity
+porsimplessent,"real - similarity, margin",accuracy,length_cue,positive longer,88,-0.005113636363636364,-0.03135284706810119,0.021125574340828464,sensitivity
+porsimplessent,"real - similarity, margin",accuracy,length_cue,positive longer - positive shorter,180,-0.0034832015810276674,-0.03735904605399163,0.030392642891936293,sensitivity
+porsimplessent,"real - similarity, margin",exact,length_cue,positive shorter,92,-0.00978260869565217,-0.06542400530643715,0.0458587879151328,sensitivity
+porsimplessent,"real - similarity, margin",exact,length_cue,same length,84,0.044047619047619044,-0.010703467633098221,0.09879870572833631,sensitivity
+porsimplessent,"real - similarity, margin",exact,length_cue,positive longer,88,-0.006818181818181818,-0.05830916006819386,0.04467279643183022,sensitivity
+porsimplessent,"real - similarity, margin",exact,length_cue,positive longer - positive shorter,180,0.002964426877470354,-0.06362678618328778,0.06955563993822848,sensitivity
+porsimplessent,"real - similarity, contrastive",accuracy,length_cue,positive shorter,92,-0.005978260869565218,-0.031039674294845585,0.01908315255571515,sensitivity
+porsimplessent,"real - similarity, contrastive",accuracy,length_cue,same length,84,0.007142857142857143,-0.02385262025897319,0.03813833454468748,sensitivity
+porsimplessent,"real - similarity, contrastive",accuracy,length_cue,positive longer,88,-0.014772727272727274,-0.04541058164034175,0.015865127094887202,sensitivity
+porsimplessent,"real - similarity, contrastive",accuracy,length_cue,positive longer - positive shorter,180,-0.008794466403162055,-0.04358522579362127,0.025996292987297165,sensitivity
+porsimplessent,"real - similarity, contrastive",exact,length_cue,positive shorter,92,-0.00869565217391304,-0.06115788901161546,0.043766584663789375,sensitivity
+porsimplessent,"real - similarity, contrastive",exact,length_cue,same length,84,0.004761904761904761,-0.052093460868635554,0.06161727039244507,sensitivity
+porsimplessent,"real - similarity, contrastive",exact,length_cue,positive longer,88,-0.031818181818181815,-0.08532738149588691,0.02169101785952328,sensitivity
+porsimplessent,"real - similarity, contrastive",exact,length_cue,positive longer - positive shorter,180,-0.023122529644268773,-0.09074268946818856,0.04449763017965102,sensitivity
+porsimplessent,"dissimilarity - random, ce",accuracy,length_cue,positive shorter,92,-0.01358695652173913,-0.03817520010238418,0.011001287058905919,sensitivity
+porsimplessent,"dissimilarity - random, ce",accuracy,length_cue,same length,84,-0.008333333333333331,-0.03226703149826244,0.015600364831595777,sensitivity
+porsimplessent,"dissimilarity - random, ce",accuracy,length_cue,positive longer,88,0.005681818181818181,-0.01644712978348815,0.02781076614712451,sensitivity
+porsimplessent,"dissimilarity - random, ce",accuracy,length_cue,positive longer - positive shorter,180,0.019268774703557312,-0.012332733929488644,0.05087028333660327,sensitivity
+porsimplessent,"dissimilarity - random, ce",exact,length_cue,positive shorter,92,-0.03152173913043478,-0.08022495055775507,0.017181472296885505,sensitivity
+porsimplessent,"dissimilarity - random, ce",exact,length_cue,same length,84,-0.011904761904761904,-0.05426693658337781,0.030457412773854005,sensitivity
+porsimplessent,"dissimilarity - random, ce",exact,length_cue,positive longer,88,1.0408340855860842e-18,-0.0446052455388844,0.0446052455388844,sensitivity
+porsimplessent,"dissimilarity - random, ce",exact,length_cue,positive longer - positive shorter,180,0.03152173913043478,-0.029234522542151635,0.0922780008030212,sensitivity
+porsimplessent,"balanced - individual, contrastive",accuracy,length_cue,positive shorter,92,0.015217391304347827,-0.013531320548268276,0.04396610315696393,sensitivity
+porsimplessent,"balanced - individual, contrastive",accuracy,length_cue,same length,84,-0.004166666666666667,-0.028566510043628774,0.020233176710295443,sensitivity
+porsimplessent,"balanced - individual, contrastive",accuracy,length_cue,positive longer,88,0.011931818181818184,-0.00414213303615686,0.028005769399793226,sensitivity
+porsimplessent,"balanced - individual, contrastive",accuracy,length_cue,positive longer - positive shorter,180,-0.003285573122529645,-0.03215589587610574,0.02558474963104645,sensitivity
+porsimplessent,"balanced - individual, contrastive",exact,length_cue,positive shorter,92,0.035869565217391305,-0.019344187134635447,0.09108331756941807,sensitivity
+porsimplessent,"balanced - individual, contrastive",exact,length_cue,same length,84,-0.017857142857142856,-0.0651119023092504,0.029397616594964697,sensitivity
+porsimplessent,"balanced - individual, contrastive",exact,length_cue,positive longer,88,0.021590909090909088,-0.012738377194366785,0.055920195376184964,sensitivity
+porsimplessent,"balanced - individual, contrastive",exact,length_cue,positive longer - positive shorter,180,-0.01427865612648221,-0.06834817491464046,0.039790862661676044,sensitivity
+porsimplessent,"random - balanced, contrastive",accuracy,length_cue,positive shorter,92,0.0005434782608695652,-0.017084762572713057,0.01817171909445219,sensitivity
+porsimplessent,"random - balanced, contrastive",accuracy,length_cue,same length,84,0.005357142857142857,-0.014802413045135214,0.025516698759420926,sensitivity
+porsimplessent,"random - balanced, contrastive",accuracy,length_cue,positive longer,88,0.003977272727272727,-0.013647564320353656,0.02160210977489911,sensitivity
+porsimplessent,"random - balanced, contrastive",accuracy,length_cue,positive longer - positive shorter,180,0.0034337944664031617,-0.01954118839490199,0.026408777327708317,sensitivity
+porsimplessent,"random - balanced, contrastive",exact,length_cue,positive shorter,92,0.008695652173913044,-0.02439201289024688,0.041783317238072964,sensitivity
+porsimplessent,"random - balanced, contrastive",exact,length_cue,same length,84,0.014285714285714285,-0.023715049558642946,0.05228647813007151,sensitivity
+porsimplessent,"random - balanced, contrastive",exact,length_cue,positive longer,88,0.017045454545454544,-0.017668452670798848,0.05175936176170794,sensitivity
+porsimplessent,"random - balanced, contrastive",exact,length_cue,positive longer - positive shorter,180,0.0083498023715415,-0.034796775049326746,0.05149637979240975,sensitivity
+porsimplessent,"real - individual, contrastive",accuracy,length_cue,positive shorter,92,0.0076086956521739125,-0.02170836253120196,0.03692575383554979,sensitivity
+porsimplessent,"real - individual, contrastive",accuracy,length_cue,same length,84,0.0,-0.020167032246288578,0.020167032246288578,sensitivity
+porsimplessent,"real - individual, contrastive",accuracy,length_cue,positive longer,88,0.003977272727272727,-0.019891084298808794,0.02784562975335425,sensitivity
+porsimplessent,"real - individual, contrastive",accuracy,length_cue,positive longer - positive shorter,180,-0.0036314229249011843,-0.043008365669990486,0.035745519820188115,sensitivity
+porsimplessent,"real - individual, contrastive",exact,length_cue,positive shorter,92,0.023913043478260867,-0.034307260290786026,0.08213334724730775,sensitivity
+porsimplessent,"real - individual, contrastive",exact,length_cue,same length,84,-0.0047619047619047615,-0.04403676013665471,0.03451295061284519,sensitivity
+porsimplessent,"real - individual, contrastive",exact,length_cue,positive longer,88,0.0022727272727272726,-0.04301386200304236,0.047559316548496905,sensitivity
+porsimplessent,"real - individual, contrastive",exact,length_cue,positive longer - positive shorter,180,-0.0216403162055336,-0.09869889936379396,0.055418266952726766,sensitivity
+porsimplessent,"contrastive - ce, real",accuracy,length_cue,positive shorter,92,-0.005978260869565216,-0.03820093023965007,0.026244408500519636,sensitivity
+porsimplessent,"contrastive - ce, real",accuracy,length_cue,same length,84,-0.005357142857142857,-0.03056374616608515,0.019849460451799437,sensitivity
+porsimplessent,"contrastive - ce, real",accuracy,length_cue,positive longer,88,0.002272727272727272,-0.021399107846567067,0.025944562392021614,sensitivity
+porsimplessent,"contrastive - ce, real",accuracy,length_cue,positive longer - positive shorter,180,0.008250988142292488,-0.02102814506127926,0.03753012134586424,sensitivity
+porsimplessent,"contrastive - ce, real",exact,length_cue,positive shorter,92,-0.007608695652173913,-0.06934183119257707,0.054124439888229244,sensitivity
+porsimplessent,"contrastive - ce, real",exact,length_cue,same length,84,-0.010714285714285713,-0.0565738137030736,0.03514524227450218,sensitivity
+porsimplessent,"contrastive - ce, real",exact,length_cue,positive longer,88,-0.003409090909090909,-0.04784433408338454,0.04102615226520272,sensitivity
+porsimplessent,"contrastive - ce, real",exact,length_cue,positive longer - positive shorter,180,0.004199604743083005,-0.05883690586611888,0.0672361153522849,sensitivity
+porsimplessent,"H0: paired, ce, margin, contrastive - individual ce",accuracy,length_cue,positive shorter,92,0.020712560386473435,-0.0051990580485419685,0.04662417882148884,sensitivity
+porsimplessent,"H0: paired, ce, margin, contrastive - individual ce",accuracy,length_cue,same length,84,0.007275132275132275,-0.020399792983345495,0.034950057533610045,sensitivity
+porsimplessent,"H0: paired, ce, margin, contrastive - individual ce",accuracy,length_cue,positive longer,88,0.012563131313131312,-0.007544250462731281,0.03267051308899391,sensitivity
+porsimplessent,"H0: paired, ce, margin, contrastive - individual ce",accuracy,length_cue,positive longer - positive shorter,180,-0.008149429073342119,-0.03792346895701662,0.021624610810332387,sensitivity
+porsimplessent,"H0: paired, ce, margin, contrastive - individual ce",exact,length_cue,positive shorter,92,0.03647342995169082,-0.015485874364175034,0.08843273426755667,sensitivity
+porsimplessent,"H0: paired, ce, margin, contrastive - individual ce",exact,length_cue,same length,84,0.013492063492063496,-0.039017655181326494,0.0660017821654535,sensitivity
+porsimplessent,"H0: paired, ce, margin, contrastive - individual ce",exact,length_cue,positive longer,88,0.031944444444444456,-0.004709623668903026,0.06859851255779194,sensitivity
+porsimplessent,"H0: paired, ce, margin, contrastive - individual ce",exact,length_cue,positive longer - positive shorter,180,-0.004528985507246374,-0.05832390441155259,0.04926593339705984,sensitivity
+porsimplessent,"H2: paired - balanced, ce",accuracy,length_cue,positive shorter,92,0.009782608695652173,-0.014457449228142068,0.03402266661944642,sensitivity
+porsimplessent,"H2: paired - balanced, ce",accuracy,length_cue,same length,84,0.01130952380952381,-0.011109438090368408,0.03372848570941603,sensitivity
+porsimplessent,"H2: paired - balanced, ce",accuracy,length_cue,positive longer,88,-0.002462121212121212,-0.021075407716016892,0.01615116529177447,sensitivity
+porsimplessent,"H2: paired - balanced, ce",accuracy,length_cue,positive longer - positive shorter,180,-0.012244729907773384,-0.04274433154940936,0.018254871733862598,sensitivity
+porsimplessent,"H2: paired - balanced, ce",exact,length_cue,positive shorter,92,0.020652173913043477,-0.02298084172508353,0.06428518955117049,sensitivity
+porsimplessent,"H2: paired - balanced, ce",exact,length_cue,same length,84,0.025793650793650796,-0.013488973863893968,0.06507627545119556,sensitivity
+porsimplessent,"H2: paired - balanced, ce",exact,length_cue,positive longer,88,0.0011363636363636354,-0.03223337021930502,0.034506097492032296,sensitivity
+porsimplessent,"H2: paired - balanced, ce",exact,length_cue,positive longer - positive shorter,180,-0.01951581027667984,-0.07357377688674213,0.034542156333382444,sensitivity
+porsimplessent,"H3a: real - random, ce, margin, contrastive",accuracy,length_cue,positive shorter,92,-0.001992753623188406,-0.017919324668713675,0.013933817422336861,sensitivity
+porsimplessent,"H3a: real - random, ce, margin, contrastive",accuracy,length_cue,same length,84,0.005555555555555555,-0.01309788459584123,0.02420899570695234,sensitivity
+porsimplessent,"H3a: real - random, ce, margin, contrastive",accuracy,length_cue,positive longer,88,-0.003787878787878789,-0.023454120526777734,0.01587836295102016,sensitivity
+porsimplessent,"H3a: real - random, ce, margin, contrastive",accuracy,length_cue,positive longer - positive shorter,180,-0.001795125164690382,-0.025896359179429288,0.022306108850048526,sensitivity
+porsimplessent,"H3a: real - random, ce, margin, contrastive",exact,length_cue,positive shorter,92,-0.009782608695652173,-0.03938110488008617,0.01981588748878183,sensitivity
+porsimplessent,"H3a: real - random, ce, margin, contrastive",exact,length_cue,same length,84,0.014285714285714285,-0.022155288906327793,0.05072671747775636,sensitivity
+porsimplessent,"H3a: real - random, ce, margin, contrastive",exact,length_cue,positive longer,88,-0.010984848484848483,-0.0475978580568637,0.02562816108716674,sensitivity
+porsimplessent,"H3a: real - random, ce, margin, contrastive",exact,length_cue,positive longer - positive shorter,180,-0.0012022397891963137,-0.04384916821552704,0.041444688637134415,sensitivity
+porsimplessent,"H3b: real - similarity, ce, margin, contrastive",accuracy,length_cue,positive shorter,92,-0.004710144927536231,-0.019737348293294914,0.010317058438222452,sensitivity
+porsimplessent,"H3b: real - similarity, ce, margin, contrastive",accuracy,length_cue,same length,84,0.0125,-0.007923012582485622,0.032923012582485624,sensitivity
+porsimplessent,"H3b: real - similarity, ce, margin, contrastive",accuracy,length_cue,positive longer,88,-0.012310606060606058,-0.032666909603419,0.008045697482206888,sensitivity
+porsimplessent,"H3b: real - similarity, ce, margin, contrastive",accuracy,length_cue,positive longer - positive shorter,180,-0.007600461133069826,-0.0346476199598245,0.01944669769368485,sensitivity
+porsimplessent,"H3b: real - similarity, ce, margin, contrastive",exact,length_cue,positive shorter,92,-0.010507246376811592,-0.040174790356677995,0.019160297603054814,sensitivity
+porsimplessent,"H3b: real - similarity, ce, margin, contrastive",exact,length_cue,same length,84,0.02142857142857143,-0.01711462807541083,0.05997177093255369,sensitivity
+porsimplessent,"H3b: real - similarity, ce, margin, contrastive",exact,length_cue,positive longer,88,-0.022348484848484847,-0.059788665710805544,0.01509169601383585,sensitivity
+porsimplessent,"H3b: real - similarity, ce, margin, contrastive",exact,length_cue,positive longer - positive shorter,180,-0.011841238471673253,-0.061512840689187824,0.03783036374584132,sensitivity
+porsimplessent,"H4: margin - ce, paired",accuracy,length_cue,positive shorter,92,-0.003985507246376812,-0.0159581867974517,0.007987172304698077,sensitivity
+porsimplessent,"H4: margin - ce, paired",accuracy,length_cue,same length,84,-0.0005952380952380945,-0.012253779801733339,0.011063303611257149,sensitivity
+porsimplessent,"H4: margin - ce, paired",accuracy,length_cue,positive longer,88,0.004734848484848486,-0.005023416117105559,0.01449311308680253,sensitivity
+porsimplessent,"H4: margin - ce, paired",accuracy,length_cue,positive longer - positive shorter,180,0.008720355731225296,-0.0030596518065068735,0.020500363268957468,sensitivity
+porsimplessent,"H4: margin - ce, paired",exact,length_cue,positive shorter,92,-0.009057971014492754,-0.03182298064092483,0.013707038611939318,sensitivity
+porsimplessent,"H4: margin - ce, paired",exact,length_cue,same length,84,-0.0015873015873015858,-0.02639932249971418,0.02322471932511101,sensitivity
+porsimplessent,"H4: margin - ce, paired",exact,length_cue,positive longer,88,0.008333333333333335,-0.01044646882550709,0.02711313549217376,sensitivity
+porsimplessent,"H4: margin - ce, paired",exact,length_cue,positive longer - positive shorter,180,0.017391304347826087,-0.006590497783550631,0.04137310647920281,sensitivity
+porsimplessent,"H4: contrastive - ce, paired",accuracy,length_cue,positive shorter,92,-0.002355072463768115,-0.021931966576962936,0.01722182164942671,sensitivity
+porsimplessent,"H4: contrastive - ce, paired",accuracy,length_cue,same length,84,-0.0025793650793650793,-0.015481206998663564,0.010322476839933406,sensitivity
+porsimplessent,"H4: contrastive - ce, paired",accuracy,length_cue,positive longer,88,0.004545454545454545,-0.00891176364915958,0.01800267274006867,sensitivity
+porsimplessent,"H4: contrastive - ce, paired",accuracy,length_cue,positive longer - positive shorter,180,0.006900527009222659,-0.014055660666490175,0.027856714684935495,sensitivity
+porsimplessent,"H4: contrastive - ce, paired",exact,length_cue,positive shorter,92,-0.0021739130434782596,-0.037887418081952104,0.03353959199499558,sensitivity
+porsimplessent,"H4: contrastive - ce, paired",exact,length_cue,same length,84,-0.003174603174603176,-0.028550670571204667,0.022201464221998313,sensitivity
+porsimplessent,"H4: contrastive - ce, paired",exact,length_cue,positive longer,88,0.009090909090909092,-0.01761473501455467,0.03579655319637285,sensitivity
+porsimplessent,"H4: contrastive - ce, paired",exact,length_cue,positive longer - positive shorter,180,0.011264822134387351,-0.029998441879139026,0.052528086147913725,sensitivity

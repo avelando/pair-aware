@@ -1,0 +1,108 @@
+{
+  "config": {
+    "baseline": null,
+    "best_epoch": 4,
+    "commit": "4f205d895239487db3180c5c58cd46e5373678ab",
+    "corpus_sha256": {
+      "museum_pt": {
+        "manifest_sha256": "e90c16b6496a7c7f7e13beba48177575915f0dbd63896ddbab4bdca2df2cc509",
+        "partition_sha256": {
+          "test": "ade66403c7be80bf35b72af0093670d088e26874f092c2644cf16da28b3b12b9"
+        },
+        "rows_sha256": {
+          "test": "641cd503f200b2b4c99f1da47b62d255699bcab4d0a210ed15d2e052e88765c3"
+        }
+      },
+      "porsimplessent": {
+        "manifest_sha256": "f18532b65bca54c682ee28c09fba70e71d5e98b836c736a4e2aa33b533240afa",
+        "partition_sha256": {
+          "test": "99587ea1731c21c232a116d61c133c6383afef7135466e5a9539c44de562fe23",
+          "train": "a09df0eefba76000385720e1aedb1b48583b8e3d3e90e5bd44f23c808e3f4916",
+          "validation": "effc719132bfeefdaa31daf92bce9c2f354f8f22d24678cb5a20fd64402dd92d"
+        },
+        "rows_sha256": {
+          "test": "e1d458a9b12a1ef6b0d0b7f4887974fbe7197187e117731cb02a16a5e29356ee",
+          "train": "30a554be520c114f9fbd27b31d28ee08e0d520c2a5f8c1054f58a7ada8f3caac",
+          "validation": "cc6ccd974fde8e43cd3d4f8ac1835ebb26941e892b4c8b7425dfda5dc1272f36"
+        }
+      }
+    },
+    "deterministic": false,
+    "effective_example_fraction": 1.0,
+    "effective_fraction": 1.0,
+    "evaluation_examples": 656,
+    "evaluation_ids_sha256": "641cd503f200b2b4c99f1da47b62d255699bcab4d0a210ed15d2e052e88765c3",
+    "evaluation_split": "test",
+    "evaluation_subsets": {},
+    "fingerprint": "6eec303df16b97fc08b1fb2266d8f4ca2573945299b4a9d1fcc31f1851c9a1a5",
+    "fit_id": "c7e939d6766dfa5730c9e4260996807e7f5522fe5c4228ad8799c10583443749",
+    "fraction": 1.0,
+    "identity": {
+      "configuration": "full-selected",
+      "corpus": "porsimplessent",
+      "language": "pt",
+      "loss": "contrastive",
+      "model": "bertimbau-base",
+      "seed": 103,
+      "strategy": "individual"
+    },
+    "lowercase_input": false,
+    "mode": "supplementary",
+    "nominal_fraction": 1.0,
+    "pair_artifacts": [],
+    "pair_parameters": null,
+    "pair_tables": [],
+    "pairs_per_epoch": [],
+    "pairs_sha256": null,
+    "seed_dependent": true,
+    "settings": {
+      "ce_weight": 1.0,
+      "epochs": 5,
+      "eval_texts_per_batch": 64,
+      "gradient_accumulation": 1,
+      "learning_rate": 5e-05,
+      "margin": 1.0,
+      "max_grad_norm": 1.0,
+      "max_length": 128,
+      "model": "neuralmind/bert-base-portuguese-cased",
+      "objective": "contrastive",
+      "precision": "bf16",
+      "relation_weight": 1.0,
+      "revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+      "seed": 103,
+      "strategy": "individual",
+      "temperature": 0.1,
+      "texts_per_batch": 16,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01
+    },
+    "settings_sha256": "e17673682db22e476be9ce3ce8febf4858687d5bb04d6f40624ceac6243f784f",
+    "source_sha256": "87104298920cf7b9b435be90a0b66574e6ca8aaa5d3dd72d2c794fd6603fe8df",
+    "threshold": {
+      "procedure": "validation_macro_f1_maximum_then_nearest_zero_then_lower",
+      "value": 0.40153948217630386
+    },
+    "train_examples": 2184,
+    "train_groups": 108,
+    "train_ids": {
+      "path": "registry/ids/c3d58d134528c8d75a9e519a71b667dde02b067498c26ad7999561f98ddbf8ec.json",
+      "sha256": "c3d58d134528c8d75a9e519a71b667dde02b067498c26ad7999561f98ddbf8ec"
+    },
+    "trained_on": "porsimplessent",
+    "validation_examples": 312,
+    "validation_ids": {
+      "path": "registry/ids/3ba6d8084c6a13d699bada46d18ccb8f21911e54ada937b700fa8d691f69e3bb.json",
+      "sha256": "3ba6d8084c6a13d699bada46d18ccb8f21911e54ada937b700fa8d691f69e3bb"
+    },
+    "validation_predictions_sha256": "d8ba2aed3a00aeaa9b7fef031d2d85212b0627987cb1145a4a80cd4a2810f93f"
+  },
+  "identity": {
+    "configuration": "full-selected",
+    "corpus": "museum_pt",
+    "language": "pt",
+    "loss": "contrastive",
+    "model": "bertimbau-base",
+    "seed": 103,
+    "strategy": "individual"
+  }
+}

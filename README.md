@@ -6,7 +6,7 @@ This repository contains the corpora preparation, the models, the experiment run
 
 **In short:** Transformers and TF-IDF models are trained on four corpora whose texts come in pairs of opposite classes, such as a pun and its edited version without the pun. The same texts are presented alone, in balanced batches, or with random, similar or original partners, under four loss functions and with 10 to 100% of the data. All models are then evaluated on single texts, with five seeds and paired statistical comparisons.
 
-**Status:** the official campaign is complete. Its 1,748 trained models and 2,185 evaluations were verified and are in `results/official/`, with a summary in [Official results](#official-results). The four supplementary campaigns, with 824 more models, are also complete and verified, in `results/supplementary/`; see [Supplementary results](#supplementary-results). The [third stage](#third-stage-pair-properties) studies properties of the pairs. Earlier versions of the project are kept as the tags `v1.0.0`, `v2.0.0` and `v3.0.0`, and their results are not used here.
+**Status:** the official campaign is complete. Its 1,748 trained models and 2,185 evaluations were verified and are in `results/official/`, with a summary in [Official results](#official-results). The four supplementary campaigns, with 824 more models, are also complete and verified, in `results/supplementary/`; see [Supplementary results](#supplementary-results). The [third stage](#third-stage-pair-properties), with 856 more models, studies properties of the pairs; it is complete and verified, with its own [results](#results-of-the-third-stage). Earlier versions of the project are kept as the tags `v1.0.0`, `v2.0.0` and `v3.0.0`, and their results are not used here.
 
 ## Contents
 
@@ -322,7 +322,7 @@ Measured on the machine above, in the selection runs with the full training set 
 | `imdb_cad` | BERT base | 81 s | 4.6 GiB | 4.5 GiB |
 | `paradetox` | BERT base | 131 s | 2.1 GiB | 4.5 GiB |
 
-The most demanding candidate, BERTimbau large on `fakebr`, used 12.6 GiB of GPU memory. The 980 official GPU runs took 18.9 hours, one at a time, and the 768 official CPU runs took 49 minutes. GPU memory counts the tensors of PyTorch; the CUDA context and its cache need more, so 12 GB is a cautious minimum for the official campaign and 16 GB for the whole search.
+The most demanding candidate, BERTimbau large on `fakebr`, used 12.6 GiB of GPU memory. The 980 official GPU runs took 18.9 hours, one at a time, and the 768 official CPU runs took 49 minutes. The 760 GPU runs of the third stage took 15.4 hours. GPU memory counts the tensors of PyTorch; the CUDA context and its cache need more, so 12 GB is a cautious minimum for the official campaign and 16 GB for the whole search.
 
 ### Requirements for another machine
 
@@ -704,7 +704,7 @@ All comparisons are in `results/supplementary/analysis/`.
 
 ## Third stage: pair properties
 
-The first stages compared strategies on whole corpora. This stage asks when pairs could matter: with other relations in Portuguese, with closer or more distant partners, with the original partner against an equally close one, and under the conditions of a published method that reports a gain. This section up to "Results" was committed before any confirmatory model was trained. Searches on validation data had already run; the first of them started a few minutes before the first version of the plan was saved. Portuguese and English are never mixed in training, evaluation or in one number.
+The first stages compared strategies on whole corpora. This stage asks when pairs could matter: with other relations in Portuguese, with closer or more distant partners, with the original partner against an equally close one, and under the conditions of a published method that reports a gain. This section, up to [its results](#results-of-the-third-stage), was committed before any confirmatory model was trained. Searches on validation data had already run; the first of them started a few minutes before the first version of the plan was saved. Portuguese and English are never mixed in training, evaluation or in one number.
 
 | Campaign | Question | Data | Seeds | Transformers |
 |---|---|---|---:|---:|
@@ -793,6 +793,53 @@ Two-sided, with the Holm correction inside each family over its corpora. `primar
 
 Resources examined and not used: Gov-Lang-BR, Fake.Br-LLM and FakeTrue.BR-LLM, PolyTruth, and the sentence splits and joint levels of PorSimplesSent. In them, the same text appears with both labels, the class can be read from length or from the style of the generator, or too few pairs are in Portuguese.
 
+### Results of the third stage
+
+All 856 models (760 Transformers, 96 traditional) finished without failures, and the metrics were recomputed from the stored predictions. Of the 37 planned tests, 34 are inconclusive and 3 show a difference, all three against original partners in relational linear models. Differences are in percentage points with 95% intervals, which are not corrected; p-values have the Holm correction inside the family.
+
+**P1, Transformers.** No planned test shows a difference. As announced before the runs, P1 cannot show equivalence either, so these are estimates with their intervals:
+
+| Comparison | `multiblimp_pt` | `porsimplessent` |
+|---|---|---|
+| B: `balanced` − `individual`, `ce` | 0.43 (−0.11 to 0.97) | 0.89 (−1.18 to 2.97) |
+| O: `random` − `balanced`, `ce` | −0.28 (−0.98 to 0.42) | 0.37 (−0.95 to 1.70) |
+| K: `real` − `random`, `margin` | −0.00 (−0.52 to 0.52) | 0.55 (−1.25 to 2.34) |
+| U: `margin` − `ce`, `real` | 0.15 (−0.36 to 0.65) | 0.41 (−0.63 to 1.45) |
+| T: `real` with `margin` − `individual` with `ce` | 0.27 (−0.30 to 0.83) | 1.85 (−0.51 to 4.20) |
+| C: as K, in Pair Exact Match | −0.09 (−1.04 to 0.86) | 0.95 (−2.51 to 4.40) |
+
+Mean macro-F1 is 0.969 to 0.976 on `multiblimp_pt`, close to the ceiling, and 0.706 to 0.725 on `porsimplessent`.
+
+**P1, relational linear models.** On `porsimplessent`, the relational logistic regression with original partners loses 2.94 points against the conventional one (−4.96 to −0.92, p = 0.023). With the correction over the 20 tests of P1, p = 0.114. The SVM loses 2.98 (−5.78 to −0.17, p = 0.115). On `multiblimp_pt`, where linear models stay below 0.58, no difference is detected, nor between original and random partners in either corpus.
+
+**A secondary signal on `museum_pt`.** Models trained on `porsimplessent` with original partners rank the texts of this external set better than those with random partners: with `margin`, 2.43 points of ROC-AUC (1.18 to 3.68) and 1.45 of macro-F1 (0.01 to 2.88). The sign is the same with `ce` and `contrastive`. This was not a planned test. It remains after a Holm correction over the 36 secondary comparisons of ROC-AUC on that set, but not in macro-F1, nor over all 844 comparisons of P1 (p = 0.067), and it does not appear on the test set of `porsimplessent` itself (0.33, −0.65 to 1.32). Macro-F1 on `museum_pt` is only 0.58 to 0.61. It is a hypothesis for other data, not a finding.
+
+**P2, closest and farthest halves.** `real` − `random` with `margin`; none of the nine tests shows a difference:
+
+| Corpus | Closest half | Farthest half | Closest − farthest |
+|---|---|---|---|
+| `puntuguese` | −1.13 (−2.21 to −0.04) | −0.17 (−0.97 to 0.64) | −0.96 (−2.13 to 0.20) |
+| `imdb_cad` | −0.03 (−0.81 to 0.74) | −0.03 (−0.56 to 0.50) | −0.00 (−0.95 to 0.95) |
+| `paradetox` | −0.04 (−0.23 to 0.16) | −0.03 (−0.17 to 0.11) | −0.01 (−0.27 to 0.26) |
+
+The first interval excludes zero, against the original partner, but p = 0.254 after the correction. One run did not learn, `real` with `ce` on the closest half of `puntuguese`, seed 21; it is kept and only affects secondary comparisons.
+
+**P2, matched partners on `fakebr`.** With `margin`, `real` − `matched` is 0.13 (−0.09 to 0.34, p = 0.241) for the Transformer, near its ceiling. The relational linear models are worse with the original partner than with the matched one: −1.33 for the SVM (−2.07 to −0.60, p < 0.001) and −0.91 for the logistic regression (−1.68 to −0.15, p = 0.020). Both remain after the correction over the campaign. The small differences in closeness described above are not ruled out as part of the cause.
+
+**P3, adapted reproduction of PairCFR.** Mean accuracy on the four external sets:
+
+| Comparison | Seeds | Difference |
+|---|---:|---|
+| R: `real` − `individual`, `contrastive` (PairCAD − ShuffCAD) | 30 | −0.22 (−1.08 to 0.64) |
+| R: `contrastive` − `ce`, `real` | 10 | −0.27 (−1.33 to 0.79) |
+| D: `balanced` − `individual`, `contrastive` | 30 | −0.19 (−1.11 to 0.73) |
+| D: `random` − `balanced`, `contrastive` | 30 | 0.28 (−0.61 to 1.16) |
+| D: `real` − `random`, `contrastive` | 30 | −0.31 (−0.99 to 0.37) |
+
+The reported gain is not reproduced, and it is not refuted: 0.51 points lies inside the interval. The precision was also lower than planned. The difference varied by 2.29 points between seeds, against 0.87 assumed and 1.18 in the least favourable case, so the probability of detecting 0.51 points was about 0.2 and not 0.8. The number of seeds was not raised, as decided beforehand. No external set alone shows a difference in accuracy.
+
+**Strata.** Repeating the comparisons by length cue, phenomenon, and wrong forms seen in training gives no consistent pattern. In P1, 4 of 672 intervals exclude zero, and in P2, 30 of 456, without correction; many of these measures overlap.
+
 ## Tables and figures
 
 ![Differences in macro-F1 for the main comparisons, by corpus](results/report/figures/main_comparisons.png)
@@ -845,6 +892,7 @@ The Markdown files in `results/official/summary/` show the same tables as the CS
 - The Holm families of the official campaign and of P2 join corpora of both languages. This corrects for the number of tests and mixes no effect.
 - One learning rate per corpus serves every strategy. If a strategy works best at another rate, its comparison reflects that choice; see the check in [docs/selection/](docs/selection/).
 - The 31 test articles of `porsimplessent` limit its precision, whatever the number of seeds.
+- P3 was planned with the variation between seeds seen on other external sets. The observed one was almost twice the least favourable assumption, so its intervals are wide.
 - The author partitions of `puntuguese` share some question openings with different answers.
 - The external sets change domain, length and annotation at the same time, so a drop in performance has no single cause. No suitable Portuguese set was found for `puntuguese` and `fakebr`.
 - The search for settings is small, and settings chosen on the full training set are reused for the reduced subsets.

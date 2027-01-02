@@ -1,0 +1,49 @@
+dataset,contrast,difference,low_95,high_95,half
+imdb_cad,"real - random, margin",-0.032,-0.8069,0.7429,closest
+paradetox,"real - random, margin",-0.0361,-0.231,0.1588,closest
+puntuguese,"real - random, margin",-1.1272,-2.2134,-0.0411,closest
+imdb_cad,"real - random, margin",-0.0299,-0.5587,0.499,farthest
+paradetox,"real - random, margin",-0.0297,-0.1723,0.1128,farthest
+puntuguese,"real - random, margin",-0.1663,-0.9711,0.6386,farthest
+puntuguese,"real - random, ce",-3.9123,-11.9185,4.0939,closest
+puntuguese,"real - random, ce",0.6276,-0.2629,1.5182,farthest
+puntuguese,"real - individual, ce",-3.8989,-11.6705,3.8727,closest
+puntuguese,"real - individual, ce",0.1626,-0.7501,1.0752,farthest
+puntuguese,"random - individual, ce",0.0134,-0.9903,1.0172,closest
+puntuguese,"random - individual, ce",-0.4651,-1.3767,0.4466,farthest
+puntuguese,"margin - ce, real",3.2206,-4.4076,10.8487,closest
+puntuguese,"margin - ce, real",-0.8506,-1.6565,-0.0447,farthest
+puntuguese,"margin - ce, random",0.4355,-0.4399,1.3108,closest
+puntuguese,"margin - ce, random",-0.0567,-0.9895,0.8761,farthest
+puntuguese,real margin - individual ce,-0.6783,-1.7353,0.3787,closest
+puntuguese,real margin - individual ce,-0.688,-1.5741,0.198,farthest
+puntuguese,"(real - random, margin) - (real - random, ce)",2.7851,-5.0133,10.5835,closest
+puntuguese,"(real - random, margin) - (real - random, ce)",-0.7939,-2.0323,0.4444,farthest
+imdb_cad,"real - random, ce",0.174,-0.4259,0.7739,closest
+imdb_cad,"real - random, ce",0.2278,-0.464,0.9195,farthest
+imdb_cad,"real - individual, ce",0.2051,-0.4196,0.8298,closest
+imdb_cad,"real - individual, ce",0.0627,-0.5978,0.7231,farthest
+imdb_cad,"random - individual, ce",0.0311,-0.6537,0.716,closest
+imdb_cad,"random - individual, ce",-0.1651,-0.8234,0.4932,farthest
+imdb_cad,"margin - ce, real",-0.196,-0.9679,0.5759,closest
+imdb_cad,"margin - ce, real",-0.1128,-0.7352,0.5095,farthest
+imdb_cad,"margin - ce, random",0.01,-0.3361,0.3561,closest
+imdb_cad,"margin - ce, random",0.1448,-0.5051,0.7948,farthest
+imdb_cad,real margin - individual ce,0.0091,-0.6649,0.6832,closest
+imdb_cad,real margin - individual ce,-0.0501,-0.5202,0.42,farthest
+imdb_cad,"(real - random, margin) - (real - random, ce)",-0.206,-1.0881,0.6762,closest
+imdb_cad,"(real - random, margin) - (real - random, ce)",-0.2577,-1.1659,0.6506,farthest
+paradetox,"real - random, ce",0.0828,-0.08,0.2456,closest
+paradetox,"real - random, ce",0.0275,-0.1062,0.1613,farthest
+paradetox,"real - individual, ce",0.0063,-0.1585,0.1712,closest
+paradetox,"real - individual, ce",0.0615,-0.1092,0.2322,farthest
+paradetox,"random - individual, ce",-0.0765,-0.2128,0.0598,closest
+paradetox,"random - individual, ce",0.0339,-0.1127,0.1806,farthest
+paradetox,"margin - ce, real",-0.0955,-0.2848,0.0937,closest
+paradetox,"margin - ce, real",-0.0573,-0.1988,0.0843,farthest
+paradetox,"margin - ce, random",0.0234,-0.0963,0.143,closest
+paradetox,"margin - ce, random",0.0,-0.1263,0.1264,farthest
+paradetox,real margin - individual ce,-0.0892,-0.2524,0.074,closest
+paradetox,real margin - individual ce,0.0042,-0.123,0.1315,farthest
+paradetox,"(real - random, margin) - (real - random, ce)",-0.1189,-0.3579,0.1202,closest
+paradetox,"(real - random, margin) - (real - random, ce)",-0.0573,-0.2402,0.1256,farthest

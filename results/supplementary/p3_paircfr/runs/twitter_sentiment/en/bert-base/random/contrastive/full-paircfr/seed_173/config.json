@@ -1,0 +1,161 @@
+{
+  "config": {
+    "baseline": null,
+    "best_epoch": 4,
+    "commit": "4f205d895239487db3180c5c58cd46e5373678ab",
+    "corpus_sha256": {
+      "imdb_cad": {
+        "manifest_sha256": "7de78a4a414eea555e537c7fc0924a3ccbae3914cedba2205dd9c645ed7ba63b",
+        "partition_sha256": {
+          "test": "af686338574a57d455ac6e350e45cc86fb2ede6c3fe32dfdf285c2c7087f108d",
+          "train": "0cc1e79ec9df360ee590399869a92167bd2e0b7935b08f0c4b297a6d5182c20a",
+          "validation": "90c6b16838d46802a1be42407d01d9819121a176eda20556640a051d407c1687"
+        },
+        "rows_sha256": {
+          "test": "5849010aa9d5fedc6606b76296b2bdceeb9dc614faee44e70efa77ff0b5a7a98",
+          "train": "cbff2c523e6c3108a9e5d2465862a08c1806a377790bd2d5f146c4f889eb78e3",
+          "validation": "d0fe03564fed0ee6f7632bd946959ae3f7323a8a5af1f10dbec5e35532c54b81"
+        }
+      },
+      "twitter_sentiment": {
+        "manifest_sha256": "6a5ade353f2195f8da5c197e9f0d20cccfad678fed996eeb5dddc63a711e8655",
+        "partition_sha256": {
+          "test": "cedf880b7d7b8cafa8bcf88377497ac963f9a74e8fa5982b0d36f7da8cda5e0d"
+        },
+        "rows_sha256": {
+          "test": "a2761ecafd5ce4eb2bf597dc976bbb548a1a11f8a6ed6803bf99f1217000b76b"
+        }
+      }
+    },
+    "deterministic": false,
+    "effective_example_fraction": 1.0,
+    "effective_fraction": 1.0,
+    "evaluation_examples": 6000,
+    "evaluation_ids_sha256": "a2761ecafd5ce4eb2bf597dc976bbb548a1a11f8a6ed6803bf99f1217000b76b",
+    "evaluation_split": "test",
+    "evaluation_subsets": {},
+    "fingerprint": "4f6b678452559cc7a6f5b9880069a9340fdf74256985785c6011ea3b99b1657d",
+    "fit_id": "bddee94e429c3d6ee9590dd34712274f0ab8723e7d019d0340e3bd639c355c10",
+    "fraction": 1.0,
+    "identity": {
+      "configuration": "full-paircfr",
+      "corpus": "imdb_cad",
+      "language": "en",
+      "loss": "contrastive",
+      "model": "bert-base",
+      "seed": 173,
+      "strategy": "random"
+    },
+    "lowercase_input": false,
+    "mode": "supplementary",
+    "nominal_fraction": 1.0,
+    "pair_artifacts": [
+      {
+        "key": "57ba9dcb1c123f9a4f3fec3d5e76244526158b85b7e6d619329e98898ca44e4b",
+        "record_sha256": "c0af96f3532c46ec9d9e11508bb549816fe5c369d24837f2e282089e00edf08e",
+        "sha256": "a163407bf4540c67cf5c5facee599a35a744756128c9a19a0e47e9fb265640fd"
+      }
+    ],
+    "pair_parameters": {
+      "diagnostics": [
+        {
+          "absolute_length_difference": 418.66177334116264,
+          "char_ngram_similarity": 0.20660325951358538,
+          "cosine_similarity": {
+            "max": 0.9112247824668884,
+            "mean": 0.8162132801550386,
+            "median": 0.8161433935165405,
+            "min": 0.7038406133651733,
+            "p25": 0.8002402782440186,
+            "p75": 0.8322434723377228,
+            "sd": 0.023568317809795354
+          },
+          "nearest_negative_share": 0.0005871990604815032,
+          "real_pair_overlap": 0.0,
+          "relative_length_difference": 0.35333530932073104,
+          "word_jaccard": 0.11393501224247936
+        }
+      ],
+      "embeddings_sha256": "8173bc0e8e6d047f0989194b016fc23a9aeef55d97dba2e31d6f3f8f5568c8a3",
+      "encoder": {
+        "max_length": 512,
+        "name": "intfloat/multilingual-e5-base",
+        "normalization": "l2",
+        "pooling": "attention_mask_mean",
+        "prefix": "query: ",
+        "provided": false,
+        "revision": "d128750597153bb5987e10b1c3493a34e5a4502a"
+      },
+      "key": "57ba9dcb1c123f9a4f3fec3d5e76244526158b85b7e6d619329e98898ca44e4b",
+      "record_sha256": "a0e6334b701838e600e49b3122cad9c4f4bdc37c5a116d8fbe3e6cce2982b33f",
+      "seed": 173,
+      "sha256": "a163407bf4540c67cf5c5facee599a35a744756128c9a19a0e47e9fb265640fd",
+      "source_sha256": "5ac187858252835a3c5ca887d4819dddaf7f072c6e6d2a116affea94ad3d5ab2",
+      "strategy": "random",
+      "train_sha256": "ea726eba485cb2b63387197965ff3a6e05efe14ba177207855b98634d11d405d"
+    },
+    "pair_tables": [
+      {
+        "path": "registry/pairs/a163407bf4540c67cf5c5facee599a35a744756128c9a19a0e47e9fb265640fd.csv",
+        "sha256": "a163407bf4540c67cf5c5facee599a35a744756128c9a19a0e47e9fb265640fd"
+      }
+    ],
+    "pairs_per_epoch": [
+      1703
+    ],
+    "pairs_sha256": "a163407bf4540c67cf5c5facee599a35a744756128c9a19a0e47e9fb265640fd",
+    "seed_dependent": true,
+    "settings": {
+      "ce_weight": 0.3,
+      "contrast_set": "opposite",
+      "epochs": 20,
+      "eval_texts_per_batch": 64,
+      "gradient_accumulation": 1,
+      "learning_rate": 3e-05,
+      "margin": 1.0,
+      "max_grad_norm": 1000000000.0,
+      "max_length": 350,
+      "model": "google-bert/bert-base-uncased",
+      "objective": "contrastive",
+      "patience": 5,
+      "precision": "bf16",
+      "relation_weight": 0.7,
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "seed": 173,
+      "selection": "loss",
+      "strategy": "random",
+      "temperature": 0.3,
+      "texts_per_batch": 16,
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.1
+    },
+    "settings_sha256": "3ae7e60ed4527431e487c419c3fbd981ac516cf37ad06cb3ec165b6050f778ad",
+    "source_sha256": "87104298920cf7b9b435be90a0b66574e6ca8aaa5d3dd72d2c794fd6603fe8df",
+    "threshold": {
+      "procedure": "validation_macro_f1_maximum_then_nearest_zero_then_lower",
+      "value": -1.2425943315029144
+    },
+    "train_examples": 3406,
+    "train_groups": 1702,
+    "train_ids": {
+      "path": "registry/ids/dcd04497e6b4b38d51aa3dd2819e1f8a23f3eff5d8a88b694d3641ccce118a60.json",
+      "sha256": "dcd04497e6b4b38d51aa3dd2819e1f8a23f3eff5d8a88b694d3641ccce118a60"
+    },
+    "trained_on": "imdb_cad",
+    "validation_examples": 490,
+    "validation_ids": {
+      "path": "registry/ids/f2b683f9e3a49908d0e0eef9d979e0ad2a29b349e31e17a3656f39f2bdde0028.json",
+      "sha256": "f2b683f9e3a49908d0e0eef9d979e0ad2a29b349e31e17a3656f39f2bdde0028"
+    },
+    "validation_predictions_sha256": "1b7d0de13f66033771aa4f22b6ca034288ba87c761d718795784a5aaa700e9af"
+  },
+  "identity": {
+    "configuration": "full-paircfr",
+    "corpus": "twitter_sentiment",
+    "language": "en",
+    "loss": "contrastive",
+    "model": "bert-base",
+    "seed": 173,
+    "strategy": "random"
+  }
+}
