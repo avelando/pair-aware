@@ -1,0 +1,329 @@
+pair_id,positive_id,negative_id,cosine,word_jaccard,word_edits,edited_share,length_difference,cosine_band,word_jaccard_band,edited_share_band,length_difference_band,group_id,recurring_edits,shared_opening,same_tfidf
+museum_pt:1,museum_pt:1.original,museum_pt:1.simplified,0.97211164,0.0625,9,1.0,0.1111111111111111,lowest,lowest,highest,high,museum_pt:ga1350fdec8f22e520b23,none,no,no
+museum_pt:2,museum_pt:2.original,museum_pt:2.simplified,0.97798705,0.38461538461538464,5,0.5,0.0,lowest,lowest,highest,lowest,museum_pt:gdf846f4815c35783d0ff,none,no,no
+museum_pt:3,museum_pt:3.original,museum_pt:3.simplified,0.98659796,0.35714285714285715,15,0.6818181818181818,0.09090909090909091,lowest,lowest,highest,high,museum_pt:g74a23f69220444060673,none,no,no
+museum_pt:4,museum_pt:4.original,museum_pt:4.simplified,0.9944176,0.5,9,0.375,0.0,low,lowest,high,lowest,museum_pt:g36e233cd05a58b744863,none,no,no
+museum_pt:5,museum_pt:5.original,museum_pt:5.simplified,0.9052261,0.3333333333333333,8,0.6153846153846154,0.46153846153846156,lowest,lowest,highest,highest,museum_pt:gfbbd9f00d32a0af926c9,none,no,no
+museum_pt:6,museum_pt:6.original,museum_pt:6.simplified,0.98257655,0.36363636363636365,22,0.8148148148148148,0.037037037037037035,lowest,lowest,highest,low,museum_pt:g1de48ac1eba5cd8354c3,opposite side,no,no
+museum_pt:7,museum_pt:7.original,museum_pt:7.simplified,0.9704567,0.9,2,0.08,0.04,lowest,highest,lowest,low,museum_pt:gb29a90f8dfee6b394929,none,no,no
+museum_pt:8,museum_pt:8.original,museum_pt:8.simplified,0.95278233,0.4230769230769231,14,0.6086956521739131,0.2608695652173913,lowest,lowest,highest,highest,museum_pt:g66b9f5f5b3263e9ab5ae,none,no,no
+museum_pt:9,museum_pt:9.original,museum_pt:9.simplified,0.97866607,0.1875,7,0.7,0.1,lowest,lowest,highest,high,museum_pt:ge51794c2e298fc9acc98,none,no,no
+museum_pt:10,museum_pt:10.original,museum_pt:10.simplified,0.9976602,0.6956521739130435,6,0.2222222222222222,0.14814814814814814,high,low,low,highest,museum_pt:g0bfe63e586612332423f,none,no,no
+museum_pt:11,museum_pt:11.original,museum_pt:11.simplified,0.9282778,0.4090909090909091,12,0.5217391304347826,0.4782608695652174,lowest,lowest,highest,highest,museum_pt:gcc5cca85e948678b5dad,none,no,no
+museum_pt:12,museum_pt:12.original,museum_pt:12.simplified,0.9929687,0.56,11,0.39285714285714285,0.21428571428571427,low,lowest,high,highest,museum_pt:g0aff9168d28a8d533965,none,no,no
+museum_pt:13,museum_pt:13.original,museum_pt:13.simplified,0.9735786,0.4,10,0.5882352941176471,0.5882352941176471,lowest,lowest,highest,highest,museum_pt:g0253147ac7be2a2485a8,none,no,no
+museum_pt:14,museum_pt:14.original,museum_pt:14.simplified,0.9640057,0.3793103448275862,21,0.6774193548387096,0.5806451612903226,lowest,lowest,highest,highest,museum_pt:g2d7bd9935ca5bff876fb,none,no,no
+museum_pt:15,museum_pt:15.original,museum_pt:15.simplified,0.9922639,0.47619047619047616,7,0.4117647058823529,0.17647058823529413,low,lowest,highest,highest,museum_pt:g85b3a50bc1ec33f38ea9,none,no,no
+museum_pt:16,museum_pt:16.original,museum_pt:16.simplified,0.9860726,0.5555555555555556,19,0.6551724137931034,0.4482758620689655,lowest,lowest,highest,highest,museum_pt:gcffedbba96023788e10e,none,no,no
+museum_pt:17,museum_pt:17.original,museum_pt:17.simplified,0.9525776,0.4666666666666667,9,0.6,0.4666666666666667,lowest,lowest,highest,highest,museum_pt:gf1cc0fe7e3c2213b7b62,none,no,no
+museum_pt:18,museum_pt:18.original,museum_pt:18.simplified,0.99555343,0.6666666666666666,8,0.34782608695652173,0.17391304347826086,high,low,high,highest,museum_pt:gdfa1048731730984aa18,none,no,no
+museum_pt:19,museum_pt:19.original,museum_pt:19.simplified,0.9982329,0.6363636363636364,9,0.4090909090909091,0.13636363636363635,highest,low,highest,highest,museum_pt:g09245030f1707109351c,none,no,no
+museum_pt:20,museum_pt:20.original,museum_pt:20.simplified,0.9808687,0.5,30,0.5769230769230769,0.4230769230769231,lowest,lowest,highest,highest,museum_pt:g4f57cbb1edab4e70fac1,none,no,no
+museum_pt:21,museum_pt:21.original,museum_pt:21.simplified,0.970725,0.5,12,0.48,0.04,lowest,lowest,highest,low,museum_pt:ga185b608d1d98c85e726,none,no,no
+museum_pt:22,museum_pt:22.original,museum_pt:22.simplified,0.997744,0.76,5,0.22727272727272727,0.0,high,low,low,lowest,museum_pt:g5fae63215970595add32,none,no,no
+museum_pt:23,museum_pt:23.original,museum_pt:23.simplified,0.9981458,0.5714285714285714,6,0.3333333333333333,0.16666666666666666,highest,lowest,high,highest,museum_pt:g4c542a20f5f2df9f7b90,usual side,no,no
+museum_pt:24,museum_pt:24.original,museum_pt:24.simplified,0.9926356,0.6190476190476191,7,0.35,0.15,low,low,high,highest,museum_pt:g0cb4569ec781f14d6db6,usual side,no,no
+museum_pt:25,museum_pt:25.original,museum_pt:25.simplified,0.99374634,0.8888888888888888,1,0.1111111111111111,0.1111111111111111,low,highest,lowest,high,museum_pt:g7dac9b123c30c91bcda6,none,no,no
+museum_pt:26,museum_pt:26.original,museum_pt:26.simplified,0.9689334,0.2222222222222222,11,1.0,0.0,lowest,lowest,highest,lowest,museum_pt:gfccfd4c21b0315de34de,none,no,no
+museum_pt:27,museum_pt:27.original,museum_pt:27.simplified,0.9751653,0.4,10,0.5263157894736842,0.05263157894736842,lowest,lowest,highest,low,museum_pt:gbd0771df36ee1080ca3a,opposite side,no,no
+museum_pt:28,museum_pt:28.original,museum_pt:28.simplified,0.9993354,0.8181818181818182,3,0.13636363636363635,0.045454545454545456,highest,high,low,low,museum_pt:gf866b573cbdc01939762,none,no,no
+museum_pt:29,museum_pt:29.original,museum_pt:29.simplified,0.99848974,0.625,5,0.3125,0.0625,highest,low,high,high,museum_pt:g0fc82acf104d09f6e4d3,none,no,no
+museum_pt:30,museum_pt:30.original,museum_pt:30.simplified,0.96186316,0.5,6,0.3333333333333333,0.1111111111111111,lowest,lowest,high,high,museum_pt:g65f1ee8b3cfa63396d86,none,no,no
+museum_pt:31,museum_pt:31.original,museum_pt:31.simplified,0.9864847,0.5161290322580645,12,0.5,0.041666666666666664,lowest,lowest,highest,low,museum_pt:gf0dc5eb9eb01ed04000d,none,no,no
+museum_pt:32,museum_pt:32.original,museum_pt:32.simplified,0.9767372,0.35294117647058826,22,0.7333333333333333,0.13333333333333333,lowest,lowest,highest,highest,museum_pt:gbf5d5c95e754a19f3c45,none,no,no
+museum_pt:33,museum_pt:33.original,museum_pt:33.simplified,0.9682591,0.5185185185185185,11,0.4230769230769231,0.038461538461538464,lowest,lowest,highest,low,museum_pt:gc770f0d47524de2148cb,none,no,no
+museum_pt:34,museum_pt:34.original,museum_pt:34.simplified,0.99735284,0.6470588235294118,4,0.25,0.125,high,low,high,high,museum_pt:g086a3ccfa774eaa18678,none,no,no
+museum_pt:35,museum_pt:35.original,museum_pt:35.simplified,0.9890429,0.7272727272727273,2,0.18181818181818182,0.09090909090909091,low,low,low,high,museum_pt:g106f00e74705a920daad,none,no,no
+museum_pt:36,museum_pt:36.original,museum_pt:36.simplified,0.9749389,0.5714285714285714,6,0.3157894736842105,0.05263157894736842,lowest,lowest,high,low,museum_pt:g9d5bc483bdd782969fe9,none,no,no
+museum_pt:37,museum_pt:37.original,museum_pt:37.simplified,0.9885924,0.37037037037037035,16,0.6153846153846154,0.3076923076923077,low,lowest,highest,highest,museum_pt:gab14571a25e485d9c7f8,none,no,no
+museum_pt:38,museum_pt:38.original,museum_pt:38.simplified,0.9326369,0.5319148936170213,27,0.574468085106383,0.0425531914893617,lowest,lowest,highest,low,museum_pt:ge79240853689294d1e34,none,no,no
+museum_pt:39,museum_pt:39.original,museum_pt:39.simplified,0.9935967,0.65,6,0.2727272727272727,0.22727272727272727,low,low,high,highest,museum_pt:gbf4bbbcb416778487c29,none,no,no
+museum_pt:40,museum_pt:40.original,museum_pt:40.simplified,0.99228823,0.7142857142857143,4,0.2857142857142857,0.0,low,low,high,lowest,museum_pt:g3af354df1a4f4de8bf80,none,no,no
+museum_pt:41,museum_pt:41.original,museum_pt:41.simplified,0.95615727,0.44680851063829785,33,0.6,0.4,lowest,lowest,highest,highest,museum_pt:gc8c073c661fa862a47d4,none,no,no
+museum_pt:42,museum_pt:42.original,museum_pt:42.simplified,0.9945094,0.625,11,0.4583333333333333,0.08333333333333333,low,low,highest,high,museum_pt:g43903f670a491a99f993,none,no,no
+museum_pt:43,museum_pt:43.original,museum_pt:43.simplified,0.9803659,0.25,19,0.7916666666666666,0.2916666666666667,lowest,lowest,highest,highest,museum_pt:g63e0783b7d0e4b9ce083,none,no,no
+museum_pt:44,museum_pt:44.original,museum_pt:44.simplified,0.992931,0.6666666666666666,3,0.3,0.0,low,low,high,lowest,museum_pt:g152b66d2b9b289a09e78,none,no,no
+museum_pt:45,museum_pt:45.original,museum_pt:45.simplified,0.97213435,0.6,2,0.4,0.2,lowest,lowest,high,highest,museum_pt:geea6dfd5db98404362c8,none,no,yes
+museum_pt:46,museum_pt:46.original,museum_pt:46.simplified,0.9671832,0.5909090909090909,9,0.4090909090909091,0.22727272727272727,lowest,lowest,highest,highest,museum_pt:g03ffca80ac4ba711dfaa,none,no,no
+museum_pt:47,museum_pt:47.original,museum_pt:47.simplified,0.9517008,0.16666666666666666,12,0.8,0.13333333333333333,lowest,lowest,highest,highest,museum_pt:gb9adcfc52ce597b96b5f,none,no,no
+museum_pt:48,museum_pt:48.original,museum_pt:48.simplified,0.99780774,0.5909090909090909,8,0.3333333333333333,0.0,high,lowest,high,lowest,museum_pt:g82724454dac44ac20e26,none,no,no
+museum_pt:49,museum_pt:49.original,museum_pt:49.simplified,0.9871241,0.5,4,0.5,0.125,lowest,lowest,highest,high,museum_pt:g04db4b408d4bdc3c1e3e,none,no,no
+museum_pt:50,museum_pt:50.original,museum_pt:50.simplified,0.9771378,0.6842105263157895,6,0.3157894736842105,0.15789473684210525,lowest,low,high,highest,museum_pt:gd763517ae8e06ef72a72,none,no,no
+museum_pt:51,museum_pt:51.original,museum_pt:51.simplified,0.975454,0.6842105263157895,4,0.21052631578947367,0.10526315789473684,lowest,low,low,high,museum_pt:g4055b857f6cd7e0dadb4,none,no,no
+museum_pt:52,museum_pt:52.original,museum_pt:52.simplified,0.96289325,0.4,4,0.5714285714285714,0.0,lowest,lowest,highest,lowest,museum_pt:g07a6d3910e79d7b25445,none,no,no
+museum_pt:53,museum_pt:53.original,museum_pt:53.simplified,0.9951021,0.6785714285714286,10,0.3333333333333333,0.06666666666666667,high,low,high,high,museum_pt:gf4012aec0e617c8b25f0,none,no,no
+museum_pt:54,museum_pt:54.original,museum_pt:54.simplified,0.9901917,0.7647058823529411,16,1.0,0.125,low,low,highest,high,museum_pt:g1b62e1620558d2047bfd,none,no,no
+museum_pt:55,museum_pt:55.original,museum_pt:55.simplified,0.99266076,0.5,15,0.7894736842105263,0.3684210526315789,low,lowest,highest,highest,museum_pt:g2b4b48ee290a825067f5,none,no,no
+museum_pt:56,museum_pt:56.original,museum_pt:56.simplified,0.9758155,0.45454545454545453,9,0.47368421052631576,0.15789473684210525,lowest,lowest,highest,highest,museum_pt:g6378fbda91596fb5b5a6,none,no,no
+museum_pt:57,museum_pt:57.original,museum_pt:57.simplified,0.9553504,0.3125,10,0.7692307692307693,0.23076923076923078,lowest,lowest,highest,highest,museum_pt:g52751ff955cbe92c3325,none,no,no
+museum_pt:58,museum_pt:58.original,museum_pt:58.simplified,0.9808297,0.4,2,0.5,0.25,lowest,lowest,highest,highest,museum_pt:g67c336741c5850cf8126,none,no,no
+museum_pt:59,museum_pt:59.original,museum_pt:59.simplified,0.9984201,0.75,3,0.13636363636363635,0.0,highest,low,low,lowest,museum_pt:gd2c9365bd765fcb73c38,none,no,no
+museum_pt:60,museum_pt:60.original,museum_pt:60.simplified,0.98453206,0.29411764705882354,8,0.6666666666666666,0.16666666666666666,lowest,lowest,highest,highest,museum_pt:g616a80fe7e1ac8ff9b7c,none,no,no
+museum_pt:61,museum_pt:61.original,museum_pt:61.simplified,0.99588287,0.5161290322580645,13,0.4642857142857143,0.10714285714285714,high,lowest,highest,high,museum_pt:g583cc3828ac4c7bb886b,none,no,no
+museum_pt:62,museum_pt:62.original,museum_pt:62.simplified,0.992555,0.5,8,0.6153846153846154,0.15384615384615385,low,lowest,highest,highest,museum_pt:g737d254b0d925d87c84c,none,no,no
+museum_pt:63,museum_pt:63.original,museum_pt:63.simplified,0.9972893,0.5,4,0.36363636363636365,0.09090909090909091,high,lowest,high,high,museum_pt:gf26e47a80e9ee64e5cc4,none,no,no
+museum_pt:64,museum_pt:64.original,museum_pt:64.simplified,0.98141396,0.5,7,0.6363636363636364,0.09090909090909091,lowest,lowest,highest,high,museum_pt:gb2f237345a34704bb5d2,usual side,no,no
+museum_pt:65,museum_pt:65.original,museum_pt:65.simplified,0.9965567,0.6666666666666666,2,0.25,0.125,high,low,high,high,museum_pt:gf9790d1d451d5c86741c,none,no,no
+museum_pt:66,museum_pt:66.original,museum_pt:66.simplified,0.98696494,0.6470588235294118,4,0.25,0.125,lowest,low,high,high,museum_pt:g6a471ec995a310ea022e,usual side,no,no
+museum_pt:67,museum_pt:67.original,museum_pt:67.simplified,0.9225447,0.5,1,0.3333333333333333,0.0,lowest,lowest,high,lowest,museum_pt:gda4db0489a665653b073,none,no,no
+museum_pt:68,museum_pt:68.original,museum_pt:68.simplified,0.9475848,0.5,14,0.5833333333333334,0.0,lowest,lowest,highest,lowest,museum_pt:gef3d7a9d8da6603c6192,none,no,no
+museum_pt:69,museum_pt:69.original,museum_pt:69.simplified,0.9666718,0.45161290322580644,13,0.52,0.08,lowest,lowest,highest,high,museum_pt:gd0733b8cebab73b1de34,none,no,no
+museum_pt:70,museum_pt:70.original,museum_pt:70.simplified,0.9963506,0.78125,8,0.2222222222222222,0.19444444444444445,high,high,low,highest,museum_pt:ge3c4ade4efd5888b572a,none,no,no
+museum_pt:71,museum_pt:71.original,museum_pt:71.simplified,0.99808514,0.8181818181818182,7,0.6363636363636364,0.0,high,high,highest,lowest,museum_pt:gcad0fe3df927ee08825c,none,no,no
+museum_pt:72,museum_pt:72.original,museum_pt:72.simplified,0.9895448,0.5416666666666666,10,0.45454545454545453,0.3181818181818182,low,lowest,highest,highest,museum_pt:g2067481814a8fd4e813e,none,no,no
+museum_pt:73,museum_pt:73.original,museum_pt:73.simplified,0.95746166,0.4883720930232558,27,0.5869565217391305,0.2391304347826087,lowest,lowest,highest,highest,museum_pt:g56fb62ac7eab8be72115,opposite side,no,no
+museum_pt:74,museum_pt:74.original,museum_pt:74.simplified,0.9782293,0.2608695652173913,14,0.7,0.5,lowest,lowest,highest,highest,museum_pt:g8383431eaacb08b0215c,none,no,no
+museum_pt:75,museum_pt:75.original,museum_pt:75.simplified,0.9694097,0.2692307692307692,14,0.7777777777777778,0.05555555555555555,lowest,lowest,highest,low,museum_pt:g0f5af35da9568af07819,usual side,no,no
+museum_pt:76,museum_pt:76.original,museum_pt:76.simplified,0.8938074,0.029411764705882353,24,0.96,0.52,lowest,lowest,highest,highest,museum_pt:g509a46b306ba46739e45,none,no,no
+museum_pt:77,museum_pt:77.original,museum_pt:77.simplified,0.96899974,0.4117647058823529,10,0.625,0.5,lowest,lowest,highest,highest,museum_pt:gdf6344a42bfd588ceae8,none,no,no
+museum_pt:78,museum_pt:78.original,museum_pt:78.simplified,0.966483,0.5217391304347826,10,0.45454545454545453,0.09090909090909091,lowest,lowest,highest,high,museum_pt:g0eb61a56d9266f699970,none,no,no
+museum_pt:79,museum_pt:79.original,museum_pt:79.simplified,0.95744663,0.058823529411764705,21,1.0,0.23809523809523808,lowest,lowest,highest,highest,museum_pt:g61c0eeacc72ab0ea2529,none,no,no
+museum_pt:80,museum_pt:80.original,museum_pt:80.simplified,0.96905124,0.25,12,0.7058823529411765,0.47058823529411764,lowest,lowest,highest,highest,museum_pt:g3180e8af18217cd6dc4a,none,no,no
+museum_pt:81,museum_pt:81.original,museum_pt:81.simplified,0.99245596,0.5454545454545454,6,0.3157894736842105,0.10526315789473684,low,lowest,high,high,museum_pt:g558b0a67e46542dd2cf5,none,no,no
+museum_pt:82,museum_pt:82.original,museum_pt:82.simplified,0.95321494,0.2903225806451613,23,0.7419354838709677,0.5161290322580645,lowest,lowest,highest,highest,museum_pt:ga8c0b60e0afefee0fd61,none,no,no
+museum_pt:83,museum_pt:83.original,museum_pt:83.simplified,0.9677422,0.2692307692307692,15,0.75,0.35,lowest,lowest,highest,highest,museum_pt:gc5347402f79332ab31b7,none,no,no
+museum_pt:84,museum_pt:84.original,museum_pt:84.simplified,0.98583484,0.42105263157894735,7,0.4375,0.0625,lowest,lowest,highest,high,museum_pt:g781543979f96aea0bd04,none,no,no
+museum_pt:85,museum_pt:85.original,museum_pt:85.simplified,0.9997909,0.9230769230769231,2,0.05,0.025,highest,highest,lowest,low,museum_pt:g265388c88f5039f4dda7,none,no,no
+museum_pt:86,museum_pt:86.original,museum_pt:86.simplified,0.9989266,0.8,1,0.1,0.0,highest,high,lowest,lowest,museum_pt:g6db1cdf19064ab8e39e2,none,no,no
+museum_pt:87,museum_pt:87.original,museum_pt:87.simplified,0.99570656,0.6086956521739131,6,0.3,0.15,high,lowest,high,highest,museum_pt:g0b2c4354e6dbc71cdeb0,none,no,no
+museum_pt:88,museum_pt:88.original,museum_pt:88.simplified,0.9687464,0.4722222222222222,31,0.9393939393939394,0.12121212121212122,lowest,lowest,highest,high,museum_pt:g2e9808c1a9fca526a622,none,no,no
+museum_pt:89,museum_pt:89.original,museum_pt:89.simplified,0.9791297,0.4,7,0.4666666666666667,0.06666666666666667,lowest,lowest,highest,high,museum_pt:g6778ec9230eb7fbf7ad3,none,no,no
+museum_pt:90,museum_pt:90.original,museum_pt:90.simplified,0.997753,0.8181818181818182,3,0.13043478260869565,0.08695652173913043,high,high,low,high,museum_pt:g6e056fa3218f5e401078,none,no,no
+museum_pt:91,museum_pt:91.original,museum_pt:91.simplified,0.97729963,0.5384615384615384,24,0.9230769230769231,0.07692307692307693,lowest,lowest,highest,high,museum_pt:ga48ca2bf51bb3c852ace,none,no,no
+museum_pt:92,museum_pt:92.original,museum_pt:92.simplified,0.98953116,0.3684210526315789,9,0.6428571428571429,0.07142857142857142,low,lowest,highest,high,museum_pt:ga1f642cbe492a3b7145c,none,no,no
+museum_pt:93,museum_pt:93.original,museum_pt:93.simplified,0.9874298,0.5333333333333333,18,0.6428571428571429,0.03571428571428571,lowest,lowest,highest,low,museum_pt:gf89e302d51919b401d09,none,no,no
+museum_pt:94,museum_pt:94.original,museum_pt:94.simplified,0.98618025,0.25,18,0.75,0.041666666666666664,lowest,lowest,highest,low,museum_pt:ga537cfc8d4410893f2e2,none,no,no
+museum_pt:95,museum_pt:95.original,museum_pt:95.simplified,0.9545902,0.375,26,0.7878787878787878,0.06060606060606061,lowest,lowest,highest,high,museum_pt:gf5224f4f4a6c42bf53d1,none,no,no
+museum_pt:96,museum_pt:96.original,museum_pt:96.simplified,0.9596728,0.25,17,0.7727272727272727,0.5454545454545454,lowest,lowest,highest,highest,museum_pt:g7d17c7579b756a9e83d6,none,no,no
+museum_pt:97,museum_pt:97.original,museum_pt:97.simplified,0.9657841,0.5208333333333334,23,0.5111111111111111,0.13333333333333333,lowest,lowest,highest,highest,museum_pt:g74884c61b9cb6170436e,none,no,no
+museum_pt:98,museum_pt:98.original,museum_pt:98.simplified,0.96103466,0.5882352941176471,7,0.35,0.2,lowest,lowest,high,highest,museum_pt:gaef6c20733d9aab471a0,none,no,no
+museum_pt:99,museum_pt:99.original,museum_pt:99.simplified,0.9802093,0.35714285714285715,6,0.5,0.08333333333333333,lowest,lowest,highest,high,museum_pt:g7397aa140bbe604643fe,none,no,no
+museum_pt:100,museum_pt:100.original,museum_pt:100.simplified,0.98749346,0.45454545454545453,15,0.8823529411764706,0.058823529411764705,lowest,lowest,highest,high,museum_pt:g50a709585c242ea28e85,none,no,no
+museum_pt:101,museum_pt:101.original,museum_pt:101.simplified,0.98593843,0.14285714285714285,13,0.8666666666666667,0.4,lowest,lowest,highest,highest,museum_pt:g098d9d8113a2daffd33d,none,no,no
+museum_pt:102,museum_pt:102.original,museum_pt:102.simplified,0.9772697,0.6097560975609756,11,0.28205128205128205,0.07692307692307693,lowest,lowest,high,high,museum_pt:g6efa4e379ae38322ab38,usual side,no,no
+museum_pt:103,museum_pt:103.original,museum_pt:103.simplified,0.9456611,0.5909090909090909,27,0.54,0.3,lowest,lowest,highest,highest,museum_pt:g3accf5f962680a795fdf,none,no,no
+museum_pt:104,museum_pt:104.original,museum_pt:104.simplified,0.9987788,0.9375,1,0.0625,0.0625,highest,highest,lowest,high,museum_pt:g65227a07e7f8d5dc22e9,none,no,no
+museum_pt:105,museum_pt:105.original,museum_pt:105.simplified,0.98327565,0.36363636363636365,6,0.6,0.5,lowest,lowest,highest,highest,museum_pt:g40544cbec7fb3f4aab2d,none,no,no
+museum_pt:106,museum_pt:106.original,museum_pt:106.simplified,0.9978346,0.6153846153846154,3,0.2727272727272727,0.09090909090909091,high,lowest,high,high,museum_pt:g1013adc94d7e60690d60,none,no,no
+museum_pt:107,museum_pt:107.original,museum_pt:107.simplified,0.9814625,0.3793103448275862,18,0.75,0.08333333333333333,lowest,lowest,highest,high,museum_pt:g691158269ca15f8aa63f,none,no,no
+museum_pt:108,museum_pt:108.original,museum_pt:108.simplified,0.9660001,0.36363636363636365,19,0.59375,0.40625,lowest,lowest,highest,highest,museum_pt:g965eadecbcc4fec6123d,none,no,no
+museum_pt:109,museum_pt:109.original,museum_pt:109.simplified,0.9933716,0.47058823529411764,8,0.5714285714285714,0.21428571428571427,low,lowest,highest,highest,museum_pt:gdbe71076cc63801b1d90,none,no,no
+museum_pt:110,museum_pt:110.original,museum_pt:110.simplified,0.97058636,0.375,12,0.631578947368421,0.05263157894736842,lowest,lowest,highest,low,museum_pt:g32b96fd40e73a0505d65,none,no,no
+museum_pt:111,museum_pt:111.original,museum_pt:111.simplified,0.99323964,0.6875,5,0.3333333333333333,0.13333333333333333,low,low,high,highest,museum_pt:g79365f397a125678034c,none,no,no
+museum_pt:112,museum_pt:112.original,museum_pt:112.simplified,0.9883527,0.5714285714285714,4,0.36363636363636365,0.0,lowest,lowest,high,lowest,museum_pt:g967937743d0c18b16d96,opposite side,no,no
+museum_pt:113,museum_pt:113.original,museum_pt:113.simplified,0.98466206,0.6153846153846154,4,0.3333333333333333,0.08333333333333333,lowest,lowest,high,high,museum_pt:gbd2fa55afab01c768e81,none,no,no
+museum_pt:114,museum_pt:114.original,museum_pt:114.simplified,0.9878353,0.47058823529411764,6,0.4,0.2,lowest,lowest,high,highest,museum_pt:g3dd2c274d12eb9f36172,none,no,no
+museum_pt:115,museum_pt:115.original,museum_pt:115.simplified,0.99924976,0.8888888888888888,1,0.058823529411764705,0.0,highest,highest,lowest,lowest,museum_pt:g3c0f77b368e261b8b57c,none,no,no
+museum_pt:116,museum_pt:116.original,museum_pt:116.simplified,0.9963678,0.7058823529411765,4,0.26666666666666666,0.06666666666666667,high,low,high,high,museum_pt:g0ec286a9bbde19059c17,none,no,no
+museum_pt:117,museum_pt:117.original,museum_pt:117.simplified,0.9933161,0.7407407407407407,7,0.28,0.04,low,low,high,low,museum_pt:g8cc27b0f95d05e81f967,usual side,no,no
+museum_pt:118,museum_pt:118.original,museum_pt:118.simplified,0.99517584,0.5333333333333333,7,0.5,0.21428571428571427,high,lowest,highest,highest,museum_pt:g80b2e86df4258a9cc2b9,none,no,no
+museum_pt:119,museum_pt:119.original,museum_pt:119.simplified,0.99520797,0.5652173913043478,7,0.3684210526315789,0.0,high,lowest,high,lowest,museum_pt:g136d9d0d1e17aa102e9b,none,no,no
+museum_pt:120,museum_pt:120.original,museum_pt:120.simplified,0.9946212,0.5882352941176471,4,0.2857142857142857,0.07142857142857142,low,lowest,high,high,museum_pt:g3d467116c3dea2242cd7,usual side,no,no
+museum_pt:121,museum_pt:121.original,museum_pt:121.simplified,0.9446619,0.4857142857142857,16,0.5333333333333333,0.13333333333333333,lowest,lowest,highest,highest,museum_pt:gbf45aa59359d4f14218e,none,no,no
+museum_pt:122,museum_pt:122.original,museum_pt:122.simplified,0.9678995,0.3333333333333333,26,0.7027027027027027,0.2972972972972973,lowest,lowest,highest,highest,museum_pt:g7874d6fd52783715d2db,opposite side,no,no
+museum_pt:123,museum_pt:123.original,museum_pt:123.simplified,0.9680043,0.4444444444444444,16,0.5161290322580645,0.16129032258064516,lowest,lowest,highest,highest,museum_pt:g3f69a912bc6aaa11b03b,none,no,no
+museum_pt:124,museum_pt:124.original,museum_pt:124.simplified,0.9673033,0.16,20,1.0,0.45,lowest,lowest,highest,highest,museum_pt:g26fbef07ce616a8e9621,none,no,no
+museum_pt:125,museum_pt:125.original,museum_pt:125.simplified,0.9719763,0.3333333333333333,22,0.6470588235294118,0.11764705882352941,lowest,lowest,highest,high,museum_pt:g4a42e119817f8250881c,none,no,no
+museum_pt:126,museum_pt:126.original,museum_pt:126.simplified,0.9641222,0.4444444444444444,7,0.5,0.07142857142857142,lowest,lowest,highest,high,museum_pt:g990cbe9acf54197e4fdf,none,no,no
+museum_pt:127,museum_pt:127.original,museum_pt:127.simplified,0.99801713,0.7894736842105263,10,0.5555555555555556,0.0,high,high,highest,lowest,museum_pt:g49567edd4ef6f650a3b1,none,no,no
+museum_pt:128,museum_pt:128.original,museum_pt:128.simplified,0.98682123,0.47058823529411764,8,0.47058823529411764,0.23529411764705882,lowest,lowest,highest,highest,museum_pt:g607dc2be63cd60f76479,none,no,no
+museum_pt:129,museum_pt:129.original,museum_pt:129.simplified,0.99547225,0.8333333333333334,2,0.14285714285714285,0.14285714285714285,high,high,low,highest,museum_pt:g17bd37d44d42a7aa97b4,none,no,no
+museum_pt:130,museum_pt:130.original,museum_pt:130.simplified,0.98871386,0.5333333333333333,11,0.4230769230769231,0.11538461538461539,low,lowest,highest,high,museum_pt:g3aee40e97da1582e2bb2,usual side,no,no
+museum_pt:131,museum_pt:131.original,museum_pt:131.simplified,0.985338,0.35714285714285715,16,0.7619047619047619,0.047619047619047616,lowest,lowest,highest,low,museum_pt:g36855d4690a32468114d,none,no,no
+museum_pt:132,museum_pt:132.original,museum_pt:132.simplified,0.99824375,0.8333333333333334,1,0.07692307692307693,0.0,highest,high,lowest,lowest,museum_pt:g253d6e71c9751e09a429,none,no,no
+museum_pt:133,museum_pt:133.original,museum_pt:133.simplified,0.95871377,0.6363636363636364,6,0.2727272727272727,0.09090909090909091,lowest,low,high,high,museum_pt:ge1eeda66a4a950963d3c,none,no,no
+museum_pt:134,museum_pt:134.original,museum_pt:134.simplified,0.992825,0.8,1,0.1111111111111111,0.0,low,high,lowest,lowest,museum_pt:ge02cbe2d2c4ed60493e9,none,no,yes
+museum_pt:135,museum_pt:135.original,museum_pt:135.simplified,0.97439766,0.6666666666666666,1,0.2,0.0,lowest,low,low,lowest,museum_pt:g67084816d7d7ba3cdebe,none,no,yes
+museum_pt:136,museum_pt:136.original,museum_pt:136.simplified,0.97830164,0.5,8,0.5,0.125,lowest,lowest,highest,high,museum_pt:ga61b053be9914913327f,none,no,no
+museum_pt:137,museum_pt:137.original,museum_pt:137.simplified,0.9332961,0.48,14,0.6086956521739131,0.21739130434782608,lowest,lowest,highest,highest,museum_pt:gf2fabdf40f782d35d48f,none,no,no
+museum_pt:138,museum_pt:138.original,museum_pt:138.simplified,0.9829958,0.09090909090909091,12,0.8571428571428571,0.21428571428571427,lowest,lowest,highest,highest,museum_pt:g1a56e4a6715412c2559d,usual side,no,no
+museum_pt:139,museum_pt:139.original,museum_pt:139.simplified,0.97406864,0.3333333333333333,17,0.9444444444444444,0.1111111111111111,lowest,lowest,highest,high,museum_pt:g1a8a8910065eb5a4bac3,none,no,no
+museum_pt:140,museum_pt:140.original,museum_pt:140.simplified,0.9698181,0.07692307692307693,8,1.0,0.25,lowest,lowest,highest,highest,museum_pt:g34bac08a40ac313eb6bb,none,no,no
+museum_pt:141,museum_pt:141.original,museum_pt:141.simplified,0.97947943,0.3888888888888889,7,0.4666666666666667,0.2,lowest,lowest,highest,highest,museum_pt:g7eb469fdba5f6af2caf5,none,no,no
+museum_pt:142,museum_pt:142.original,museum_pt:142.simplified,0.96542907,0.5806451612903226,14,0.5185185185185185,0.037037037037037035,lowest,lowest,highest,low,museum_pt:g3e224acf29b99493d387,none,no,no
+museum_pt:143,museum_pt:143.original,museum_pt:143.simplified,0.9831181,0.25,18,0.9,0.1,lowest,lowest,highest,high,museum_pt:gd054f640dc2af4b8e511,none,no,no
+museum_pt:144,museum_pt:144.original,museum_pt:144.simplified,0.9629214,0.4,20,0.8333333333333334,0.041666666666666664,lowest,lowest,highest,low,museum_pt:g35dcc8547e1dc277d4c4,none,no,no
+museum_pt:145,museum_pt:145.original,museum_pt:145.simplified,0.93201673,0.5666666666666667,23,0.6388888888888888,0.3888888888888889,lowest,lowest,highest,highest,museum_pt:gc927ca4451b63575c294,none,no,no
+museum_pt:146,museum_pt:146.original,museum_pt:146.simplified,0.98817956,0.5454545454545454,3,0.3333333333333333,0.1111111111111111,lowest,lowest,high,high,museum_pt:ga4a37ac13247fc084c89,none,no,no
+museum_pt:147,museum_pt:147.original,museum_pt:147.simplified,0.9934517,0.6,3,0.3333333333333333,0.2222222222222222,low,lowest,high,highest,museum_pt:g2c7cd0fa4bfa02cb7131,none,no,no
+museum_pt:148,museum_pt:148.original,museum_pt:148.simplified,0.9738598,0.35294117647058826,11,0.9166666666666666,0.08333333333333333,lowest,lowest,highest,high,museum_pt:gec3361f1e7a8db59be0f,none,no,no
+museum_pt:149,museum_pt:149.original,museum_pt:149.simplified,0.96506226,0.47619047619047616,11,0.6111111111111112,0.16666666666666666,lowest,lowest,highest,highest,museum_pt:g3a66dd5d9d76ee504b44,none,no,no
+museum_pt:150,museum_pt:150.original,museum_pt:150.simplified,0.9689648,0.42857142857142855,20,0.7692307692307693,0.19230769230769232,lowest,lowest,highest,highest,museum_pt:g4fdfb79e3f244963c15b,none,no,no
+museum_pt:151,museum_pt:151.original,museum_pt:151.simplified,0.9877275,0.6363636363636364,17,0.8095238095238095,0.047619047619047616,lowest,low,highest,low,museum_pt:gbed3cc08469fe2e2ec04,none,no,no
+museum_pt:152,museum_pt:152.original,museum_pt:152.simplified,0.9661768,0.36363636363636365,5,0.5555555555555556,0.3333333333333333,lowest,lowest,highest,highest,museum_pt:g524574780d71e8e4b488,none,no,no
+museum_pt:153,museum_pt:153.original,museum_pt:153.simplified,0.9363881,0.16,21,0.875,0.6666666666666666,lowest,lowest,highest,highest,museum_pt:g485b9aa68931baf3a26f,none,no,no
+museum_pt:154,museum_pt:154.original,museum_pt:154.simplified,0.97258055,0.14814814814814814,14,0.7777777777777778,0.2777777777777778,lowest,lowest,highest,highest,museum_pt:gc0474f8a30de12e6d8d9,none,no,no
+museum_pt:155,museum_pt:155.original,museum_pt:155.simplified,0.96271014,0.45454545454545453,5,0.5,0.3,lowest,lowest,highest,highest,museum_pt:g8266a204233251e59e56,none,no,no
+museum_pt:156,museum_pt:156.original,museum_pt:156.simplified,0.9320624,0.48484848484848486,14,0.45161290322580644,0.2903225806451613,lowest,lowest,highest,highest,museum_pt:g29d4dc5fee3eaccf8d44,none,no,no
+museum_pt:157,museum_pt:157.original,museum_pt:157.simplified,0.97749364,0.23076923076923078,6,0.6666666666666666,0.1111111111111111,lowest,lowest,highest,high,museum_pt:g723fff41fa45cef26f8f,none,no,no
+museum_pt:158,museum_pt:158.original,museum_pt:158.simplified,0.95328367,0.4782608695652174,7,0.3888888888888889,0.1111111111111111,lowest,lowest,high,high,museum_pt:gbed02bd0baf31844e6a3,none,no,no
+museum_pt:159,museum_pt:159.original,museum_pt:159.simplified,0.9548752,0.55,7,0.4375,0.0,lowest,lowest,highest,lowest,museum_pt:g79e8f2f202f4140b1422,none,no,no
+museum_pt:160,museum_pt:160.original,museum_pt:160.simplified,0.9460772,0.3333333333333333,21,0.7,0.26666666666666666,lowest,lowest,highest,highest,museum_pt:gcc093d1519b3f37b480e,none,no,no
+museum_pt:161,museum_pt:161.original,museum_pt:161.simplified,0.9793352,0.43478260869565216,18,0.8181818181818182,0.22727272727272727,lowest,lowest,highest,highest,museum_pt:g9663821c83d2b137a3cc,none,no,no
+museum_pt:162,museum_pt:162.original,museum_pt:162.simplified,0.9478315,0.4117647058823529,6,0.46153846153846156,0.07692307692307693,lowest,lowest,highest,high,museum_pt:g4f12baf7a229469b0840,none,no,no
+museum_pt:163,museum_pt:163.original,museum_pt:163.simplified,0.99612904,0.6,2,0.25,0.0,high,lowest,high,lowest,museum_pt:ge8b2116118b73c5050c4,none,no,no
+museum_pt:164,museum_pt:164.original,museum_pt:164.simplified,0.97499835,0.3076923076923077,14,0.7368421052631579,0.05263157894736842,lowest,lowest,highest,low,museum_pt:g25bb8d4393a9afb526bf,none,no,no
+museum_pt:165,museum_pt:165.original,museum_pt:165.simplified,0.9700875,0.2894736842105263,27,0.9642857142857143,0.0,lowest,lowest,highest,lowest,museum_pt:g820bc55b5e8243a5a05d,none,no,no
+museum_pt:166,museum_pt:166.original,museum_pt:166.simplified,0.9698617,0.5714285714285714,9,0.47368421052631576,0.2631578947368421,lowest,lowest,highest,highest,museum_pt:gac3ebce8f2c3e91bae88,usual side,no,no
+museum_pt:167,museum_pt:167.original,museum_pt:167.simplified,0.94680727,0.5,7,0.3888888888888889,0.16666666666666666,lowest,lowest,high,highest,museum_pt:g733f34735a106e689836,none,no,no
+museum_pt:168,museum_pt:168.original,museum_pt:168.simplified,0.96654356,0.6666666666666666,5,0.2777777777777778,0.05555555555555555,lowest,low,high,low,museum_pt:g2a351f36c29ab8f5af7c,none,no,no
+museum_pt:169,museum_pt:169.original,museum_pt:169.simplified,0.96125823,0.4,13,0.65,0.65,lowest,lowest,highest,highest,museum_pt:g62b02e1a5b43309e778e,none,no,no
+museum_pt:170,museum_pt:170.original,museum_pt:170.simplified,0.9187168,0.2,2,0.6666666666666666,0.0,lowest,lowest,highest,lowest,museum_pt:g72e00a3d83925bca0bc8,none,no,no
+museum_pt:171,museum_pt:171.original,museum_pt:171.simplified,0.9820068,0.4166666666666667,4,0.4444444444444444,0.1111111111111111,lowest,lowest,highest,high,museum_pt:g9bfda4d654ab10a6326d,none,no,no
+museum_pt:172,museum_pt:172.original,museum_pt:172.simplified,0.98086596,0.5294117647058824,5,0.35714285714285715,0.07142857142857142,lowest,lowest,high,high,museum_pt:g352347e4c9672a9ad743,none,no,no
+museum_pt:173,museum_pt:173.original,museum_pt:173.simplified,0.93844086,0.3333333333333333,13,0.5909090909090909,0.18181818181818182,lowest,lowest,highest,highest,museum_pt:gcaf6700641a4987a82c5,none,no,no
+museum_pt:174,museum_pt:174.original,museum_pt:174.simplified,0.96198905,0.4444444444444444,4,0.5,0.375,lowest,lowest,highest,highest,museum_pt:g8b89cb423a462ef24b64,none,no,no
+museum_pt:175,museum_pt:175.original,museum_pt:175.simplified,0.9958673,0.44,11,0.5238095238095238,0.14285714285714285,high,lowest,highest,highest,museum_pt:gdffd98eb5deb633017b5,none,no,no
+museum_pt:176,museum_pt:176.original,museum_pt:176.simplified,0.9717907,0.5555555555555556,9,0.391304347826087,0.043478260869565216,lowest,lowest,high,low,museum_pt:ge986662e7f22b055ad64,none,no,no
+museum_pt:177,museum_pt:177.original,museum_pt:177.simplified,0.9960842,0.5833333333333334,6,0.2727272727272727,0.09090909090909091,high,lowest,high,high,museum_pt:g8f59f09003a1087dd628,none,no,no
+museum_pt:178,museum_pt:178.original,museum_pt:178.simplified,0.98077774,0.75,3,0.42857142857142855,0.0,lowest,low,highest,lowest,museum_pt:g50f4b36b86eedd80165c,none,no,no
+museum_pt:179,museum_pt:179.original,museum_pt:179.simplified,0.98599046,0.4166666666666667,4,0.4444444444444444,0.0,lowest,lowest,highest,lowest,museum_pt:g62fc06ea5de1216c5580,none,no,no
+museum_pt:180,museum_pt:180.original,museum_pt:180.simplified,0.99507725,0.5238095238095238,9,0.5294117647058824,0.11764705882352941,high,lowest,highest,high,museum_pt:g01ad738eef28c014521e,none,no,no
+museum_pt:181,museum_pt:181.original,museum_pt:181.simplified,0.96056974,0.2777777777777778,16,0.6153846153846154,0.07692307692307693,lowest,lowest,highest,high,museum_pt:gb2db4418208c10e8f401,none,no,no
+museum_pt:182,museum_pt:182.original,museum_pt:182.simplified,0.9716002,0.6764705882352942,10,0.3125,0.0625,lowest,low,high,high,museum_pt:g1d338e96ff76ee547c34,usual side,no,no
+museum_pt:183,museum_pt:183.original,museum_pt:183.simplified,0.99357027,0.6842105263157895,6,0.35294117647058826,0.11764705882352941,low,low,high,high,museum_pt:g869d29d3020454214bb0,none,no,no
+museum_pt:184,museum_pt:184.original,museum_pt:184.simplified,0.9599005,0.4,25,0.6410256410256411,0.28205128205128205,lowest,lowest,highest,highest,museum_pt:ga37f446c65903c3ba9a6,none,no,no
+museum_pt:185,museum_pt:185.original,museum_pt:185.simplified,0.9863998,0.5161290322580645,12,0.48,0.04,lowest,lowest,highest,low,museum_pt:gbdd14df3790a71a5abf8,none,no,no
+museum_pt:186,museum_pt:186.original,museum_pt:186.simplified,0.95418704,0.5769230769230769,9,0.2903225806451613,0.16129032258064516,lowest,lowest,high,highest,museum_pt:gd5f2368703a2c9198fd7,none,no,no
+museum_pt:187,museum_pt:187.original,museum_pt:187.simplified,0.9684746,0.2857142857142857,18,0.6206896551724138,0.06896551724137931,lowest,lowest,highest,high,museum_pt:g46ccd210679bc1d0d2a0,usual side,no,no
+museum_pt:188,museum_pt:188.original,museum_pt:188.simplified,0.9955933,0.6190476190476191,8,0.4,0.05,high,low,high,low,museum_pt:g7cf0b0cab8454d4b9d3c,none,no,no
+museum_pt:189,museum_pt:189.original,museum_pt:189.simplified,0.96921825,0.8043478260869565,20,0.40816326530612246,0.061224489795918366,lowest,high,highest,high,museum_pt:g18ad71a39e4a2c631d24,none,no,no
+museum_pt:190,museum_pt:190.original,museum_pt:190.simplified,0.9639881,0.48717948717948717,18,0.5294117647058824,0.14705882352941177,lowest,lowest,highest,highest,museum_pt:gf2e2fa5ec952c34451e4,none,no,no
+museum_pt:191,museum_pt:191.original,museum_pt:191.simplified,0.9796265,0.4,8,0.5714285714285714,0.0,lowest,lowest,highest,lowest,museum_pt:g397e08ce878dea130553,none,no,no
+museum_pt:192,museum_pt:192.original,museum_pt:192.simplified,0.98343724,0.36363636363636365,17,0.8095238095238095,0.47619047619047616,lowest,lowest,highest,highest,museum_pt:g963fbd655dd0020deeab,none,no,no
+museum_pt:193,museum_pt:193.original,museum_pt:193.simplified,0.9686684,0.6,5,0.3333333333333333,0.0,lowest,lowest,high,lowest,museum_pt:gcc1c8b23106a45bce05a,none,no,no
+museum_pt:194,museum_pt:194.original,museum_pt:194.simplified,0.98681545,0.47058823529411764,18,0.45,0.3,lowest,lowest,highest,highest,museum_pt:g8b5813a1cd0625b9bbc5,none,no,no
+museum_pt:195,museum_pt:195.original,museum_pt:195.simplified,0.9973768,0.5555555555555556,3,0.375,0.25,high,lowest,high,highest,museum_pt:g341675d4e172d5cac019,none,no,no
+museum_pt:196,museum_pt:196.original,museum_pt:196.simplified,0.9685764,0.5161290322580645,15,0.4838709677419355,0.25806451612903225,lowest,lowest,highest,highest,museum_pt:ga5f7cb244079a513b223,none,no,no
+museum_pt:197,museum_pt:197.original,museum_pt:197.simplified,0.8733166,0.16666666666666666,4,1.0,0.25,lowest,lowest,highest,highest,museum_pt:g8d9434f0255f7957bb95,none,no,no
+museum_pt:198,museum_pt:198.original,museum_pt:198.simplified,0.98324,0.5,11,0.7333333333333333,0.0,lowest,lowest,highest,lowest,museum_pt:g21a7479fa89a3a6f22b1,none,no,no
+museum_pt:199,museum_pt:199.original,museum_pt:199.simplified,0.838791,0.0,4,1.0,0.75,lowest,lowest,highest,highest,museum_pt:gd4841897e9ab0d2710e5,usual side,no,no
+museum_pt:200,museum_pt:200.original,museum_pt:200.simplified,0.94113785,0.5789473684210527,6,0.375,0.125,lowest,lowest,high,high,museum_pt:ga9a5b53a77d0f7e0705f,none,no,no
+museum_pt:201,museum_pt:201.original,museum_pt:201.simplified,0.9697503,0.36666666666666664,13,0.5652173913043478,0.17391304347826086,lowest,lowest,highest,highest,museum_pt:g513f2bc65e4b8511984f,none,no,no
+museum_pt:202,museum_pt:202.original,museum_pt:202.simplified,0.99238753,0.5,5,0.3333333333333333,0.13333333333333333,low,lowest,high,highest,museum_pt:gbdeb74df4c24bab686a5,none,no,no
+museum_pt:203,museum_pt:203.original,museum_pt:203.simplified,0.9946681,0.5263157894736842,5,0.3125,0.0,low,lowest,high,lowest,museum_pt:gce3df3fa134be04b3c5b,none,no,no
+museum_pt:204,museum_pt:204.original,museum_pt:204.simplified,0.969434,0.2777777777777778,10,0.7142857142857143,0.35714285714285715,lowest,lowest,highest,highest,museum_pt:g17412b981ff378e88e4d,none,no,no
+museum_pt:205,museum_pt:205.original,museum_pt:205.simplified,0.9725411,0.47619047619047616,11,0.5238095238095238,0.5238095238095238,lowest,lowest,highest,highest,museum_pt:g4a208f12c543179520d7,none,no,no
+museum_pt:206,museum_pt:206.original,museum_pt:206.simplified,0.9608676,0.375,11,0.5789473684210527,0.2631578947368421,lowest,lowest,highest,highest,museum_pt:g3c7e21eaeaff469eebfb,none,no,no
+museum_pt:207,museum_pt:207.original,museum_pt:207.simplified,0.97177833,0.2894736842105263,25,0.8928571428571429,0.03571428571428571,lowest,lowest,highest,low,museum_pt:g16ae10a21900520b5e99,opposite side,no,no
+museum_pt:208,museum_pt:208.original,museum_pt:208.simplified,0.9906241,0.625,7,1.0,0.0,low,low,highest,lowest,museum_pt:g3f8aac7d0fa92f6edba3,none,no,no
+museum_pt:210,museum_pt:210.original,museum_pt:210.simplified,0.9875654,0.9166666666666666,1,0.0625,0.0625,lowest,highest,lowest,high,museum_pt:gf1fb3d22a1f7ae5e2db8,none,no,no
+museum_pt:211,museum_pt:211.original,museum_pt:211.simplified,0.9904786,0.4,6,0.5,0.16666666666666666,low,lowest,highest,highest,museum_pt:g95fb873c5a1c8a7bb7f1,none,no,no
+museum_pt:213,museum_pt:213.original,museum_pt:213.simplified,0.9409952,0.5142857142857142,18,0.6206896551724138,0.06896551724137931,lowest,lowest,highest,high,museum_pt:gf250d0f77c547bfdfd30,none,no,no
+museum_pt:214,museum_pt:214.original,museum_pt:214.simplified,0.99925244,1.0,2,0.3333333333333333,0.0,highest,highest,high,lowest,museum_pt:gc44142c1498778af035f,none,no,yes
+museum_pt:215,museum_pt:215.original,museum_pt:215.simplified,0.988976,0.5,4,0.36363636363636365,0.09090909090909091,low,lowest,high,high,museum_pt:g854bf1add6d77f844cfd,none,no,no
+museum_pt:216,museum_pt:216.original,museum_pt:216.simplified,0.98503226,0.3125,8,0.6666666666666666,0.25,lowest,lowest,highest,highest,museum_pt:gf0d40111631397f68396,usual side,no,no
+museum_pt:217,museum_pt:217.original,museum_pt:217.simplified,0.9872717,0.5,10,0.5263157894736842,0.3684210526315789,lowest,lowest,highest,highest,museum_pt:g51bb2c56c4add0f71bf5,none,no,no
+museum_pt:218,museum_pt:218.original,museum_pt:218.simplified,0.9130823,0.0,4,1.0,0.5,lowest,lowest,highest,highest,museum_pt:g25624ccc3c8f162d6b60,usual side,no,no
+museum_pt:219,museum_pt:219.original,museum_pt:219.simplified,0.9567598,0.28,11,0.6111111111111112,0.16666666666666666,lowest,lowest,highest,highest,museum_pt:gfa92609d2f524e265a0d,none,no,no
+museum_pt:220,museum_pt:220.original,museum_pt:220.simplified,0.98335814,0.5,6,0.5,0.25,lowest,lowest,highest,highest,museum_pt:gde3792043f8a1c55555d,none,no,no
+museum_pt:221,museum_pt:221.original,museum_pt:221.simplified,0.99893904,0.8571428571428571,1,0.07692307692307693,0.0,highest,high,lowest,lowest,museum_pt:ga137524279d35ef9bc58,none,no,no
+museum_pt:222,museum_pt:222.original,museum_pt:222.simplified,0.96038777,0.3142857142857143,25,0.9259259259259259,0.07407407407407407,lowest,lowest,highest,high,museum_pt:g1c2a9abb79aa34bebe08,none,no,no
+museum_pt:223,museum_pt:223.original,museum_pt:223.simplified,0.9899529,0.6153846153846154,3,0.25,0.08333333333333333,low,lowest,high,high,museum_pt:gc95e4464e1b4f3331d19,none,no,no
+museum_pt:224,museum_pt:224.original,museum_pt:224.simplified,0.9453404,0.3333333333333333,18,0.6666666666666666,0.18518518518518517,lowest,lowest,highest,highest,museum_pt:g841b940a5a1a955fe301,none,no,no
+museum_pt:226,museum_pt:226.original,museum_pt:226.simplified,0.98164374,0.6875,5,0.3125,0.3125,lowest,low,high,highest,museum_pt:ge09e8b317cfcbca3ca8a,none,no,no
+museum_pt:227,museum_pt:227.original,museum_pt:227.simplified,0.82423806,0.0,4,1.0,0.75,lowest,lowest,highest,highest,museum_pt:gd4841897e9ab0d2710e5,usual side,no,no
+museum_pt:228,museum_pt:228.original,museum_pt:228.simplified,0.9331883,0.5172413793103449,14,0.56,0.16,lowest,lowest,highest,highest,museum_pt:g44c1c928894d1b314a56,none,no,no
+museum_pt:229,museum_pt:229.original,museum_pt:229.simplified,0.95891774,0.07407407407407407,19,0.9047619047619048,0.5714285714285714,lowest,lowest,highest,highest,museum_pt:g1f0e288741893178397a,none,no,no
+museum_pt:230,museum_pt:230.original,museum_pt:230.simplified,0.9814864,0.5,6,0.42857142857142855,0.2857142857142857,lowest,lowest,highest,highest,museum_pt:g5b33d4b14e8352af6fd5,none,no,no
+museum_pt:231,museum_pt:231.original,museum_pt:231.simplified,0.9542686,0.3,13,0.7647058823529411,0.29411764705882354,lowest,lowest,highest,highest,museum_pt:g01dca171d0e63a3d5d72,none,no,no
+museum_pt:232,museum_pt:232.original,museum_pt:232.simplified,0.98328257,0.4857142857142857,16,0.47058823529411764,0.17647058823529413,lowest,lowest,highest,highest,museum_pt:g3a368d7816be61ed3c6a,none,no,no
+museum_pt:235,museum_pt:235.original,museum_pt:235.simplified,0.9909821,0.34615384615384615,11,0.5238095238095238,0.19047619047619047,low,lowest,highest,highest,museum_pt:gb46e0651e0324d84884e,none,no,no
+museum_pt:236,museum_pt:236.original,museum_pt:236.simplified,0.95947415,0.14705882352941177,20,0.9523809523809523,0.09523809523809523,lowest,lowest,highest,high,museum_pt:gbe53c25bf48c4a5becf8,none,no,no
+museum_pt:237,museum_pt:237.original,museum_pt:237.simplified,0.99865943,0.7777777777777778,3,0.375,0.0,highest,high,high,lowest,museum_pt:g237ae27976d7377dd17b,none,no,no
+museum_pt:238,museum_pt:238.original,museum_pt:238.simplified,0.9790672,0.5,9,0.5,0.1111111111111111,lowest,lowest,highest,high,museum_pt:gc946bd401066c5090961,none,no,no
+museum_pt:239,museum_pt:239.original,museum_pt:239.simplified,0.96535504,0.21052631578947367,20,0.7407407407407407,0.2222222222222222,lowest,lowest,highest,highest,museum_pt:gd8177c1f15689e712feb,none,no,no
+museum_pt:240,museum_pt:240.original,museum_pt:240.simplified,0.99154127,0.47619047619047616,10,0.5555555555555556,0.2222222222222222,low,lowest,highest,highest,museum_pt:ga88efc1d1076824b730c,none,no,no
+museum_pt:242,museum_pt:242.original,museum_pt:242.simplified,0.8785715,0.0,3,1.0,0.3333333333333333,lowest,lowest,highest,highest,museum_pt:gb5838543153cd1bbb37e,none,no,no
+museum_pt:243,museum_pt:243.original,museum_pt:243.simplified,0.9904852,0.6190476190476191,8,0.4444444444444444,0.0,low,low,highest,lowest,museum_pt:g579299bb84e15d3e0e84,none,no,no
+museum_pt:244,museum_pt:244.original,museum_pt:244.simplified,0.97674775,0.23809523809523808,10,0.6666666666666666,0.26666666666666666,lowest,lowest,highest,highest,museum_pt:g5c3d8e793d601400cd48,none,no,no
+museum_pt:245,museum_pt:245.original,museum_pt:245.simplified,0.9651758,0.6428571428571429,6,0.24,0.0,lowest,low,high,lowest,museum_pt:g848f2009c9e9c2ad3d84,none,no,no
+museum_pt:246,museum_pt:246.original,museum_pt:246.simplified,0.956666,0.3333333333333333,19,0.8636363636363636,0.2727272727272727,lowest,lowest,highest,highest,museum_pt:gea4b047bde80e6277daa,none,no,no
+museum_pt:247,museum_pt:247.original,museum_pt:247.simplified,0.92901635,0.3333333333333333,5,0.7142857142857143,0.7142857142857143,lowest,lowest,highest,highest,museum_pt:g88d864aedd820faeb1ff,none,no,no
+museum_pt:248,museum_pt:248.original,museum_pt:248.simplified,0.96404,0.2857142857142857,27,0.7105263157894737,0.10526315789473684,lowest,lowest,highest,high,museum_pt:gc37128e9a6128a768d70,none,no,no
+museum_pt:249,museum_pt:249.original,museum_pt:249.simplified,0.995172,0.8571428571428571,6,0.8571428571428571,0.14285714285714285,high,high,highest,highest,museum_pt:gc7769716c371d133c677,none,no,no
+museum_pt:250,museum_pt:250.original,museum_pt:250.simplified,0.98836315,0.4166666666666667,11,0.5789473684210527,0.10526315789473684,lowest,lowest,highest,high,museum_pt:gfbf65b1182322c81e2be,none,no,no
+museum_pt:251,museum_pt:251.original,museum_pt:251.simplified,0.96780396,0.6388888888888888,9,0.2903225806451613,0.03225806451612903,lowest,low,high,low,museum_pt:g9fceca7cbd8bc437a136,none,no,no
+museum_pt:252,museum_pt:252.original,museum_pt:252.simplified,0.96560025,0.34375,24,1.0,0.16666666666666666,lowest,lowest,highest,highest,museum_pt:g6c4f2247668b517017e2,none,no,no
+museum_pt:253,museum_pt:253.original,museum_pt:253.simplified,0.9595919,0.3333333333333333,19,0.7037037037037037,0.07407407407407407,lowest,lowest,highest,high,museum_pt:g87f6ab8e0147ec669763,none,no,no
+museum_pt:254,museum_pt:254.original,museum_pt:254.simplified,0.99790156,0.6521739130434783,7,0.2916666666666667,0.125,high,low,high,high,museum_pt:g89480c9d60e9d4ec8d7b,none,no,no
+museum_pt:255,museum_pt:255.original,museum_pt:255.simplified,0.990083,0.4,15,0.9375,0.25,low,lowest,highest,highest,museum_pt:gc389190778de32fb0ba6,none,no,no
+museum_pt:256,museum_pt:256.original,museum_pt:256.simplified,0.9460875,0.6046511627906976,21,0.4883720930232558,0.09302325581395349,lowest,lowest,highest,high,museum_pt:gc5e72ef2e61ebcc27619,usual side,no,no
+museum_pt:257,museum_pt:257.original,museum_pt:257.simplified,0.9945995,0.41379310344827586,12,0.48,0.2,low,lowest,highest,highest,museum_pt:gb1a512d0f3e009ef74a9,opposite side,no,no
+museum_pt:258,museum_pt:258.original,museum_pt:258.simplified,0.9784968,0.6956521739130435,6,0.20689655172413793,0.06896551724137931,lowest,low,low,high,museum_pt:g354da9e439dac7294f75,none,no,no
+museum_pt:259,museum_pt:259.original,museum_pt:259.simplified,0.95499265,0.4,2,0.5,0.25,lowest,lowest,highest,highest,museum_pt:g9db4a4b6e5ba7e3a9c93,none,no,no
+museum_pt:260,museum_pt:260.original,museum_pt:260.simplified,0.96518517,0.7692307692307693,2,0.16666666666666666,0.08333333333333333,lowest,high,low,high,museum_pt:g524ac979f961fd426d14,none,no,no
+museum_pt:261,museum_pt:261.original,museum_pt:261.simplified,0.97701144,0.7142857142857143,2,0.15384615384615385,0.0,lowest,low,low,lowest,museum_pt:gf3d6d8e9ee4635a3b6b4,none,no,no
+museum_pt:262,museum_pt:262.original,museum_pt:262.simplified,0.97186065,0.5,6,0.42857142857142855,0.07142857142857142,lowest,lowest,highest,high,museum_pt:geb040d1b7065263ccb5e,none,no,no
+museum_pt:263,museum_pt:263.original,museum_pt:263.simplified,0.9500735,0.375,12,0.5714285714285714,0.3333333333333333,lowest,lowest,highest,highest,museum_pt:gc9263e50e29440660507,none,no,no
+museum_pt:264,museum_pt:264.original,museum_pt:264.simplified,0.9817637,0.75,4,0.17391304347826086,0.043478260869565216,lowest,low,low,low,museum_pt:g77d1835c481a12839a25,none,no,no
+museum_pt:265,museum_pt:265.original,museum_pt:265.simplified,0.9995552,1.0,0,0.0,0.0,highest,highest,lowest,lowest,museum_pt:g5242e188aaf79a7266d3,none,no,yes
+museum_pt:266,museum_pt:266.original,museum_pt:266.simplified,0.98898065,0.7647058823529411,4,0.2222222222222222,0.2222222222222222,low,low,low,highest,museum_pt:gc94e35768f82c7562163,opposite side,no,no
+museum_pt:267,museum_pt:267.original,museum_pt:267.simplified,0.9528146,0.65625,8,0.24242424242424243,0.06060606060606061,lowest,low,high,high,museum_pt:g4cad3f736faa27dc54ac,opposite side,no,no
+museum_pt:268,museum_pt:268.original,museum_pt:268.simplified,0.98541313,1.0,0,0.0,0.0,lowest,highest,lowest,lowest,museum_pt:g55fd40a96423224e0386,none,no,yes
+museum_pt:269,museum_pt:269.original,museum_pt:269.simplified,0.9810293,0.5652173913043478,13,0.6190476190476191,0.14285714285714285,lowest,lowest,highest,highest,museum_pt:g1d3855ec587522c10772,none,no,no
+museum_pt:270,museum_pt:270.original,museum_pt:270.simplified,0.94604254,0.2,17,0.8095238095238095,0.14285714285714285,lowest,lowest,highest,highest,museum_pt:g9c76676934f4449b2dd0,none,no,no
+museum_pt:271,museum_pt:271.original,museum_pt:271.simplified,0.96378833,0.4318181818181818,17,0.4594594594594595,0.10810810810810811,lowest,lowest,highest,high,museum_pt:gb4decbaf4787da35a492,none,no,no
+museum_pt:272,museum_pt:272.original,museum_pt:272.simplified,0.97484255,0.4444444444444444,17,0.5483870967741935,0.06451612903225806,lowest,lowest,highest,high,museum_pt:g48a27e2dddf901c43840,none,no,no
+museum_pt:273,museum_pt:273.original,museum_pt:273.simplified,0.9594986,0.2916666666666667,12,0.6666666666666666,0.16666666666666666,lowest,lowest,highest,highest,museum_pt:g122fd9c30638ad7765fe,none,no,no
+museum_pt:274,museum_pt:274.original,museum_pt:274.simplified,0.9839611,0.5833333333333334,9,0.75,0.25,lowest,lowest,highest,highest,museum_pt:g509c5569f01abb7a7f2f,none,no,no
+museum_pt:275,museum_pt:275.original,museum_pt:275.simplified,0.99041176,0.6,3,0.3333333333333333,0.2222222222222222,low,lowest,high,highest,museum_pt:g976c8d090a149a02d47d,usual side,no,no
+museum_pt:276,museum_pt:276.original,museum_pt:276.simplified,0.960682,0.42857142857142855,13,0.5909090909090909,0.0,lowest,lowest,highest,lowest,museum_pt:g8b534f4d4419f6b5362a,none,no,no
+museum_pt:277,museum_pt:277.original,museum_pt:277.simplified,0.9471936,0.44,28,0.5957446808510638,0.2553191489361702,lowest,lowest,highest,highest,museum_pt:g9c25004cbfae4ee65952,usual side,no,no
+museum_pt:278,museum_pt:278.original,museum_pt:278.simplified,0.9735098,0.6060606060606061,10,0.30303030303030304,0.12121212121212122,lowest,lowest,high,high,museum_pt:gfd228e653123824ac84e,none,no,no
+museum_pt:279,museum_pt:279.original,museum_pt:279.simplified,0.9988517,0.8461538461538461,2,0.13333333333333333,0.13333333333333333,highest,high,low,highest,museum_pt:g5460167801ef64e2dd66,none,no,no
+museum_pt:280,museum_pt:280.original,museum_pt:280.simplified,0.9985471,0.5789473684210527,6,0.375,0.0,highest,lowest,high,lowest,museum_pt:g4a51110100098cfeb7b5,both,no,no
+museum_pt:281,museum_pt:281.original,museum_pt:281.simplified,0.9967515,0.6875,7,0.21875,0.0625,high,low,low,high,museum_pt:g3c61a7c60617f21604fb,usual side,no,no
+museum_pt:282,museum_pt:282.original,museum_pt:282.simplified,0.98252857,0.3888888888888889,11,0.7333333333333333,0.26666666666666666,lowest,lowest,highest,highest,museum_pt:gead203c4dec600a21372,usual side,no,no
+museum_pt:283,museum_pt:283.original,museum_pt:283.simplified,0.98825204,0.7,3,0.3,0.2,lowest,low,high,highest,museum_pt:g74e57945c88e1793fc3a,none,no,no
+museum_pt:284,museum_pt:284.original,museum_pt:284.simplified,0.9957403,0.7142857142857143,9,0.42857142857142855,0.09523809523809523,high,low,highest,high,museum_pt:g3e9f0e077704d571aea2,none,no,no
+museum_pt:285,museum_pt:285.original,museum_pt:285.simplified,0.98335755,0.36,12,0.5454545454545454,0.18181818181818182,lowest,lowest,highest,highest,museum_pt:g90f4ce6567fe33674699,none,no,no
+museum_pt:286,museum_pt:286.original,museum_pt:286.simplified,0.98558325,0.35294117647058826,8,0.6153846153846154,0.23076923076923078,lowest,lowest,highest,highest,museum_pt:g1b4515cf55870a7ef965,none,no,no
+museum_pt:287,museum_pt:287.original,museum_pt:287.simplified,0.9559194,0.4375,8,0.5333333333333333,0.4,lowest,lowest,highest,highest,museum_pt:g42bfaa710f86f7c9c61a,none,no,no
+museum_pt:288,museum_pt:288.original,museum_pt:288.simplified,0.97346604,0.34210526315789475,17,0.5483870967741935,0.1935483870967742,lowest,lowest,highest,highest,museum_pt:g4c03558cc789989164fc,none,no,no
+museum_pt:289,museum_pt:289.original,museum_pt:289.simplified,0.95722604,0.6296296296296297,7,0.2692307692307692,0.15384615384615385,lowest,low,high,highest,museum_pt:gb34d80b1e47e3bed6611,none,no,no
+museum_pt:290,museum_pt:290.original,museum_pt:290.simplified,0.9962722,0.6153846153846154,3,0.2727272727272727,0.09090909090909091,high,lowest,high,high,museum_pt:g6b2e7547bdcce8dc1b87,none,no,no
+museum_pt:291,museum_pt:291.original,museum_pt:291.simplified,0.9874909,0.6666666666666666,5,0.2631578947368421,0.05263157894736842,lowest,low,high,low,museum_pt:g0d2dd5ca8fe272c08ef3,none,no,no
+museum_pt:292,museum_pt:292.original,museum_pt:292.simplified,0.99779755,0.7222222222222222,5,0.2777777777777778,0.2222222222222222,high,low,high,highest,museum_pt:g1f09019b4c84cabcad1e,none,no,no
+museum_pt:293,museum_pt:293.original,museum_pt:293.simplified,0.9980335,0.75,1,0.14285714285714285,0.0,high,low,low,lowest,museum_pt:g461f4603ca897ca369ed,none,no,yes
+museum_pt:294,museum_pt:294.original,museum_pt:294.simplified,0.9950258,0.8,1,0.1111111111111111,0.0,high,high,lowest,lowest,museum_pt:g6937f3733a7ce53cf3e3,none,no,no
+museum_pt:295,museum_pt:295.original,museum_pt:295.simplified,0.9930881,0.71875,5,0.17857142857142858,0.03571428571428571,low,low,low,low,museum_pt:g6cca300e972717add96f,none,no,no
+museum_pt:296,museum_pt:296.original,museum_pt:296.simplified,0.99879396,0.7368421052631579,4,0.23529411764705882,0.058823529411764705,highest,low,low,high,museum_pt:g9ae46a9e5849c6ca5a18,usual side,no,no
+museum_pt:297,museum_pt:297.original,museum_pt:297.simplified,0.99698716,0.5714285714285714,5,0.29411764705882354,0.058823529411764705,high,lowest,high,high,museum_pt:gf658c9f2a134b1bcc42d,none,no,no
+museum_pt:298,museum_pt:298.original,museum_pt:298.simplified,0.9912759,0.5,4,0.36363636363636365,0.0,low,lowest,high,lowest,museum_pt:gde07a2c2ac88bdfc7465,none,no,no
+museum_pt:299,museum_pt:299.original,museum_pt:299.simplified,0.9978289,0.625,2,0.2857142857142857,0.14285714285714285,high,low,high,highest,museum_pt:g39a2c7b3caa8169081c3,none,no,no
+museum_pt:300,museum_pt:300.original,museum_pt:300.simplified,0.9860115,0.39285714285714285,15,0.5769230769230769,0.46153846153846156,lowest,lowest,highest,highest,museum_pt:gf951706a2190c0873e26,none,no,no
+museum_pt:301,museum_pt:301.original,museum_pt:301.simplified,0.95824665,0.52,21,0.9545454545454546,0.09090909090909091,lowest,lowest,highest,high,museum_pt:g8cdef5a1fcedefa9ed78,none,no,no
+museum_pt:302,museum_pt:302.original,museum_pt:302.simplified,0.96963304,0.5,15,0.5,0.3,lowest,lowest,highest,highest,museum_pt:g321a61379d12d3050db8,none,no,no
+museum_pt:303,museum_pt:303.original,museum_pt:303.simplified,0.96332484,0.41379310344827586,23,0.92,0.28,lowest,lowest,highest,highest,museum_pt:gaa6b6b0ac82686d5fc29,none,no,no
+museum_pt:304,museum_pt:304.original,museum_pt:304.simplified,0.9843697,0.5833333333333334,12,0.46153846153846156,0.46153846153846156,lowest,lowest,highest,highest,museum_pt:g1294973a208530dc44c6,none,no,no
+museum_pt:305,museum_pt:305.original,museum_pt:305.simplified,0.9881553,0.46153846153846156,7,0.3684210526315789,0.0,lowest,lowest,high,lowest,museum_pt:g20c4eb800ebe6a74697d,none,no,no
+museum_pt:306,museum_pt:306.original,museum_pt:306.simplified,0.9977068,0.9,1,0.1,0.1,high,highest,lowest,high,museum_pt:gfa0cbef0c43bfac041b5,none,no,yes
+museum_pt:307,museum_pt:307.original,museum_pt:307.simplified,0.95766985,0.28125,16,0.6666666666666666,0.041666666666666664,lowest,lowest,highest,low,museum_pt:g6315232f1b765047a489,none,no,no
+museum_pt:308,museum_pt:308.original,museum_pt:308.simplified,0.9541465,0.725,15,0.375,0.075,lowest,low,high,high,museum_pt:gec9cbafa34b33bc97c80,usual side,no,no
+museum_pt:309,museum_pt:309.original,museum_pt:309.simplified,0.9867074,0.48484848484848486,17,0.53125,0.40625,lowest,lowest,highest,highest,museum_pt:g0b5414d12ba67cd163da,none,no,no
+museum_pt:310,museum_pt:310.original,museum_pt:310.simplified,0.97630817,0.7058823529411765,17,0.4857142857142857,0.05714285714285714,lowest,low,highest,high,museum_pt:ge38027a818222316428b,none,no,no
+museum_pt:311,museum_pt:311.original,museum_pt:311.simplified,0.9991036,0.7692307692307693,5,0.19230769230769232,0.11538461538461539,highest,high,low,high,museum_pt:g7260d376f0666fa603b7,none,no,no
+museum_pt:312,museum_pt:312.original,museum_pt:312.simplified,0.9534643,0.84375,5,0.14705882352941177,0.058823529411764705,lowest,high,low,high,museum_pt:gb340ac21fb1e9244d121,usual side,no,no
+museum_pt:313,museum_pt:313.original,museum_pt:313.simplified,0.99705684,0.6956521739130435,8,0.34782608695652173,0.17391304347826086,high,low,high,highest,museum_pt:g5d7d5458ffa31e2bd0ef,none,no,no
+museum_pt:314,museum_pt:314.original,museum_pt:314.simplified,0.99578124,0.47619047619047616,8,0.47058823529411764,0.17647058823529413,high,lowest,highest,highest,museum_pt:g85173a45c2d70ed01a78,none,no,no
+museum_pt:315,museum_pt:315.original,museum_pt:315.simplified,0.96339023,0.5384615384615384,14,0.4,0.17142857142857143,lowest,lowest,high,highest,museum_pt:g3d76cf163e8ea81f94bf,none,no,no
+museum_pt:316,museum_pt:316.original,museum_pt:316.simplified,0.97827834,0.6521739130434783,8,0.3333333333333333,0.2916666666666667,lowest,low,high,highest,museum_pt:g27cdc06cffa41d8aca40,none,no,no
+museum_pt:317,museum_pt:317.original,museum_pt:317.simplified,0.9929455,0.16666666666666666,3,0.75,0.25,low,lowest,highest,highest,museum_pt:g927421e3ad5f33d89f96,none,no,no
+museum_pt:318,museum_pt:318.original,museum_pt:318.simplified,0.99874157,0.8636363636363636,2,0.09523809523809523,0.047619047619047616,highest,high,lowest,low,museum_pt:g733fa8695db862d2e31e,none,no,no
+museum_pt:319,museum_pt:319.original,museum_pt:319.simplified,0.99244606,0.2631578947368421,8,0.6153846153846154,0.07692307692307693,low,lowest,highest,high,museum_pt:gea2550d70b069d28f6b7,opposite side,no,no
+museum_pt:320,museum_pt:320.original,museum_pt:320.simplified,0.9877025,0.42857142857142855,7,0.4666666666666667,0.0,lowest,lowest,highest,lowest,museum_pt:g932e6b6a268120ce86b9,usual side,no,no
+museum_pt:321,museum_pt:321.original,museum_pt:321.simplified,0.96312845,0.16666666666666666,9,0.8181818181818182,0.0,lowest,lowest,highest,lowest,museum_pt:gd4f33658eb7b58b7cccd,opposite side,no,no
+museum_pt:322,museum_pt:322.original,museum_pt:322.simplified,0.9831693,0.5454545454545454,3,0.3333333333333333,0.1111111111111111,lowest,lowest,high,high,museum_pt:gf93b974ece687c52e383,none,no,no
+museum_pt:323,museum_pt:323.original,museum_pt:323.simplified,0.99164474,0.5555555555555556,6,0.35294117647058826,0.23529411764705882,low,lowest,high,highest,museum_pt:gc469b907eccbc1720cc5,none,no,no
+museum_pt:324,museum_pt:324.original,museum_pt:324.simplified,0.98396456,0.8,1,0.1,0.0,lowest,high,lowest,lowest,museum_pt:g5803cb1cf1ca3979154f,none,no,yes
+museum_pt:325,museum_pt:325.original,museum_pt:325.simplified,0.99580324,0.7857142857142857,3,0.1875,0.1875,high,high,low,highest,museum_pt:gcfb1f3efe743cde2bc01,none,no,no
+museum_pt:331,museum_pt:331.original,museum_pt:331.simplified,0.99931777,1.0,2,0.11764705882352941,0.0,highest,highest,lowest,lowest,museum_pt:g3e0a4e1099aff2151b08,none,no,no
+museum_pt:332,museum_pt:332.original,museum_pt:332.simplified,0.9910319,0.6956521739130435,7,0.2916666666666667,0.125,low,low,high,high,museum_pt:g4c05cc05308fafd239d6,none,no,no
+museum_pt:351,museum_pt:351.original,museum_pt:351.simplified,0.97570777,0.38461538461538464,5,0.45454545454545453,0.09090909090909091,lowest,lowest,highest,high,museum_pt:ga7fda7638454e239aa9b,none,no,no
+museum_pt:369,museum_pt:369.original,museum_pt:369.simplified,0.9638295,0.6,3,0.3333333333333333,0.2222222222222222,lowest,lowest,high,highest,museum_pt:g429a07619378d1cd5520,none,no,no
+museum_pt:372,museum_pt:372.original,museum_pt:372.simplified,0.9357637,0.5,4,0.5714285714285714,0.5714285714285714,lowest,lowest,highest,highest,museum_pt:g32f72906cf2c73be1865,none,no,no
+museum_pt:386,museum_pt:386.original,museum_pt:386.simplified,0.98020554,0.36,13,0.5909090909090909,0.2727272727272727,lowest,lowest,highest,highest,museum_pt:g1da67644d7bdc60f220c,none,no,no
+museum_pt:394,museum_pt:394.original,museum_pt:394.simplified,0.99624985,0.7333333333333333,3,0.2,0.13333333333333333,high,low,low,highest,museum_pt:g0ea4c543d418025f8933,none,no,no
+museum_pt:401,museum_pt:401.original,museum_pt:401.simplified,0.9942502,0.8125,2,0.13333333333333333,0.06666666666666667,low,high,low,high,museum_pt:g145732058f3262702c84,none,no,no
+museum_pt:454,museum_pt:454.original,museum_pt:454.simplified,0.95591414,0.6666666666666666,2,0.3333333333333333,0.3333333333333333,lowest,low,high,highest,museum_pt:g1dae422185dccf3bcc6b,none,no,no

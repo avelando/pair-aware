@@ -1,0 +1,457 @@
+dataset,contrast,outcome,measure,band,pairs,difference,low_95,high_95,evidence
+puntuguese,"real - random, margin, closest",accuracy,length_cue,positive shorter,73,-0.002054794520547945,-0.023356603252555768,0.01924701421145988,sensitivity
+puntuguese,"real - random, margin, closest",accuracy,length_cue,same length,289,-0.014359861591695503,-0.02928255408087689,0.0005628308974858862,sensitivity
+puntuguese,"real - random, margin, closest",accuracy,length_cue,positive longer,208,-0.007692307692307691,-0.025246474242930028,0.009861858858314648,sensitivity
+puntuguese,"real - random, margin, closest",accuracy,length_cue,positive longer - positive shorter,281,-0.005637513171759749,-0.03617654211748533,0.02490151577396584,sensitivity
+puntuguese,"real - random, margin, closest",exact,length_cue,positive shorter,73,0.0,-0.03764869757487944,0.03764869757487944,sensitivity
+puntuguese,"real - random, margin, closest",exact,length_cue,same length,289,-0.02768166089965398,-0.05206997395173479,-0.0032933478475731734,sensitivity
+puntuguese,"real - random, margin, closest",exact,length_cue,positive longer,208,-0.017788461538461538,-0.04816593616617809,0.01258901308925502,sensitivity
+puntuguese,"real - random, margin, closest",exact,length_cue,positive longer - positive shorter,281,-0.017788461538461538,-0.07097839930242833,0.035401476225505255,sensitivity
+puntuguese,"real - random, margin, farthest",accuracy,length_cue,positive shorter,73,-0.019863013698630135,-0.045310290353567,0.005584262956306728,sensitivity
+puntuguese,"real - random, margin, farthest",accuracy,length_cue,same length,289,0.0032871972318339105,-0.010038014248854157,0.016612408712521978,sensitivity
+puntuguese,"real - random, margin, farthest",accuracy,length_cue,positive longer,208,-0.0007211538461538455,-0.01802234719381396,0.016580039501506265,sensitivity
+puntuguese,"real - random, margin, farthest",accuracy,length_cue,positive longer - positive shorter,281,0.019141859852476288,-0.012933932022579253,0.05121765172753183,sensitivity
+puntuguese,"real - random, margin, farthest",exact,length_cue,positive shorter,73,-0.03013698630136986,-0.08114061737507292,0.02086664477233319,sensitivity
+puntuguese,"real - random, margin, farthest",exact,length_cue,same length,289,0.002768166089965398,-0.02423543225311948,0.02977176443305028,sensitivity
+puntuguese,"real - random, margin, farthest",exact,length_cue,positive longer,208,-0.001442307692307692,-0.033173228210287835,0.03028861282567245,sensitivity
+puntuguese,"real - random, margin, farthest",exact,length_cue,positive longer - positive shorter,281,0.02869467860906217,-0.03514494055364414,0.09253429777176847,sensitivity
+puntuguese,"real - random, ce, closest",accuracy,length_cue,positive shorter,73,-0.012328767123287671,-0.06490290369210591,0.040245369445530574,sensitivity
+puntuguese,"real - random, ce, closest",accuracy,length_cue,same length,289,-0.026643598615916957,-0.07770738741271359,0.02442019018087967,sensitivity
+puntuguese,"real - random, ce, closest",accuracy,length_cue,positive longer,208,-0.03485576923076924,-0.10206985116582584,0.03235831270428736,sensitivity
+puntuguese,"real - random, ce, closest",accuracy,length_cue,positive longer - positive shorter,281,-0.022527002107481563,-0.061715482819114174,0.01666147860415105,sensitivity
+puntuguese,"real - random, ce, closest",exact,length_cue,positive shorter,73,-0.03150684931506849,-0.13101517541083116,0.06800147678069418,sensitivity
+puntuguese,"real - random, ce, closest",exact,length_cue,same length,289,-0.04982698961937716,-0.14993663863176593,0.0502826593930116,sensitivity
+puntuguese,"real - random, ce, closest",exact,length_cue,positive longer,208,-0.07067307692307694,-0.20144909193434535,0.06010293808819149,sensitivity
+puntuguese,"real - random, ce, closest",exact,length_cue,positive longer - positive shorter,281,-0.03916622760800843,-0.10261342471907475,0.024280969503057886,sensitivity
+puntuguese,"real - random, ce, farthest",accuracy,length_cue,positive shorter,73,0.005479452054794521,-0.018487607301233666,0.02944651141082271,sensitivity
+puntuguese,"real - random, ce, farthest",accuracy,length_cue,same length,289,0.008823529411764706,-0.005590247139554876,0.023237305963084286,sensitivity
+puntuguese,"real - random, ce, farthest",accuracy,length_cue,positive longer,208,0.0031249999999999997,-0.00876311025062221,0.015013110250622208,sensitivity
+puntuguese,"real - random, ce, farthest",accuracy,length_cue,positive longer - positive shorter,281,-0.0023544520547945204,-0.027014630397952356,0.022305726288363317,sensitivity
+puntuguese,"real - random, ce, farthest",exact,length_cue,positive shorter,73,0.00958904109589041,-0.028295021759154496,0.04747310395093532,sensitivity
+puntuguese,"real - random, ce, farthest",exact,length_cue,same length,289,0.016262975778546712,-0.009132650433913855,0.04165860199100728,sensitivity
+puntuguese,"real - random, ce, farthest",exact,length_cue,positive longer,208,0.004326923076923077,-0.020633457213906893,0.02928730336775305,sensitivity
+puntuguese,"real - random, ce, farthest",exact,length_cue,positive longer - positive shorter,281,-0.005262118018967333,-0.04311781857588039,0.032593582537945726,sensitivity
+puntuguese,"real - individual, ce, closest",accuracy,length_cue,positive shorter,73,-0.005479452054794521,-0.0550347443766852,0.04407584026709616,sensitivity
+puntuguese,"real - individual, ce, closest",accuracy,length_cue,same length,289,-0.026643598615916954,-0.07758952794694718,0.024302330715113264,sensitivity
+puntuguese,"real - individual, ce, closest",accuracy,length_cue,positive longer,208,-0.035576923076923075,-0.09934788528568854,0.02819403913184239,sensitivity
+puntuguese,"real - individual, ce, closest",accuracy,length_cue,positive longer - positive shorter,281,-0.030097471022128553,-0.0745096401927691,0.014314698148511985,sensitivity
+puntuguese,"real - individual, ce, closest",exact,length_cue,positive shorter,73,-0.0273972602739726,-0.12193107368689259,0.06713655313894738,sensitivity
+puntuguese,"real - individual, ce, closest",exact,length_cue,same length,289,-0.05640138408304498,-0.1580528165522175,0.04525004838612754,sensitivity
+puntuguese,"real - individual, ce, closest",exact,length_cue,positive longer,208,-0.06826923076923076,-0.191269036413652,0.05473057487519048,sensitivity
+puntuguese,"real - individual, ce, closest",exact,length_cue,positive longer - positive shorter,281,-0.04087197049525817,-0.10936331533311769,0.02761937434260136,sensitivity
+puntuguese,"real - individual, ce, farthest",accuracy,length_cue,positive shorter,73,-0.004794520547945205,-0.03158016966186789,0.02199112856597748,sensitivity
+puntuguese,"real - individual, ce, farthest",accuracy,length_cue,same length,289,0.0012110726643598615,-0.012003588483997196,0.014425733812716918,sensitivity
+puntuguese,"real - individual, ce, farthest",accuracy,length_cue,positive longer,208,0.005288461538461538,-0.007111711246329213,0.017688634323252288,sensitivity
+puntuguese,"real - individual, ce, farthest",accuracy,length_cue,positive longer - positive shorter,281,0.010082982086406744,-0.018421648311641017,0.038587612484454505,sensitivity
+puntuguese,"real - individual, ce, farthest",exact,length_cue,positive shorter,73,-0.00821917808219178,-0.04784118125405461,0.031402825089671044,sensitivity
+puntuguese,"real - individual, ce, farthest",exact,length_cue,same length,289,0.0006920415224913497,-0.024605396519829077,0.025989479564811777,sensitivity
+puntuguese,"real - individual, ce, farthest",exact,length_cue,positive longer,208,0.009615384615384614,-0.015346755551800482,0.03457752478256971,sensitivity
+puntuguese,"real - individual, ce, farthest",exact,length_cue,positive longer - positive shorter,281,0.017834562697576394,-0.027125026109668573,0.06279415150482136,sensitivity
+puntuguese,"random - individual, ce, closest",accuracy,length_cue,positive shorter,73,0.00684931506849315,-0.014729322895293277,0.028427953032279577,sensitivity
+puntuguese,"random - individual, ce, closest",accuracy,length_cue,same length,289,0.0,-0.011843954776012964,0.011843954776012964,sensitivity
+puntuguese,"random - individual, ce, closest",accuracy,length_cue,positive longer,208,-0.0007211538461538465,-0.014333369016022812,0.012891061323715118,sensitivity
+puntuguese,"random - individual, ce, closest",accuracy,length_cue,positive longer - positive shorter,281,-0.0075704689146469965,-0.03305069393683749,0.017909756107543494,sensitivity
+puntuguese,"random - individual, ce, closest",exact,length_cue,positive shorter,73,0.00410958904109589,-0.03726947213713571,0.045488650219327485,sensitivity
+puntuguese,"random - individual, ce, closest",exact,length_cue,same length,289,-0.006574394463667821,-0.029052653653829596,0.015903864726493955,sensitivity
+puntuguese,"random - individual, ce, closest",exact,length_cue,positive longer,208,0.002403846153846155,-0.023700061516496035,0.028507753824188346,sensitivity
+puntuguese,"random - individual, ce, closest",exact,length_cue,positive longer - positive shorter,281,-0.0017057428872497358,-0.048607173867714036,0.045195688093214566,sensitivity
+puntuguese,"random - individual, ce, farthest",accuracy,length_cue,positive shorter,73,-0.010273972602739725,-0.032412798912537344,0.011864853707057896,sensitivity
+puntuguese,"random - individual, ce, farthest",accuracy,length_cue,same length,289,-0.007612456747404843,-0.02259530588036168,0.007370392385551993,sensitivity
+puntuguese,"random - individual, ce, farthest",accuracy,length_cue,positive longer,208,0.002163461538461539,-0.008702943338508752,0.01302986641543183,sensitivity
+puntuguese,"random - individual, ce, farthest",accuracy,length_cue,positive longer - positive shorter,281,0.012437434141201265,-0.01497798089450716,0.03985284917690969,sensitivity
+puntuguese,"random - individual, ce, farthest",exact,length_cue,positive shorter,73,-0.01780821917808219,-0.054000498885101514,0.018384060528937127,sensitivity
+puntuguese,"random - individual, ce, farthest",exact,length_cue,same length,289,-0.015570934256055366,-0.04171998720203193,0.010578118689921204,sensitivity
+puntuguese,"random - individual, ce, farthest",exact,length_cue,positive longer,208,0.005288461538461538,-0.01548052678717285,0.026057449864095923,sensitivity
+puntuguese,"random - individual, ce, farthest",exact,length_cue,positive longer - positive shorter,281,0.02309668071654373,-0.020316785872412556,0.0665101473055,sensitivity
+puntuguese,"margin - ce, real, closest",accuracy,length_cue,positive shorter,73,0.010273972602739725,-0.0346956305486658,0.05524357575414525,sensitivity
+puntuguese,"margin - ce, real, closest",accuracy,length_cue,same length,289,0.01591695501730104,-0.0312912307134465,0.06312514074804858,sensitivity
+puntuguese,"margin - ce, real, closest",accuracy,length_cue,positive longer,208,0.03269230769230769,-0.03266698468292173,0.0980516000675371,sensitivity
+puntuguese,"margin - ce, real, closest",accuracy,length_cue,positive longer - positive shorter,281,0.022418335089567965,-0.018859150313841385,0.06369582049297731,sensitivity
+puntuguese,"margin - ce, real, closest",exact,length_cue,positive shorter,73,0.03150684931506849,-0.05376436469704242,0.1167780633271794,sensitivity
+puntuguese,"margin - ce, real, closest",exact,length_cue,same length,289,0.032525951557093424,-0.0593911410978078,0.12444304421199465,sensitivity
+puntuguese,"margin - ce, real, closest",exact,length_cue,positive longer,208,0.06346153846153844,-0.06524683819208153,0.1921699151151584,sensitivity
+puntuguese,"margin - ce, real, closest",exact,length_cue,positive longer - positive shorter,281,0.03195468914646997,-0.039585561909071657,0.1034949402020116,sensitivity
+puntuguese,"margin - ce, real, farthest",accuracy,length_cue,positive shorter,73,-0.019863013698630135,-0.043029404433701256,0.0033033770364409853,sensitivity
+puntuguese,"margin - ce, real, farthest",accuracy,length_cue,same length,289,-0.006055363321799309,-0.0169332691490044,0.004822542505405782,sensitivity
+puntuguese,"margin - ce, real, farthest",accuracy,length_cue,positive longer,208,-0.006009615384615385,-0.019577486499730477,0.007558255730499708,sensitivity
+puntuguese,"margin - ce, real, farthest",accuracy,length_cue,positive longer - positive shorter,281,0.013853398314014751,-0.015197317373076571,0.042904114001106074,sensitivity
+puntuguese,"margin - ce, real, farthest",exact,length_cue,positive shorter,73,-0.036986301369863014,-0.08162418020953098,0.007651577469804952,sensitivity
+puntuguese,"margin - ce, real, farthest",exact,length_cue,same length,289,-0.015224913494809691,-0.0346181335709223,0.004168306581302914,sensitivity
+puntuguese,"margin - ce, real, farthest",exact,length_cue,positive longer,208,-0.012019230769230772,-0.039058617964673185,0.015020156426211642,sensitivity
+puntuguese,"margin - ce, real, farthest",exact,length_cue,positive longer - positive shorter,281,0.02496707060063224,-0.033753988066845236,0.08368812926810971,sensitivity
+puntuguese,"margin - ce, random, closest",accuracy,length_cue,positive shorter,73,0.0,-0.018469086731404363,0.018469086731404363,sensitivity
+puntuguese,"margin - ce, random, closest",accuracy,length_cue,same length,289,0.003633217993079585,-0.00986540163849056,0.01713183762464973,sensitivity
+puntuguese,"margin - ce, random, closest",accuracy,length_cue,positive longer,208,0.005528846153846154,-0.00654591277051796,0.01760360507821027,sensitivity
+puntuguese,"margin - ce, random, closest",accuracy,length_cue,positive longer - positive shorter,281,0.005528846153846153,-0.016171621075426072,0.027229313383118375,sensitivity
+puntuguese,"margin - ce, random, closest",exact,length_cue,positive shorter,73,0.0,-0.02984955908037636,0.02984955908037636,sensitivity
+puntuguese,"margin - ce, random, closest",exact,length_cue,same length,289,0.010380622837370243,-0.011394071427533773,0.03215531710227426,sensitivity
+puntuguese,"margin - ce, random, closest",exact,length_cue,positive longer,208,0.010576923076923078,-0.00824317796332931,0.029397024117175465,sensitivity
+puntuguese,"margin - ce, random, closest",exact,length_cue,positive longer - positive shorter,281,0.010576923076923078,-0.025356078612353585,0.04650992476619974,sensitivity
+puntuguese,"margin - ce, random, farthest",accuracy,length_cue,positive shorter,73,0.005479452054794521,-0.01489932059746932,0.025858224707058362,sensitivity
+puntuguese,"margin - ce, random, farthest",accuracy,length_cue,same length,289,-0.0005190311418685125,-0.015103949579330448,0.014065887295593422,sensitivity
+puntuguese,"margin - ce, random, farthest",accuracy,length_cue,positive longer,208,-0.0021634615384615386,-0.01576655062943437,0.011439627552511294,sensitivity
+puntuguese,"margin - ce, random, farthest",accuracy,length_cue,positive longer - positive shorter,281,-0.007642913593256058,-0.02961900162978074,0.014333174443268626,sensitivity
+puntuguese,"margin - ce, random, farthest",exact,length_cue,positive shorter,73,0.0027397260273972603,-0.030622929610381714,0.036102381665176236,sensitivity
+puntuguese,"margin - ce, random, farthest",exact,length_cue,same length,289,-0.0017301038062283729,-0.027775707684289237,0.02431550007183249,sensitivity
+puntuguese,"margin - ce, random, farthest",exact,length_cue,positive longer,208,-0.00625,-0.028541205987993805,0.0160412059879938,sensitivity
+puntuguese,"margin - ce, random, farthest",exact,length_cue,positive longer - positive shorter,281,-0.00898972602739726,-0.04767844968458664,0.02969899762979212,sensitivity
+puntuguese,"real margin - individual ce, closest",accuracy,length_cue,positive shorter,73,0.004794520547945205,-0.022183487723454402,0.031772528819344815,sensitivity
+puntuguese,"real margin - individual ce, closest",accuracy,length_cue,same length,289,-0.010726643598615918,-0.02448636703601908,0.003033079838787242,sensitivity
+puntuguese,"real margin - individual ce, closest",accuracy,length_cue,positive longer,208,-0.002884615384615384,-0.019868051604482722,0.014098820835251952,sensitivity
+puntuguese,"real margin - individual ce, closest",accuracy,length_cue,positive longer - positive shorter,281,-0.007679135932560592,-0.04204586289803528,0.026687591032914095,sensitivity
+puntuguese,"real margin - individual ce, closest",exact,length_cue,positive shorter,73,0.00410958904109589,-0.04091558757600988,0.04913476565820166,sensitivity
+puntuguese,"real margin - individual ce, closest",exact,length_cue,same length,289,-0.023875432525951555,-0.05086544625099222,0.0031145811990891115,sensitivity
+puntuguese,"real margin - individual ce, closest",exact,length_cue,positive longer,208,-0.004807692307692308,-0.03680928096259177,0.02719389634720715,sensitivity
+puntuguese,"real margin - individual ce, closest",exact,length_cue,positive longer - positive shorter,281,-0.008917281348788197,-0.06387472875138556,0.046040166053809166,sensitivity
+puntuguese,"real margin - individual ce, farthest",accuracy,length_cue,positive shorter,73,-0.02465753424657534,-0.051378186117949066,0.00206311762479839,sensitivity
+puntuguese,"real margin - individual ce, farthest",accuracy,length_cue,same length,289,-0.004844290657439447,-0.019527820029577446,0.00983923871469855,sensitivity
+puntuguese,"real margin - individual ce, farthest",accuracy,length_cue,positive longer,208,-0.0007211538461538455,-0.016210564924904795,0.014768257232597105,sensitivity
+puntuguese,"real margin - individual ce, farthest",accuracy,length_cue,positive longer - positive shorter,281,0.023936380400421498,-0.006699974310950863,0.05457273511179386,sensitivity
+puntuguese,"real margin - individual ce, farthest",exact,length_cue,positive shorter,73,-0.04520547945205479,-0.09840198023494531,0.007991021330835735,sensitivity
+puntuguese,"real margin - individual ce, farthest",exact,length_cue,same length,289,-0.01453287197231834,-0.04086877626946517,0.011803032324828492,sensitivity
+puntuguese,"real margin - individual ce, farthest",exact,length_cue,positive longer,208,-0.0024038461538461544,-0.03417535978474585,0.02936766747705354,sensitivity
+puntuguese,"real margin - individual ce, farthest",exact,length_cue,positive longer - positive shorter,281,0.04280163329820864,-0.024665566298280782,0.11026883289469805,sensitivity
+puntuguese,"closest - farthest, individual ce",accuracy,length_cue,positive shorter,73,0.003424657534246575,-0.03743722595882005,0.0442865410273132,sensitivity
+puntuguese,"closest - farthest, individual ce",accuracy,length_cue,same length,289,0.013148788927335639,-0.008333007968544333,0.03463058582321561,sensitivity
+puntuguese,"closest - farthest, individual ce",accuracy,length_cue,positive longer,208,-0.04014423076923077,-0.06383486417906231,-0.016453597359399226,sensitivity
+puntuguese,"closest - farthest, individual ce",accuracy,length_cue,positive longer - positive shorter,281,-0.04356888830347734,-0.08933629706931775,0.002198520462363074,sensitivity
+puntuguese,"closest - farthest, individual ce",exact,length_cue,positive shorter,73,0.00821917808219178,-0.061574527170564976,0.07801288333494853,sensitivity
+puntuguese,"closest - farthest, individual ce",exact,length_cue,same length,289,0.03356401384083045,-0.004655672280891754,0.07178369996255266,sensitivity
+puntuguese,"closest - farthest, individual ce",exact,length_cue,positive longer,208,-0.0625,-0.10452695016572462,-0.020473049834275378,sensitivity
+puntuguese,"closest - farthest, individual ce",exact,length_cue,positive longer - positive shorter,281,-0.07071917808219177,-0.14896618282530327,0.007527826660919737,sensitivity
+puntuguese,"closest - farthest, random ce",accuracy,length_cue,positive shorter,73,0.02054794520547945,-0.020831932715382286,0.06192782312634119,sensitivity
+puntuguese,"closest - farthest, random ce",accuracy,length_cue,same length,289,0.020761245674740487,0.00031545645759352425,0.04120703489188745,sensitivity
+puntuguese,"closest - farthest, random ce",accuracy,length_cue,positive longer,208,-0.043028846153846154,-0.06608420886059146,-0.019973483447100836,sensitivity
+puntuguese,"closest - farthest, random ce",accuracy,length_cue,positive longer - positive shorter,281,-0.0635767913593256,-0.11053844777850622,-0.016615134940145,sensitivity
+puntuguese,"closest - farthest, random ce",exact,length_cue,positive shorter,73,0.03013698630136986,-0.033148817811037345,0.09342279041377707,sensitivity
+puntuguese,"closest - farthest, random ce",exact,length_cue,same length,289,0.04256055363321799,0.007160766718958773,0.07796034054747722,sensitivity
+puntuguese,"closest - farthest, random ce",exact,length_cue,positive longer,208,-0.06538461538461537,-0.10642841408718437,-0.024340816682046386,sensitivity
+puntuguese,"closest - farthest, random ce",exact,length_cue,positive longer - positive shorter,281,-0.09552160168598525,-0.16999869024738562,-0.021044513124584885,sensitivity
+puntuguese,"closest - farthest, real ce",accuracy,length_cue,positive shorter,73,0.0027397260273972603,-0.05079271946727392,0.05627217152206845,sensitivity
+puntuguese,"closest - farthest, real ce",accuracy,length_cue,same length,289,-0.01470588235294118,-0.06287567762325164,0.03346391291736928,sensitivity
+puntuguese,"closest - farthest, real ce",accuracy,length_cue,positive longer,208,-0.08100961538461539,-0.14622157871206892,-0.015797652057161868,sensitivity
+puntuguese,"closest - farthest, real ce",accuracy,length_cue,positive longer - positive shorter,281,-0.08374934141201265,-0.13745699151175128,-0.03004169131227402,sensitivity
+puntuguese,"closest - farthest, real ce",exact,length_cue,positive shorter,73,-0.010958904109589041,-0.11128583449796427,0.08936802627878619,sensitivity
+puntuguese,"closest - farthest, real ce",exact,length_cue,same length,289,-0.023529411764705885,-0.11935969125119421,0.07230086772178244,sensitivity
+puntuguese,"closest - farthest, real ce",exact,length_cue,positive longer,208,-0.14038461538461539,-0.2692246563340531,-0.011544574435177674,sensitivity
+puntuguese,"closest - farthest, real ce",exact,length_cue,positive longer - positive shorter,281,-0.12942571127502636,-0.21480194341710912,-0.04404947913294359,sensitivity
+puntuguese,"closest - farthest, random margin",accuracy,length_cue,positive shorter,73,0.01506849315068493,-0.024941682545014977,0.05507866884638484,sensitivity
+puntuguese,"closest - farthest, random margin",accuracy,length_cue,same length,289,0.02491349480968858,0.005654814382550638,0.044172175236826525,sensitivity
+puntuguese,"closest - farthest, random margin",accuracy,length_cue,positive longer,208,-0.03533653846153846,-0.059842490442463904,-0.010830586480613018,sensitivity
+puntuguese,"closest - farthest, random margin",accuracy,length_cue,positive longer - positive shorter,281,-0.05040503161222339,-0.0981616765782738,-0.0026483866461729927,sensitivity
+puntuguese,"closest - farthest, random margin",exact,length_cue,positive shorter,73,0.0273972602739726,-0.03690046864516097,0.09169498919310617,sensitivity
+puntuguese,"closest - farthest, random margin",exact,length_cue,same length,289,0.054671280276816614,0.01947098882381334,0.08987157172981988,sensitivity
+puntuguese,"closest - farthest, random margin",exact,length_cue,positive longer,208,-0.048557692307692316,-0.0886842817721386,-0.008431102843246024,sensitivity
+puntuguese,"closest - farthest, random margin",exact,length_cue,positive longer - positive shorter,281,-0.0759549525816649,-0.1535818741899609,0.0016719690266310677,sensitivity
+puntuguese,"closest - farthest, real margin",accuracy,length_cue,positive shorter,73,0.03287671232876712,-0.007636239188222878,0.07338966384575712,sensitivity
+puntuguese,"closest - farthest, real margin",accuracy,length_cue,same length,289,0.00726643598615917,-0.011566215511879585,0.026099087484197925,sensitivity
+puntuguese,"closest - farthest, real margin",accuracy,length_cue,positive longer,208,-0.04230769230769231,-0.06543046803373065,-0.019184916581653978,sensitivity
+puntuguese,"closest - farthest, real margin",accuracy,length_cue,positive longer - positive shorter,281,-0.07518440463645942,-0.12252783912157747,-0.027840970151341377,sensitivity
+puntuguese,"closest - farthest, real margin",exact,length_cue,positive shorter,73,0.05753424657534245,-0.007319709566229904,0.1223882027169148,sensitivity
+puntuguese,"closest - farthest, real margin",exact,length_cue,same length,289,0.024221453287197235,-0.010226115077215638,0.05866902165161011,sensitivity
+puntuguese,"closest - farthest, real margin",exact,length_cue,positive longer,208,-0.06490384615384616,-0.10698927400136374,-0.02281841830632858,sensitivity
+puntuguese,"closest - farthest, real margin",exact,length_cue,positive longer - positive shorter,281,-0.12243809272918862,-0.20098174672119545,-0.043894438737181796,sensitivity
+imdb_cad,"real - random, margin, closest",accuracy,length_cue,positive shorter,314,-0.0011146496815286624,-0.010620491297938935,0.00839119193488161,sensitivity
+imdb_cad,"real - random, margin, closest",accuracy,length_cue,same length,51,-0.000980392156862745,-0.02057793848439938,0.01861715417067389,sensitivity
+imdb_cad,"real - random, margin, closest",accuracy,length_cue,positive longer,122,0.0020491803278688526,-0.007640982879749722,0.011739343535487428,sensitivity
+imdb_cad,"real - random, margin, closest",accuracy,length_cue,positive longer - positive shorter,436,0.0031638300093975147,-0.009371704201076258,0.015699364219871288,sensitivity
+imdb_cad,"real - random, margin, closest",exact,length_cue,positive shorter,314,-0.0015923566878980888,-0.019884545081499224,0.016699831705703046,sensitivity
+imdb_cad,"real - random, margin, closest",exact,length_cue,same length,51,-0.00196078431372549,-0.04347022542447768,0.0395486567970267,sensitivity
+imdb_cad,"real - random, margin, closest",exact,length_cue,positive longer,122,0.004918032786885246,-0.01456650107861851,0.024402566652389004,sensitivity
+imdb_cad,"real - random, margin, closest",exact,length_cue,positive longer - positive shorter,436,0.006510389474783334,-0.018591160143271862,0.03161193909283853,sensitivity
+imdb_cad,"real - random, margin, farthest",accuracy,length_cue,positive shorter,314,-0.0003184713375796175,-0.007584192012350566,0.00694724933719133,sensitivity
+imdb_cad,"real - random, margin, farthest",accuracy,length_cue,same length,51,0.0,-0.014327519988516287,0.014327519988516287,sensitivity
+imdb_cad,"real - random, margin, farthest",accuracy,length_cue,positive longer,122,-0.0004098360655737706,-0.011495449603515211,0.01067577747236767,sensitivity
+imdb_cad,"real - random, margin, farthest",accuracy,length_cue,positive longer - positive shorter,436,-9.136472799415319e-05,-0.013380912553031215,0.013198183097042909,sensitivity
+imdb_cad,"real - random, margin, farthest",exact,length_cue,positive shorter,314,-1.7347234759768072e-19,-0.01348587018293479,0.01348587018293479,sensitivity
+imdb_cad,"real - random, margin, farthest",exact,length_cue,same length,51,0.0,-0.02726054654758857,0.02726054654758857,sensitivity
+imdb_cad,"real - random, margin, farthest",exact,length_cue,positive longer,122,-0.0024590163934426227,-0.02448991606266859,0.019571883275783342,sensitivity
+imdb_cad,"real - random, margin, farthest",exact,length_cue,positive longer - positive shorter,436,-0.0024590163934426223,-0.027911661102943963,0.022993628316058716,sensitivity
+imdb_cad,"real - random, ce, closest",accuracy,length_cue,positive shorter,314,0.0014331210191082804,-0.004785637666109869,0.007651879704326429,sensitivity
+imdb_cad,"real - random, ce, closest",accuracy,length_cue,same length,51,0.002941176470588236,-0.014705247499240237,0.020587600440416708,sensitivity
+imdb_cad,"real - random, ce, closest",accuracy,length_cue,positive longer,122,0.002049180327868852,-0.012585142689129955,0.016683503344867658,sensitivity
+imdb_cad,"real - random, ce, closest",accuracy,length_cue,positive longer - positive shorter,436,0.0006160593087605715,-0.014300640261425301,0.015532758878946444,sensitivity
+imdb_cad,"real - random, ce, closest",exact,length_cue,positive shorter,314,0.0028662420382165607,-0.008401362620917292,0.014133846697350412,sensitivity
+imdb_cad,"real - random, ce, closest",exact,length_cue,same length,51,0.007843137254901962,-0.02560605603035889,0.04129233054016281,sensitivity
+imdb_cad,"real - random, ce, closest",exact,length_cue,positive longer,122,0.005737704918032788,-0.02212332485399792,0.0335987346900635,sensitivity
+imdb_cad,"real - random, ce, closest",exact,length_cue,positive longer - positive shorter,436,0.002871462879816227,-0.026540752638357805,0.03228367839799026,sensitivity
+imdb_cad,"real - random, ce, farthest",accuracy,length_cue,positive shorter,314,0.0038216560509554145,-0.004690493157654322,0.012333805259565152,sensitivity
+imdb_cad,"real - random, ce, farthest",accuracy,length_cue,same length,51,-0.0029411764705882353,-0.02016232024617882,0.01427996730500235,sensitivity
+imdb_cad,"real - random, ce, farthest",accuracy,length_cue,positive longer,122,0.0004098360655737705,-0.010839900696732668,0.011659572827880209,sensitivity
+imdb_cad,"real - random, ce, farthest",accuracy,length_cue,positive longer - positive shorter,436,-0.0034118199853816434,-0.01560266015215871,0.008779020181395421,sensitivity
+imdb_cad,"real - random, ce, farthest",exact,length_cue,positive shorter,314,0.007643312101910829,-0.008495285089609995,0.023781909293431654,sensitivity
+imdb_cad,"real - random, ce, farthest",exact,length_cue,same length,51,-0.00392156862745098,-0.03858603152877576,0.0307428942738738,sensitivity
+imdb_cad,"real - random, ce, farthest",exact,length_cue,positive longer,122,0.0016393442622950807,-0.020862036965302554,0.02414072548989272,sensitivity
+imdb_cad,"real - random, ce, farthest",exact,length_cue,positive longer - positive shorter,436,-0.006003967839615748,-0.03064580724446257,0.018637871565231074,sensitivity
+imdb_cad,"real - individual, ce, closest",accuracy,length_cue,positive shorter,314,0.0017515923566878981,-0.004676753177167715,0.00817993789054351,sensitivity
+imdb_cad,"real - individual, ce, closest",accuracy,length_cue,same length,51,0.00784313725490196,-0.011869914247532445,0.027556188757336366,sensitivity
+imdb_cad,"real - individual, ce, closest",accuracy,length_cue,positive longer,122,0.0004098360655737703,-0.012071231304518567,0.012890903435666108,sensitivity
+imdb_cad,"real - individual, ce, closest",accuracy,length_cue,positive longer - positive shorter,436,-0.0013417562911141275,-0.014919832465581555,0.012236319883353301,sensitivity
+imdb_cad,"real - individual, ce, closest",exact,length_cue,positive shorter,314,0.003821656050955414,-0.009760997570222411,0.017404309672133238,sensitivity
+imdb_cad,"real - individual, ce, closest",exact,length_cue,same length,51,0.01764705882352941,-0.02390682644168142,0.05920094408874024,sensitivity
+imdb_cad,"real - individual, ce, closest",exact,length_cue,positive longer,122,6.938893903907229e-19,-0.0237887716438681,0.0237887716438681,sensitivity
+imdb_cad,"real - individual, ce, closest",exact,length_cue,positive longer - positive shorter,436,-0.003821656050955413,-0.02982196125216061,0.022178649150249783,sensitivity
+imdb_cad,"real - individual, ce, farthest",accuracy,length_cue,positive shorter,314,0.0031847133757961776,-0.003311834734179733,0.00968126148577209,sensitivity
+imdb_cad,"real - individual, ce, farthest",accuracy,length_cue,same length,51,-0.005882352941176471,-0.02420530615418424,0.0124406002718313,sensitivity
+imdb_cad,"real - individual, ce, farthest",accuracy,length_cue,positive longer,122,-0.0032786885245901635,-0.016271542285228466,0.00971416523604814,sensitivity
+imdb_cad,"real - individual, ce, farthest",accuracy,length_cue,positive longer - positive shorter,436,-0.006463401900386341,-0.0194559465450502,0.00652914274427752,sensitivity
+imdb_cad,"real - individual, ce, farthest",exact,length_cue,positive shorter,314,0.0070063694267515925,-0.005897413038176914,0.0199101518916801,sensitivity
+imdb_cad,"real - individual, ce, farthest",exact,length_cue,same length,51,-0.0058823529411764705,-0.041165802563151804,0.029401096680798863,sensitivity
+imdb_cad,"real - individual, ce, farthest",exact,length_cue,positive longer,122,-0.0057377049180327875,-0.031111239453164866,0.01963582961709929,sensitivity
+imdb_cad,"real - individual, ce, farthest",exact,length_cue,positive longer - positive shorter,436,-0.01274407434478438,-0.03864979637633206,0.013161647686763304,sensitivity
+imdb_cad,"random - individual, ce, closest",accuracy,length_cue,positive shorter,314,0.0003184713375796181,-0.0072058522683302855,0.007842794943489521,sensitivity
+imdb_cad,"random - individual, ce, closest",accuracy,length_cue,same length,51,0.004901960784313725,-0.012371190082114982,0.022175111650742433,sensitivity
+imdb_cad,"random - individual, ce, closest",accuracy,length_cue,positive longer,122,-0.0016393442622950817,-0.01286195477840592,0.009583266253815755,sensitivity
+imdb_cad,"random - individual, ce, closest",accuracy,length_cue,positive longer - positive shorter,436,-0.0019578155998747,-0.013455431657360933,0.009539800457611533,sensitivity
+imdb_cad,"random - individual, ce, closest",exact,length_cue,positive shorter,314,0.0009554140127388531,-0.013263159129513362,0.015173987154991068,sensitivity
+imdb_cad,"random - individual, ce, closest",exact,length_cue,same length,51,0.00980392156862745,-0.02591800549621237,0.04552584863346727,sensitivity
+imdb_cad,"random - individual, ce, closest",exact,length_cue,positive longer,122,-0.0057377049180327875,-0.026887855502589,0.015412445666523424,sensitivity
+imdb_cad,"random - individual, ce, closest",exact,length_cue,positive longer - positive shorter,436,-0.006693118930771641,-0.028870181287541295,0.015483943425998011,sensitivity
+imdb_cad,"random - individual, ce, farthest",accuracy,length_cue,positive shorter,314,-0.0006369426751592361,-0.00915040156369452,0.00787651621337605,sensitivity
+imdb_cad,"random - individual, ce, farthest",accuracy,length_cue,same length,51,-0.0029411764705882353,-0.0204163294773397,0.014533976536163229,sensitivity
+imdb_cad,"random - individual, ce, farthest",accuracy,length_cue,positive longer,122,-0.0036885245901639345,-0.015935098588803282,0.008558049408475415,sensitivity
+imdb_cad,"random - individual, ce, farthest",accuracy,length_cue,positive longer - positive shorter,436,-0.003051581915004699,-0.017970038452572085,0.011866874622562688,sensitivity
+imdb_cad,"random - individual, ce, farthest",exact,length_cue,positive shorter,314,-0.0006369426751592362,-0.01729726124529032,0.01602337589497185,sensitivity
+imdb_cad,"random - individual, ce, farthest",exact,length_cue,same length,51,-0.00196078431372549,-0.035186289797105044,0.031264721169654064,sensitivity
+imdb_cad,"random - individual, ce, farthest",exact,length_cue,positive longer,122,-0.007377049180327869,-0.032006420918898604,0.01725232255824287,sensitivity
+imdb_cad,"random - individual, ce, farthest",exact,length_cue,positive longer - positive shorter,436,-0.0067401065051686335,-0.036188184801061646,0.022707971790724382,sensitivity
+imdb_cad,"margin - ce, real, closest",accuracy,length_cue,positive shorter,314,-0.0031847133757961785,-0.011409135140275084,0.005039708388682728,sensitivity
+imdb_cad,"margin - ce, real, closest",accuracy,length_cue,same length,51,-0.008823529411764706,-0.03220802070185248,0.014560961878323071,sensitivity
+imdb_cad,"margin - ce, real, closest",accuracy,length_cue,positive longer,122,0.004098360655737705,-0.006333582244232518,0.014530303555707929,sensitivity
+imdb_cad,"margin - ce, real, closest",accuracy,length_cue,positive longer - positive shorter,436,0.0072830740315338845,-0.0028561040924171477,0.017422252155484916,sensitivity
+imdb_cad,"margin - ce, real, closest",exact,length_cue,positive shorter,314,-0.006369426751592358,-0.02203724392504583,0.009298390421861112,sensitivity
+imdb_cad,"margin - ce, real, closest",exact,length_cue,same length,51,-0.021568627450980392,-0.06728111763906933,0.02414386273710855,sensitivity
+imdb_cad,"margin - ce, real, closest",exact,length_cue,positive longer,122,0.008196721311475409,-0.012491414132756389,0.028884856755707206,sensitivity
+imdb_cad,"margin - ce, real, closest",exact,length_cue,positive longer - positive shorter,436,0.014566148063067766,-0.004416182359026495,0.03354847848516203,sensitivity
+imdb_cad,"margin - ce, real, farthest",accuracy,length_cue,positive shorter,314,-0.0017515923566878981,-0.00820263859692656,0.004699453883550765,sensitivity
+imdb_cad,"margin - ce, real, farthest",accuracy,length_cue,same length,51,-0.004901960784313725,-0.018192521799050506,0.008388600230423055,sensitivity
+imdb_cad,"margin - ce, real, farthest",accuracy,length_cue,positive longer,122,0.002049180327868852,-0.011693194238843987,0.01579155489458169,sensitivity
+imdb_cad,"margin - ce, real, farthest",accuracy,length_cue,positive longer - positive shorter,436,0.003800772684556751,-0.010397026615106629,0.01799857198422013,sensitivity
+imdb_cad,"margin - ce, real, farthest",exact,length_cue,positive shorter,314,-0.003821656050955414,-0.016677928484083282,0.009034616382172456,sensitivity
+imdb_cad,"margin - ce, real, farthest",exact,length_cue,same length,51,-0.00980392156862745,-0.03707392832688368,0.01746608518962878,sensitivity
+imdb_cad,"margin - ce, real, farthest",exact,length_cue,positive longer,122,0.0024590163934426227,-0.023907329354360466,0.028825362141245713,sensitivity
+imdb_cad,"margin - ce, real, farthest",exact,length_cue,positive longer - positive shorter,436,0.006280672444398038,-0.022100280012842182,0.03466162490163826,sensitivity
+imdb_cad,"margin - ce, random, closest",accuracy,length_cue,positive shorter,314,-0.0006369426751592357,-0.0051015013642047346,0.0038276160138862635,sensitivity
+imdb_cad,"margin - ce, random, closest",accuracy,length_cue,same length,51,-0.004901960784313725,-0.01800045055318895,0.0081965289845615,sensitivity
+imdb_cad,"margin - ce, random, closest",accuracy,length_cue,positive longer,122,0.004098360655737705,-0.007392070165963423,0.015588791477438833,sensitivity
+imdb_cad,"margin - ce, random, closest",accuracy,length_cue,positive longer - positive shorter,436,0.004735303330896941,-0.008682285009474718,0.018152891671268597,sensitivity
+imdb_cad,"margin - ce, random, closest",exact,length_cue,positive shorter,314,-0.0019108280254777077,-0.011172603718223947,0.007350947667268531,sensitivity
+imdb_cad,"margin - ce, random, closest",exact,length_cue,same length,51,-0.011764705882352941,-0.038325266091846916,0.014795854327141037,sensitivity
+imdb_cad,"margin - ce, random, closest",exact,length_cue,positive longer,122,0.009016393442622951,-0.014284552176723564,0.032317339061969465,sensitivity
+imdb_cad,"margin - ce, random, closest",exact,length_cue,positive longer - positive shorter,436,0.01092722146810066,-0.01679063075503815,0.03864507369123947,sensitivity
+imdb_cad,"margin - ce, random, farthest",accuracy,length_cue,positive shorter,314,0.002388535031847134,-0.004938579872924871,0.00971564993661914,sensitivity
+imdb_cad,"margin - ce, random, farthest",accuracy,length_cue,same length,51,-0.00784313725490196,-0.02445882795350918,0.008772553443705259,sensitivity
+imdb_cad,"margin - ce, random, farthest",accuracy,length_cue,positive longer,122,0.0028688524590163933,-0.007523409745161617,0.013261114663194403,sensitivity
+imdb_cad,"margin - ce, random, farthest",accuracy,length_cue,positive longer - positive shorter,436,0.00048031742716925994,-0.010089024106627383,0.011049658960965901,sensitivity
+imdb_cad,"margin - ce, random, farthest",exact,length_cue,positive shorter,314,0.0038216560509554145,-0.00997696271582327,0.017620274817734097,sensitivity
+imdb_cad,"margin - ce, random, farthest",exact,length_cue,same length,51,-0.013725490196078433,-0.04697452549444638,0.01952354510228952,sensitivity
+imdb_cad,"margin - ce, random, farthest",exact,length_cue,positive longer,122,0.006557377049180328,-0.014269911853205924,0.027384665951566578,sensitivity
+imdb_cad,"margin - ce, random, farthest",exact,length_cue,positive longer - positive shorter,436,0.002735720998224914,-0.018428770088952714,0.02390021208540254,sensitivity
+imdb_cad,"real margin - individual ce, closest",accuracy,length_cue,positive shorter,314,-0.0014331210191082804,-0.009413840728947123,0.006547598690730563,sensitivity
+imdb_cad,"real margin - individual ce, closest",accuracy,length_cue,same length,51,-0.000980392156862745,-0.018056707602301637,0.016095923288576147,sensitivity
+imdb_cad,"real margin - individual ce, closest",accuracy,length_cue,positive longer,122,0.004508196721311475,-0.006271597522966155,0.015287990965589105,sensitivity
+imdb_cad,"real margin - individual ce, closest",accuracy,length_cue,positive longer - positive shorter,436,0.0059413177404197565,-0.006183707478399279,0.01806634295923879,sensitivity
+imdb_cad,"real margin - individual ce, closest",exact,length_cue,positive shorter,314,-0.002547770700636943,-0.017491507444986662,0.012395966043712778,sensitivity
+imdb_cad,"real margin - individual ce, closest",exact,length_cue,same length,51,-0.00392156862745098,-0.0381068278281127,0.03026369057321074,sensitivity
+imdb_cad,"real margin - individual ce, closest",exact,length_cue,positive longer,122,0.00819672131147541,-0.012771490890312232,0.029164933513263054,sensitivity
+imdb_cad,"real margin - individual ce, closest",exact,length_cue,positive longer - positive shorter,436,0.010744492012112352,-0.012364303869476395,0.0338532878937011,sensitivity
+imdb_cad,"real margin - individual ce, farthest",accuracy,length_cue,positive shorter,314,0.0014331210191082804,-0.004759693475036077,0.007625935513252637,sensitivity
+imdb_cad,"real margin - individual ce, farthest",accuracy,length_cue,same length,51,-0.010784313725490196,-0.029195294313417136,0.007626666862436744,sensitivity
+imdb_cad,"real margin - individual ce, farthest",accuracy,length_cue,positive longer,122,-0.0012295081967213116,-0.014581683634882164,0.01212266724143954,sensitivity
+imdb_cad,"real margin - individual ce, farthest",accuracy,length_cue,positive longer - positive shorter,436,-0.0026626292158295917,-0.01888745721904314,0.013562198787383956,sensitivity
+imdb_cad,"real margin - individual ce, farthest",exact,length_cue,positive shorter,314,0.0031847133757961785,-0.008784925647278473,0.015154352398870828,sensitivity
+imdb_cad,"real margin - individual ce, farthest",exact,length_cue,same length,51,-0.01568627450980392,-0.05172579200493619,0.020353242985328347,sensitivity
+imdb_cad,"real margin - individual ce, farthest",exact,length_cue,positive longer,122,-0.0032786885245901635,-0.03006641912962489,0.02350904208044456,sensitivity
+imdb_cad,"real margin - individual ce, farthest",exact,length_cue,positive longer - positive shorter,436,-0.0064634019003863424,-0.03882928226780353,0.025902478467030844,sensitivity
+imdb_cad,"closest - farthest, individual ce",accuracy,length_cue,positive shorter,314,0.0017515923566878984,-0.008309178849642187,0.011812363563017982,sensitivity
+imdb_cad,"closest - farthest, individual ce",accuracy,length_cue,same length,51,0.012745098039215686,-0.014831223019020581,0.04032141909745195,sensitivity
+imdb_cad,"closest - farthest, individual ce",accuracy,length_cue,positive longer,122,-0.0008196721311475405,-0.022989877187310034,0.021350532925014952,sensitivity
+imdb_cad,"closest - farthest, individual ce",accuracy,length_cue,positive longer - positive shorter,436,-0.0025712644878354398,-0.02639182317391724,0.021249294198246362,sensitivity
+imdb_cad,"closest - farthest, individual ce",exact,length_cue,positive shorter,314,0.003821656050955414,-0.015835280340286393,0.02347859244219722,sensitivity
+imdb_cad,"closest - farthest, individual ce",exact,length_cue,same length,51,0.03333333333333333,-0.01981567699558904,0.08648234366225571,sensitivity
+imdb_cad,"closest - farthest, individual ce",exact,length_cue,positive longer,122,3.4694469519536144e-19,-0.043825737549100935,0.043825737549100935,sensitivity
+imdb_cad,"closest - farthest, individual ce",exact,length_cue,positive longer - positive shorter,436,-0.003821656050955413,-0.05122712633687478,0.043583814234963957,sensitivity
+imdb_cad,"closest - farthest, random ce",accuracy,length_cue,positive shorter,314,0.002707006369426752,-0.006603601123129465,0.012017613861982968,sensitivity
+imdb_cad,"closest - farthest, random ce",accuracy,length_cue,same length,51,0.020588235294117647,-0.00750193574617437,0.04867840633440966,sensitivity
+imdb_cad,"closest - farthest, random ce",accuracy,length_cue,positive longer,122,0.0012295081967213114,-0.02167305224855759,0.02413206864200021,sensitivity
+imdb_cad,"closest - farthest, random ce",accuracy,length_cue,positive longer - positive shorter,436,-0.001477498172705439,-0.026032877236738517,0.023077880891327642,sensitivity
+imdb_cad,"closest - farthest, random ce",exact,length_cue,positive shorter,314,0.005414012738853504,-0.012553785104002185,0.02338181058170919,sensitivity
+imdb_cad,"closest - farthest, random ce",exact,length_cue,same length,51,0.045098039215686274,-0.010407451742568387,0.10060353017394094,sensitivity
+imdb_cad,"closest - farthest, random ce",exact,length_cue,positive longer,122,0.0016393442622950824,-0.044450961062220434,0.0477296495868106,sensitivity
+imdb_cad,"closest - farthest, random ce",exact,length_cue,positive longer - positive shorter,436,-0.003774668476558421,-0.05315431134051542,0.04560497438739858,sensitivity
+imdb_cad,"closest - farthest, real ce",accuracy,length_cue,positive shorter,314,0.0003184713375796178,-0.00928701780510215,0.009923960480261385,sensitivity
+imdb_cad,"closest - farthest, real ce",accuracy,length_cue,same length,51,0.026470588235294117,-0.003590367103771225,0.05653154357435946,sensitivity
+imdb_cad,"closest - farthest, real ce",accuracy,length_cue,positive longer,122,0.0028688524590163933,-0.019764411170029958,0.025502116088062743,sensitivity
+imdb_cad,"closest - farthest, real ce",accuracy,length_cue,positive longer - positive shorter,436,0.002550381121436776,-0.02189712772428837,0.02699788996716192,sensitivity
+imdb_cad,"closest - farthest, real ce",exact,length_cue,positive shorter,314,0.0006369426751592356,-0.0183304962729651,0.01960438162328357,sensitivity
+imdb_cad,"closest - farthest, real ce",exact,length_cue,same length,51,0.056862745098039215,-0.005553638908776887,0.11927912910485532,sensitivity
+imdb_cad,"closest - farthest, real ce",exact,length_cue,positive longer,122,0.005737704918032787,-0.0385368225071661,0.05001223234323167,sensitivity
+imdb_cad,"closest - farthest, real ce",exact,length_cue,positive longer - positive shorter,436,0.005100762242873549,-0.042627191311160086,0.052828715796907184,sensitivity
+imdb_cad,"closest - farthest, random margin",accuracy,length_cue,positive shorter,314,-0.0003184713375796185,-0.011659919998638975,0.01102297732347974,sensitivity
+imdb_cad,"closest - farthest, random margin",accuracy,length_cue,same length,51,0.023529411764705882,-0.009516496562799674,0.05657532009221144,sensitivity
+imdb_cad,"closest - farthest, random margin",accuracy,length_cue,positive longer,122,0.002459016393442623,-0.019512077049265435,0.024430109836150682,sensitivity
+imdb_cad,"closest - farthest, random margin",accuracy,length_cue,positive longer - positive shorter,436,0.002777487731022241,-0.022392523897008455,0.027947499359052937,sensitivity
+imdb_cad,"closest - farthest, random margin",exact,length_cue,positive shorter,314,-0.00031847133757961923,-0.0229621935936137,0.022325250918454463,sensitivity
+imdb_cad,"closest - farthest, random margin",exact,length_cue,same length,51,0.047058823529411764,-0.01800821140004799,0.11212585845887152,sensitivity
+imdb_cad,"closest - farthest, random margin",exact,length_cue,positive longer,122,0.004098360655737706,-0.03952990109451933,0.04772662240599475,sensitivity
+imdb_cad,"closest - farthest, random margin",exact,length_cue,positive longer - positive shorter,436,0.004416831993317324,-0.04587896508046092,0.05471262906709558,sensitivity
+imdb_cad,"closest - farthest, real margin",accuracy,length_cue,positive shorter,314,-0.0011146496815286624,-0.012158357964582938,0.009929058601525613,sensitivity
+imdb_cad,"closest - farthest, real margin",accuracy,length_cue,same length,51,0.02254901960784314,-0.011088585523897444,0.056186624739583725,sensitivity
+imdb_cad,"closest - farthest, real margin",accuracy,length_cue,positive longer,122,0.0049180327868852455,-0.01620034256238838,0.026036408136158873,sensitivity
+imdb_cad,"closest - farthest, real margin",accuracy,length_cue,positive longer - positive shorter,436,0.006032682468413908,-0.01702099439634973,0.029086359333177547,sensitivity
+imdb_cad,"closest - farthest, real margin",exact,length_cue,positive shorter,314,-0.001910828025477707,-0.02373375802805151,0.019912101977096097,sensitivity
+imdb_cad,"closest - farthest, real margin",exact,length_cue,same length,51,0.04509803921568627,-0.020873518549496248,0.11106959698086878,sensitivity
+imdb_cad,"closest - farthest, real margin",exact,length_cue,positive longer,122,0.011475409836065573,-0.030846620276726956,0.053797439948858106,sensitivity
+imdb_cad,"closest - farthest, real margin",exact,length_cue,positive longer - positive shorter,436,0.01338623786154328,-0.0326390131035193,0.05941148882660585,sensitivity
+paradetox,"real - random, margin, closest",accuracy,length_cue,positive shorter,229,-0.0013100436681222707,-0.006702965926806731,0.00408287859056219,sensitivity
+paradetox,"real - random, margin, closest",accuracy,length_cue,same length,483,-0.0007246376811594203,-0.0043722158914738605,0.0029229405291550203,sensitivity
+paradetox,"real - random, margin, closest",accuracy,length_cue,positive longer,1645,-0.00012158054711246189,-0.0023495307597488062,0.002106369665523883,sensitivity
+paradetox,"real - random, margin, closest",accuracy,length_cue,positive longer - positive shorter,1874,0.0011884631210098088,-0.004568220479970432,0.0069451467219900495,sensitivity
+paradetox,"real - random, margin, closest",exact,length_cue,positive shorter,229,-0.002183406113537118,-0.012989977584785378,0.008623165357711142,sensitivity
+paradetox,"real - random, margin, closest",exact,length_cue,same length,483,-0.00020703933747412,-0.006653179930995431,0.006239101256047192,sensitivity
+paradetox,"real - random, margin, closest",exact,length_cue,positive longer,1645,-0.00036474164133738616,-0.004923497092266911,0.004194013809592139,sensitivity
+paradetox,"real - random, margin, closest",exact,length_cue,positive longer - positive shorter,1874,0.0018186644721997322,-0.009791703896792495,0.013429032841191959,sensitivity
+paradetox,"real - random, margin, farthest",accuracy,length_cue,positive shorter,229,-0.00021834061135371177,-0.005417417338600078,0.004980736115892655,sensitivity
+paradetox,"real - random, margin, farthest",accuracy,length_cue,same length,483,-0.0010351966873706005,-0.003602523240635864,0.001532129865894663,sensitivity
+paradetox,"real - random, margin, farthest",accuracy,length_cue,positive longer,1645,-9.118541033434643e-05,-0.0018909790049184635,0.0017086081842497705,sensitivity
+paradetox,"real - random, margin, farthest",accuracy,length_cue,positive longer - positive shorter,1874,0.00012715520101936538,-0.00546184107078021,0.005716151472818941,sensitivity
+paradetox,"real - random, margin, farthest",exact,length_cue,positive shorter,229,-0.00043668122270742354,-0.010834834677200157,0.00996147223178531,sensitivity
+paradetox,"real - random, margin, farthest",exact,length_cue,same length,483,-0.0018633540372670807,-0.006880153651864637,0.003153445577330476,sensitivity
+paradetox,"real - random, margin, farthest",exact,length_cue,positive longer,1645,-0.00018237082066869286,-0.003781958009836927,0.003417216368499541,sensitivity
+paradetox,"real - random, margin, farthest",exact,length_cue,positive longer - positive shorter,1874,0.00025431040203873075,-0.01092368214156042,0.011432302945637882,sensitivity
+paradetox,"real - random, ce, closest",accuracy,length_cue,positive shorter,229,0.0013100436681222703,-0.004566203384044107,0.007186290720288648,sensitivity
+paradetox,"real - random, ce, closest",accuracy,length_cue,same length,483,0.0008281573498964804,-0.003111606406760601,0.004767921106553562,sensitivity
+paradetox,"real - random, ce, closest",accuracy,length_cue,positive longer,1645,0.0007598784194528876,-0.0007372127484603431,0.0022569695873661186,sensitivity
+paradetox,"real - random, ce, closest",accuracy,length_cue,positive longer - positive shorter,1874,-0.0005501652486693832,-0.006511621112725595,0.005411290615386829,sensitivity
+paradetox,"real - random, ce, closest",exact,length_cue,positive shorter,229,0.0026200873362445406,-0.009132406768088214,0.014372581440577296,sensitivity
+paradetox,"real - random, ce, closest",exact,length_cue,same length,483,0.0012422360248447205,-0.006122601957846019,0.00860707400753546,sensitivity
+paradetox,"real - random, ce, closest",exact,length_cue,positive longer,1645,0.0015197568389057753,-0.0014808640244558646,0.004520377702267415,sensitivity
+paradetox,"real - random, ce, closest",exact,length_cue,positive longer - positive shorter,1874,-0.0011003304973387668,-0.013012878381425048,0.010812217386747513,sensitivity
+paradetox,"real - random, ce, farthest",accuracy,length_cue,positive shorter,229,0.0006550218340611354,-0.004616794459754839,0.00592683812787711,sensitivity
+paradetox,"real - random, ce, farthest",accuracy,length_cue,same length,483,0.0008281573498964804,-0.003024433256077052,0.004680747955870013,sensitivity
+paradetox,"real - random, ce, farthest",accuracy,length_cue,positive longer,1645,6.079027355623106e-05,-0.0014581247569258383,0.0015797053040383004,sensitivity
+paradetox,"real - random, ce, farthest",accuracy,length_cue,positive longer - positive shorter,1874,-0.0005942315605049043,-0.006235907375902739,0.0050474442548929304,sensitivity
+paradetox,"real - random, ce, farthest",exact,length_cue,positive shorter,229,0.0013100436681222707,-0.009233588919509678,0.01185367625575422,sensitivity
+paradetox,"real - random, ce, farthest",exact,length_cue,same length,483,0.0012422360248447201,-0.0062519726173694175,0.008736444667058857,sensitivity
+paradetox,"real - random, ce, farthest",exact,length_cue,positive longer,1645,0.00012158054711246204,-0.0028589356561860907,0.003102096750411015,sensitivity
+paradetox,"real - random, ce, farthest",exact,length_cue,positive longer - positive shorter,1874,-0.0011884631210098086,-0.012456403647996666,0.010079477405977049,sensitivity
+paradetox,"real - individual, ce, closest",accuracy,length_cue,positive shorter,229,-0.0013100436681222707,-0.006361925893872023,0.0037418385576274823,sensitivity
+paradetox,"real - individual, ce, closest",accuracy,length_cue,same length,483,-0.0012422360248447203,-0.00480532967259393,0.0023208576229044892,sensitivity
+paradetox,"real - individual, ce, closest",accuracy,length_cue,positive longer,1645,0.0006382978723404256,-0.0012371699657049672,0.0025137657103858186,sensitivity
+paradetox,"real - individual, ce, closest",accuracy,length_cue,positive longer - positive shorter,1874,0.001948341540462696,-0.0032363668299159993,0.007133049910841391,sensitivity
+paradetox,"real - individual, ce, closest",exact,length_cue,positive shorter,229,-0.003056768558951965,-0.013182423611153588,0.007068886493249659,sensitivity
+paradetox,"real - individual, ce, closest",exact,length_cue,same length,483,-0.0028985507246376816,-0.009693556831921423,0.0038964553826460594,sensitivity
+paradetox,"real - individual, ce, closest",exact,length_cue,positive longer,1645,0.00121580547112462,-0.002469437552400442,0.004901048494649682,sensitivity
+paradetox,"real - individual, ce, closest",exact,length_cue,positive longer - positive shorter,1874,0.004272574030076584,-0.006181813799927033,0.014726961860080202,sensitivity
+paradetox,"real - individual, ce, farthest",accuracy,length_cue,positive shorter,229,0.0013100436681222707,-0.004263194955188043,0.006883282291432584,sensitivity
+paradetox,"real - individual, ce, farthest",accuracy,length_cue,same length,483,0.0,-0.003851058750238893,0.003851058750238893,sensitivity
+paradetox,"real - individual, ce, farthest",accuracy,length_cue,positive longer,1645,0.0006990881458966566,-0.0011107365149134144,0.0025089128067067278,sensitivity
+paradetox,"real - individual, ce, farthest",accuracy,length_cue,positive longer - positive shorter,1874,-0.0006109555222256143,-0.006270939013067484,0.005049027968616256,sensitivity
+paradetox,"real - individual, ce, farthest",exact,length_cue,positive shorter,229,0.0026200873362445414,-0.008526389910376086,0.013766564582865168,sensitivity
+paradetox,"real - individual, ce, farthest",exact,length_cue,same length,483,-0.0004140786749482402,-0.00824413106478811,0.0074159737148916305,sensitivity
+paradetox,"real - individual, ce, farthest",exact,length_cue,positive longer,1645,0.001458966565349544,-0.002067191624684493,0.004985124755383581,sensitivity
+paradetox,"real - individual, ce, farthest",exact,length_cue,positive longer - positive shorter,1874,-0.0011611207708949979,-0.012485567590848914,0.010163326049058917,sensitivity
+paradetox,"random - individual, ce, closest",accuracy,length_cue,positive shorter,229,-0.0026200873362445414,-0.006669206797213445,0.0014290321247243626,sensitivity
+paradetox,"random - individual, ce, closest",accuracy,length_cue,same length,483,-0.002070393374741201,-0.005566306027850996,0.001425519278368594,sensitivity
+paradetox,"random - individual, ce, closest",accuracy,length_cue,positive longer,1645,-0.00012158054711246201,-0.001634062353543001,0.0013909012593180772,sensitivity
+paradetox,"random - individual, ce, closest",accuracy,length_cue,positive longer - positive shorter,1874,0.0024985067891320793,-0.0017147696669593381,0.006711783245223497,sensitivity
+paradetox,"random - individual, ce, closest",exact,length_cue,positive shorter,229,-0.005676855895196506,-0.013861055805819658,0.002507344015426645,sensitivity
+paradetox,"random - individual, ce, closest",exact,length_cue,same length,483,-0.004140786749482402,-0.011044245747523013,0.0027626722485582103,sensitivity
+paradetox,"random - individual, ce, closest",exact,length_cue,positive longer,1645,-0.00030395136778115514,-0.0032702292824536654,0.002662326546891355,sensitivity
+paradetox,"random - individual, ce, closest",exact,length_cue,positive longer - positive shorter,1874,0.0053729045274153505,-0.0030685921648306268,0.013814401219661328,sensitivity
+paradetox,"random - individual, ce, farthest",accuracy,length_cue,positive shorter,229,0.0006550218340611354,-0.00501426126135641,0.006324304929478682,sensitivity
+paradetox,"random - individual, ce, farthest",accuracy,length_cue,same length,483,-0.00082815734989648,-0.004580873299656656,0.0029245585998636968,sensitivity
+paradetox,"random - individual, ce, farthest",accuracy,length_cue,positive longer,1645,0.0006382978723404257,-0.0008201165547681312,0.0020967122994489827,sensitivity
+paradetox,"random - individual, ce, farthest",accuracy,length_cue,positive longer - positive shorter,1874,-1.6723961720709968e-05,-0.005971496152413311,0.005938048228971891,sensitivity
+paradetox,"random - individual, ce, farthest",exact,length_cue,positive shorter,229,0.0013100436681222707,-0.01002852252271282,0.012648609858957363,sensitivity
+paradetox,"random - individual, ce, farthest",exact,length_cue,same length,483,-0.00165631469979296,-0.009101738201360784,0.005789108801774865,sensitivity
+paradetox,"random - individual, ce, farthest",exact,length_cue,positive longer,1645,0.0013373860182370823,-0.0015628303923382139,0.004237602428812378,sensitivity
+paradetox,"random - individual, ce, farthest",exact,length_cue,positive longer - positive shorter,1874,2.7342350114811007e-05,-0.011872272322457206,0.01192695702268683,sensitivity
+paradetox,"margin - ce, real, closest",accuracy,length_cue,positive shorter,229,-0.0037117903930131,-0.008677084988483106,0.001253504202456907,sensitivity
+paradetox,"margin - ce, real, closest",accuracy,length_cue,same length,483,-0.0003105590062111803,-0.004366484671672228,0.0037453666592498673,sensitivity
+paradetox,"margin - ce, real, closest",accuracy,length_cue,positive longer,1645,-0.0007598784194528874,-0.002525440963892525,0.0010056841249867505,sensitivity
+paradetox,"margin - ce, real, closest",accuracy,length_cue,positive longer - positive shorter,1874,0.0029519119735602127,-0.0019689989854063034,0.00787282293252673,sensitivity
+paradetox,"margin - ce, real, closest",exact,length_cue,positive shorter,229,-0.006986899563318777,-0.01712664094665065,0.0031528418200130956,sensitivity
+paradetox,"margin - ce, real, closest",exact,length_cue,same length,483,0.0006211180124223602,-0.00617211692960727,0.0074143529544519905,sensitivity
+paradetox,"margin - ce, real, closest",exact,length_cue,positive longer,1645,-0.001519756838905775,-0.005030878206231128,0.001991364528419577,sensitivity
+paradetox,"margin - ce, real, closest",exact,length_cue,positive longer - positive shorter,1874,0.005467142724413002,-0.004713702472710818,0.01564798792153682,sensitivity
+paradetox,"margin - ce, real, farthest",accuracy,length_cue,positive shorter,229,-0.0015283842794759825,-0.006058201692090702,0.003001433133138737,sensitivity
+paradetox,"margin - ce, real, farthest",accuracy,length_cue,same length,483,-0.0006211180124223602,-0.003821873649644123,0.0025796376247994033,sensitivity
+paradetox,"margin - ce, real, farthest",accuracy,length_cue,positive longer,1645,-0.000425531914893617,-0.0020893512524993822,0.001238287422712148,sensitivity
+paradetox,"margin - ce, real, farthest",accuracy,length_cue,positive longer - positive shorter,1874,0.0011028523645823655,-0.0039717131277811,0.006177417856945831,sensitivity
+paradetox,"margin - ce, real, farthest",exact,length_cue,positive shorter,229,-0.003056768558951965,-0.012116403384181403,0.006002866266277474,sensitivity
+paradetox,"margin - ce, real, farthest",exact,length_cue,same length,483,-0.00082815734989648,-0.0073123758565108105,0.00565606115671785,sensitivity
+paradetox,"margin - ce, real, farthest",exact,length_cue,positive longer,1645,-0.000911854103343465,-0.004162078042968001,0.002338369836281071,sensitivity
+paradetox,"margin - ce, real, farthest",exact,length_cue,positive longer - positive shorter,1874,0.0021449144556085,-0.007948993882918398,0.012238822794135398,sensitivity
+paradetox,"margin - ce, random, closest",accuracy,length_cue,positive shorter,229,-0.001091703056768559,-0.0053839108232101385,0.0032005047096730207,sensitivity
+paradetox,"margin - ce, random, closest",accuracy,length_cue,same length,483,0.0012422360248447203,-0.0018526691050130576,0.004337141154702498,sensitivity
+paradetox,"margin - ce, random, closest",accuracy,length_cue,positive longer,1645,0.00012158054711246201,-0.0010625421087084729,0.0013057032029333967,sensitivity
+paradetox,"margin - ce, random, closest",accuracy,length_cue,positive longer - positive shorter,1874,0.0012132836038810206,-0.0031583240731420693,0.0055848912809041105,sensitivity
+paradetox,"margin - ce, random, closest",exact,length_cue,positive shorter,229,-0.002183406113537118,-0.010767821646420277,0.0064010094193460414,sensitivity
+paradetox,"margin - ce, random, closest",exact,length_cue,same length,483,0.002070393374741201,-0.003920516119007264,0.008061302868489665,sensitivity
+paradetox,"margin - ce, random, closest",exact,length_cue,positive longer,1645,0.0003647416413373861,-0.002028939594900661,0.002758422877575433,sensitivity
+paradetox,"margin - ce, random, closest",exact,length_cue,positive longer - positive shorter,1874,0.002548147754874504,-0.00619104485533601,0.011287340365085018,sensitivity
+paradetox,"margin - ce, random, farthest",accuracy,length_cue,positive shorter,229,-0.0006550218340611354,-0.005928039032650732,0.004617995364528461,sensitivity
+paradetox,"margin - ce, random, farthest",accuracy,length_cue,same length,483,0.0012422360248447205,-0.0014130338272862776,0.0038975058769757185,sensitivity
+paradetox,"margin - ce, random, farthest",accuracy,length_cue,positive longer,1645,-0.00027355623100303955,-0.0014040238989773714,0.0008569114369712924,sensitivity
+paradetox,"margin - ce, random, farthest",accuracy,length_cue,positive longer - positive shorter,1874,0.0003814656030580958,-0.004777689264004168,0.00554062047012036,sensitivity
+paradetox,"margin - ce, random, farthest",exact,length_cue,positive shorter,229,-0.0013100436681222707,-0.011856078065301465,0.009235990729056922,sensitivity
+paradetox,"margin - ce, random, farthest",exact,length_cue,same length,483,0.0022774327122153212,-0.002961904125650196,0.007516769550080838,sensitivity
+paradetox,"margin - ce, random, farthest",exact,length_cue,positive longer,1645,-0.0006079027355623101,-0.0028524173282290797,0.0016366118571044597,sensitivity
+paradetox,"margin - ce, random, farthest",exact,length_cue,positive longer - positive shorter,1874,0.0007021409325599606,-0.00961785154727387,0.011022133412393791,sensitivity
+paradetox,"real margin - individual ce, closest",accuracy,length_cue,positive shorter,229,-0.005021834061135372,-0.010816559464844368,0.0007728913425736226,sensitivity
+paradetox,"real margin - individual ce, closest",accuracy,length_cue,same length,483,-0.0015527950310559005,-0.0055657762855160255,0.002460186223404224,sensitivity
+paradetox,"real margin - individual ce, closest",accuracy,length_cue,positive longer,1645,-0.00012158054711246197,-0.0020822810211523963,0.0018391199269274722,sensitivity
+paradetox,"real margin - individual ce, closest",accuracy,length_cue,positive longer - positive shorter,1874,0.0049002535140229096,-0.0012296645623449051,0.011030171590390724,sensitivity
+paradetox,"real margin - individual ce, closest",exact,length_cue,positive shorter,229,-0.010043668122270744,-0.021484783437972062,0.0013974471934305732,sensitivity
+paradetox,"real margin - individual ce, closest",exact,length_cue,same length,483,-0.002277432712215321,-0.009458763143018268,0.004903897718587626,sensitivity
+paradetox,"real margin - individual ce, closest",exact,length_cue,positive longer,1645,-0.00030395136778115504,-0.0041842633806342625,0.0035763606450719527,sensitivity
+paradetox,"real margin - individual ce, closest",exact,length_cue,positive longer - positive shorter,1874,0.009739716754489586,-0.0025996263894005646,0.022079059898379737,sensitivity
+paradetox,"real margin - individual ce, farthest",accuracy,length_cue,positive shorter,229,-0.00021834061135371177,-0.006572151787212206,0.006135470564504783,sensitivity
+paradetox,"real margin - individual ce, farthest",accuracy,length_cue,same length,483,-0.0006211180124223603,-0.0038766632745384274,0.0026344272496937066,sensitivity
+paradetox,"real margin - individual ce, farthest",accuracy,length_cue,positive longer,1645,0.0002735562310030396,-0.0013083207845264954,0.0018554332465325748,sensitivity
+paradetox,"real margin - individual ce, farthest",accuracy,length_cue,positive longer - positive shorter,1874,0.0004918968423567515,-0.006414998912082366,0.007398792596795869,sensitivity
+paradetox,"real margin - individual ce, farthest",exact,length_cue,positive shorter,229,-0.00043668122270742354,-0.013144303574424412,0.012270941129009566,sensitivity
+paradetox,"real margin - individual ce, farthest",exact,length_cue,same length,483,-0.0012422360248447205,-0.0076870050469188276,0.005202532997229386,sensitivity
+paradetox,"real margin - individual ce, farthest",exact,length_cue,positive longer,1645,0.0005471124620060792,-0.0026166415690529908,0.0037108664930651496,sensitivity
+paradetox,"real margin - individual ce, farthest",exact,length_cue,positive longer - positive shorter,1874,0.000983793684713503,-0.012829997824164732,0.014797585193591738,sensitivity
+paradetox,"closest - farthest, individual ce",accuracy,length_cue,positive shorter,229,-0.011353711790393012,-0.022838165084173426,0.0001307415033874014,sensitivity
+paradetox,"closest - farthest, individual ce",accuracy,length_cue,same length,483,0.0015527950310559005,-0.005320086274241994,0.008425676336353794,sensitivity
+paradetox,"closest - farthest, individual ce",accuracy,length_cue,positive longer,1645,-0.0030699088145896654,-0.0073232535641991545,0.0011834359350198238,sensitivity
+paradetox,"closest - farthest, individual ce",accuracy,length_cue,positive longer - positive shorter,1874,0.008283802975803346,-0.0037693179615805195,0.020336923913187213,sensitivity
+paradetox,"closest - farthest, individual ce",exact,length_cue,positive shorter,229,-0.022270742358078598,-0.04521314577524729,0.0006716610590900944,sensitivity
+paradetox,"closest - farthest, individual ce",exact,length_cue,same length,483,0.002277432712215321,-0.011474776145063644,0.016029641569494286,sensitivity
+paradetox,"closest - farthest, individual ce",exact,length_cue,positive longer,1645,-0.00601823708206687,-0.01449609767738897,0.002459623513255231,sensitivity
+paradetox,"closest - farthest, individual ce",exact,length_cue,positive longer - positive shorter,1874,0.016252505276011735,-0.007822351284630269,0.04032736183665374,sensitivity
+paradetox,"closest - farthest, random ce",accuracy,length_cue,positive shorter,229,-0.014628820960698688,-0.026130598752001015,-0.003127043169396361,sensitivity
+paradetox,"closest - farthest, random ce",accuracy,length_cue,same length,483,0.0003105590062111802,-0.006822249450141617,0.007443367462563978,sensitivity
+paradetox,"closest - farthest, random ce",accuracy,length_cue,positive longer,1645,-0.003829787234042553,-0.008082778188871598,0.00042320372078649086,sensitivity
+paradetox,"closest - farthest, random ce",accuracy,length_cue,positive longer - positive shorter,1874,0.010799033726656134,-0.001403063625495072,0.02300113107880734,sensitivity
+paradetox,"closest - farthest, random ce",exact,length_cue,positive shorter,229,-0.029257641921397376,-0.05226119750400203,-0.006254086338792722,sensitivity
+paradetox,"closest - farthest, random ce",exact,length_cue,same length,483,-0.0002070393374741202,-0.014367586811762366,0.013953508136814124,sensitivity
+paradetox,"closest - farthest, random ce",exact,length_cue,positive longer,1645,-0.007659574468085106,-0.016171239073054636,0.0008520901368844255,sensitivity
+paradetox,"closest - farthest, random ce",exact,length_cue,positive longer - positive shorter,1874,0.021598067453312268,-0.002793488041987771,0.04598962294861231,sensitivity
+paradetox,"closest - farthest, real ce",accuracy,length_cue,positive shorter,229,-0.013973799126637553,-0.026001067915477218,-0.001946530337797887,sensitivity
+paradetox,"closest - farthest, real ce",accuracy,length_cue,same length,483,0.0003105590062111802,-0.007126435720349339,0.007747553732771699,sensitivity
+paradetox,"closest - farthest, real ce",accuracy,length_cue,positive longer,1645,-0.0031306990881458966,-0.0075371952941819574,0.0012757971178901642,sensitivity
+paradetox,"closest - farthest, real ce",accuracy,length_cue,positive longer - positive shorter,1874,0.010843100038491657,-0.001862571395885422,0.023548771472868737,sensitivity
+paradetox,"closest - farthest, real ce",exact,length_cue,positive shorter,229,-0.027947598253275106,-0.052002135830954435,-0.003893060675595774,sensitivity
+paradetox,"closest - farthest, real ce",exact,length_cue,same length,483,-0.00020703933747412027,-0.014837110673866134,0.014423031998917892,sensitivity
+paradetox,"closest - farthest, real ce",exact,length_cue,positive longer,1645,-0.006261398176291793,-0.015028954153848634,0.0025061578012650475,sensitivity
+paradetox,"closest - farthest, real ce",exact,length_cue,positive longer - positive shorter,1874,0.021686200076983315,-0.003709806097347893,0.047082206251314526,sensitivity
+paradetox,"closest - farthest, random margin",accuracy,length_cue,positive shorter,229,-0.015065502183406115,-0.027870490572017043,-0.0022605137947951884,sensitivity
+paradetox,"closest - farthest, random margin",accuracy,length_cue,same length,483,0.0003105590062111801,-0.006176714580943725,0.006797832593366086,sensitivity
+paradetox,"closest - farthest, random margin",accuracy,length_cue,positive longer,1645,-0.003434650455927052,-0.007649366439363052,0.0007800655275089492,sensitivity
+paradetox,"closest - farthest, random margin",accuracy,length_cue,positive longer - positive shorter,1874,0.01163085172747906,-0.0018133720692131167,0.025075075524171236,sensitivity
+paradetox,"closest - farthest, random margin",exact,length_cue,positive shorter,229,-0.03013100436681223,-0.055740981144034085,-0.004521027589590377,sensitivity
+paradetox,"closest - farthest, random margin",exact,length_cue,same length,483,-0.0004140786749482404,-0.012880829181862842,0.012052671831966363,sensitivity
+paradetox,"closest - farthest, random margin",exact,length_cue,positive longer,1645,-0.00668693009118541,-0.015124081649335923,0.0017502214669651026,sensitivity
+paradetox,"closest - farthest, random margin",exact,length_cue,positive longer - positive shorter,1874,0.023444074275626815,-0.0034053120203744354,0.05029346057162806,sensitivity
+paradetox,"closest - farthest, real margin",accuracy,length_cue,positive shorter,229,-0.01615720524017467,-0.02844879486794223,-0.0038656156124071087,sensitivity
+paradetox,"closest - farthest, real margin",accuracy,length_cue,same length,483,0.0006211180124223602,-0.006181229526047002,0.007423465550891723,sensitivity
+paradetox,"closest - farthest, real margin",accuracy,length_cue,positive longer,1645,-0.003465045592705167,-0.007590440891583949,0.0006603497061736154,sensitivity
+paradetox,"closest - farthest, real margin",accuracy,length_cue,positive longer - positive shorter,1874,0.012692159647469507,-0.0003047711768325474,0.02568909047177156,sensitivity
+paradetox,"closest - farthest, real margin",exact,length_cue,positive shorter,229,-0.031877729257641915,-0.05653634846744407,-0.007219110047839761,sensitivity
+paradetox,"closest - farthest, real margin",exact,length_cue,same length,483,0.0012422360248447203,-0.011856793291881466,0.014341265341570908,sensitivity
+paradetox,"closest - farthest, real margin",exact,length_cue,positive longer,1645,-0.006869300911854104,-0.01512819678949039,0.0013895949657821817,sensitivity
+paradetox,"closest - farthest, real margin",exact,length_cue,positive longer - positive shorter,1874,0.025008428345787814,-0.0011264260336931037,0.05114328272526873,sensitivity

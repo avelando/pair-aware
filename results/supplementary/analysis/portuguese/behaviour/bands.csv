@@ -1,0 +1,425 @@
+dataset,contrast,outcome,measure,band,pairs,difference,low_95,high_95,evidence
+multiblimp_pt,"paired - individual, ce",accuracy,cosine,lowest,75,0.0048888888888888905,-0.004379965539200295,0.014157743316978076,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,cosine,low,88,-0.0009469696969696967,-0.006918466467573405,0.005024527073634011,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,cosine,high,83,0.00020080321285140612,-0.0070385862467242455,0.007440192672427058,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,cosine,highest,89,0.0029962546816479393,-0.006609471350090761,0.01260198071338664,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,cosine,highest - lowest,164,-0.0018926342072409508,-0.013774887946682284,0.009989619532200383,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,edited_share,lowest,80,0.0022916666666666667,-0.01058288757840541,0.015166220911738745,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,edited_share,low,96,0.0015625000000000003,-0.00894506539074825,0.01207006539074825,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,edited_share,high,87,0.0005747126436781612,-0.004002061540311274,0.005151486827667596,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,edited_share,highest,72,0.0025462962962962965,-0.0036588102581466752,0.008751402850739269,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,edited_share,highest - lowest,152,0.00025462962962963,-0.014495513569501907,0.015004772828761169,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,length_difference,lowest,335,0.0016915422885572142,-0.003820705193679849,0.007203789770794278,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,difficulty,hard,9,0.0018518518518518515,n/a,n/a,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,difficulty,mixed,11,0.006060606060606058,-0.07650276361739253,0.08862397573860464,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,difficulty,easy,315,0.0015343915343915345,-0.0017730097739073647,0.004841792842690434,exploratory
+multiblimp_pt,"paired - individual, ce",accuracy,difficulty,easy - hard,324,-0.0003174603174603156,n/a,n/a,exploratory
+multiblimp_pt,"paired - individual, ce",exact,cosine,lowest,75,0.007111111111111112,-0.00804969514237533,0.022271917364597556,exploratory
+multiblimp_pt,"paired - individual, ce",exact,cosine,low,88,-0.0018939393939393933,-0.01383693293514681,0.010049054147268022,exploratory
+multiblimp_pt,"paired - individual, ce",exact,cosine,high,83,-0.00040160642570281137,-0.01421316728111772,0.013409954429712096,exploratory
+multiblimp_pt,"paired - individual, ce",exact,cosine,highest,89,0.005992509363295879,-0.013218942700181521,0.02520396142677328,exploratory
+multiblimp_pt,"paired - individual, ce",exact,cosine,highest - lowest,164,-0.0011186017478152337,-0.024202044340256544,0.021964840844626077,exploratory
+multiblimp_pt,"paired - individual, ce",exact,edited_share,lowest,80,0.004999999999999999,-0.020558753002214505,0.0305587530022145,exploratory
+multiblimp_pt,"paired - individual, ce",exact,edited_share,low,96,0.0027777777777777796,-0.017296061142433355,0.02285161669798891,exploratory
+multiblimp_pt,"paired - individual, ce",exact,edited_share,high,87,5.204170427930421e-19,-0.008287916436170408,0.008287916436170408,exploratory
+multiblimp_pt,"paired - individual, ce",exact,edited_share,highest,72,0.0027777777777777775,-0.005947064930387787,0.011502620485943343,exploratory
+multiblimp_pt,"paired - individual, ce",exact,edited_share,highest - lowest,152,-0.002222222222222222,-0.030246972813343116,0.02580252836889867,exploratory
+multiblimp_pt,"paired - individual, ce",exact,length_difference,lowest,335,0.002587064676616916,-0.007154432330418446,0.012328561683652279,exploratory
+multiblimp_pt,"paired - individual, ce",exact,difficulty,hard,9,-6.938893903907229e-19,n/a,n/a,exploratory
+multiblimp_pt,"paired - individual, ce",exact,difficulty,mixed,11,0.006060606060606064,-0.14189119180374732,0.15401240392495946,exploratory
+multiblimp_pt,"paired - individual, ce",exact,difficulty,easy,315,0.0025396825396825397,-0.003548365332716388,0.008627730412081466,exploratory
+multiblimp_pt,"paired - individual, ce",exact,difficulty,easy - hard,324,0.0025396825396825405,n/a,n/a,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,cosine,lowest,75,-0.003111111111111111,-0.010973999574814444,0.0047517773525922215,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,cosine,low,88,-0.0035984848484848482,-0.009565512783049528,0.0023685430860798315,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,cosine,high,83,0.0034136546184738944,-0.006021424860367431,0.012848734097315219,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,cosine,highest,89,-0.0011235955056179776,-0.0069900136696750235,0.004742822658439068,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,cosine,highest - lowest,164,0.0019875156054931335,-0.008140750215533,0.012115781426519267,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,edited_share,lowest,80,-0.0035416666666666665,-0.013588226088652568,0.006504892755319234,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,edited_share,low,96,0.003819444444444444,-0.0021011735696367653,0.009740062458525652,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,edited_share,high,87,-0.0034482758620689655,-0.008666232225728075,0.0017696805015901427,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,edited_share,highest,72,-0.0020833333333333333,-0.008990681074579072,0.004824014407912405,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,edited_share,highest - lowest,152,0.001458333333333334,-0.011590437626834017,0.014507104293500685,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,length_difference,lowest,335,-0.0010945273631840797,-0.004600566841272583,0.0024115121149044243,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,difficulty,hard,9,0.005555555555555556,n/a,n/a,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,difficulty,mixed,11,-0.00606060606060606,-0.09028383883788581,0.07816262671667369,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,difficulty,easy,315,-0.001111111111111111,-0.0035118606845240706,0.0012896384623018488,exploratory
+multiblimp_pt,"real - random, all losses",accuracy,difficulty,easy - hard,324,-0.006666666666666668,n/a,n/a,exploratory
+multiblimp_pt,"real - random, all losses",exact,cosine,lowest,75,-0.007555555555555556,-0.02192689890121741,0.0068157877901062975,exploratory
+multiblimp_pt,"real - random, all losses",exact,cosine,low,88,-0.0071969696969696965,-0.019131025566099056,0.004737086172159663,exploratory
+multiblimp_pt,"real - random, all losses",exact,cosine,high,83,0.006024096385542167,-0.012610044340642917,0.024658237111727252,exploratory
+multiblimp_pt,"real - random, all losses",exact,cosine,highest,89,-0.0018726591760299632,-0.013123042658478865,0.009377724306418938,exploratory
+multiblimp_pt,"real - random, all losses",exact,cosine,highest - lowest,164,0.005682896379525593,-0.013270501633734983,0.024636294392786168,exploratory
+multiblimp_pt,"real - random, all losses",exact,edited_share,lowest,80,-0.007083333333333333,-0.027049565827365944,0.012882899160699277,exploratory
+multiblimp_pt,"real - random, all losses",exact,edited_share,low,96,0.005555555555555555,-0.005540392070809915,0.016651503181921025,exploratory
+multiblimp_pt,"real - random, all losses",exact,edited_share,high,87,-0.006896551724137931,-0.01733246445145615,0.0035393610031802854,exploratory
+multiblimp_pt,"real - random, all losses",exact,edited_share,highest,72,-0.003240740740740741,-0.01656858353631704,0.010087102054835557,exploratory
+multiblimp_pt,"real - random, all losses",exact,edited_share,highest - lowest,152,0.003842592592592592,-0.021914015407154125,0.02959920059233931,exploratory
+multiblimp_pt,"real - random, all losses",exact,length_difference,lowest,335,-0.0025870646766169157,-0.009357033624129983,0.004182904270896152,exploratory
+multiblimp_pt,"real - random, all losses",exact,difficulty,hard,9,-0.007407407407407407,n/a,n/a,exploratory
+multiblimp_pt,"real - random, all losses",exact,difficulty,mixed,11,-0.015151515151515152,-0.17996898217405055,0.14966595187102022,exploratory
+multiblimp_pt,"real - random, all losses",exact,difficulty,easy,315,-0.0020105820105820104,-0.006659978313868753,0.0026388142927047317,exploratory
+multiblimp_pt,"real - random, all losses",exact,difficulty,easy - hard,324,0.005396825396825397,n/a,n/a,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,cosine,lowest,75,-0.0004444444444444445,-0.006456880227920426,0.005567991339031538,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,cosine,low,88,-0.0013257575757575758,-0.005002277309996766,0.0023507621584816143,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,cosine,high,83,0.0012048192771084332,-0.005414242865085645,0.007823881419302512,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,cosine,highest,89,-0.0014981273408239694,-0.00749529470142595,0.004499040019778012,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,cosine,highest - lowest,164,-0.001053682896379525,-0.007863503419626102,0.005756137626867053,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,edited_share,lowest,80,-0.0024999999999999996,-0.012015324585096767,0.007015324585096767,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,edited_share,low,96,0.0013888888888888892,-0.0041365995963587145,0.006914377374136493,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,edited_share,high,87,-0.0017241379310344827,-0.00500142109660744,0.0015531452345384743,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,edited_share,highest,72,0.0004629629629629629,-0.004026932361318048,0.0049528582872439735,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,edited_share,highest - lowest,152,0.002962962962962963,-0.006451787765745299,0.012377713691671224,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,length_difference,lowest,335,-0.0005472636815920395,-0.00442440207913796,0.0033298747159538813,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,difficulty,hard,9,-0.005555555555555555,n/a,n/a,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,difficulty,mixed,11,0.00909090909090909,-0.0314153742272511,0.04959719240906929,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,difficulty,easy,315,-0.0007407407407407409,-0.004131427470242618,0.0026499459887611362,exploratory
+multiblimp_pt,"margin - ce, paired",accuracy,difficulty,easy - hard,324,0.004814814814814815,n/a,n/a,exploratory
+multiblimp_pt,"margin - ce, paired",exact,cosine,lowest,75,-0.0008888888888888893,-0.01197273570039667,0.010194957922618892,exploratory
+multiblimp_pt,"margin - ce, paired",exact,cosine,low,88,-0.0026515151515151517,-0.010004554619993533,0.0047015243169632286,exploratory
+multiblimp_pt,"margin - ce, paired",exact,cosine,high,83,0.0016064257028112444,-0.011193689213423215,0.014406540619045704,exploratory
+multiblimp_pt,"margin - ce, paired",exact,cosine,highest,89,-0.002996254681647939,-0.0149905894028519,0.008998080039556024,exploratory
+multiblimp_pt,"margin - ce, paired",exact,cosine,highest - lowest,164,-0.00210736579275905,-0.016275538967862897,0.012060807382344794,exploratory
+multiblimp_pt,"margin - ce, paired",exact,edited_share,lowest,80,-0.004999999999999998,-0.023416379217557026,0.01341637921755703,exploratory
+multiblimp_pt,"margin - ce, paired",exact,edited_share,low,96,0.0020833333333333337,-0.008819337085009496,0.012986003751676162,exploratory
+multiblimp_pt,"margin - ce, paired",exact,edited_share,high,87,-0.0034482758620689655,-0.01000284219321488,0.0031062904690769486,exploratory
+multiblimp_pt,"margin - ce, paired",exact,edited_share,highest,72,0.0009259259259259259,-0.007106966570272986,0.008958818422124837,exploratory
+multiblimp_pt,"margin - ce, paired",exact,edited_share,highest - lowest,152,0.005925925925925923,-0.012647464442872508,0.024499316294724356,exploratory
+multiblimp_pt,"margin - ce, paired",exact,length_difference,lowest,335,-0.0012935323383084572,-0.008553349068244374,0.00596628439162746,exploratory
+multiblimp_pt,"margin - ce, paired",exact,difficulty,hard,9,-0.01111111111111111,n/a,n/a,exploratory
+multiblimp_pt,"margin - ce, paired",exact,difficulty,mixed,11,0.012121212121212121,-0.06914539576695362,0.09338782000937786,exploratory
+multiblimp_pt,"margin - ce, paired",exact,difficulty,easy,315,-0.0014814814814814816,-0.008095501689778364,0.005132538726815402,exploratory
+multiblimp_pt,"margin - ce, paired",exact,difficulty,easy - hard,324,0.009629629629629629,n/a,n/a,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,cosine,lowest,75,-0.0011111111111111113,-0.005811284369359637,0.0035890621471374147,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,cosine,low,88,0.0011363636363636363,-0.0027643452262884633,0.005037072499015736,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,cosine,high,83,-0.002208835341365462,-0.007601555266631024,0.0031838845839001,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,cosine,highest,89,-0.0029962546816479393,-0.008503817070971137,0.002511307707675259,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,cosine,highest - lowest,164,-0.001885143570536828,-0.008555652225596878,0.0047853650845232215,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,edited_share,lowest,80,2.6020852139652105e-19,-0.00704399450344019,0.00704399450344019,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,edited_share,low,96,-0.0024305555555555556,-0.0082213633359717,0.0033602522248605896,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,edited_share,high,87,-0.0015325670498084292,-0.005562305048987556,0.0024971709493706975,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,edited_share,highest,72,-0.0009259259259259259,-0.004858555644786142,0.00300670379293429,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,edited_share,highest - lowest,152,-0.0009259259259259262,-0.010103699881441136,0.008251848029589285,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,length_difference,lowest,335,-0.0012935323383084574,-0.004063870878435958,0.0014768062018190437,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,difficulty,hard,9,-0.007407407407407407,n/a,n/a,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,difficulty,mixed,11,-0.006060606060606061,-0.049643310103528744,0.03752209798231663,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,difficulty,easy,315,-0.0009523809523809522,-0.0031882390642682876,0.001283477159506383,exploratory
+multiblimp_pt,"contrastive - ce, paired",accuracy,difficulty,easy - hard,324,0.006455026455026454,n/a,n/a,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,cosine,lowest,75,-0.0008888888888888893,-0.011342880214932984,0.009565102437155207,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,cosine,low,88,0.0022727272727272726,-0.005528690452576927,0.010074144998031472,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,cosine,high,83,-0.005220883534136546,-0.014402987517314003,0.003961220449040913,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,cosine,highest,89,-0.005617977528089887,-0.01629494484938428,0.005058989793204508,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,cosine,highest - lowest,164,-0.004729088639200998,-0.01924356951931682,0.009785392240914823,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,edited_share,lowest,80,-0.00041666666666666604,-0.014516789992603302,0.01368345665926997,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,edited_share,low,96,-0.00486111111111111,-0.01583639514719984,0.006114172924977619,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,edited_share,high,87,-0.0026819923371647508,-0.010156132708129954,0.004792148033800452,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,edited_share,highest,72,-0.0009259259259259259,-0.009163226445954733,0.007311374594102882,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,edited_share,highest - lowest,152,-0.0005092592592592591,-0.018567647328171812,0.017549128809653296,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,length_difference,lowest,335,-0.0023880597014925378,-0.007573836400767774,0.0027977169977826976,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,difficulty,hard,9,-0.01111111111111111,n/a,n/a,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,difficulty,mixed,11,-0.015151515151515148,-0.08881761006673503,0.05851457976370472,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,difficulty,easy,315,-0.0016931216931216925,-0.006066899211913726,0.002680655825670341,exploratory
+multiblimp_pt,"contrastive - ce, paired",exact,difficulty,easy - hard,324,0.009417989417989419,n/a,n/a,exploratory
+porsimplessent,"paired - individual, ce",accuracy,cosine,lowest,68,0.007352941176470587,-0.02172607729443166,0.036431959647372836,exploratory
+porsimplessent,"paired - individual, ce",accuracy,cosine,low,61,0.001912568306010929,-0.022709355371018626,0.026534491983040483,exploratory
+porsimplessent,"paired - individual, ce",accuracy,cosine,high,68,0.033823529411764704,0.0013195313959386626,0.06632752742759074,exploratory
+porsimplessent,"paired - individual, ce",accuracy,cosine,highest,67,0.010696517412935324,-0.01524584919412687,0.036638884019997514,exploratory
+porsimplessent,"paired - individual, ce",accuracy,cosine,highest - lowest,135,0.0033435762364647376,-0.026500842236223815,0.03318799470915329,exploratory
+porsimplessent,"paired - individual, ce",accuracy,edited_share,lowest,63,0.0050264550264550265,-0.01896868789228228,0.029021597945192337,exploratory
+porsimplessent,"paired - individual, ce",accuracy,edited_share,low,71,0.01807511737089202,-0.014009939391752893,0.05016017413353693,exploratory
+porsimplessent,"paired - individual, ce",accuracy,edited_share,high,69,0.01207729468599034,-0.012799140480144355,0.036953729852125035,exploratory
+porsimplessent,"paired - individual, ce",accuracy,edited_share,highest,61,0.019672131147540982,-0.013107208675570338,0.0524514709706523,exploratory
+porsimplessent,"paired - individual, ce",accuracy,edited_share,highest - lowest,124,0.01464567612108596,-0.016745892607628935,0.04603724484980086,exploratory
+porsimplessent,"paired - individual, ce",accuracy,length_difference,lowest,84,0.008333333333333331,-0.020129197884175516,0.036795864550842175,exploratory
+porsimplessent,"paired - individual, ce",accuracy,length_difference,low,40,0.003749999999999999,-0.026513927720990673,0.03401392772099067,exploratory
+porsimplessent,"paired - individual, ce",accuracy,length_difference,high,75,0.02822222222222222,0.0039170542989798544,0.05252739014546459,exploratory
+porsimplessent,"paired - individual, ce",accuracy,length_difference,highest,65,0.010256410256410256,-0.02415470931143352,0.04466752982425403,exploratory
+porsimplessent,"paired - individual, ce",accuracy,length_difference,highest - lowest,149,0.0019230769230769267,-0.03250475104702176,0.036350904893175606,exploratory
+porsimplessent,"paired - individual, ce",accuracy,difficulty,hard,114,0.0013157894736842098,-0.014092449726319666,0.016724028673688086,exploratory
+porsimplessent,"paired - individual, ce",accuracy,difficulty,mixed,62,0.043548387096774194,-0.009976124594924578,0.09707289878847297,exploratory
+porsimplessent,"paired - individual, ce",accuracy,difficulty,easy,88,0.008901515151515153,-0.023298923028229106,0.04110195333125941,exploratory
+porsimplessent,"paired - individual, ce",accuracy,difficulty,easy - hard,202,0.007585725677830944,-0.03353669179422983,0.04870814314989172,exploratory
+porsimplessent,"paired - individual, ce",exact,cosine,lowest,68,0.02401960784313726,-0.02713365056653238,0.07517286625280689,exploratory
+porsimplessent,"paired - individual, ce",exact,cosine,low,61,0.003825136612021858,-0.04541871074203725,0.053068983966080965,exploratory
+porsimplessent,"paired - individual, ce",exact,cosine,high,68,0.062254901960784315,-8.011429974232043e-05,0.12458991822131095,exploratory
+porsimplessent,"paired - individual, ce",exact,cosine,highest,67,0.01741293532338308,-0.03494785461220386,0.06977372525897002,exploratory
+porsimplessent,"paired - individual, ce",exact,cosine,highest - lowest,135,-0.006606672519754167,-0.05877823571881352,0.04556489067930519,exploratory
+porsimplessent,"paired - individual, ce",exact,edited_share,lowest,63,0.010582010582010578,-0.03802816298386012,0.05919218414788127,exploratory
+porsimplessent,"paired - individual, ce",exact,edited_share,low,71,0.03098591549295775,-0.03302309920581144,0.09499493019172693,exploratory
+porsimplessent,"paired - individual, ce",exact,edited_share,high,69,0.030917874396135258,-0.015602788994169777,0.07743853778644029,exploratory
+porsimplessent,"paired - individual, ce",exact,edited_share,highest,61,0.03715846994535519,-0.03137620205252923,0.10569314194323962,exploratory
+porsimplessent,"paired - individual, ce",exact,edited_share,highest - lowest,124,0.02657645936334461,-0.036400182562240826,0.08955310128893006,exploratory
+porsimplessent,"paired - individual, ce",exact,length_difference,lowest,84,0.015079365079365081,-0.039592339114903674,0.06975106927363384,exploratory
+porsimplessent,"paired - individual, ce",exact,length_difference,low,40,0.004166666666666665,-0.0510859837844403,0.05941931711777363,exploratory
+porsimplessent,"paired - individual, ce",exact,length_difference,high,75,0.052888888888888874,0.006135255183153769,0.09964252259462397,exploratory
+porsimplessent,"paired - individual, ce",exact,length_difference,highest,65,0.028717948717948714,-0.0417346069413592,0.09917050437725664,exploratory
+porsimplessent,"paired - individual, ce",exact,length_difference,highest - lowest,149,0.01363858363858364,-0.0505467270091047,0.07782389428627198,exploratory
+porsimplessent,"paired - individual, ce",exact,difficulty,hard,114,0.003801169590643275,-0.0223482987047736,0.029950637886060148,exploratory
+porsimplessent,"paired - individual, ce",exact,difficulty,mixed,62,0.08494623655913978,-0.024623729926267338,0.19451620304454692,exploratory
+porsimplessent,"paired - individual, ce",exact,difficulty,easy,88,0.017803030303030307,-0.04659784605645821,0.08220390666251882,exploratory
+porsimplessent,"paired - individual, ce",exact,difficulty,easy - hard,202,0.014001860712387034,-0.06257552116825066,0.09057924259302472,exploratory
+porsimplessent,"real - random, all losses",accuracy,cosine,lowest,68,0.005637254901960783,-0.017999883386196992,0.029274393190118563,exploratory
+porsimplessent,"real - random, all losses",accuracy,cosine,low,61,-0.009562841530054643,-0.029228404229809143,0.010102721169699855,exploratory
+porsimplessent,"real - random, all losses",accuracy,cosine,high,68,0.004166666666666666,-0.01921582482762572,0.027549158160959052,exploratory
+porsimplessent,"real - random, all losses",accuracy,cosine,highest,67,-0.0019900497512437805,-0.026309940563210583,0.022329841060723023,exploratory
+porsimplessent,"real - random, all losses",accuracy,cosine,highest - lowest,135,-0.007627304653204563,-0.041863211187451066,0.026608601881041943,exploratory
+porsimplessent,"real - random, all losses",accuracy,edited_share,lowest,63,0.005555555555555555,-0.016294176102365804,0.027405287213476917,exploratory
+porsimplessent,"real - random, all losses",accuracy,edited_share,low,71,-0.002347417840375588,-0.02426988638828723,0.01957505070753605,exploratory
+porsimplessent,"real - random, all losses",accuracy,edited_share,high,69,-0.0009661835748792276,-0.022236422893390576,0.020304055743632123,exploratory
+porsimplessent,"real - random, all losses",accuracy,edited_share,highest,61,-0.0027322404371584686,-0.024358162054303828,0.01889368117998689,exploratory
+porsimplessent,"real - random, all losses",accuracy,edited_share,highest - lowest,124,-0.008287795992714023,-0.03914812531561698,0.022572533330188934,exploratory
+porsimplessent,"real - random, all losses",accuracy,length_difference,lowest,84,0.005555555555555555,-0.01309788459584123,0.02420899570695234,exploratory
+porsimplessent,"real - random, all losses",accuracy,length_difference,low,40,-0.0012500000000000007,-0.027200921075406635,0.024700921075406633,exploratory
+porsimplessent,"real - random, all losses",accuracy,length_difference,high,75,0.004222222222222219,-0.019357690404361257,0.0278021348488057,exploratory
+porsimplessent,"real - random, all losses",accuracy,length_difference,highest,65,-0.01205128205128205,-0.033747263890118395,0.009644699787554294,exploratory
+porsimplessent,"real - random, all losses",accuracy,length_difference,highest - lowest,149,-0.017606837606837605,-0.04846053118415311,0.013246855970477898,exploratory
+porsimplessent,"real - random, all losses",accuracy,difficulty,hard,114,0.017982456140350874,0.005592971061841617,0.03037194121886013,exploratory
+porsimplessent,"real - random, all losses",accuracy,difficulty,mixed,62,-0.0037634408602150496,-0.03926826009167826,0.03174137837124816,exploratory
+porsimplessent,"real - random, all losses",accuracy,difficulty,easy,88,-0.02121212121212121,-0.03806495822651705,-0.004359284197725372,exploratory
+porsimplessent,"real - random, all losses",accuracy,difficulty,easy - hard,202,-0.039194577352472094,-0.06182501034949502,-0.016564144355449166,exploratory
+porsimplessent,"real - random, all losses",exact,cosine,lowest,68,0.007843137254901964,-0.033328263430422264,0.0490145379402262,exploratory
+porsimplessent,"real - random, all losses",exact,cosine,low,61,-0.020218579234972674,-0.05964185589273697,0.01920469742279162,exploratory
+porsimplessent,"real - random, all losses",exact,cosine,high,68,0.0029411764705882344,-0.03956715338044593,0.045449506321622396,exploratory
+porsimplessent,"real - random, all losses",exact,cosine,highest,67,-0.0024875621890547246,-0.05013572861322662,0.045160604235117176,exploratory
+porsimplessent,"real - random, all losses",exact,cosine,highest - lowest,135,-0.010330699443956686,-0.07314273516501685,0.05248133627710347,exploratory
+porsimplessent,"real - random, all losses",exact,edited_share,lowest,63,0.009523809523809523,-0.03146887676817457,0.05051649581579362,exploratory
+porsimplessent,"real - random, all losses",exact,edited_share,low,71,-0.004225352112676059,-0.05090927988590459,0.04245857566055247,exploratory
+porsimplessent,"real - random, all losses",exact,edited_share,high,69,-0.007246376811594206,-0.04746993565708569,0.032977182033897275,exploratory
+porsimplessent,"real - random, all losses",exact,edited_share,highest,61,-0.007650273224043713,-0.04970272884982681,0.03440218240173938,exploratory
+porsimplessent,"real - random, all losses",exact,edited_share,highest - lowest,124,-0.017174082747853238,-0.07616305108930699,0.04181488559360051,exploratory
+porsimplessent,"real - random, all losses",exact,length_difference,lowest,84,0.014285714285714285,-0.022155288906327793,0.05072671747775636,exploratory
+porsimplessent,"real - random, all losses",exact,length_difference,low,40,-0.0016666666666666676,-0.05399990161398728,0.05066656828065394,exploratory
+porsimplessent,"real - random, all losses",exact,length_difference,high,75,0.00044444444444444555,-0.04395178722946957,0.044840676118358465,exploratory
+porsimplessent,"real - random, all losses",exact,length_difference,highest,65,-0.028205128205128206,-0.07019242763917359,0.013782171228917183,exploratory
+porsimplessent,"real - random, all losses",exact,length_difference,highest - lowest,149,-0.042490842490842486,-0.10130580450585576,0.016324119524170788,exploratory
+porsimplessent,"real - random, all losses",exact,difficulty,hard,114,0.0324561403508772,0.009162343762559345,0.05574993693919505,exploratory
+porsimplessent,"real - random, all losses",exact,difficulty,mixed,62,-0.01021505376344085,-0.0783396160794789,0.05790950855259719,exploratory
+porsimplessent,"real - random, all losses",exact,difficulty,easy,88,-0.04242424242424242,-0.0761299164530341,-0.008718568395450745,exploratory
+porsimplessent,"real - random, all losses",exact,difficulty,easy - hard,202,-0.07488038277511962,-0.11706677845142466,-0.032693987098814575,exploratory
+porsimplessent,"margin - ce, paired",accuracy,cosine,lowest,68,0.0031862745098039215,-0.005611032102698157,0.011983581122305999,exploratory
+porsimplessent,"margin - ce, paired",accuracy,cosine,low,61,-0.005191256830601093,-0.02151794404434488,0.011135430383142693,exploratory
+porsimplessent,"margin - ce, paired",accuracy,cosine,high,68,0.0009803921568627455,-0.015840688582030134,0.017801472895755625,exploratory
+porsimplessent,"margin - ce, paired",accuracy,cosine,highest,67,0.0004975124378109451,-0.01470521437657238,0.01570023925219427,exploratory
+porsimplessent,"margin - ce, paired",accuracy,cosine,highest - lowest,135,-0.0026887620719929757,-0.018217368114310798,0.012839843970324845,exploratory
+porsimplessent,"margin - ce, paired",accuracy,edited_share,lowest,63,3.4694469519536144e-19,-0.013159496226021443,0.013159496226021443,exploratory
+porsimplessent,"margin - ce, paired",accuracy,edited_share,low,71,0.003051643192488262,-0.013070207844924044,0.019173494229900567,exploratory
+porsimplessent,"margin - ce, paired",accuracy,edited_share,high,69,0.0021739130434782613,-0.011961586851156704,0.01630941293811323,exploratory
+porsimplessent,"margin - ce, paired",accuracy,edited_share,highest,61,-0.0060109289617486334,-0.018967142567648546,0.0069452846441512795,exploratory
+porsimplessent,"margin - ce, paired",accuracy,edited_share,highest - lowest,124,-0.006010928961748634,-0.023794919597586305,0.011773061674089036,exploratory
+porsimplessent,"margin - ce, paired",accuracy,length_difference,lowest,84,-0.0005952380952380945,-0.012253779801733339,0.011063303611257149,exploratory
+porsimplessent,"margin - ce, paired",accuracy,length_difference,low,40,0.005416666666666665,-0.007705090786725599,0.01853842412005893,exploratory
+porsimplessent,"margin - ce, paired",accuracy,length_difference,high,75,0.0004444444444444438,-0.014193229385199924,0.015082118274088811,exploratory
+porsimplessent,"margin - ce, paired",accuracy,length_difference,highest,65,-0.0030769230769230765,-0.022062767762489124,0.01590892160864297,exploratory
+porsimplessent,"margin - ce, paired",accuracy,length_difference,highest - lowest,149,-0.0024816849816849825,-0.02198716621802901,0.017023796254659048,exploratory
+porsimplessent,"margin - ce, paired",accuracy,difficulty,hard,114,0.009210526315789475,0.000424370411547019,0.01799668222003193,exploratory
+porsimplessent,"margin - ce, paired",accuracy,difficulty,mixed,62,-0.0056451612903225794,-0.031556866555729535,0.02026654397508438,exploratory
+porsimplessent,"margin - ce, paired",accuracy,difficulty,easy,88,-0.007954545454545454,-0.019297018647182848,0.0033879277380919424,exploratory
+porsimplessent,"margin - ce, paired",accuracy,difficulty,easy - hard,202,-0.01716507177033493,-0.03323672895927421,-0.0010934145813956513,exploratory
+porsimplessent,"margin - ce, paired",exact,cosine,lowest,68,0.004411764705882352,-0.011848144540496965,0.020671673952261667,exploratory
+porsimplessent,"margin - ce, paired",exact,cosine,low,61,-0.010382513661202186,-0.04303588808868976,0.022270860766285386,exploratory
+porsimplessent,"margin - ce, paired",exact,cosine,high,68,0.00147058823529412,-0.031205452797570067,0.034146629268158306,exploratory
+porsimplessent,"margin - ce, paired",exact,cosine,highest,67,2.7755575615628915e-18,-0.03214710000134706,0.03214710000134706,exploratory
+porsimplessent,"margin - ce, paired",exact,cosine,highest - lowest,135,-0.00441176470588235,-0.036021402058839504,0.0271978726470748,exploratory
+porsimplessent,"margin - ce, paired",exact,edited_share,lowest,63,-0.0010582010582010574,-0.026431999989450453,0.02431559787304834,exploratory
+porsimplessent,"margin - ce, paired",exact,edited_share,low,71,0.005164319248826292,-0.025012290495134412,0.03534092899278699,exploratory
+porsimplessent,"margin - ce, paired",exact,edited_share,high,69,0.0024154589371980684,-0.02375398736052233,0.028584905234918467,exploratory
+porsimplessent,"margin - ce, paired",exact,edited_share,highest,61,-0.011475409836065573,-0.036576253515482327,0.013625433843351176,exploratory
+porsimplessent,"margin - ce, paired",exact,edited_share,highest - lowest,124,-0.010417208777864515,-0.044512341714624946,0.02367792415889592,exploratory
+porsimplessent,"margin - ce, paired",exact,length_difference,lowest,84,-0.0015873015873015858,-0.02639932249971418,0.02322471932511101,exploratory
+porsimplessent,"margin - ce, paired",exact,length_difference,low,40,0.008333333333333331,-0.017724537400441897,0.03439120406710856,exploratory
+porsimplessent,"margin - ce, paired",exact,length_difference,high,75,0.00222222222222222,-0.02431262101251401,0.02875706545695845,exploratory
+porsimplessent,"margin - ce, paired",exact,length_difference,highest,65,-0.009230769230769228,-0.04771959273465177,0.02925805427311331,exploratory
+porsimplessent,"margin - ce, paired",exact,length_difference,highest - lowest,149,-0.0076434676434676465,-0.04705598419413984,0.03176904890720454,exploratory
+porsimplessent,"margin - ce, paired",exact,difficulty,hard,114,0.016374269005847954,0.0007751567345060974,0.03197338127718981,exploratory
+porsimplessent,"margin - ce, paired",exact,difficulty,mixed,62,-0.011290322580645162,-0.06264389643015966,0.04006325126886934,exploratory
+porsimplessent,"margin - ce, paired",exact,difficulty,easy,88,-0.015909090909090907,-0.038594037294365696,0.006775855476183885,exploratory
+porsimplessent,"margin - ce, paired",exact,difficulty,easy - hard,202,-0.032283359914938865,-0.0628903418628131,-0.001676377967064633,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,cosine,lowest,68,0.0058823529411764705,-0.007448464040834249,0.01921316992318719,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,cosine,low,61,-0.0035519125683060107,-0.018704956026928593,0.011601130890316572,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,cosine,high,68,0.0014705882352941187,-0.019231672848964192,0.02217284931955243,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,cosine,highest,67,-0.00472636815920398,-0.021366166351922435,0.011913430033514473,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,cosine,highest - lowest,135,-0.01060872110038045,-0.031201183847502756,0.009983741646741854,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,edited_share,lowest,63,-0.004232804232804232,-0.016971515393116338,0.008505906927507875,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,edited_share,low,71,0.004929577464788731,-0.011584228217787604,0.021443383147365068,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,edited_share,high,69,-0.00748792270531401,-0.029013452836256285,0.014037607425628266,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,edited_share,highest,61,0.006557377049180328,-0.008331144068350999,0.021445898166711656,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,edited_share,highest - lowest,124,0.01079018128198456,-0.007761780783330289,0.02934214334729941,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,length_difference,lowest,84,-0.0025793650793650793,-0.015481206998663564,0.010322476839933406,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,length_difference,low,40,-0.011249999999999998,-0.03277569648715029,0.010275696487150295,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,length_difference,high,75,0.0017777777777777796,-0.01223199920811454,0.015787554763670098,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,length_difference,highest,65,0.007692307692307693,-0.013118356402538715,0.0285029717871541,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,length_difference,highest - lowest,149,0.010271672771672772,-0.011919018266612956,0.0324623638099585,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,difficulty,hard,114,0.0027777777777777783,-0.008196213536939197,0.013751769092494754,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,difficulty,mixed,62,-0.004301075268817205,-0.03532364827804541,0.026721497740411,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,difficulty,easy,88,-0.000946969696969697,-0.011863802004605573,0.00996986261066618,exploratory
+porsimplessent,"contrastive - ce, paired",accuracy,difficulty,easy - hard,202,-0.0037247474747474766,-0.019130899994385414,0.011681405044890462,exploratory
+porsimplessent,"contrastive - ce, paired",exact,cosine,lowest,68,0.012745098039215686,-0.009869312958319658,0.03535950903675103,exploratory
+porsimplessent,"contrastive - ce, paired",exact,cosine,low,61,-0.005464480874316939,-0.03553799231757249,0.024609030568938612,exploratory
+porsimplessent,"contrastive - ce, paired",exact,cosine,high,68,0.003921568627450983,-0.03338757795499418,0.04123071520989614,exploratory
+porsimplessent,"contrastive - ce, paired",exact,cosine,highest,67,-0.006965174129353234,-0.03863530446059268,0.02470495620188621,exploratory
+porsimplessent,"contrastive - ce, paired",exact,cosine,highest - lowest,135,-0.019710272168568917,-0.05413815990631697,0.014717615569179138,exploratory
+porsimplessent,"contrastive - ce, paired",exact,edited_share,lowest,63,-0.0031746031746031746,-0.030761982215890434,0.024412775866684087,exploratory
+porsimplessent,"contrastive - ce, paired",exact,edited_share,low,71,0.010328638497652578,-0.021210766455816307,0.04186804345112147,exploratory
+porsimplessent,"contrastive - ce, paired",exact,edited_share,high,69,-0.014492753623188404,-0.05445419106382457,0.025468683817447758,exploratory
+porsimplessent,"contrastive - ce, paired",exact,edited_share,highest,61,0.01311475409836066,-0.015984908571908145,0.04221441676862946,exploratory
+porsimplessent,"contrastive - ce, paired",exact,edited_share,highest - lowest,124,0.01628935727296383,-0.023621978677760745,0.056200693223688404,exploratory
+porsimplessent,"contrastive - ce, paired",exact,length_difference,lowest,84,-0.003174603174603176,-0.028550670571204667,0.022201464221998313,exploratory
+porsimplessent,"contrastive - ce, paired",exact,length_difference,low,40,-0.019999999999999997,-0.06262886923147931,0.022628869231479325,exploratory
+porsimplessent,"contrastive - ce, paired",exact,length_difference,high,75,0.008888888888888889,-0.016914982769833442,0.03469276054761122,exploratory
+porsimplessent,"contrastive - ce, paired",exact,length_difference,highest,65,0.011282051282051286,-0.02771129902510295,0.05027540158920552,exploratory
+porsimplessent,"contrastive - ce, paired",exact,length_difference,highest - lowest,149,0.01445665445665446,-0.0289019657758476,0.05781527468915652,exploratory
+porsimplessent,"contrastive - ce, paired",exact,difficulty,hard,114,0.009064327485380119,-0.010150849820546853,0.02827950479130709,exploratory
+porsimplessent,"contrastive - ce, paired",exact,difficulty,mixed,62,-0.008602150537634412,-0.06938533494037541,0.05218103386510658,exploratory
+porsimplessent,"contrastive - ce, paired",exact,difficulty,easy,88,-0.001893939393939394,-0.023727604009211145,0.01993972522133236,exploratory
+porsimplessent,"contrastive - ce, paired",exact,difficulty,easy - hard,202,-0.010958266879319513,-0.03950875306272648,0.01759221930408745,exploratory
+museum_pt,"paired - individual, ce",accuracy,cosine,lowest,223,0.01113602391629297,-0.009154992265130238,0.03142704009771618,exploratory
+museum_pt,"paired - individual, ce",accuracy,cosine,low,45,0.020370370370370365,-0.0009276071373877544,0.04166834787812848,exploratory
+museum_pt,"paired - individual, ce",accuracy,cosine,high,40,0.013749999999999998,-0.02268799444991223,0.050187994449912225,exploratory
+museum_pt,"paired - individual, ce",accuracy,cosine,highest,20,-0.002499999999999998,-0.04212835498377586,0.03712835498377587,exploratory
+museum_pt,"paired - individual, ce",accuracy,cosine,highest - lowest,243,-0.01363602391629297,-0.04937266341702168,0.02210061558443574,exploratory
+museum_pt,"paired - individual, ce",accuracy,edited_share,lowest,17,-0.004901960784313726,-0.04279821656154643,0.03299429499291897,exploratory
+museum_pt,"paired - individual, ce",accuracy,edited_share,low,25,-0.01133333333333333,-0.045908089941627594,0.023241423274960937,exploratory
+museum_pt,"paired - individual, ce",accuracy,edited_share,high,82,0.01605691056910569,-0.008916619961838849,0.04103044110005023,exploratory
+museum_pt,"paired - individual, ce",accuracy,edited_share,highest,204,0.01446078431372549,-0.005068703518587899,0.03399027214603888,exploratory
+museum_pt,"paired - individual, ce",accuracy,edited_share,highest - lowest,221,0.019362745098039213,-0.012900736584660105,0.05162622678073853,exploratory
+museum_pt,"paired - individual, ce",accuracy,length_difference,lowest,49,0.000680272108843539,-0.030427583519705797,0.031788127737392875,exploratory
+museum_pt,"paired - individual, ce",accuracy,length_difference,low,31,0.006989247311827959,-0.029496779214580295,0.04347527383823621,exploratory
+museum_pt,"paired - individual, ce",accuracy,length_difference,high,94,0.012765957446808512,-0.01503275025982517,0.04056466515344219,exploratory
+museum_pt,"paired - individual, ce",accuracy,length_difference,highest,154,0.01590909090909091,-0.0047492214235518755,0.0365674032417337,exploratory
+museum_pt,"paired - individual, ce",accuracy,length_difference,highest - lowest,203,0.015228818800247373,-0.01658867768038854,0.04704631528088329,exploratory
+museum_pt,"paired - individual, ce",accuracy,difficulty,hard,227,0.008076358296622612,-0.007307427034514849,0.023460143627760076,exploratory
+museum_pt,"paired - individual, ce",accuracy,difficulty,mixed,48,0.007291666666666666,-0.03843399161764014,0.05301732495097348,exploratory
+museum_pt,"paired - individual, ce",accuracy,difficulty,easy,53,0.03238993710691824,-0.018885096442541695,0.08366497065637818,exploratory
+museum_pt,"paired - individual, ce",accuracy,difficulty,easy - hard,280,0.02431357881029563,-0.028493902564488277,0.07712106018507954,exploratory
+museum_pt,"paired - individual, ce",exact,cosine,lowest,223,0.02062780269058296,-0.01452074166168036,0.05577634704284628,exploratory
+museum_pt,"paired - individual, ce",exact,cosine,low,45,0.04592592592592591,0.011723820076674968,0.08012803177517686,exploratory
+museum_pt,"paired - individual, ce",exact,cosine,high,40,0.023333333333333334,-0.038927497901675226,0.08559416456834189,exploratory
+museum_pt,"paired - individual, ce",exact,cosine,highest,20,0.0016666666666666692,-0.07482246636244938,0.07815579969578271,exploratory
+museum_pt,"paired - individual, ce",exact,cosine,highest - lowest,243,-0.018961136023916296,-0.0854401701069534,0.047517898059120815,exploratory
+museum_pt,"paired - individual, ce",exact,edited_share,lowest,17,-0.009803921568627453,-0.05495479184149087,0.03534694870423597,exploratory
+museum_pt,"paired - individual, ce",exact,edited_share,low,25,-0.009333333333333332,-0.05895614148928951,0.040289474822622844,exploratory
+museum_pt,"paired - individual, ce",exact,edited_share,high,82,0.025203252032520322,-0.01430936190924495,0.0647158659742856,exploratory
+museum_pt,"paired - individual, ce",exact,edited_share,highest,204,0.029248366013071903,-0.005127459481690251,0.06362419150783405,exploratory
+museum_pt,"paired - individual, ce",exact,edited_share,highest - lowest,221,0.03905228758169935,0.0030401174432806294,0.07506445772011808,exploratory
+museum_pt,"paired - individual, ce",exact,length_difference,lowest,49,-0.004081632653061225,-0.04926079199604518,0.04109752668992273,exploratory
+museum_pt,"paired - individual, ce",exact,length_difference,low,31,0.01827956989247312,-0.019686052175448943,0.05624519196039518,exploratory
+museum_pt,"paired - individual, ce",exact,length_difference,high,94,0.02517730496453901,-0.028527973668562225,0.07888258359764025,exploratory
+museum_pt,"paired - individual, ce",exact,length_difference,highest,154,0.031818181818181815,-0.000762390467021791,0.06439875410338541,exploratory
+museum_pt,"paired - individual, ce",exact,length_difference,highest - lowest,203,0.03589981447124304,-0.01131074912696884,0.08311037806945493,exploratory
+museum_pt,"paired - individual, ce",exact,difficulty,hard,227,0.014831130690161527,-0.003758976253873919,0.03342123763419697,exploratory
+museum_pt,"paired - individual, ce",exact,difficulty,mixed,48,0.01736111111111111,-0.07033586503840505,0.10505808726062726,exploratory
+museum_pt,"paired - individual, ce",exact,difficulty,easy,53,0.06477987421383648,-0.03777019288508339,0.16732994131275636,exploratory
+museum_pt,"paired - individual, ce",exact,difficulty,easy - hard,280,0.04994874352367497,-0.05395957526564661,0.15385706231299656,exploratory
+museum_pt,"real - random, all losses",accuracy,cosine,lowest,223,0.011584454409566517,0.001531736998461623,0.02163717182067141,exploratory
+museum_pt,"real - random, all losses",accuracy,cosine,low,45,0.017777777777777774,-0.008895567713319452,0.044451123268875,exploratory
+museum_pt,"real - random, all losses",accuracy,cosine,high,40,0.0045833333333333325,-0.021420664297531034,0.030587330964197697,exploratory
+museum_pt,"real - random, all losses",accuracy,cosine,highest,20,0.006666666666666666,-0.019770802431517402,0.03310413576485074,exploratory
+museum_pt,"real - random, all losses",accuracy,cosine,highest - lowest,243,-0.00491778774289985,-0.032451264106006614,0.022615688620206915,exploratory
+museum_pt,"real - random, all losses",accuracy,edited_share,lowest,17,-0.003921568627450979,-0.02702200459314502,0.019178867338243068,exploratory
+museum_pt,"real - random, all losses",accuracy,edited_share,low,25,3.4694469519536144e-19,-0.025760213721986325,0.025760213721986325,exploratory
+museum_pt,"real - random, all losses",accuracy,edited_share,high,82,0.023577235772357725,0.002546556638258368,0.04460791490645708,exploratory
+museum_pt,"real - random, all losses",accuracy,edited_share,highest,204,0.008986928104575163,-0.0012076105044219586,0.019181466713572286,exploratory
+museum_pt,"real - random, all losses",accuracy,edited_share,highest - lowest,221,0.012908496732026143,-0.013538544229693108,0.03935553769374539,exploratory
+museum_pt,"real - random, all losses",accuracy,length_difference,lowest,49,0.006802721088435373,-0.01276997020208988,0.026375412378960628,exploratory
+museum_pt,"real - random, all losses",accuracy,length_difference,low,31,0.014516129032258065,-0.014418708882860802,0.043450966947376934,exploratory
+museum_pt,"real - random, all losses",accuracy,length_difference,high,94,0.014716312056737587,-0.00459377949717832,0.0340264036106535,exploratory
+museum_pt,"real - random, all losses",accuracy,length_difference,highest,154,0.009956709956709957,-0.0027331538382197266,0.022646573751639643,exploratory
+museum_pt,"real - random, all losses",accuracy,length_difference,highest - lowest,203,0.0031539888682745832,-0.02083531327580124,0.02714329101235041,exploratory
+museum_pt,"real - random, all losses",accuracy,difficulty,hard,227,0.018649045521292214,0.008906357088523827,0.0283917339540606,exploratory
+museum_pt,"real - random, all losses",accuracy,difficulty,mixed,48,-0.006249999999999998,-0.039583988304892306,0.02708398830489231,exploratory
+museum_pt,"real - random, all losses",accuracy,difficulty,easy,53,-0.004402515723270439,-0.028472965623358593,0.019667934176817715,exploratory
+museum_pt,"real - random, all losses",accuracy,difficulty,easy - hard,280,-0.023051561244562653,-0.04887412643842208,0.002771003949296774,exploratory
+museum_pt,"real - random, all losses",exact,cosine,lowest,223,0.016292974588938712,-0.0017425021373832922,0.034328451315260716,exploratory
+museum_pt,"real - random, all losses",exact,cosine,low,45,0.03037037037037037,-0.014991548024447316,0.07573228876518806,exploratory
+museum_pt,"real - random, all losses",exact,cosine,high,40,0.009166666666666665,-0.04332132006864298,0.0616546534019763,exploratory
+museum_pt,"real - random, all losses",exact,cosine,highest,20,0.00666666666666667,-0.0434850011768685,0.05681833451020184,exploratory
+museum_pt,"real - random, all losses",exact,cosine,highest - lowest,243,-0.009626307922272048,-0.06318526643142995,0.04393265058688585,exploratory
+museum_pt,"real - random, all losses",exact,edited_share,lowest,17,1.0408340855860842e-18,-0.02803248865303469,0.02803248865303469,exploratory
+museum_pt,"real - random, all losses",exact,edited_share,low,25,-0.005333333333333334,-0.04993279523338467,0.039266128566717996,exploratory
+museum_pt,"real - random, all losses",exact,edited_share,high,82,0.03658536585365853,-0.00385514154944179,0.07702587325675884,exploratory
+museum_pt,"real - random, all losses",exact,edited_share,highest,204,0.012908496732026148,-0.004788730792622516,0.030605724256674814,exploratory
+museum_pt,"real - random, all losses",exact,edited_share,highest - lowest,221,0.012908496732026145,-0.021502988445368923,0.047319981909421216,exploratory
+museum_pt,"real - random, all losses",exact,length_difference,lowest,49,0.014285714285714285,-0.022306356462993955,0.05087778503442252,exploratory
+museum_pt,"real - random, all losses",exact,length_difference,low,31,0.015053763440860212,-0.033313717854839366,0.06342124473655979,exploratory
+museum_pt,"real - random, all losses",exact,length_difference,high,94,0.018439716312056736,-0.015468093290557906,0.05234752591467138,exploratory
+museum_pt,"real - random, all losses",exact,length_difference,highest,154,0.016883116883116882,-0.006510142787640824,0.04027637655387459,exploratory
+museum_pt,"real - random, all losses",exact,length_difference,highest - lowest,203,0.0025974025974025983,-0.04227741528967025,0.04747222048447545,exploratory
+museum_pt,"real - random, all losses",exact,difficulty,hard,227,0.02834067547723935,0.013507971926237414,0.04317337902824129,exploratory
+museum_pt,"real - random, all losses",exact,difficulty,mixed,48,-0.00902777777777777,-0.07408684204657047,0.05603128649101492,exploratory
+museum_pt,"real - random, all losses",exact,difficulty,easy,53,-0.009433962264150941,-0.057241024769811466,0.03837310024150958,exploratory
+museum_pt,"real - random, all losses",exact,difficulty,easy - hard,280,-0.037774637741390296,-0.08783383214086175,0.012284556658081161,exploratory
+museum_pt,"margin - ce, paired",accuracy,cosine,lowest,223,0.001270553064275038,-0.005768621049176074,0.00830972717772615,exploratory
+museum_pt,"margin - ce, paired",accuracy,cosine,low,45,-0.003333333333333333,-0.0193322522160311,0.012665585549364432,exploratory
+museum_pt,"margin - ce, paired",accuracy,cosine,high,40,-0.0008333333333333341,-0.014222432435722186,0.012555765769055519,exploratory
+museum_pt,"margin - ce, paired",accuracy,cosine,highest,20,0.01666666666666667,-0.00435839207572496,0.037691725409058296,exploratory
+museum_pt,"margin - ce, paired",accuracy,cosine,highest - lowest,243,0.01539611360239163,-0.003674864770479685,0.034467091975262945,exploratory
+museum_pt,"margin - ce, paired",accuracy,edited_share,lowest,17,0.023529411764705882,-0.006542538006161825,0.053601361535573586,exploratory
+museum_pt,"margin - ce, paired",accuracy,edited_share,low,25,0.0006666666666666675,-0.018898622123230412,0.020231955456563745,exploratory
+museum_pt,"margin - ce, paired",accuracy,edited_share,high,82,-0.004471544715447154,-0.016807181757930965,0.007864092327036658,exploratory
+museum_pt,"margin - ce, paired",accuracy,edited_share,highest,204,0.0018790849673202617,-0.005589022196974827,0.009347192131615351,exploratory
+museum_pt,"margin - ce, paired",accuracy,edited_share,highest - lowest,221,-0.02165032679738562,-0.051975133536026036,0.008674479941254792,exploratory
+museum_pt,"margin - ce, paired",accuracy,length_difference,lowest,49,0.008843537414965987,-0.00528611581798839,0.022973190647920364,exploratory
+museum_pt,"margin - ce, paired",accuracy,length_difference,low,31,-0.0005376344086021501,-0.016174448615207428,0.015099179798003126,exploratory
+museum_pt,"margin - ce, paired",accuracy,length_difference,high,94,0.005673758865248226,-0.006665300224298198,0.01801281795479465,exploratory
+museum_pt,"margin - ce, paired",accuracy,length_difference,highest,154,-0.0033549783549783538,-0.011553769685861694,0.0048438129759049865,exploratory
+museum_pt,"margin - ce, paired",accuracy,length_difference,highest - lowest,203,-0.012198515769944341,-0.026649193111031356,0.002252161571142674,exploratory
+museum_pt,"margin - ce, paired",accuracy,difficulty,hard,227,0.0029368575624082226,-0.0036131781111277197,0.009486893235944165,exploratory
+museum_pt,"margin - ce, paired",accuracy,difficulty,mixed,48,0.004166666666666666,-0.016415015585176652,0.024748348918509983,exploratory
+museum_pt,"margin - ce, paired",accuracy,difficulty,easy,53,-0.008176100628930818,-0.029170274965672406,0.012818073707810773,exploratory
+museum_pt,"margin - ce, paired",accuracy,difficulty,easy - hard,280,-0.011112958191339041,-0.033312968885505945,0.011087052502827863,exploratory
+museum_pt,"margin - ce, paired",exact,cosine,lowest,223,-0.0028400597907324346,-0.014810393710339643,0.009130274128874773,exploratory
+museum_pt,"margin - ce, paired",exact,cosine,low,45,-0.0029629629629629615,-0.02796282665714155,0.022036900731215624,exploratory
+museum_pt,"margin - ce, paired",exact,cosine,high,40,-0.0041666666666666675,-0.031530129199900524,0.023196795866567185,exploratory
+museum_pt,"margin - ce, paired",exact,cosine,highest,20,0.025,-0.010262269063704199,0.0602622690637042,exploratory
+museum_pt,"margin - ce, paired",exact,cosine,highest - lowest,243,0.027840059790732435,-0.0055524844225742186,0.061232604004039085,exploratory
+museum_pt,"margin - ce, paired",exact,edited_share,lowest,17,0.027450980392156866,-0.014912169143372189,0.06981412992768592,exploratory
+museum_pt,"margin - ce, paired",exact,edited_share,low,25,0.0013333333333333329,-0.02643115872256988,0.029097825389236543,exploratory
+museum_pt,"margin - ce, paired",exact,edited_share,high,82,-0.008536585365853657,-0.03446019846457352,0.017387027732866205,exploratory
+museum_pt,"margin - ce, paired",exact,edited_share,highest,204,-0.0011437908496732022,-0.012809019195092645,0.01052143749574624,exploratory
+museum_pt,"margin - ce, paired",exact,edited_share,highest - lowest,221,-0.028594771241830064,-0.07154709498511597,0.014357552501455834,exploratory
+museum_pt,"margin - ce, paired",exact,length_difference,lowest,49,0.016326530612244896,-0.007884694569450935,0.04053775579394073,exploratory
+museum_pt,"margin - ce, paired",exact,length_difference,low,31,1.7347234759768072e-19,-0.018025948052135213,0.018025948052135213,exploratory
+museum_pt,"margin - ce, paired",exact,length_difference,high,94,0.0021276595744680847,-0.019332224856410528,0.023587544005346697,exploratory
+museum_pt,"margin - ce, paired",exact,length_difference,highest,154,-0.00930735930735931,-0.02433432441899911,0.005719605804280492,exploratory
+museum_pt,"margin - ce, paired",exact,length_difference,highest - lowest,203,-0.025633889919604202,-0.05129997240167025,3.219256246185173e-05,exploratory
+museum_pt,"margin - ce, paired",exact,difficulty,hard,227,0.0005873715124816438,-0.008558885662020071,0.009733628686983358,exploratory
+museum_pt,"margin - ce, paired",exact,difficulty,mixed,48,0.005555555555555554,-0.03432061464915399,0.0454317257602651,exploratory
+museum_pt,"margin - ce, paired",exact,difficulty,easy,53,-0.015723270440251572,-0.056763994674626575,0.025317453794123434,exploratory
+museum_pt,"margin - ce, paired",exact,difficulty,easy - hard,280,-0.016310641952733216,-0.057391643823727204,0.024770359918260775,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,cosine,lowest,223,-0.0053811659192825115,-0.014852760798561728,0.0040904289599967055,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,cosine,low,45,-0.004074074074074073,-0.021551298815064426,0.013403150666916278,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,cosine,high,40,-0.009166666666666667,-0.029949959349197267,0.011616626015863933,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,cosine,highest,20,0.005833333333333334,-0.016041171084682695,0.02770783775134936,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,cosine,highest - lowest,243,0.011214499252615844,-0.011621689611708334,0.03405068811694002,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,edited_share,lowest,17,0.01568627450980392,-0.014954587283988015,0.04632713630359586,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,edited_share,low,25,0.004,-0.015589845383418004,0.023589845383418004,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,edited_share,high,82,-0.01056910569105691,-0.022430362941122703,0.0012921515590088844,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,edited_share,highest,204,-0.005555555555555557,-0.014774946026643684,0.003663834915532571,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,edited_share,highest - lowest,221,-0.021241830065359478,-0.054922444947345585,0.012438784816626629,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,length_difference,lowest,49,-0.007142857142857143,-0.022993701752093306,0.008707987466379023,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,length_difference,low,31,-0.011827956989247313,-0.03197347085040551,0.00831755687191088,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,length_difference,high,94,-0.001595744680851064,-0.0134210648145448,0.01022957545284267,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,length_difference,highest,154,-0.004978354978354979,-0.016087320525912985,0.006130610569203029,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,length_difference,highest - lowest,203,0.002164502164502164,-0.01655471190485596,0.02088371623386029,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,difficulty,hard,227,-0.004111600587371512,-0.01105580919138701,0.002832608016643986,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,difficulty,mixed,48,0.0013888888888888896,-0.018881673088675617,0.0216594508664534,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,difficulty,easy,53,-0.014465408805031443,-0.035639682411294005,0.006708864801231115,exploratory
+museum_pt,"contrastive - ce, paired",accuracy,difficulty,easy - hard,280,-0.010353808217659934,-0.03284624095851766,0.012138624523197791,exploratory
+museum_pt,"contrastive - ce, paired",exact,cosine,lowest,223,-0.008520179372197307,-0.025338885988182517,0.008298527243787903,exploratory
+museum_pt,"contrastive - ce, paired",exact,cosine,low,45,-0.0022222222222222227,-0.02815423581002332,0.023709791365578874,exploratory
+museum_pt,"contrastive - ce, paired",exact,cosine,high,40,-0.012500000000000002,-0.048109531868655464,0.023109531868655456,exploratory
+museum_pt,"contrastive - ce, paired",exact,cosine,highest,20,0.006666666666666665,-0.03194156169358511,0.04527489502691845,exploratory
+museum_pt,"contrastive - ce, paired",exact,cosine,highest - lowest,243,0.015186846038863971,-0.024473996961694056,0.054847689039422,exploratory
+museum_pt,"contrastive - ce, paired",exact,edited_share,lowest,17,0.023529411764705882,-0.019650138962426025,0.06670896249183779,exploratory
+museum_pt,"contrastive - ce, paired",exact,edited_share,low,25,0.016,-0.008368543168935406,0.04036854316893541,exploratory
+museum_pt,"contrastive - ce, paired",exact,edited_share,high,82,-0.015447154471544716,-0.041362569982653856,0.010468261039564426,exploratory
+museum_pt,"contrastive - ce, paired",exact,edited_share,highest,204,-0.00931372549019608,-0.023853338036065708,0.005225887055673548,exploratory
+museum_pt,"contrastive - ce, paired",exact,edited_share,highest - lowest,221,-0.03284313725490196,-0.0800630818779332,0.01437680736812929,exploratory
+museum_pt,"contrastive - ce, paired",exact,length_difference,lowest,49,-0.006802721088435375,-0.033525513878338235,0.019920071701467486,exploratory
+museum_pt,"contrastive - ce, paired",exact,length_difference,low,31,-0.005376344086021506,-0.02766035507156909,0.016907666899526073,exploratory
+museum_pt,"contrastive - ce, paired",exact,length_difference,high,94,-0.006382978723404253,-0.030017432224838922,0.017251474778030414,exploratory
+museum_pt,"contrastive - ce, paired",exact,length_difference,highest,154,-0.008225108225108224,-0.027014040395676772,0.010563823945460323,exploratory
+museum_pt,"contrastive - ce, paired",exact,length_difference,highest - lowest,203,-0.0014223871366728512,-0.032067894776739325,0.02922312050339362,exploratory
+museum_pt,"contrastive - ce, paired",exact,difficulty,hard,227,-0.004552129221732747,-0.015033121187845885,0.005928862744380391,exploratory
+museum_pt,"contrastive - ce, paired",exact,difficulty,mixed,48,0.0041666666666666675,-0.03612221052560178,0.04445554385893511,exploratory
+museum_pt,"contrastive - ce, paired",exact,difficulty,easy,53,-0.028930817610062887,-0.07127936482258801,0.01341772960246223,exploratory
+museum_pt,"contrastive - ce, paired",exact,difficulty,easy - hard,280,-0.024378688388330145,-0.06579246898412776,0.017035092207467472,exploratory
